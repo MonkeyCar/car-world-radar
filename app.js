@@ -1,0 +1,283 @@
+"use strict";
+/* Car World Radar frontend.
+   Deliberately dumb: it only fetches the pre-collected data/releases.json
+   (built server-side by backend/crawler.py) and renders it.
+   No AI, no crawling, no user-triggered data collection. */
+
+const I18N = {
+  en: {tagline:"Upcoming car releases worldwide",demoData:"Demo data",country:"Country",manufacturer:"Manufacturer",
+    clear:"Clear",allCountries:"All countries",allManufacturers:"All manufacturers",timeline:"Timeline",
+    calendar:"Calendar",settings:"Settings",today:"Today",language:"Language",languageHint:"UI language. Release data stays in its source language for now.",
+    appearance:"Appearance",dark:"Dark",light:"Light",region:"Home market / region",worldwide:"Worldwide",
+    regionHint:"Placeholder for now — later this can prioritise launches in your market and local pricing.",
+    notifications:"Release notifications",notificationsHint:"Coming later: reminders for favourite brands/models (needs the native app or web push).",
+    about:"About & data sources",aboutText:"Car World Radar collects upcoming release dates server-side from official OEM press portals and automotive news sources worldwide. This app only displays the collected data — no searching or AI runs on your device. Every real entry links back to its source.",
+    ideas:"Planned settings",idea1:"Favourite brands & models with a personal watchlist",idea2:"Units: km / miles, PS / kW / hp",
+    idea3:"Date precision filter (exact day only vs. including vague dates)",idea4:"Drivetrain filter (BEV, hybrid, REEV, petrol…)",
+    calHint:"Tap a day with a release to jump to it in the Timeline. Vague dates (month / season / quarter) are shown on the first day of their period.",
+    week:"Week",releases:"releases",release:"release",noResults:"No releases match these filters.",
+    loadError:"Could not load release data. Please check your connection and reload.",
+    noInfo:"No further information known yet.",source:"Source",announcedAs:"Announced as",
+    vehicleType:"Vehicle type",drivetrain:"Drivetrain",seats:"Seats",power:"Power",range:"Range",
+    dimensions:"Dimensions",price:"Price",highlights:"Highlights",demoNote:"Demo entry — illustrative only, not a verified announcement.",
+    dataUpdated:"Data generated",entries:"entries"},
+  de: {tagline:"Kommende Auto-Releases weltweit",demoData:"Demo-Daten",country:"Land",manufacturer:"Hersteller",
+    clear:"Zurücksetzen",allCountries:"Alle Länder",allManufacturers:"Alle Hersteller",timeline:"Timeline",
+    calendar:"Kalender",settings:"Einstellungen",today:"Heute",language:"Sprache",languageHint:"Sprache der Oberfläche. Release-Daten bleiben vorerst in der Quellsprache.",
+    appearance:"Erscheinungsbild",dark:"Dunkel",light:"Hell",region:"Heimatmarkt / Region",worldwide:"Weltweit",
+    regionHint:"Noch ein Platzhalter — später können damit Launches in deinem Markt und lokale Preise priorisiert werden.",
+    notifications:"Release-Benachrichtigungen",notificationsHint:"Kommt später: Erinnerungen für Lieblingsmarken/-modelle (braucht die native App oder Web-Push).",
+    about:"Über & Datenquellen",aboutText:"Car World Radar sammelt kommende Release-Termine serverseitig aus offiziellen OEM-Presseportalen und Auto-News-Quellen weltweit. Diese App zeigt nur die gesammelten Daten an — auf deinem Gerät läuft keine Suche und keine KI. Jeder echte Eintrag verlinkt auf seine Quelle.",
+    ideas:"Geplante Einstellungen",idea1:"Lieblingsmarken & -modelle mit persönlicher Watchlist",idea2:"Einheiten: km / Meilen, PS / kW / hp",
+    idea3:"Filter für Datumsgenauigkeit (nur exakter Tag vs. inkl. vager Angaben)",idea4:"Antriebsfilter (BEV, Hybrid, REEV, Verbrenner…)",
+    calHint:"Tippe auf einen Tag mit Release, um in der Timeline dorthin zu springen. Vage Angaben (Monat / Saison / Quartal) erscheinen am ersten Tag ihres Zeitraums.",
+    week:"KW",releases:"Releases",release:"Release",noResults:"Keine Releases für diese Filter.",
+    loadError:"Release-Daten konnten nicht geladen werden. Bitte Verbindung prüfen und neu laden.",
+    noInfo:"Noch keine weiteren Informationen bekannt.",source:"Quelle",announcedAs:"Angekündigt als",
+    vehicleType:"Fahrzeugtyp",drivetrain:"Antrieb",seats:"Sitze",power:"Leistung",range:"Reichweite",
+    dimensions:"Maße",price:"Preis",highlights:"Highlights",demoNote:"Demo-Eintrag — nur zur Veranschaulichung, keine verifizierte Ankündigung.",
+    dataUpdated:"Daten erstellt",entries:"Einträge"}
+};
+
+const state = {
+  releases: [], meta: null,
+  country: "", brand: "",
+  lang: localStorage.getItem("cwr-lang") || "en",
+  theme: localStorage.getItem("cwr-theme") || "dark",
+  calCursor: null, // Date at first of displayed month
+};
+const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function initials(brand) {
+  return brand.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
+}
+function logoBadge(r) {
+  if (r.logoUrl) return `<span class="logo-badge"><img src="${esc(r.logoUrl)}" alt="${esc(r.brand)} logo" loading="lazy" onerror="this.parentNode.textContent='${esc(initials(r.brand))}'"></span>`;
+  return `<span class="logo-badge" aria-hidden="true">${esc(initials(r.brand))}</span>`;
+}
+/* Image fallback chain: model image -> covered car with brand badge. */
+function thumbHtml(r) {
+  const badge = `<span class="thumb-badge">${logoBadge(r)}</span>`;
+  if (r.imageUrl) {
+    return `<div class="thumb"><img src="${esc(r.imageUrl)}" alt="${esc(r.brand)} ${esc(r.model)}" loading="lazy"
+      onerror="this.onerror=null;this.src='assets/covered-car.svg'">${badge}</div>`;
+  }
+  return `<div class="thumb"><img src="assets/covered-car.svg" alt="" loading="lazy">${badge}</div>`;
+}
+function parseDate(iso) { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); }
+function isoWeek(date) {
+  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  const day = d.getUTCDay() || 7; d.setUTCDate(d.getUTCDate() + 4 - day);
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+}
+function fmtDate(iso) {
+  return parseDate(iso).toLocaleDateString(state.lang === "de" ? "de-DE" : "en-GB",
+    {weekday: "short", day: "numeric", month: "long", year: "numeric"});
+}
+function filtered() {
+  return state.releases.filter((r) =>
+    (!state.country || r.brandCountry === state.country) &&
+    (!state.brand || r.brand === state.brand));
+}
+
+/* ---------- Timeline ---------- */
+function renderTimeline() {
+  const list = $("timelineList");
+  const items = filtered().slice().sort((a, b) =>
+    a.releaseDate.start.localeCompare(b.releaseDate.start) || a.brand.localeCompare(b.brand));
+  $("timelineStatus").textContent = items.length
+    ? `${items.length} ${items.length === 1 ? t("release") : t("releases")}` : "";
+  if (!items.length) { list.innerHTML = `<p class="empty">${esc(t("noResults"))}</p>`; return; }
+  let html = "", lastKey = null;
+  for (const r of items) {
+    const key = r.releaseDate.start;
+    if (key !== lastKey) {
+      if (lastKey !== null) html += "</div>";
+      const d = parseDate(key);
+      const vague = r.releaseDate.precision !== "day";
+      html += `<div class="day-group"><div class="day-header"><h2>${esc(vague ? r.releaseDate.label : fmtDate(key))}</h2>` +
+        `<span class="cw">${esc(t("week"))} ${isoWeek(d)}</span>` +
+        (vague ? `<span class="precision">${esc(fmtDate(r.releaseDate.start))} – ${esc(fmtDate(r.releaseDate.end))}</span>` : "") +
+        `</div>`;
+      lastKey = key;
+    }
+    const det = r.details || {};
+    html += `<button type="button" class="release-card" id="release-${esc(r.id)}" data-release-id="${esc(r.id)}">
+      ${thumbHtml(r)}
+      <span class="card-body">
+        <span class="card-brand">${logoBadge(r)} ${esc(r.brand)} · ${esc(r.brandCountry)}</span>
+        <span class="card-model">${esc(r.model)}</span>
+        <span class="card-meta">${det.vehicleType ? `<span class="pill">${esc(det.vehicleType)}</span>` : ""}${det.drivetrain ? `<span class="pill">${esc(det.drivetrain)}</span>` : ""}${r.isDemo ? `<span class="pill">${esc(t("demoData"))}</span>` : ""}</span>
+      </span></button>`;
+  }
+  list.innerHTML = html + "</div>";
+  list.querySelectorAll("[data-release-id]").forEach((el) =>
+    el.addEventListener("click", () => openDetail(el.dataset.releaseId)));
+}
+
+/* ---------- Calendar ---------- */
+function renderCalendar() {
+  const cursor = state.calCursor;
+  const year = cursor.getFullYear(), month = cursor.getMonth();
+  $("calTitle").textContent = cursor.toLocaleDateString(state.lang === "de" ? "de-DE" : "en-GB", {month: "long", year: "numeric"});
+  const weekdays = state.lang === "de" ? ["Mo","Di","Mi","Do","Fr","Sa","So"] : ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  $("calWeekdays").innerHTML = weekdays.map((d) => `<div>${d}</div>`).join("");
+  const byDay = new Map();
+  for (const r of filtered()) {
+    const key = r.releaseDate.start;
+    if (!byDay.has(key)) byDay.set(key, []);
+    byDay.get(key).push(r);
+  }
+  const first = new Date(year, month, 1);
+  const lead = (first.getDay() + 6) % 7; // Monday-first
+  const start = new Date(year, month, 1 - lead);
+  const todayIso = new Date().toISOString().slice(0, 10);
+  let html = "";
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const dayReleases = byDay.get(iso) || [];
+    const cls = ["cal-day", d.getMonth() !== month ? "other-month" : "", iso === todayIso ? "today" : "",
+      dayReleases.length ? "has-release" : ""].join(" ");
+    const logos = dayReleases.slice(0, 3).map((r) => logoBadge(r)).join("") +
+      (dayReleases.length > 3 ? `<span class="cal-more">+${dayReleases.length - 3}</span>` : "");
+    const label = dayReleases.map((r) => `${r.brand} ${r.model}`).join(", ");
+    html += `<div class="${cls}" ${dayReleases.length ? `role="button" tabindex="0" data-jump="${esc(dayReleases[0].id)}" aria-label="${esc(label)}" title="${esc(label)}"` : ""}>
+      <span class="day-num">${d.getDate()}</span><div class="cal-logos">${logos}</div></div>`;
+  }
+  $("calGrid").innerHTML = html;
+  $("calGrid").querySelectorAll("[data-jump]").forEach((el) => {
+    const jump = () => jumpToRelease(el.dataset.jump);
+    el.addEventListener("click", jump);
+    el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jump(); } });
+  });
+}
+function jumpToRelease(id) {
+  switchTab("timeline");
+  requestAnimationFrame(() => {
+    const el = document.getElementById(`release-${id}`);
+    if (!el) return;
+    el.scrollIntoView({behavior: "smooth", block: "center"});
+    el.classList.add("highlight");
+    setTimeout(() => el.classList.remove("highlight"), 2400);
+  });
+}
+
+/* ---------- Detail sheet ---------- */
+function openDetail(id) {
+  const r = state.releases.find((x) => x.id === id);
+  if (!r) return;
+  const d = r.details;
+  const specs = [];
+  if (d) {
+    const power = [d.powerPs ? `${d.powerPs} PS` : null, d.powerKw ? `${d.powerKw} kW` : null].filter(Boolean).join(" / ");
+    const rows = [[t("vehicleType"), d.vehicleType], [t("drivetrain"), d.drivetrain],
+      [t("seats"), d.seats], [t("power"), power || null],
+      [t("range"), d.rangeKm ? `${d.rangeKm} km` : null],
+      [t("dimensions"), d.dimensions], [t("price"), d.price]];
+    for (const [k, v] of rows) if (v !== null && v !== undefined && v !== "")
+      specs.push(`<div class="spec"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`);
+  }
+  const highlights = d && Array.isArray(d.highlights) && d.highlights.length
+    ? `<h3>${esc(t("highlights"))}</h3><ul>${d.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : "";
+  const source = r.source && r.source.url
+    ? `<p class="hint">${esc(t("source"))}: <a class="source-link" href="${esc(r.source.url)}" target="_blank" rel="noopener noreferrer">${esc(r.source.name || r.source.url)}</a></p>`
+    : (r.source && r.source.name ? `<p class="hint">${esc(t("source"))}: ${esc(r.source.name)}</p>` : "");
+  $("detailContent").innerHTML = `
+    <div class="detail-hero">${r.imageUrl
+      ? `<img src="${esc(r.imageUrl)}" alt="${esc(r.brand)} ${esc(r.model)}" onerror="this.onerror=null;this.src='assets/covered-car.svg'">`
+      : `<img src="assets/covered-car.svg" alt="">`}</div>
+    <p class="card-brand">${logoBadge(r)} ${esc(r.brand)} · ${esc(r.brandCountry)}</p>
+    <h2 id="detailTitle">${esc(r.model)}</h2>
+    <p><strong>${esc(r.releaseDate.label)}</strong>
+      ${r.releaseDate.originalText && r.releaseDate.originalText !== r.releaseDate.label
+        ? `<span class="hint">(${esc(t("announcedAs"))}: “${esc(r.releaseDate.originalText)}”)</span>` : ""}</p>
+    ${r.isDemo ? `<p class="hint">⚠ ${esc(t("demoNote"))}</p>` : ""}
+    ${specs.length ? `<dl class="spec-grid">${specs.join("")}</dl>` : `<p>${esc(t("noInfo"))}</p>`}
+    ${highlights}${source}`;
+  $("detailOverlay").hidden = false;
+  $("detailClose").focus();
+}
+function closeDetail() { $("detailOverlay").hidden = true; }
+
+/* ---------- Filters / tabs / settings ---------- */
+function fillFilters() {
+  const countries = [...new Set(state.releases.map((r) => r.brandCountry))].sort();
+  const brands = [...new Set(state.releases
+    .filter((r) => !state.country || r.brandCountry === state.country)
+    .map((r) => r.brand))].sort();
+  if (state.brand && !brands.includes(state.brand)) state.brand = "";
+  for (const [id, values, current, allLabel] of [
+    ["filterCountryTimeline", countries, state.country, t("allCountries")],
+    ["filterCountryCalendar", countries, state.country, t("allCountries")],
+    ["filterBrandTimeline", brands, state.brand, t("allManufacturers")],
+    ["filterBrandCalendar", brands, state.brand, t("allManufacturers")]]) {
+    $(id).innerHTML = `<option value="">${esc(allLabel)}</option>` +
+      values.map((v) => `<option value="${esc(v)}" ${v === current ? "selected" : ""}>${esc(v)}</option>`).join("");
+  }
+}
+function applyFilters() { fillFilters(); renderTimeline(); renderCalendar(); }
+function switchTab(name) {
+  document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+  for (const view of ["timeline", "calendar", "settings"])
+    $(`view-${view}`).hidden = view !== name;
+  window.scrollTo({top: 0});
+}
+function applyI18n() {
+  document.documentElement.lang = state.lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  $("settingLanguage").value = state.lang;
+  $("settingTheme").value = state.theme;
+}
+function applyTheme() {
+  document.documentElement.dataset.theme = state.theme;
+  document.querySelector('meta[name="theme-color"]').content = state.theme === "dark" ? "#0b0f18" : "#f4f6fa";
+}
+
+async function init() {
+  applyTheme(); applyI18n();
+  const now = new Date(); state.calCursor = new Date(now.getFullYear(), now.getMonth(), 1);
+  document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+  for (const id of ["filterCountryTimeline", "filterCountryCalendar"])
+    $(id).addEventListener("change", (e) => { state.country = e.target.value; applyFilters(); });
+  for (const id of ["filterBrandTimeline", "filterBrandCalendar"])
+    $(id).addEventListener("change", (e) => { state.brand = e.target.value; applyFilters(); });
+  for (const id of ["clearFiltersTimeline", "clearFiltersCalendar"])
+    $(id).addEventListener("click", () => { state.country = ""; state.brand = ""; applyFilters(); });
+  $("calPrev").addEventListener("click", () => { state.calCursor = new Date(state.calCursor.getFullYear(), state.calCursor.getMonth() - 1, 1); renderCalendar(); });
+  $("calNext").addEventListener("click", () => { state.calCursor = new Date(state.calCursor.getFullYear(), state.calCursor.getMonth() + 1, 1); renderCalendar(); });
+  $("calToday").addEventListener("click", () => { const n = new Date(); state.calCursor = new Date(n.getFullYear(), n.getMonth(), 1); renderCalendar(); });
+  $("detailClose").addEventListener("click", closeDetail);
+  $("detailOverlay").addEventListener("click", (e) => { if (e.target === e.currentTarget) closeDetail(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
+  $("settingLanguage").addEventListener("change", (e) => {
+    state.lang = e.target.value; localStorage.setItem("cwr-lang", state.lang);
+    applyI18n(); applyFilters();
+  });
+  $("settingTheme").addEventListener("change", (e) => {
+    state.theme = e.target.value; localStorage.setItem("cwr-theme", state.theme); applyTheme();
+  });
+  try {
+    const res = await fetch("data/releases.json", {cache: "no-cache"});
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    state.meta = data; state.releases = Array.isArray(data.releases) ? data.releases : [];
+    $("demoBadge").hidden = !state.releases.some((r) => r.isDemo);
+    // Start calendar on the month of the next upcoming release if that's ahead.
+    const upcoming = state.releases.map((r) => r.releaseDate.start).filter((s) => s >= now.toISOString().slice(0, 10)).sort()[0];
+    if (upcoming) { const d = parseDate(upcoming); state.calCursor = new Date(d.getFullYear(), d.getMonth(), 1); }
+    $("dataMeta").textContent = data.generatedAt
+      ? `${t("dataUpdated")}: ${data.generatedAt.slice(0, 10)} · ${state.releases.length} ${t("entries")}` : "";
+    applyFilters();
+  } catch (err) {
+    $("timelineStatus").textContent = t("loadError");
+    console.error(err);
+  }
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+}
+document.addEventListener("DOMContentLoaded", init);
