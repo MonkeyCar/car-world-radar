@@ -1,0 +1,38 @@
+name: Crawl release sources (daily)
+on:
+  schedule:
+    - cron: "17 5 * * *" # once a day, 05:17 UTC — deliberately low-frequency
+  workflow_dispatch:
+permissions:
+  contents: write # only to commit data/releases.json when it changed
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        run: python -m unittest discover -s backend/tests -v
+      - name: Run crawler
+        # Optional LLM fallback stays OFF unless these repo variables/secrets
+        # are set deliberately (see backend/llm_fallback.py). Default: rule-based only.
+        env:
+          CWR_LLM_ENABLED: ${{ vars.CWR_LLM_ENABLED }}
+          CWR_LLM_PROVIDER: ${{ vars.CWR_LLM_PROVIDER }}
+          CWR_LLM_MODEL: ${{ vars.CWR_LLM_MODEL }}
+          CWR_LLM_BASE_URL: ${{ vars.CWR_LLM_BASE_URL }}
+          CWR_LLM_API_KEY: ${{ secrets.CWR_LLM_API_KEY }}
+        run: python backend/crawler.py
+      - name: Commit data changes (only if changed)
+        run: |
+          if git diff --quiet -- data/releases.json; then
+            echo "No data changes."
+          else
+            git config user.name "car-world-radar-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add data/releases.json
+            git commit -m "data: update releases from daily crawl"
+            git push
+          fi
