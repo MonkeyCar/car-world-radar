@@ -1,0 +1,185 @@
+# Car World Radar 🚗📡
+
+**Upcoming car releases worldwide** — like IMDb's "coming soon", but for cars.
+European, Japanese, South Korean and American brands, especially Chinese
+manufacturers, and makers from less typical car countries (Vietnam, Turkey,
+India, Iran, Malaysia, UAE, …).
+
+> ⚠️ **Demo data:** the shipped `data/releases.json` contains clearly flagged
+> illustrative entries (`"isDemo": true`) so the UI can be tested end-to-end.
+> Model names, dates and specs in demo entries are **not** verified
+> announcements. Real entries (`isDemo: false`) always carry a source link.
+
+## Architecture
+
+```
+┌──────────────────────────── server-side (GitHub Actions, 1×/day) ───────────────────────────┐
+│  OEM press portals + auto news/blogs   (backend/sources.json — curated registry)            │
+│            │  RSS/Atom only, conditional requests (ETag), polite pacing, keyword filter     │
+│            ▼                                                                                 │
+│  backend/crawler.py ──► backend/date_normalizer.py (rule-based EN/DE, zero tokens)         │
+│            │                     └─► backend/llm_fallback.py (optional, OFF by default,      │
+│            │                          free/local model, cached, unresolvable snippets only)│
+│            ▼  merge (manual/demo entries preserved, dedupe by content hash)                 │
+│  data/releases.json  ──committed only when changed──►  GitHub repo                          │
+└──────────────────────────────────────────────────────────────────────────────────────────────┘
+                                     │ static hosting (GitHub Pages)
+                                     ▼
+┌──────────────────────────── client (web / PWA / later native) ──────────────────────────────┐
+│  index.html + styles.css + app.js — deliberately dumb: fetches data/releases.json, renders. │
+│  NO AI, NO crawling, NO user-triggered data collection.                                      │
+│  Tabs: Timeline · Calendar · Settings (sticky bottom bar)                                    │
+└──────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+Key principle: **all data collection is server-side and low-frequency**
+(daily crawl, conditional requests, hash dedupe). Users can never trigger a
+crawler or an LLM from the frontend, so cost/abuse stays bounded.
+
+## Features
+
+- **Timeline** — vertical list grouped by release day; header shows date +
+  ISO calendar week (vague dates show their full period). Each entry:
+  manufacturer logo/initials, model, image (fallback: covered-car artwork +
+  brand badge → covered car). Brand + country filters (country narrows the
+  brand list). Tap an entry for details.
+- **Calendar** — month grid; release days show manufacturer logo/initial
+  badges; tapping jumps to the Timeline entry, scrolls it into view and
+  highlights it. Same filters as Timeline. Vague dates sit on the first day
+  of their period.
+- **Settings** — language (English default / Deutsch), dark (default) /
+  light theme, home-market placeholder, notifications placeholder, about &
+  data sources, plus planned settings (watchlist, units, precision and
+  drivetrain filters).
+- **Detail sheet** — vehicle type, drivetrain (BEV/ICE/hybrid/REEV…), seats,
+  PS/kW, range, dimensions, price, highlights (AI, Level 3, …), source link.
+  Missing info → *"No further information known yet."*
+- **PWA** — installable, offline app shell, network-first data.
+
+## Data schema (`data/releases.json`)
+
+```jsonc
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-24T00:00:00Z",
+  "releases": [{
+    "id": "demo-byd-seal-08",            // stable, unique
+    "brand": "BYD",
+    "brandCountry": "China",             // country of origin of the brand
+    "model": "Seal 08 (Demo)",
+    "releaseDate": {                     // normalized, see below
+      "start": "2027-01-15", "end": "2027-01-15",
+      "precision": "day",                // day|month|season|quarter|half|part_of_year|year
+      "label": "15 January 2027",        // canonical English label
+      "originalText": "15 January 2027"  // as announced (any language)
+    },
+    "imageUrl": null,                    // model image (only with usage rights!)
+    "logoUrl": null,                     // brand logo (only with usage rights!)
+    "source": { "name": "BYD press", "url": "https://…" },
+    "isDemo": true,
+    "details": {                         // or null
+      "vehicleType": "Sedan", "drivetrain": "Electric (BEV)", "seats": 5,
+      "powerPs": 530, "powerKw": 390, "rangeKm": 700,
+      "dimensions": "4,995 × 1,910 × 1,495 mm", "price": "From €45,000",
+      "highlights": ["800V fast charging"]
+    }
+  }]
+}
+```
+
+### Date normalization
+
+Announcements are vague: *"Sommer 2026"*, *"September 2027"*, *"Q3 2027"*,
+*"Ende 2027"*. `backend/date_normalizer.py` converts EN + DE phrases
+deterministically (exact dates, months, seasons, quarters, half-years,
+early/mid/late, bare years) into `{start, end, precision, label,
+originalText}` — **zero AI tokens**. Only snippets the parser cannot resolve
+may go to `backend/llm_fallback.py`, which is **disabled by default** and,
+if enabled, uses a free option (local [Ollama](https://ollama.com) or a
+free-tier hosted API via an OpenAI-compatible endpoint), with on-disk
+caching so no snippet is ever sent twice. See that file's docstring for the
+`CWR_LLM_*` environment variables.
+
+## Run locally
+
+```bash
+cd car-world-radar
+python3 -m http.server 8000        # then open http://localhost:8000
+python3 -m unittest discover -s backend/tests -v   # backend tests
+python3 backend/crawler.py --dry-run               # crawler smoke test
+```
+
+No build step, no dependencies: plain HTML/CSS/JS + Python 3 stdlib.
+
+## Deploy on GitHub (Pages + daily crawl)
+
+1. Create the repo and push this folder (repo name/visibility: owner's call).
+2. **Settings → Pages → Source: "GitHub Actions"** — `.github/workflows/pages.yml`
+   deploys the static site on every push to `main`.
+3. `.github/workflows/crawl.yml` runs the tests + crawler **once a day**
+   (05:17 UTC, plus manual dispatch) and commits `data/releases.json` only
+   when it changed. A push to `main` then redeploys Pages automatically.
+   Note: scheduled workflows only run on the default branch, and GitHub may
+   delay/disable schedules on inactive forks.
+4. Optional LLM fallback: set repo *variables* `CWR_LLM_ENABLED=1`,
+   `CWR_LLM_PROVIDER`, `CWR_LLM_MODEL`, `CWR_LLM_BASE_URL` and the *secret*
+   `CWR_LLM_API_KEY` (hosted free tier only). Leave unset to stay 100 %
+   rule-based.
+
+## Sources: curation TODO (important)
+
+`backend/sources.json` is a curated registry of ~64 sources worldwide
+(OEM press portals + news/blogs incl. CarNewsChina, CnEVPost, ArenaEV…).
+**Every entry ships with `feedUrl: null, enabled: false`** — feed URLs were
+deliberately not guessed. To activate a source:
+
+1. Find its official RSS/Atom feed or press-release listing.
+2. Check `robots.txt` and the site's terms for automated access; prefer
+   official feeds/press APIs over scraping HTML.
+3. Set `feedUrl` + `enabled: true`, run `python3 backend/crawler.py --dry-run`,
+   inspect the candidates, then enable for the daily job.
+
+Until feeds are verified, the crawler is a no-op and the app shows demo data.
+
+## Android & iOS path (Capacitor)
+
+The web app is the single codebase. When ready:
+
+```bash
+npm init -y && npm i @capacitor/core @capacitor/cli
+npx cap init "Car World Radar" com.example.carworldradar --web-dir .
+npx cap add android && npx cap add ios
+npx cap sync   # after every web change; open in Android Studio / Xcode to build
+```
+
+Notes: `data/releases.json` should then be fetched from the deployed
+GitHub Pages URL (so data updates don't need an app release), with the
+bundled copy as offline fallback. Push notifications for favourite
+brands/models plug into the Settings placeholder via Capacitor plugins.
+
+## Legal notes
+
+- **Images & logos are trademarks/copyrighted.** The app never hotlinks
+  brand logos; it renders styled initials badges unless `logoUrl`/`imageUrl`
+  are set. Only add press images/logos where the OEM's press terms allow
+  editorial use, keep attribution + source links, and honour takedown requests.
+- Respect each source's `robots.txt`/ToS; the crawler identifies itself,
+  paces requests, uses conditional GETs and stores only short factual
+  metadata (brand, model, date, source link) — not article full text.
+- Dates/specs can change; every real entry links to its source so users can
+  verify. Crawled entries need a quick human review pass (model-name
+  extraction is heuristic) before being treated as confirmed.
+
+## Roadmap
+
+- [ ] Verify & enable real source feeds (start: a few OEM press feeds +
+      CarNewsChina/CnEVPost for Chinese brands)
+- [ ] Editorial review queue for crawled candidates; details enrichment
+- [ ] Replace demo data with verified releases
+- [ ] Favourites/watchlist + notifications; units; precision/drivetrain filters
+- [ ] Capacitor Android/iOS builds; app-store assets
+- [ ] More UI languages; per-market launch dates & pricing
+
+## License
+
+TBD by the repo owner.
