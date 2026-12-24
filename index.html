@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Car World Radar — Upcoming Car Releases Worldwide</title>
+<meta name="description" content="Worldwide upcoming car releases, premieres and launch dates — from Europe, China, Japan, Korea, the US and beyond.">
+<meta name="theme-color" content="#0b0f18">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/covered-car.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="brand-lockup">
+    <span class="radar-dot" aria-hidden="true"></span>
+    <div>
+      <h1>Car World Radar</h1>
+      <p data-i18n="tagline">Upcoming car releases worldwide</p>
+    </div>
+  </div>
+  <span id="demoBadge" class="demo-badge" hidden data-i18n="demoData">Demo data</span>
+</header>
+
+<main>
+  <!-- TIMELINE -->
+  <section id="view-timeline" class="view" aria-label="Timeline">
+    <div class="filters" role="search">
+      <label><span data-i18n="country">Country</span>
+        <select id="filterCountryTimeline"></select></label>
+      <label><span data-i18n="manufacturer">Manufacturer</span>
+        <select id="filterBrandTimeline"></select></label>
+      <button type="button" class="ghost-btn" id="clearFiltersTimeline" data-i18n="clear">Clear</button>
+    </div>
+    <p id="timelineStatus" class="status" role="status"></p>
+    <div id="timelineList"></div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section id="view-calendar" class="view" hidden aria-label="Calendar">
+    <div class="filters" role="search">
+      <label><span data-i18n="country">Country</span>
+        <select id="filterCountryCalendar"></select></label>
+      <label><span data-i18n="manufacturer">Manufacturer</span>
+        <select id="filterBrandCalendar"></select></label>
+      <button type="button" class="ghost-btn" id="clearFiltersCalendar" data-i18n="clear">Clear</button>
+    </div>
+    <div class="cal-nav">
+      <button type="button" id="calPrev" aria-label="Previous month">‹</button>
+      <h2 id="calTitle"></h2>
+      <button type="button" id="calNext" aria-label="Next month">›</button>
+      <button type="button" class="ghost-btn" id="calToday" data-i18n="today">Today</button>
+    </div>
+    <div class="cal-weekdays" id="calWeekdays" aria-hidden="true"></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <p class="hint" data-i18n="calHint">Tap a day with a release to jump to it in the Timeline. Vague dates (month / season / quarter) are shown on the first day of their period.</p>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="view-settings" class="view" hidden aria-label="Settings">
+    <h2 data-i18n="settings">Settings</h2>
+    <div class="setting-card">
+      <label for="settingLanguage"><span data-i18n="language">Language</span></label>
+      <select id="settingLanguage">
+        <option value="en">English</option>
+        <option value="de">Deutsch</option>
+      </select>
+      <p class="hint" data-i18n="languageHint">UI language. Release data stays in its source language for now.</p>
+    </div>
+    <div class="setting-card">
+      <label for="settingTheme"><span data-i18n="appearance">Appearance</span></label>
+      <select id="settingTheme">
+        <option value="dark" data-i18n="dark">Dark</option>
+        <option value="light" data-i18n="light">Light</option>
+      </select>
+    </div>
+    <div class="setting-card">
+      <label for="settingRegion"><span data-i18n="region">Home market / region</span></label>
+      <select id="settingRegion">
+        <option value="world" data-i18n="worldwide">Worldwide</option>
+        <option value="europe">Europe</option>
+        <option value="china">China</option>
+        <option value="north-america">North America</option>
+        <option value="asia">Asia (other)</option>
+      </select>
+      <p class="hint" data-i18n="regionHint">Placeholder for now — later this can prioritise launches in your market and local pricing.</p>
+    </div>
+    <div class="setting-card">
+      <label class="switch-row">
+        <span data-i18n="notifications">Release notifications</span>
+        <input type="checkbox" id="settingNotifications" disabled>
+      </label>
+      <p class="hint" data-i18n="notificationsHint">Coming later: reminders for favourite brands/models (needs the native app or web push).</p>
+    </div>
+    <div class="setting-card">
+      <h3 data-i18n="about">About &amp; data sources</h3>
+      <p class="hint" data-i18n="aboutText">Car World Radar collects upcoming release dates server-side from official OEM press portals and automotive news sources worldwide. This app only displays the collected data — no searching or AI runs on your device. Every real entry links back to its source.</p>
+      <p class="hint" id="dataMeta"></p>
+    </div>
+    <div class="setting-card">
+      <h3 data-i18n="ideas">Planned settings</h3>
+      <ul class="hint ideas-list">
+        <li data-i18n="idea1">Favourite brands &amp; models with a personal watchlist</li>
+        <li data-i18n="idea2">Units: km / miles, PS / kW / hp</li>
+        <li data-i18n="idea3">Date precision filter (exact day only vs. including vague dates)</li>
+        <li data-i18n="idea4">Drivetrain filter (BEV, hybrid, REEV, petrol…)</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- DETAIL SHEET -->
+<div id="detailOverlay" class="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <button type="button" class="sheet-close" id="detailClose" aria-label="Close">✕</button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<nav class="tab-bar" aria-label="Main">
+  <button type="button" class="tab active" data-tab="timeline"><span class="tab-icon" aria-hidden="true">≡</span><span data-i18n="timeline">Timeline</span></button>
+  <button type="button" class="tab" data-tab="calendar"><span class="tab-icon" aria-hidden="true">▦</span><span data-i18n="calendar">Calendar</span></button>
+  <button type="button" class="tab" data-tab="settings"><span class="tab-icon" aria-hidden="true">⚙</span><span data-i18n="settings">Settings</span></button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
