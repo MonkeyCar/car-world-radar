@@ -1,0 +1,517 @@
+{
+  "note": "Curated source registry. feedUrl is null and enabled=false until a feed/press-listing URL has been manually verified (exists, robots.txt/ToS allow it). The crawler only fetches enabled sources with a feedUrl, once per run, with conditional requests. Do not guess RSS URLs.",
+  "sources": [
+    {
+      "brand": "BYD",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": "https://www.byd.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "NIO",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": "https://www.nio.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "XPeng",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": "https://www.xpeng.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Li Auto",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": "https://www.lixiang.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Geely",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": "https://www.geely.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Zeekr",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": "https://www.zeekrlife.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "SAIC / MG",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": "https://www.saicmotor.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Great Wall / Haval",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": "https://www.gwm.com.cn",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Changan",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": "https://www.changan.com.cn",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Chery / Omoda / Jaecoo",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": "https://www.cheryinternational.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Leapmotor",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": "https://www.leapmotor.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Xiaomi Auto",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": "https://www.xiaomiev.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Volkswagen",
+      "country": "Germany",
+      "type": "oem",
+      "homepageUrl": "https://www.volkswagen-newsroom.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "BMW",
+      "country": "Germany",
+      "type": "oem",
+      "homepageUrl": "https://www.press.bmwgroup.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "country": "Germany",
+      "type": "oem",
+      "homepageUrl": "https://media.mercedes-benz.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Audi",
+      "country": "Germany",
+      "type": "oem",
+      "homepageUrl": "https://www.audi-mediacenter.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Porsche",
+      "country": "Germany",
+      "type": "oem",
+      "homepageUrl": "https://newsroom.porsche.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Opel",
+      "country": "Germany",
+      "type": "oem",
+      "homepageUrl": "https://www.media.stellantis.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Toyota",
+      "country": "Japan",
+      "type": "oem",
+      "homepageUrl": "https://global.toyota",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Honda",
+      "country": "Japan",
+      "type": "oem",
+      "homepageUrl": "https://global.honda",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Nissan",
+      "country": "Japan",
+      "type": "oem",
+      "homepageUrl": "https://global.nissannews.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Mazda",
+      "country": "Japan",
+      "type": "oem",
+      "homepageUrl": "https://www.mazda.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Subaru",
+      "country": "Japan",
+      "type": "oem",
+      "homepageUrl": "https://www.subaru.co.jp",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Suzuki",
+      "country": "Japan",
+      "type": "oem",
+      "homepageUrl": "https://www.globalsuzuki.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Hyundai",
+      "country": "South Korea",
+      "type": "oem",
+      "homepageUrl": "https://www.hyundai.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Kia",
+      "country": "South Korea",
+      "type": "oem",
+      "homepageUrl": "https://www.kia.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Genesis",
+      "country": "South Korea",
+      "type": "oem",
+      "homepageUrl": "https://www.genesis.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "KG Mobility",
+      "country": "South Korea",
+      "type": "oem",
+      "homepageUrl": "https://www.kg-mobility.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Tesla",
+      "country": "United States",
+      "type": "oem",
+      "homepageUrl": "https://www.tesla.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Ford",
+      "country": "United States",
+      "type": "oem",
+      "homepageUrl": "https://media.ford.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "General Motors",
+      "country": "United States",
+      "type": "oem",
+      "homepageUrl": "https://www.gm.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Rivian",
+      "country": "United States",
+      "type": "oem",
+      "homepageUrl": "https://rivian.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Lucid",
+      "country": "United States",
+      "type": "oem",
+      "homepageUrl": "https://www.lucidmotors.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Jeep / Stellantis US",
+      "country": "United States",
+      "type": "oem",
+      "homepageUrl": "https://www.media.stellantis.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Renault",
+      "country": "France",
+      "type": "oem",
+      "homepageUrl": "https://media.renaultgroup.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Peugeot / Citroën",
+      "country": "France",
+      "type": "oem",
+      "homepageUrl": "https://www.media.stellantis.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Fiat / Alfa Romeo",
+      "country": "Italy",
+      "type": "oem",
+      "homepageUrl": "https://www.media.stellantis.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Ferrari",
+      "country": "Italy",
+      "type": "oem",
+      "homepageUrl": "https://www.ferrari.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Lamborghini",
+      "country": "Italy",
+      "type": "oem",
+      "homepageUrl": "https://www.lamborghini.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Volvo",
+      "country": "Sweden",
+      "type": "oem",
+      "homepageUrl": "https://www.media.volvocars.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Polestar",
+      "country": "Sweden",
+      "type": "oem",
+      "homepageUrl": "https://www.polestar.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Skoda",
+      "country": "Czech Republic",
+      "type": "oem",
+      "homepageUrl": "https://www.skoda-storyboard.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "SEAT / Cupra",
+      "country": "Spain",
+      "type": "oem",
+      "homepageUrl": "https://www.seat.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Dacia",
+      "country": "Romania",
+      "type": "oem",
+      "homepageUrl": "https://media.renaultgroup.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Land Rover / Jaguar",
+      "country": "United Kingdom",
+      "type": "oem",
+      "homepageUrl": "https://media.jaguarlandrover.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Aston Martin",
+      "country": "United Kingdom",
+      "type": "oem",
+      "homepageUrl": "https://www.astonmartin.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "VinFast",
+      "country": "Vietnam",
+      "type": "oem",
+      "homepageUrl": "https://vinfastauto.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Togg",
+      "country": "Turkey",
+      "type": "oem",
+      "homepageUrl": "https://www.togg.com.tr",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Tata Motors",
+      "country": "India",
+      "type": "oem",
+      "homepageUrl": "https://www.tatamotors.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Mahindra",
+      "country": "India",
+      "type": "oem",
+      "homepageUrl": "https://www.mahindra.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Proton",
+      "country": "Malaysia",
+      "type": "oem",
+      "homepageUrl": "https://www.proton.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Perodua",
+      "country": "Malaysia",
+      "type": "oem",
+      "homepageUrl": "https://www.perodua.com.my",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Iran Khodro",
+      "country": "Iran",
+      "type": "oem",
+      "homepageUrl": "https://www.ikco.ir",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Lada / AvtoVAZ",
+      "country": "Russia",
+      "type": "oem",
+      "homepageUrl": "https://www.lada.ru",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "W Motors",
+      "country": "United Arab Emirates",
+      "type": "oem",
+      "homepageUrl": "https://www.wmotors.ae",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Rimac",
+      "country": "Croatia",
+      "type": "oem",
+      "homepageUrl": "https://www.rimac-automobili.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "CarNewsChina",
+      "country": "China",
+      "type": "news",
+      "homepageUrl": "https://carnewschina.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "CnEVPost",
+      "country": "China",
+      "type": "news",
+      "homepageUrl": "https://cnevpost.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "ArenaEV",
+      "country": "International",
+      "type": "news",
+      "homepageUrl": "https://www.arenaev.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Carscoops",
+      "country": "International",
+      "type": "news",
+      "homepageUrl": "https://www.carscoops.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Motor1",
+      "country": "International",
+      "type": "news",
+      "homepageUrl": "https://www.motor1.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Autocar",
+      "country": "United Kingdom",
+      "type": "news",
+      "homepageUrl": "https://www.autocar.co.uk",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Electrek",
+      "country": "United States",
+      "type": "news",
+      "homepageUrl": "https://electrek.co",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "InsideEVs",
+      "country": "International",
+      "type": "news",
+      "homepageUrl": "https://insideevs.com",
+      "feedUrl": null,
+      "enabled": false
+    }
+  ]
+}
