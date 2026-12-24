@@ -112,6 +112,45 @@ def looks_like_release(item: dict) -> bool:
     return any(kw in text for kw in KEYWORDS)
 
 
+# Extra title aliases -> canonical brand as shown in the app. Registry brand
+# names like "SAIC / MG" are split on " / " automatically in detect_brand().
+BRAND_ALIASES = {
+    "vw": "Volkswagen", "mercedes": "Mercedes-Benz", "citroen": "Citroën",
+    "xpeng": "XPeng", "nio": "NIO", "skoda": "Skoda", "cupra": "Cupra",
+    "xiaomi": "Xiaomi Auto", "gwm": "Great Wall",
+}
+
+
+def detect_brand(text: str, sources: list[dict]) -> tuple[str, str] | None:
+    """Find a known OEM brand in a news headline/summary.
+
+    News feeds (CnEVPost, Electrek, ...) cover many manufacturers, so the
+    entry's brand must come from the article, not the outlet. Returns
+    (brand, brandCountry) for the earliest mention (longest alias wins ties),
+    or None when no known brand is mentioned.
+    """
+    best = None  # (position, -len(alias), brand, country)
+    for source in sources:
+        if source.get("type") != "oem":
+            continue
+        aliases = [a.strip() for a in source["brand"].split(" / ")]
+        aliases += [a for a, canon in BRAND_ALIASES.items()
+                    if canon in aliases or canon == source["brand"]]
+        for alias in aliases:
+            # Trailing digits allowed (MG4-style model names).
+            m = re.search(r"(?<![A-Za-z0-9-])" + re.escape(alias) + r"(?![A-Za-z])",
+                          text, re.IGNORECASE)
+            if not m:
+                continue
+            if alias.lower() == "seat" and not m.group(0).isupper():
+                continue  # "six-seat" etc. is not the Spanish brand
+            brand = BRAND_ALIASES.get(alias.lower(), alias)
+            cand = (m.start(), -len(alias), brand, source["country"])
+            if best is None or cand[:2] < best[:2]:
+                best = cand
+    return (best[2], best[3]) if best else None
+
+
 def model_from_title(title: str, brand: str) -> str:
     """Best-effort model name: title minus brand prefix; editors can fix it.
     Crawled entries are marked isDemo=false but still need human review —
@@ -164,12 +203,22 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0) -> tuple[list[di
             release_date = normalize_date(snippet) or llm_fallback.normalize_with_llm(snippet)
             if not release_date:
                 continue  # no date stated -> not a release entry (yet)
+            if release_date["end"] < datetime.now(timezone.utc).strftime("%Y-%m-%d"):
+                continue  # app shows upcoming releases only
+            if source.get("type") == "news":
+                detected = (detect_brand(item["title"], sources)
+                            or detect_brand(item["summary"], sources))
+                if not detected:
+                    continue  # outlet is not a brand; unknown maker -> skip
+                brand, brand_country = detected
+            else:
+                brand, brand_country = source["brand"], source["country"]
             fresh += 1
             new_entries.append({
                 "id": f"crawl-{h[:12]}",
-                "brand": source["brand"],
-                "brandCountry": source["country"],
-                "model": model_from_title(item["title"], source["brand"]),
+                "brand": brand,
+                "brandCountry": brand_country,
+                "model": model_from_title(item["title"], brand),
                 "releaseDate": release_date,
                 "imageUrl": None,  # press-image rights: only add with permission/licence
                 "logoUrl": None,
