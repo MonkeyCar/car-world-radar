@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-24T00:00:00Z",
+  "note": "DEMO DATA: every entry below has isDemo=true and is illustrative only. Model names, dates and specs are examples to demonstrate the UI and schema, not verified real-world announcements. The crawler preserves demo/manual entries and adds real entries (isDemo=false) with a source link.",
+  "releases": [
+    {
+      "brand": "BYD",
+      "brandCountry": "China",
+      "details": {
+        "dimensions": "4,995 × 1,910 × 1,495 mm (demo)",
+        "drivetrain": "Electric (BEV)",
+        "highlights": [
+          "800V fast charging (demo)",
+          "Level 2+ driver assistance (demo)"
+        ],
+        "powerKw": 390,
+        "powerPs": 530,
+        "price": "From €45,000 (demo)",
+        "rangeKm": 700,
+        "seats": 5,
+        "vehicleType": "Sedan"
+      },
+      "id": "demo-byd-seal-08",
+      "imageUrl": null,
+      "isDemo": true,
+      "logoUrl": null,
+      "model": "Seal 08 (Demo)",
+      "releaseDate": {
+        "end": "2027-01-15",
+        "label": "15 January 2027",
+        "originalText": "15 January 2027",
+        "precision": "day",
+        "start": "2027-01-15"
+      },
+      "source": {
+        "name": "Demo entry",
+        "url": null
+      }
+    },
+    {
+      "brand": "VinFast",
+      "brandCountry": "Vietnam",
+      "details": {
+        "dimensions": null,
+        "drivetrain": "Electric (BEV)",
+        "highlights": [],
+        "powerKw": 300,
+        "powerPs": 408,
+        "price": null,
+        "rangeKm": 530,
+        "seats": 7,
+        "vehicleType": "SUV"
+      },
+      "id": "demo-vinfast-vf9",
+      "imageUrl": null,
+      "isDemo": true,
+      "logoUrl": null,
+      "model": "VF 9 Facelift (Demo)",
+      "releaseDate": {
+        "end": "2027-01-15",
+        "label": "15 January 2027",
+        "originalText": "15. Januar 2027",
+        "precision": "day",
+        "start": "2027-01-15"
+      },
+      "source": {
+        "name": "Demo entry",
+        "url": null
+      }
+    },
+    {
+      "brand": "Volkswagen",
+      "brandCountry": "Germany",
+      "details": {
+        "dimensions": null,
+        "drivetrain": "Electric (BEV)",
+        "highlights": [
+          "MEB+ platform (demo)"
+        ],
+        "powerKw": 170,
+        "powerPs": 231,
+        "price": "From €35,000 (demo)",
+        "rangeKm": 550,
+        "seats": 5,
+        "vehicleType": "Hatchback"
+      },
+      "id": "demo-vw-id-golf",
+      "imageUrl": null,
+      "isDemo": true,
+      "logoUrl": null,
+      "model": "ID. Golf (Demo)",
+      "releaseDate": {
+        "end": "2027-02-28",
+        "label": "February 2027",
+        "originalText": "Februar 2027",
+        "precision": "month",
+        "start": "2027-02-01"
+      },
+      "source": {
+        "name": "Demo entry",
+        "url": null
+      }
+    },
+    {
+      "brand": "Togg",
+      "brandCountry": "Turkey",
+      "details": null,
+      "id": "demo-togg-t10f",
+      "imageUrl": null,
+      "isDemo": true,
+      "logoUrl": null,
+      "model": "T10F (Demo)",
+      "releaseDate": {
+        "end": "2027-05-31",
+        "label": "Spring 2027",
+        "originalText": "Frühjahr 2027",
+        "precision": "season",
+        "start": "2027-03-01"
+      },
+      "source": {
+        "name": "Demo entry",
+        "url": null
+      }
+    },
+    {
+      "brand": "Toyota",
+      "brandCountry": "Japan",
+      "details": {
+        "dimensions": null,
+        "drivetrain": "Petrol (ICE)",
+        "highlights": [
+          "All-wheel drive (demo)"
+        ],
+        "powerKw": 294,
+        "powerPs": 400,
+        "price": null,
+        "rangeKm": null,
+        "seats": 4,
+        "vehicleType": "Coupé"
+      },
+      "id": "demo-toyota-gr",
+      "imageUrl": null,
+      "isDemo": true,
+      "logoUrl": null,
+      "model": "GR Celica (Demo)",
+      "releaseDate": {
+        "end": "2027-04-10",
+        "label": "10 April 2027",
+        "originalText": "April 10, 2027",
+        "precision": "day",
+        "start": "2027-04-10"
+      },
+      "source": {
+        "name": "Demo entry",
+        "url": null
+      }
+    },
+    {
+      "brand": "Hyundai",
+      "brandCountry": "South Korea",
+      "details": {
+        "dimensions": null,
+        "drivetrain": "Electric (BEV)",
+        "highlights": [
+          "Swivelling seats (demo)"
+        ],
+        "powerKw": null,
+        "powerPs": null,
+        "price": null,
+        "rangeKm": 600,
+        "seats": 7,
+        "vehicleType": "SUV"
+      },
+      "id": "demo-hyundai-ioniq",
+      "imageUrl": null,
+      "isDemo": true,
+      "logoUrl": null,
+      "model": "IONIQ 7 (Demo)",
+      "releaseDate": {
+        "end": "2027-08-31",
+        "label": "Summer 2027",
+        "originalText": "Sommer 2027",
+        "precision": "season",
+        "start": "2027-06-01"
+      },
+      "source": {
+        "name": "Demo entry",
+        "url": null
+      }
+    },
+    {
+      "brand": "Rivian",
+      "brandCountry": "United States",
+      "details": {
+        "dimensions": null,
+        "drivetrain": "Electric (BEV)",
+        "highlights": [],
+        "powerKw": null,
+        "powerPs": null,
+        "price": "From $45,000 (demo)",
+        "rangeKm": 480,
+        "seats": 5,
+        "vehicleType": "SUV"
+      },
+      "id": "demo-rivian-r2",
+      "imageUrl": null,
+      "isDemo": true,
+      "logoUrl": null,
+      "model": "R2 (Demo)",
+      "releaseDate": {
+        "end": "2027-12-31",
+        "label": "H2 2027",
+        "originalText": "second half of 2027",
+        "precision": "half",
+        "start": "2027-07-01"
+      },
+      "source": {
+        "name": "Demo entry",
+        "url": null
+      }
+    },
+    {
+      "brand": "XPeng",
+      "brandCountry": "China",
+      "details": {
+        "dimensions": null,
+        "drivetrain": "Range-extended EV (REEV)",
+        "highlights": [
+          "AI cockpit (demo)",
+          "City pilot assistance (demo)"
+        ],
+        "powerKw": null,
+        "powerPs": null,
+        "price": null,
+        "rangeKm": 1000,
+        "seats": 5,
+        "vehicleType": "SUV"
+      },
+      "id": "demo-xpeng-g7",
+      "imageUrl": null,
+      "isDemo": true,
+      "logoUrl": null,
+      "model": "G7 EREV (Demo)",
+      "releaseDate": {
+        "end": "2027-09-30",
+        "label": "Q3 2027",
+        "originalText": "Q3 2027",
+        "precision": "quarter",
+        "start": "2027-07-01"
+      },
+      "source": {
+        "name": "Demo entry",
+        "url": null
+      }
+    },
+    {
+      "brand": "Tata Motors",
+      "brandCountry": "India",
+      "details": null,
+      "id": "demo-tata-sierra",
+      "imageUrl": null,
+      "isDemo": true,
+      "logoUrl": null,
+      "model": "Sierra EV (Demo)",
+      "releaseDate": {
+        "end": "2027-09-30",
+        "label": "September 2027",
+        "originalText": "September 2027",
+        "precision": "month",
+        "start": "2027-09-01"
+      },
+      "source": {
+        "name": "Demo entry",
+        "url": null
+      }
+    },
+    {
+      "brand": "BMW",
+      "brandCountry": "Germany",
+      "details": {
+        "dimensions": null,
+        "drivetrain": "Electric (BEV)",
+        "highlights": [
+          "800V architecture (demo)"
+        ],
+        "powerKw": 345,
+        "powerPs": 469,
+        "price": null,
+        "rangeKm": 800,
+        "seats": 5,
+        "vehicleType": "SUV"
+      },
+      "id": "demo-bmw-neue-klasse",
+      "imageUrl": null,
+      "isDemo": true,
+      "logoUrl": null,
+      "model": "iX3 Neue Klasse (Demo)",
+      "releaseDate": {
+        "end": "2027-09-18",
+        "label": "18 September 2027",
+        "originalText": "18. September 2027",
+        "precision": "day",
+        "start": "2027-09-18"
+      },
+      "source": {
+        "name": "Demo entry",
+        "url": null
+      }
+    },
+    {
+      "brand": "NIO",
+      "brandCountry": "China",
+      "details": {
+        "dimensions": null,
+        "drivetrain": "Electric (BEV)",
+        "highlights": [
+          "Battery swap (demo)",
+          "Level 3-ready hardware (demo)"
+        ],
+        "powerKw": 520,
+        "powerPs": 707,
+        "price": null,
+        "rangeKm": null,
+        "seats": 5,
+        "vehicleType": "Estate / Wagon"
+      },
+      "id": "demo-nio-et9",
+      "imageUrl": null,
+      "isDemo": true,
+      "logoUrl": null,
+      "model": "ET9 Touring (Demo)",
+      "releaseDate": {
+        "end": "2027-12-31",
+        "label": "Late 2027",
+        "originalText": "Ende 2027",
+        "precision": "part_of_year",
+        "start": "2027-10-01"
+      },
+      "source": {
+        "name": "Demo entry",
+        "url": null
+      }
+    },
+    {
+      "brand": "Renault",
+      "brandCountry": "France",
+      "details": null,
+      "id": "demo-renault-twingo",
+      "imageUrl": null,
+      "isDemo": true,
+      "logoUrl": null,
+      "model": "Twingo E-Tech (Demo)",
+      "releaseDate": {
+        "end": "2028-12-31",
+        "label": "2028",
+        "originalText": "2028",
+        "precision": "year",
+        "start": "2028-01-01"
+      },
+      "source": {
+        "name": "Demo entry",
+        "url": null
+      }
+    },
+    {
+      "brand": "Volvo",
+      "brandCountry": "Sweden",
+      "details": {
+        "dimensions": null,
+        "drivetrain": "Electric (BEV)",
+        "highlights": [
+          "Lidar-based safety suite (demo)"
+        ],
+        "powerKw": null,
+        "powerPs": null,
+        "price": null,
+        "rangeKm": null,
+        "seats": 5,
+        "vehicleType": "SUV"
+      },
+      "id": "demo-volvo-ex60",
+      "imageUrl": null,
+      "isDemo": true,
+      "logoUrl": null,
+      "model": "EX60 (Demo)",
+      "releaseDate": {
+        "end": "2028-03-31",
+        "label": "Early 2028",
+        "originalText": "early 2028",
+        "precision": "part_of_year",
+        "start": "2028-01-01"
+      },
+      "source": {
+        "name": "Demo entry",
+        "url": null
+      }
+    },
+    {
+      "brand": "Kia",
+      "brandCountry": "South Korea",
+      "details": {
+        "dimensions": null,
+        "drivetrain": "Electric (BEV)",
+        "highlights": [],
+        "powerKw": null,
+        "powerPs": null,
+        "price": null,
+        "rangeKm": null,
+        "seats": 4,
+        "vehicleType": "Convertible"
+      },
+      "id": "demo-kia-ev4",
+      "imageUrl": null,
+      "isDemo": true,
+      "logoUrl": null,
+      "model": "EV4 Convertible (Demo)",
+      "releaseDate": {
+        "end": "2028-05-31",
+        "label": "Spring 2028",
+        "originalText": "Spring 2028",
+        "precision": "season",
+        "start": "2028-03-01"
+      },
+      "source": {
+        "name": "Demo entry",
+        "url": null
+      }
+    }
+  ]
+}
