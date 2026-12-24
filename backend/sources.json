@@ -1,5 +1,5 @@
 {
-  "note": "Curated source registry. feedUrl is null and enabled=false until a feed/press-listing URL has been manually verified (exists, robots.txt/ToS allow it). The crawler only fetches enabled sources with a feedUrl, once per run, with conditional requests. Do not guess RSS URLs.",
+  "note": "Curated source registry. feedUrl is null and enabled=false until a feed/press-listing URL has been manually verified (exists, robots.txt/ToS allow it). Verified 2026-12-24: CnEVPost, CarNewsChina, Electrek (public RSS). News-type sources: brand/country are detected from the article headline; items without a known OEM brand are skipped. The crawler only fetches enabled sources with a feedUrl, once per run, with conditional requests. Do not guess RSS URLs.",
   "sources": [
     {
       "brand": "BYD",
@@ -454,16 +454,18 @@
       "country": "China",
       "type": "news",
       "homepageUrl": "https://carnewschina.com",
-      "feedUrl": null,
-      "enabled": false
+      "feedUrl": "https://carnewschina.com/feed/",
+      "enabled": true,
+      "verifiedAt": "2026-12-24"
     },
     {
       "brand": "CnEVPost",
       "country": "China",
       "type": "news",
       "homepageUrl": "https://cnevpost.com",
-      "feedUrl": null,
-      "enabled": false
+      "feedUrl": "https://cnevpost.com/feed/",
+      "enabled": true,
+      "verifiedAt": "2026-12-24"
     },
     {
       "brand": "ArenaEV",
@@ -502,8 +504,9 @@
       "country": "United States",
       "type": "news",
       "homepageUrl": "https://electrek.co",
-      "feedUrl": null,
-      "enabled": false
+      "feedUrl": "https://electrek.co/feed/",
+      "enabled": true,
+      "verifiedAt": "2026-12-24"
     },
     {
       "brand": "InsideEVs",
