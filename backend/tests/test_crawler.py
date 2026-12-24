@@ -44,3 +44,30 @@ class TestMerge(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestDetectBrand(unittest.TestCase):
+    SOURCES = [
+        {"brand": "BYD", "country": "China", "type": "oem"},
+        {"brand": "SAIC / MG", "country": "China", "type": "oem"},
+        {"brand": "Volkswagen", "country": "Germany", "type": "oem"},
+        {"brand": "CnEVPost", "country": "China", "type": "news"},
+    ]
+
+    def test_news_headline_brand(self):
+        self.assertEqual(crawler.detect_brand("BYD Seal 08 to launch in 2027", self.SOURCES),
+                         ("BYD", "China"))
+        self.assertEqual(crawler.detect_brand("New MG4 debuts", self.SOURCES),
+                         ("MG", "China"))
+        self.assertEqual(crawler.detect_brand("VW ID. Golf premiere", self.SOURCES),
+                         ("Volkswagen", "Germany"))
+
+    def test_no_brand_no_entry(self):
+        self.assertIsNone(crawler.detect_brand("Battery prices fall again", self.SOURCES))
+        # The outlet itself is never treated as a car brand.
+        self.assertIsNone(crawler.detect_brand("CnEVPost weekly roundup", self.SOURCES))
+
+    def test_seat_is_not_a_brand_mention(self):
+        sources = self.SOURCES + [{"brand": "SEAT / Cupra", "country": "Spain", "type": "oem"}]
+        self.assertIsNone(crawler.detect_brand("Six-seat SUV unveiled", sources))
+        self.assertEqual(crawler.detect_brand("SEAT Ibiza debuts", sources), ("SEAT", "Spain"))
