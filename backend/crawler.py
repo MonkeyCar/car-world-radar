@@ -107,9 +107,41 @@ def fetch(url: str, cache_entry: dict) -> tuple[bytes | None, dict]:
         raise
 
 
+# Strong release language: enough on its own in a title, or in the summary
+# when a date is stated there too.
+STRONG_KEYWORDS = [
+    "launch", "debut", "unveil", "premiere", "reveal", "on sale",
+    "goes on sale", "go on sale", "market launch", "deliveries begin",
+    "coming to", "arrives in", "arriving in", "production start",
+    "weltpremiere", "marktstart", "markteinführung", "enthüllt",
+    "vorgestellt", "verkaufsstart", "auslieferung beginnt",
+    "上市", "首发", "亮相", "交付",
+]
+# Title words that make a story price/waiting-time news rather than a release.
+PRICE_MARKERS = ["now costs", "costs $", "costs €", "price", "pricing",
+                 "wait until", "waiting time", "$", "€"]
+
+
 def looks_like_release(item: dict) -> bool:
-    text = f"{item['title']} {item['summary']}".lower()
-    return any(kw in text for kw in KEYWORDS)
+    """Release-ish? Tightened after the first real crawl (2026-12-25):
+
+    - A release keyword in the TITLE counts.
+    - Otherwise the summary needs a strong phrase AND a stated date
+      (a passing mention of "launch" in body text is not enough).
+    - Price/waiting-time-dominated titles are rejected unless the title
+      itself also announces a launch/debut/unveil/on-sale.
+    """
+    title = item["title"].lower()
+    summary = item.get("summary", "").lower()
+    title_strong = any(kw in title for kw in STRONG_KEYWORDS)
+    if any(p in title for p in PRICE_MARKERS) and not title_strong:
+        return False
+    if title_strong or any(kw in title for kw in KEYWORDS):
+        return True
+    if any(kw in summary for kw in STRONG_KEYWORDS) \
+            and normalize_date(item.get("summary", "")):
+        return True
+    return False
 
 
 # Extra title aliases -> canonical brand as shown in the app. Registry brand
@@ -151,18 +183,120 @@ def detect_brand(text: str, sources: list[dict]) -> tuple[str, str] | None:
     return (best[2], best[3]) if best else None
 
 
-def model_from_title(title: str, brand: str) -> str:
-    """Best-effort model name: title minus brand prefix; editors can fix it.
-    Crawled entries are marked isDemo=false but still need human review —
-    see README 'Data quality'."""
-    t = title.strip()
+# --- Model-name extraction -------------------------------------------------
+# Headlines are sentences ("BYD presses ahead with ... launch for Ti 7
+# despite ..."), but the app needs just the model ("Ti 7"). Heuristics only,
+# no LLM: prefer explicit model patterns, cut at clause boundaries, and fall
+# back to a shortened headline. Editors can still fix entries by hand.
+
+# Words that are never part of a model name (headline verbs, descriptors).
+_NON_MODEL_WORDS = {
+    "the", "a", "an", "new", "first", "next", "all-new", "all", "electric",
+    "stretched", "six-seat", "seven-seat", "five-seat", "joint", "brand",
+    "suv", "suvs", "sedan", "hatchback", "coupe", "convertible", "wagon",
+    "pickup", "truck", "van", "racer", "police", "concept", "production",
+    "version", "edition", "series", "model", "models", "flagship",
+}
+# Clause starters: everything from here on is headline, not model name.
+_CLAUSE_CUT = re.compile(
+    r"\s+(?:ahead of|despite|as|with|without|for|in|on|at|to|from|after|"
+    r"before|during|by|becomes|become|is|are|was|will|now|targets?|"
+    r"plans?|says?|said|unveils?|reveals?|launches?|debuts?|ships?|"
+    r"costs?|gets?|goes|coming|arrives?|feiert|kommt|startet|"
+    r"enthüllt|stellt|präsentiert)\b.*$", re.IGNORECASE)
+
+_MODEL_PATTERNS = [
+    # Tesla-style: "Model Y L", "Model 3"
+    (re.compile(r"\bModel\s+[A-Z0-9](?:\s+[A-Z])?\b"), 100),
+    # VW-style: "ID. Buzz", "ID.4", "ID. Golf"
+    (re.compile(r"\bID\.\s?[A-Z][a-z]+|\bID\.\d\b"), 95),
+    # Named + number (+ suffix): "Tank 700 GF", "Freelander 8", "Ti 7",
+    # "Seal 08", "Golf 8" — number must not be a year.
+    (re.compile(r"\b[A-Z][a-zA-Z]{1,14}\s+(?!(?:19|20)\d\d\b)\d{1,4}"
+                r"(?:\s+[A-Z]{1,3})?\b"), 90),
+    # Alphanumeric codes: "R2", "MG4", "ET9", "7GT", "9X"
+    (re.compile(r"\b[A-Z]{1,3}\d{1,3}[A-Za-z]{0,2}\b|\b\d[A-Z]{1,3}\b"), 80),
+]
+
+
+def _model_candidates(text: str) -> list[tuple[int, int, str]]:
+    """(score, position, candidate) for explicit model patterns in text."""
+    out = []
+    for pattern, score in _MODEL_PATTERNS:
+        for m in pattern.finditer(text):
+            cand = m.group(0).strip()
+            first = cand.split()[0].lower().strip(".")
+            if first in _NON_MODEL_WORDS:
+                continue
+            if re.fullmatch(r"(?:19|20)\d\d", cand):
+                continue  # a year, not a model
+            if re.fullmatch(r"V\d{1,2}|\dL|\d\.\dL", cand) \
+                    or (m.start() > 0 and text[m.start() - 1] == "."):
+                continue  # engine spec ("3.0L V6"), not a model
+            # Reward longer, more specific names ("Tank 700 GF" > "GT3").
+            out.append((score + min(len(cand), 15), m.start(), cand))
+    return out
+
+
+def _multi_model(text: str, context: str = "") -> str | None:
+    """Several short model codes named together -> '7GT / 9X / 8X'.
+
+    Codes come from `text`; the "models" context may be in the title while
+    the codes themselves are only named in the summary."""
+    codes = []
+    for m in re.finditer(r"\b\d[A-Z]{1,3}\b|\b[A-Z]{1,3}\d{1,3}[A-Za-z]{0,2}\b", text):
+        code = m.group(0)
+        if code not in codes and not re.fullmatch(r"(?:19|20)\d\d|V\d{1,2}|\dL", code):
+            codes.append(code)
+    if len(codes) >= 2 and re.search(r"\bmodels?\b|\bmodelle\b",
+                                     context or text, re.I):
+        return " / ".join(codes[:4])
+    return None
+
+
+def model_from_title(title: str, brand: str, summary: str = "") -> str:
+    """Extract a clean model name from a headline (see notes above)."""
+    t = re.sub(r"\s+", " ", title).strip()
+    # Drop a "Brand: ..." / "Brand – ..." prefix segment.
     for sep in (":", " – ", " - ", " | "):
-        if sep in t and len(t.split(sep, 1)[1]) > 3:
-            t = t.split(sep, 1)[1].strip() if brand.lower() in t.split(sep, 1)[0].lower() else t
+        if sep in t:
+            head, rest = t.split(sep, 1)
+            if brand.lower() in head.lower() and len(rest.strip()) > 3 \
+                    and not _model_candidates(head):
+                t = rest.strip()
             break
-    if t.lower().startswith(brand.lower()):
-        t = t[len(brand):].strip(" :-–")
-    return t[:120] or title[:120]
+
+    # Multi-model announcements ("3 new models: 7GT, 9X, 8X").
+    multi = _multi_model(t) or _multi_model(summary, context=t)
+    if multi and not _model_candidates(t):
+        return multi[:40]
+
+    # Best explicit model pattern in the title; ties -> earliest mention.
+    candidates = _model_candidates(t)
+    if candidates:
+        # A candidate right after "launch for / unveils / reveals" etc. is
+        # almost certainly the announced car, even if another code appears.
+        for m in re.finditer(r"(?:launch for|unveils?|reveals?|debut of|"
+                             r"premiere of|enthüllt|stellt)\s+(?:the\s+|den\s+|die\s+|das\s+)?",
+                             t, re.IGNORECASE):
+            after = [c for c in candidates if m.end() - 1 <= c[1] <= m.end() + 60]
+            if after:  # best-scoring nearby candidate (descriptors may precede it)
+                return max(after, key=lambda c: (c[0], -c[1]))[2][:40]
+        return max(candidates, key=lambda c: (c[0], -c[1]))[2][:40]
+
+    # Fallback: strip brand/alias + leading verbs, cut the clause, cap it.
+    aliases = [brand] + [a for a, canon in BRAND_ALIASES.items() if canon == brand]
+    s = t
+    for alias in sorted(aliases, key=len, reverse=True):
+        s = re.sub(r"^" + re.escape(alias) + r"\b[\s:–-]*", "", s, flags=re.I)
+    s = re.sub(r"^(?:unveils?|reveals?|launches?|says?|ships? first|"
+               r"presses ahead with|enthüllt|stellt vor|präsentiert)\s+",
+               "", s, flags=re.IGNORECASE)
+    s = _CLAUSE_CUT.sub("", s).strip(" ,:–-")
+    s = re.sub(r"^(?:the|a|an|der|die|das|den)\s+", "", s, flags=re.I)
+    if len(s) > 40:  # shorten at a word boundary
+        s = s[:40].rsplit(" ", 1)[0].strip(" ,:–-")
+    return s or t[:40]
 
 
 def crawl(sources: list[dict], state: dict, delay: float = 2.0) -> tuple[list[dict], dict]:
@@ -218,7 +352,7 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0) -> tuple[list[di
                 "id": f"crawl-{h[:12]}",
                 "brand": brand,
                 "brandCountry": brand_country,
-                "model": model_from_title(item["title"], brand),
+                "model": model_from_title(item["title"], brand, item["summary"]),
                 "releaseDate": release_date,
                 "imageUrl": None,  # press-image rights: only add with permission/licence
                 "logoUrl": None,
