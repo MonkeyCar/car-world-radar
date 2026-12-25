@@ -515,6 +515,958 @@
       "homepageUrl": "https://insideevs.com",
       "feedUrl": null,
       "enabled": false
+    },
+    {
+      "brand": "Aiways",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Arcfox",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "BAIC",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Denza",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Yangwang",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Fangchengbao",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Avatr",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Deepal",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Exeed",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "iCar",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Jetour",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Luxeed",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Soueast",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Dongfeng",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Voyah",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Venucia",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "M-Hero",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Bestune",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Hongqi",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Lynk & Co",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Ora",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Tank",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Wey",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Aion",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Trumpchi",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Hyptec",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "GAC",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "JAC",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Jetta",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Baojun",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "IM Motors",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Maxus",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Roewe",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Wuling",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "AITO",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Seres",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Onvo",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Firefly",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Stelato",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Maextro",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Freelander",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Geely Galaxy",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Changan Nevo",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "FAW",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Haima",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Jiangling",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Lifan",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "DFSK",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Fengon",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Kaiyi",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Livan",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Neta",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Human Horizons",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Techrules",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "ZX Auto",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Lexus",
+      "country": "Japan",
+      "type": "oem",
+      "homepageUrl": "https://www.lexus.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Acura",
+      "country": "Japan",
+      "type": "oem",
+      "homepageUrl": "https://www.acura.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Infiniti",
+      "country": "Japan",
+      "type": "oem",
+      "homepageUrl": "https://www.infinitiusa.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Mitsubishi",
+      "country": "Japan",
+      "type": "oem",
+      "homepageUrl": "https://www.mitsubishi-motors.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Daihatsu",
+      "country": "Japan",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Isuzu",
+      "country": "Japan",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Afeela",
+      "country": "Japan",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Mitsuoka",
+      "country": "Japan",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Luxgen",
+      "country": "Taiwan",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "CMC",
+      "country": "Taiwan",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Buick",
+      "country": "United States",
+      "type": "oem",
+      "homepageUrl": "https://www.buick.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Cadillac",
+      "country": "United States",
+      "type": "oem",
+      "homepageUrl": "https://www.cadillac.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Chevrolet",
+      "country": "United States",
+      "type": "oem",
+      "homepageUrl": "https://www.chevrolet.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Chrysler",
+      "country": "United States",
+      "type": "oem",
+      "homepageUrl": "https://www.chrysler.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Dodge",
+      "country": "United States",
+      "type": "oem",
+      "homepageUrl": "https://www.dodge.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "GMC",
+      "country": "United States",
+      "type": "oem",
+      "homepageUrl": "https://www.gmc.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Lincoln",
+      "country": "United States",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Ram",
+      "country": "United States",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Karma",
+      "country": "United States",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Faraday Future",
+      "country": "United States",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Bollinger",
+      "country": "United States",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Czinger",
+      "country": "United States",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "SSC",
+      "country": "United States",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "DeLorean",
+      "country": "United States",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Abarth",
+      "country": "Italy",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Alpine",
+      "country": "France",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Bugatti",
+      "country": "France",
+      "type": "oem",
+      "homepageUrl": "https://www.bugatti.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "DS",
+      "country": "France",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Lancia",
+      "country": "Italy",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Maserati",
+      "country": "Italy",
+      "type": "oem",
+      "homepageUrl": "https://www.maserati.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Pagani",
+      "country": "Italy",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Smart",
+      "country": "Germany",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Bentley",
+      "country": "United Kingdom",
+      "type": "oem",
+      "homepageUrl": "https://www.bentleymotors.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Lotus",
+      "country": "United Kingdom",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Mini",
+      "country": "United Kingdom",
+      "type": "oem",
+      "homepageUrl": "https://www.mini.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "McLaren",
+      "country": "United Kingdom",
+      "type": "oem",
+      "homepageUrl": "https://www.mclaren.com",
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Morgan",
+      "country": "United Kingdom",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Rolls-Royce",
+      "country": "United Kingdom",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Vauxhall",
+      "country": "United Kingdom",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Koenigsegg",
+      "country": "Sweden",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Ineos",
+      "country": "United Kingdom",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Caterham",
+      "country": "United Kingdom",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Zenvo",
+      "country": "Denmark",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Donkervoort",
+      "country": "Netherlands",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Spyker",
+      "country": "Netherlands",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "KTM",
+      "country": "Austria",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Tatra",
+      "country": "Czech Republic",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Aixam",
+      "country": "France",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Ligier",
+      "country": "France",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Maybach",
+      "country": "Germany",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Alpina",
+      "country": "Germany",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "De Tomaso",
+      "country": "Italy",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Gordon Murray Automotive",
+      "country": "United Kingdom",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "TVR",
+      "country": "United Kingdom",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Maruti Suzuki",
+      "country": "India",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Force Motors",
+      "country": "India",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Ashok Leyland",
+      "country": "India",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Aurus",
+      "country": "Russia",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "GAZ",
+      "country": "Russia",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Moskvich",
+      "country": "Russia",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "UAZ",
+      "country": "Russia",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "BelGee",
+      "country": "Belarus",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "THACO",
+      "country": "Vietnam",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "Zanella",
+      "country": "Argentina",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
     }
   ]
 }

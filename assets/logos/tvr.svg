@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="415.74091mm"
+   height="194.77553mm"
+   viewBox="0 0 415.74091 194.77553"
+   version="1.1"
+   id="svg5"
+   xml:space="preserve"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+     id="defs2"><rect
+       id="SVGID_1_"
+       width="60.200001"
+       height="25.5"
+       x="0"
+       y="0" /></defs><g
+     id="layer1"
+     transform="translate(496.18407,-61.159041)"><path
+       class="st0"
+       d="m -496.18407,84.519022 v 28.698528 h 31.80108 v 100.83267 h 31.80107 V 113.21755 h 31.80108 V 84.519022 Z m 184.60138,0 -21.71781,72.134148 -21.71781,-72.134148 h -32.57671 l 42.65998,129.531198 h 23.26908 l 42.65999,-129.531198 z"
+       id="path4125"
+       style="stroke-width:0.264582" /><g
+       id="g4141"
+       style="stroke-width:0.0341118"
+       transform="matrix(7.7563601,0,0,7.7563601,-496.18406,58.14738)">
+	<defs
+   id="defs4130">
+		<rect
+   id="rect4152"
+   width="60.200001"
+   height="25.5"
+   x="0"
+   y="0" />
+	</defs>
+	<clipPath
+   id="SVGID_00000165936956997844882760000009240552278969040791_">
+		<use
+   xlink:href="#SVGID_1_"
+   style="overflow:visible"
+   id="use4132" />
+	</clipPath>
+	
+		<path
+   style="clip-rule:evenodd;fill:#0090c7;fill-rule:evenodd;stroke-width:0.0341118"
+   d="m 38.9,1.6 c -2,0.3 -6.4,2.2 -8.8,8.6 -1.3,3.4 -1.7,6.7 -3.6,8.5 -1.4,1.3 0.3,1.9 1.5,1.4 4.8,-1.9 6.1,-9.5 11.8,-12.3 2.5,-1.3 5.6,-1.4 5.6,-0.1 0,0.1 0.2,-0.1 0.2,-0.5 -0.3,-4.5 -3.9,-6 -6.7,-5.6"
+   clip-path="url(#SVGID_00000165936956997844882760000009240552278969040791_)"
+   id="path4135" />
+	
+		<path
+   style="clip-rule:evenodd;fill:#f9a41a;fill-rule:evenodd;stroke-width:0.0341118"
+   d="m 40.6,17.6 v 0 C 40.2,16.8 39.8,14.8 44.1,12.8 49.8,10.6 54.7,9.1 53.2,5.1 51,0.1 43.7,0 40.2,0.7 c 3.5,-0.1 6.4,2.9 6.1,6.2 -0.4,2.3 -2,4 -3.8,5.8 -2.9,2.5 -2.3,4.2 -1.9,4.9"
+   clip-path="url(#SVGID_00000165936956997844882760000009240552278969040791_)"
+   id="path4137" />
+	
+		<path
+   style="clip-rule:evenodd;fill:#e32529;fill-rule:evenodd;stroke-width:0.0341118"
+   d="m 46.1,13.2 c -3.4,0.8 -6.7,3.3 -4.5,5.9 5,5.9 12,6.3 12,6.4 C 49.8,22 46,16 46.1,13.2"
+   clip-path="url(#SVGID_00000165936956997844882760000009240552278969040791_)"
+   id="path4139" />
+</g></g><style
+     type="text/css"
+     id="style4123">
+	.st0{fill:#96A0AA;}
+	
+		.st1{clip-path:url(#SVGID_00000097495707676031071460000012910349903456129681_);fill-rule:evenodd;clip-rule:evenodd;fill:#0090C7;}
+	
+		.st2{clip-path:url(#SVGID_00000097495707676031071460000012910349903456129681_);fill-rule:evenodd;clip-rule:evenodd;fill:#F9A41A;}
+	
+		.st3{clip-path:url(#SVGID_00000097495707676031071460000012910349903456129681_);fill-rule:evenodd;clip-rule:evenodd;fill:#E32529;}
+</style></svg>

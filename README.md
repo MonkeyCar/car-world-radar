@@ -166,9 +166,9 @@ brands/models plug into the Settings placeholder via Capacitor plugins.
   (simpleicons.org, CC0 icon set) and Wikimedia Commons logo files (mostly
   public-domain textlogo/emblem files). To add a logo for a new brand: drop
   the SVG/PNG into `assets/logos/`, add an entry to `assets/brands.json`
-  (`logo`, brand `accent` colour, `mono: true` if the artwork is dark
-  monochrome and should render white on the dark stage, `plate: true` if a
-  dark colour logo needs a light plate). Unknown brands fall back to
+  (`logo`, brand `accent` colour). Logos render on a light plate over the
+  dark radar stage with `object-fit: contain`, so any aspect ratio fits
+  without cropping. Unknown brands fall back to
   initials; a per-entry `logoUrl` in the data overrides the registry, and a
   press/spy `imageUrl` replaces the logo stage entirely. Only add press
   images where the OEM's press terms allow editorial use, keep attribution
@@ -183,6 +183,32 @@ brands/models plug into the Settings placeholder via Capacitor plugins.
   and the relevance filter requires release language in the title (or a
   strong phrase + date in the summary) and drops price/waiting-time-only
   stories — both can still misjudge unusual headlines.
+
+## Brand coverage audit (2026-12-25)
+
+Checked against Wikipedia's "List of car brands" (Active sections only;
+defunct brands with end dates ignored). That list has ~430 active entries,
+but many are truck/bus makers, tuners, kit-car and other tiny makers, plus a
+few stale entries. We cover the passenger-car brands of real significance
+(volume makers, EV startups, regional brands and the Chinese sub-brands that
+appear in CnEVPost/CarNewsChina headlines):
+
+- `backend/sources.json`: 175 OEM registry entries (was 56), so the crawler's
+  headline brand detection recognises e.g. Aion, Lynk & Co, Lexus, Hongqi,
+  Voyah, Denza, Tank, Ora, Buick/Cadillac/Chevrolet, Abarth, Alpine, DS,
+  Lancia, Maserati, Smart, Bentley, Lotus, Mini, McLaren, Rolls-Royce,
+  Koenigsegg, Maruti Suzuki, Aurus, Luxgen. New entries are registry-only
+  (`feedUrl: null`, `enabled: false`) — no new feeds were enabled.
+- `assets/brands.json`: 144 entries / 135 logo files (was 68 / 59);
+  128 of the 175 OEM entries have a real logo. Notable brands still on the
+  initials fallback because no usable logo file was found on Simple Icons or
+  Wikimedia Commons: Lexus, Dodge, Lotus, Abarth, Pagani, Hongqi, Voyah,
+  Denza, Roewe, Baojun, Neta, Isuzu, Maybach, Ineos.
+- The remaining ~255 Wikipedia "active" entries are mostly truck/bus-only,
+  tuner, kit-car or micro makers; they are not in the registry yet. Adding
+  one is a data-only change (sources.json + optional brands.json/logo):
+  the UI filters are derived from the release data, and brand detection
+  reads the registry, so no code change is needed per brand.
 
 ## Roadmap
 

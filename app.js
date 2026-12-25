@@ -75,16 +75,17 @@ function logoBadge(r) {
   const cls = `logo-badge has-logo${info.mono ? " mono" : ""}${info.plate ? " plate" : ""}`;
   return `<span class="${cls}" style="--brand-accent:${esc(info.accent)}">${logoImg(r, info)}</span>`;
 }
-/* Logo stage: the real brand logo, large and centred on a dark radar stage
-   (concentric rings + brand-accent glow), model name small beneath. This is
-   the intentional placeholder until a press/spy photo replaces it. */
+/* Logo stage: the real brand logo, large and centred on a light plate over a
+   dark radar stage. No model text in the thumb (card body has it; it clipped);
+   the large detail hero keeps the label. Placeholder until a photo exists. */
 function logoStage(r, large) {
   const info = brandInfo(r);
   const centre = info.logo
     ? `<span class="stage-logo${info.mono ? " mono" : ""}${info.plate ? " plate" : ""}">${logoImg(r, info)}</span>`
     : `<span class="stage-initials" aria-hidden="true">${esc(initials(r.brand))}</span>`;
+  const label = large ? `<span class="stage-model">${esc(r.brand)} ${esc(r.model)}</span>` : "";
   return `<div class="logo-stage${large ? " large" : ""}" style="--brand-accent:${esc(info.accent)}">
-    ${centre}<span class="stage-model">${esc(r.brand)} ${esc(r.model)}</span></div>`;
+    ${centre}${label}</div>`;
 }
 /* Press/spy photo failed to load -> fall back to the logo stage. */
 function imageFallback(img, id) {

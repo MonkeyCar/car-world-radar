@@ -150,7 +150,15 @@ BRAND_ALIASES = {
     "vw": "Volkswagen", "mercedes": "Mercedes-Benz", "citroen": "Citroën",
     "xpeng": "XPeng", "nio": "NIO", "skoda": "Skoda", "cupra": "Cupra",
     "xiaomi": "Xiaomi Auto", "gwm": "Great Wall",
+    "great wall motors": "Great Wall", "saic motor": "SAIC", "mg motor": "MG",
+    "lynk&co": "Lynk & Co", "lynk and co": "Lynk & Co",
+    "chang'an": "Changan", "gac aion": "Aion",
 }
+# Brand names that are also ordinary words: only count them when written
+# like a brand (not lowercase) and followed by a model-ish token, so
+# "smart SUV" / "mini hatchback" / "tank capacity" are not brand mentions.
+_GENERIC_BRAND_WORDS = {"smart", "mini", "tank", "ora", "alpine", "karma",
+                        "lotus", "ram", "ds", "century", "morgan", "freelander"}
 
 
 def detect_brand(text: str, sources: list[dict]) -> tuple[str, str] | None:
@@ -176,6 +184,12 @@ def detect_brand(text: str, sources: list[dict]) -> tuple[str, str] | None:
                 continue
             if alias.lower() == "seat" and not m.group(0).isupper():
                 continue  # "six-seat" etc. is not the Spanish brand
+            if alias.lower() in _GENERIC_BRAND_WORDS:
+                rest = text[m.end():].lstrip()
+                if not rest or not (rest[0].isupper() or rest[0].isdigit() or rest[0] == "#"):
+                    continue
+                if m.group(0).islower() and not (rest[0].isdigit() or rest[0] == "#"):
+                    continue
             brand = BRAND_ALIASES.get(alias.lower(), alias)
             cand = (m.start(), -len(alias), brand, source["country"])
             if best is None or cand[:2] < best[:2]:

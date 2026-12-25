@@ -148,6 +148,29 @@ class TestDetectBrand(unittest.TestCase):
         # The outlet itself is never treated as a car brand.
         self.assertIsNone(crawler.detect_brand("CnEVPost weekly roundup", self.SOURCES))
 
+    def test_newly_added_brands(self):
+        sources = self.SOURCES + [
+            {"brand": "Aion", "country": "China", "type": "oem"},
+            {"brand": "Lynk & Co", "country": "China", "type": "oem"},
+            {"brand": "Lexus", "country": "Japan", "type": "oem"},
+            {"brand": "Smart", "country": "Germany", "type": "oem"},
+            {"brand": "Tank", "country": "China", "type": "oem"},
+        ]
+        self.assertEqual(crawler.detect_brand("GAC Aion RT debuts in 2027", sources),
+                         ("Aion", "China"))
+        self.assertEqual(crawler.detect_brand("Lynk&Co 08 to launch in Europe", sources),
+                         ("Lynk & Co", "China"))
+        self.assertEqual(crawler.detect_brand("Lexus RZ premiere in September", sources),
+                         ("Lexus", "Japan"))
+        self.assertEqual(crawler.detect_brand("smart #5 launches in 2027", sources),
+                         ("Smart", "Germany"))  # real brand styling + model code
+        self.assertIsNone(crawler.detect_brand("A smart SUV debuts", sources))
+        self.assertEqual(crawler.detect_brand("Smart #5 launches in 2027", sources),
+                         ("Smart", "Germany"))
+        self.assertIsNone(crawler.detect_brand("Fuel tank capacity grows", sources))
+        self.assertEqual(crawler.detect_brand("Tank 300 debuts in Australia", sources),
+                         ("Tank", "China"))
+
     def test_seat_is_not_a_brand_mention(self):
         sources = self.SOURCES + [{"brand": "SEAT / Cupra", "country": "Spain", "type": "oem"}]
         self.assertIsNone(crawler.detect_brand("Six-seat SUV unveiled", sources))
