@@ -19,18 +19,24 @@ body{margin:0;background:var(--bg);color:var(--text);padding-bottom:calc(var(--t
   box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 25%,transparent),0 0 18px var(--accent)}
 .demo-badge{background:var(--accent-2);color:#1a1402;font-weight:700;font-size:.72rem;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
 main{max-width:880px;margin:0 auto;padding:16px 16px 32px}
-.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);padding:12px 14px;margin-bottom:14px}
-.filters label{display:flex;flex-direction:column;gap:5px;font-size:.78rem;color:var(--muted);flex:1 1 160px}
+.filters{background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:8px 10px;margin-bottom:12px;display:flex;flex-direction:column;gap:6px}
+.chip-row{display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap;padding:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chip-row::-webkit-scrollbar{display:none}
+.chip{flex:none;background:var(--surface-2);color:var(--muted);border:1px solid var(--border);border-radius:999px;
+  padding:5px 12px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--accent);color:var(--text)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#06202b}
+html[data-theme="light"] .chip.active{color:#fff}
+.chip-clear{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 55%,transparent)}
 select{background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 10px;font:inherit;font-size:.95rem}
 .ghost-btn{background:transparent;color:var(--accent);border:1px solid var(--border);border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer}
 .ghost-btn:hover{border-color:var(--accent)}
 .status{color:var(--muted);font-size:.88rem;margin:4px 2px 12px}
 .day-group{margin-bottom:22px}
-.day-header{position:sticky;top:69px;z-index:5;background:var(--bg);padding:8px 2px;display:flex;gap:10px;align-items:baseline}
-.day-header h2{font-size:1.05rem;margin:0}
-.day-header .cw{color:var(--accent);font-weight:700;font-size:.8rem}
-.day-header .precision{color:var(--muted);font-size:.8rem}
+.day-header{position:sticky;top:69px;z-index:5;background:var(--bg);padding:8px 2px;display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.day-header h2{font-size:1.05rem;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.day-header .cw{color:var(--accent);font-weight:700;font-size:.8rem;white-space:nowrap;margin-left:auto;text-align:right}
 .release-card{display:flex;gap:14px;width:100%;text-align:left;background:var(--surface);color:var(--text);
   border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:10px;cursor:pointer;font:inherit}
 .release-card:hover,.release-card:focus-visible{border-color:var(--accent);outline:none}
@@ -45,36 +51,47 @@ select{background:var(--surface-2);color:var(--text);border:1px solid var(--bord
     radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--brand-accent,#22d3ee) 26%,transparent),transparent 62%),
     repeating-radial-gradient(circle at 50% 50%,transparent 0 17px,rgba(148,197,255,.13) 17px 18px),
     radial-gradient(circle at 50% 50%,#16233c,#0b0f18 78%)}
-/* Plate has a defined size (86% x 82% of the stage) and the img fills it with
-   object-fit:contain, so any logo aspect ratio (wide BYD wordmark, tall
-   Tesla/VinFast emblem, square VW roundel) fits fully, never cropped.
-   No model text in the thumb (it is in the card body); large hero keeps it. */
+/* No plate, no caption in the thumb: the logo itself, rendered as a white
+   silhouette directly on the dark radar stage, using nearly the full thumb.
+   The img fills a defined box with object-fit:contain, so any aspect ratio
+   (wide BYD wordmark, tall Tesla/VinFast emblem, square VW roundel) fits
+   fully, never cropped. Exception: .plate logos have an opaque background
+   baked into the artwork, so they keep a light plate instead of becoming a
+   solid white rectangle. */
 .logo-stage .stage-logo{display:flex;align-items:center;justify-content:center;
-  width:88%;height:84%;flex:none;
-  background:#f4f6fa;border-radius:12px;padding:6px 10px;
-  box-shadow:0 0 22px color-mix(in srgb,var(--brand-accent,#22d3ee) 45%,transparent)}
-.logo-stage .stage-logo img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;display:block}
+  width:92%;height:88%;flex:none;padding:2px 4px}
+.logo-stage .stage-logo img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;display:block;
+  filter:brightness(0) invert(1) drop-shadow(0 0 10px color-mix(in srgb,var(--brand-accent,#22d3ee) 55%,transparent))}
+.logo-stage .stage-logo.plate{background:#f4f6fa;border-radius:12px;padding:6px 10px;width:88%;height:84%}
+.logo-stage .stage-logo.plate img{filter:none}
 .logo-stage .stage-initials{font-size:1.9rem;font-weight:800;letter-spacing:.04em;color:var(--brand-accent,#22d3ee);
   text-shadow:0 0 16px color-mix(in srgb,var(--brand-accent,#22d3ee) 70%,transparent)}
 .logo-stage .stage-model{display:none}
 .logo-stage.large{position:relative;aspect-ratio:16/9;padding:18px}
-.logo-stage.large .stage-logo{width:min(420px,72%);height:68%}
+.logo-stage.large .stage-logo{width:min(460px,80%);height:72%}
+.logo-stage.large .stage-logo.plate{width:min(420px,72%);height:68%}
 .logo-stage.large .stage-initials{font-size:3.4rem}
 .logo-stage.large .stage-model{display:block;font-size:.8rem;font-weight:650;text-transform:uppercase;
   letter-spacing:.09em;color:#aebdd2;max-width:100%;line-height:1.35}
 .logo-fallback{font-weight:800}
 @media(max-width:560px){.thumb{flex-basis:118px}}
-.card-body{min-width:0;display:flex;flex-direction:column;gap:5px}
-.card-brand{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
-.card-model{font-size:1.12rem;font-weight:750;line-height:1.25}
+.card-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.card-brand{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin:0}
+.card-brand .flag{font-size:1.05rem;line-height:1;flex:none}
+.card-brand .brand-name{margin-left:auto;text-align:right;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-model{font-size:1.12rem;font-weight:750;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .card-meta{color:var(--muted);font-size:.88rem}
 .pill{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:1px 9px;font-size:.75rem;color:var(--accent);margin-right:6px}
-.logo-badge{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 7px;border-radius:9px;
-  background:linear-gradient(135deg,var(--accent),#2563eb);color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.03em}
-.logo-badge img{max-width:44px;max-height:26px;object-fit:contain}
-.logo-badge.has-logo{background:#f4f6fa;
-  border:1px solid color-mix(in srgb,var(--brand-accent,#22d3ee) 45%,transparent);padding:3px 7px}
-.logo-badge.has-logo img{width:auto;height:22px;max-width:44px;object-fit:contain;display:block}
+/* Small brand logo: no background plate — white silhouette directly on the
+   card (black silhouette in light theme). .plate = opaque artwork exception. */
+.logo-badge{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 2px;
+  background:transparent;color:var(--accent);font-weight:800;font-size:.78rem;letter-spacing:.03em;flex:none}
+.logo-badge img{max-width:52px;max-height:26px;object-fit:contain}
+.logo-badge.has-logo{background:transparent;border:none;padding:2px}
+.logo-badge.has-logo img{width:auto;height:24px;max-width:52px;object-fit:contain;display:block;filter:brightness(0) invert(1)}
+html[data-theme="light"] .logo-badge.has-logo img{filter:brightness(0)}
+.logo-badge.has-logo.plate{background:#f4f6fa;border-radius:9px;padding:3px 7px}
+.logo-badge.has-logo.plate img{filter:none;height:22px}
 .cal-nav{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .cal-nav h2{flex:1;text-align:center;margin:0;font-size:1.15rem}
 .cal-nav>button:not(.ghost-btn){background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;width:40px;height:40px;font-size:1.3rem;cursor:pointer}

@@ -50,6 +50,39 @@ const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+/* Country -> flag emoji for the compact card header (name stays as
+   title/aria-label). Covers every country in the registry/data. */
+const FLAGS = {"Germany":"🇩🇪","China":"🇨🇳","CN":"🇨🇳","United States":"🇺🇸","USA":"🇺🇸",
+  "Japan":"🇯🇵","South Korea":"🇰🇷","Korea":"🇰🇷","France":"🇫🇷","FR":"🇫🇷","Italy":"🇮🇹",
+  "United Kingdom":"🇬🇧","UK":"🇬🇧","Sweden":"🇸🇪","Spain":"🇪🇸","Czechia":"🇨🇿",
+  "Czech Republic":"🇨🇿","Romania":"🇷🇴","India":"🇮🇳","Vietnam":"🇻🇳","Turkey":"🇹🇷",
+  "Türkiye":"🇹🇷","Malaysia":"🇲🇾","Thailand":"🇹🇭","Indonesia":"🇮🇩","Brazil":"🇧🇷",
+  "Russia":"🇷🇺","Netherlands":"🇳🇱","NL":"🇳🇱","Poland":"🇵🇱","Austria":"🇦🇹",
+  "Belarus":"🇧🇾","Australia":"🇦🇺","Argentina":"🇦🇷","Colombia":"🇨🇴","Croatia":"🇭🇷",
+  "Denmark":"🇩🇰","Greece":"🇬🇷","GR":"🇬🇷","Iran":"🇮🇷","Taiwan":"🇹🇼",
+  "United Arab Emirates":"🇦🇪","UAE":"🇦🇪","Canada":"🇨🇦","Mexico":"🇲🇽","Ukraine":"🇺🇦",
+  "Switzerland":"🇨🇭","Belgium":"🇧🇪","Finland":"🇫🇮","Norway":"🇳🇴","Portugal":"🇵🇹",
+  "Hungary":"🇭🇺","Slovakia":"🇸🇰","Slovenia":"🇸🇮","Serbia":"🇷🇸","Bulgaria":"🇧🇬",
+  "Lithuania":"🇱🇹","Latvia":"🇱🇻","Estonia":"🇪🇪","Ireland":"🇮🇪","Iceland":"🇮🇸",
+  "Philippines":"🇵🇭","Singapore":"🇸🇬","Pakistan":"🇵🇰","Bangladesh":"🇧🇩",
+  "Sri Lanka":"🇱🇰","Nepal":"🇳🇵","Egypt":"🇪🇬","Morocco":"🇲🇦","Algeria":"🇩🇿",
+  "Tunisia":"🇹🇳","Nigeria":"🇳🇬","Kenya":"🇰🇪","South Africa":"🇿🇦","Chile":"🇨🇱",
+  "Peru":"🇵🇪","Uruguay":"🇺🇾","Paraguay":"🇵🇾","Ecuador":"🇪🇨","Venezuela":"🇻🇪",
+  "Kazakhstan":"🇰🇿","Uzbekistan":"🇺🇿","Azerbaijan":"🇦🇿","Georgia":"🇬🇪",
+  "Armenia":"🇦🇲","Israel":"🇮🇱","Saudi Arabia":"🇸🇦","Qatar":"🇶🇦","Kuwait":"🇰🇼",
+  "Oman":"🇴🇲","Jordan":"🇯🇴","Lebanon":"🇱🇧","Iraq":"🇮🇶","Mongolia":"🇲🇳",
+  "Myanmar":"🇲🇲","Cambodia":"🇰🇭","Laos":"🇱🇦","Brunei":"🇧🇳","New Zealand":"🇳🇿",
+  "Luxembourg":"🇱🇺","Malta":"🇲🇹","Cyprus":"🇨🇾","Montenegro":"🇲🇪",
+  "North Macedonia":"🇲🇰","Bosnia and Herzegovina":"🇧🇦","Albania":"🇦🇱",
+  "Moldova":"🇲🇩","International":"🌐"};
+const flagFor = (country) => FLAGS[country] || "🌐";
+/* Card header row: white logo + flag on the left, brand name right-aligned. */
+function brandRow(r) {
+  return `<span class="card-brand">${logoBadge(r)}` +
+    `<span class="flag" title="${esc(r.brandCountry)}" aria-label="${esc(r.brandCountry)}">${flagFor(r.brandCountry)}</span>` +
+    `<span class="brand-name">${esc(r.brand)}</span></span>`;
+}
+
 function initials(brand) {
   return brand.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
 }
@@ -134,16 +167,14 @@ function renderTimeline() {
       const d = parseDate(key);
       const vague = r.releaseDate.precision !== "day";
       html += `<div class="day-group"><div class="day-header"><h2>${esc(vague ? r.releaseDate.label : fmtDate(key))}</h2>` +
-        `<span class="cw">${esc(t("week"))} ${isoWeek(d)}</span>` +
-        (vague ? `<span class="precision">${esc(fmtDate(r.releaseDate.start))} – ${esc(fmtDate(r.releaseDate.end))}</span>` : "") +
-        `</div>`;
+        `<span class="cw">${esc(t("week"))} ${isoWeek(d)}</span></div>`;
       lastKey = key;
     }
     const det = r.details || {};
     html += `<button type="button" class="release-card" id="release-${esc(r.id)}" data-release-id="${esc(r.id)}">
       ${thumbHtml(r)}
       <span class="card-body">
-        <span class="card-brand">${logoBadge(r)} ${esc(r.brand)} · ${esc(r.brandCountry)}</span>
+        ${brandRow(r)}
         <span class="card-model">${esc(r.model)}</span>
         <span class="card-meta">${det.vehicleType ? `<span class="pill">${esc(det.vehicleType)}</span>` : ""}${det.drivetrain ? `<span class="pill">${esc(det.drivetrain)}</span>` : ""}${r.isDemo ? `<span class="pill">${esc(t("demoData"))}</span>` : ""}</span>
       </span></button>`;
@@ -225,7 +256,7 @@ function openDetail(id) {
     <div class="detail-hero">${r.imageUrl
       ? `<img src="${esc(r.imageUrl)}" alt="${esc(r.brand)} ${esc(r.model)}" onerror="imageFallback(this,'${esc(r.id)}')">`
       : logoStage(r, true)}</div>
-    <p class="card-brand">${logoBadge(r)} ${esc(r.brand)} · ${esc(r.brandCountry)}</p>
+    ${brandRow(r)}
     <h2 id="detailTitle">${esc(r.model)}</h2>
     <p><strong>${esc(r.releaseDate.label)}</strong>
       ${r.releaseDate.originalText && r.releaseDate.originalText !== r.releaseDate.label
@@ -239,19 +270,23 @@ function openDetail(id) {
 function closeDetail() { $("detailOverlay").hidden = true; }
 
 /* ---------- Filters / tabs / settings ---------- */
+function chipRow(id, type, values, current, allLabel, withFlags) {
+  const active = state.country || state.brand;
+  const clear = (type === "country" && active)
+    ? `<button type="button" class="chip chip-clear" data-filter-clear="1">✕ ${esc(t("clear"))}</button>` : "";
+  $(id).innerHTML = clear +
+    `<button type="button" class="chip${current ? "" : " active"}" data-filter-type="${type}" data-filter-value="" aria-pressed="${!current}">${esc(allLabel)}</button>` +
+    values.map((v) => `<button type="button" class="chip${v === current ? " active" : ""}" data-filter-type="${type}" data-filter-value="${esc(v)}" aria-pressed="${v === current}">${withFlags ? flagFor(v) + " " : ""}${esc(v)}</button>`).join("");
+}
 function fillFilters() {
   const countries = [...new Set(state.releases.map((r) => r.brandCountry))].sort();
   const brands = [...new Set(state.releases
     .filter((r) => !state.country || r.brandCountry === state.country)
     .map((r) => r.brand))].sort();
   if (state.brand && !brands.includes(state.brand)) state.brand = "";
-  for (const [id, values, current, allLabel] of [
-    ["filterCountryTimeline", countries, state.country, t("allCountries")],
-    ["filterCountryCalendar", countries, state.country, t("allCountries")],
-    ["filterBrandTimeline", brands, state.brand, t("allManufacturers")],
-    ["filterBrandCalendar", brands, state.brand, t("allManufacturers")]]) {
-    $(id).innerHTML = `<option value="">${esc(allLabel)}</option>` +
-      values.map((v) => `<option value="${esc(v)}" ${v === current ? "selected" : ""}>${esc(v)}</option>`).join("");
+  for (const view of ["Timeline", "Calendar"]) {
+    chipRow(`filterCountry${view}`, "country", countries, state.country, t("allCountries"), true);
+    chipRow(`filterBrand${view}`, "brand", brands, state.brand, t("allManufacturers"), false);
   }
 }
 function applyFilters() { fillFilters(); renderTimeline(); renderCalendar(); }
@@ -276,12 +311,15 @@ async function init() {
   applyTheme(); applyI18n();
   const now = new Date(); state.calCursor = new Date(now.getFullYear(), now.getMonth(), 1);
   document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-  for (const id of ["filterCountryTimeline", "filterCountryCalendar"])
-    $(id).addEventListener("change", (e) => { state.country = e.target.value; applyFilters(); });
-  for (const id of ["filterBrandTimeline", "filterBrandCalendar"])
-    $(id).addEventListener("change", (e) => { state.brand = e.target.value; applyFilters(); });
-  for (const id of ["clearFiltersTimeline", "clearFiltersCalendar"])
-    $(id).addEventListener("click", () => { state.country = ""; state.brand = ""; applyFilters(); });
+  for (const id of ["filterCountryTimeline", "filterBrandTimeline", "filterCountryCalendar", "filterBrandCalendar"])
+    $(id).addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      if (chip.dataset.filterClear) { state.country = ""; state.brand = ""; }
+      else if (chip.dataset.filterType === "country") state.country = chip.dataset.filterValue;
+      else state.brand = chip.dataset.filterValue;
+      applyFilters();
+    });
   $("calPrev").addEventListener("click", () => { state.calCursor = new Date(state.calCursor.getFullYear(), state.calCursor.getMonth() - 1, 1); renderCalendar(); });
   $("calNext").addEventListener("click", () => { state.calCursor = new Date(state.calCursor.getFullYear(), state.calCursor.getMonth() + 1, 1); renderCalendar(); });
   $("calToday").addEventListener("click", () => { const n = new Date(); state.calCursor = new Date(n.getFullYear(), n.getMonth(), 1); renderCalendar(); });

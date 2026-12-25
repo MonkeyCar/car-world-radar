@@ -26,11 +26,8 @@
   <!-- TIMELINE -->
   <section id="view-timeline" class="view" aria-label="Timeline">
     <div class="filters" role="search">
-      <label><span data-i18n="country">Country</span>
-        <select id="filterCountryTimeline"></select></label>
-      <label><span data-i18n="manufacturer">Manufacturer</span>
-        <select id="filterBrandTimeline"></select></label>
-      <button type="button" class="ghost-btn" id="clearFiltersTimeline" data-i18n="clear">Clear</button>
+      <div class="chip-row" id="filterCountryTimeline" role="group" aria-label="Country"></div>
+      <div class="chip-row" id="filterBrandTimeline" role="group" aria-label="Manufacturer"></div>
     </div>
     <p id="timelineStatus" class="status" role="status"></p>
     <div id="timelineList"></div>
@@ -39,11 +36,8 @@
   <!-- CALENDAR -->
   <section id="view-calendar" class="view" hidden aria-label="Calendar">
     <div class="filters" role="search">
-      <label><span data-i18n="country">Country</span>
-        <select id="filterCountryCalendar"></select></label>
-      <label><span data-i18n="manufacturer">Manufacturer</span>
-        <select id="filterBrandCalendar"></select></label>
-      <button type="button" class="ghost-btn" id="clearFiltersCalendar" data-i18n="clear">Clear</button>
+      <div class="chip-row" id="filterCountryCalendar" role="group" aria-label="Country"></div>
+      <div class="chip-row" id="filterBrandCalendar" role="group" aria-label="Manufacturer"></div>
     </div>
     <div class="cal-nav">
       <button type="button" id="calPrev" aria-label="Previous month">‹</button>
