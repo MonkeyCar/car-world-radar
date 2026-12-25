@@ -1,8 +1,71 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T00:00:00Z",
+  "generatedAt": "2026-12-25T07:50:42Z",
   "note": "DEMO DATA: every entry below has isDemo=true and is illustrative only. Model names, dates and specs are examples to demonstrate the UI and schema, not verified real-world announcements. The crawler preserves demo/manual entries and adds real entries (isDemo=false) with a source link.",
   "releases": [
+    {
+      "id": "crawl-78dfcaa375e9",
+      "brand": "Chery",
+      "brandCountry": "China",
+      "model": "JLR joint brand ships first Freelander 8 SUVs to Middle East ahead of January 2027 launch",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-01-31",
+        "precision": "month",
+        "label": "January 2027",
+        "originalText": "Chery-JLR joint brand ships first Freelander 8 SUVs to Middle East ahead of January 2027 launch. The first batch of Freelander 8 SUVs has set sail from Guangzhou, making the Middle East the brand's first stop in its overseas expansion. \n Read the full article on  CnEVPost ."
+      },
+      "imageUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CnEVPost",
+        "url": "https://cnevpost.com/2026/12/21/first-freelander-8-ships-middle-east-jan-2027-launch/?ref=rss"
+      },
+      "isDemo": false,
+      "details": null
+    },
+    {
+      "id": "crawl-572e64ab50c9",
+      "brand": "Rivian",
+      "brandCountry": "United States",
+      "model": "R2 becomes a police SUV, with first US department lined up",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-03-31",
+        "precision": "quarter",
+        "label": "Q1 2027",
+        "originalText": "Rivian R2 becomes a police SUV, with first US department lined up. The Rivian R2 is getting a badge. HedFleet, a police vehicle upfitter in Irvine, California, has unveiled the R2PD Adventure Patrol, which it calls the “world’s first Rivian R2 police vehicle.” \n\n\n\n The company says validation is done on its lead build, and it plans to name the first customer, a US police department, in the first quarter of 2027. There’s no price yet. \n\n\n\n  more…"
+      },
+      "imageUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Electrek",
+        "url": "https://electrek.co/2026/12/22/rivian-r2-police-suv-hedfleet-r2pd/"
+      },
+      "isDemo": false,
+      "details": null
+    },
+    {
+      "id": "crawl-e841c3519547",
+      "brand": "Zeekr",
+      "brandCountry": "China",
+      "model": "unveils 2027 South Korea product plan with 3 new models",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-03-31",
+        "precision": "part_of_year",
+        "label": "Early 2027",
+        "originalText": "Zeekr unveils 2027 South Korea product plan with 3 new models. The Zeekr 7GT will go on sale first in South Korea in early 2027, followed by the flagship Zeekr 9X and Zeekr 8X SUVs. \n Read the full article on  CnEVPost ."
+      },
+      "imageUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CnEVPost",
+        "url": "https://cnevpost.com/2026/12/22/zeekr-2027-south-korea-product-plan/?ref=rss"
+      },
+      "isDemo": false,
+      "details": null
+    },
     {
       "brand": "BYD",
       "brandCountry": "China",
@@ -67,6 +130,27 @@
         "name": "Demo entry",
         "url": null
       }
+    },
+    {
+      "id": "crawl-a39f9bf1a31d",
+      "brand": "BYD",
+      "brandCountry": "China",
+      "model": "presses ahead with mid-February 2027 Australia launch for Ti 7 despite JLR lawsuit",
+      "releaseDate": {
+        "start": "2027-02-01",
+        "end": "2027-02-28",
+        "precision": "month",
+        "label": "February 2027",
+        "originalText": "BYD presses ahead with mid-February 2027 Australia launch for Ti 7 despite JLR lawsuit. JLR filed a lawsuit in Australia seeking to block the model's launch over alleged design similarities to the Land Rover Defender. \n Read the full article on  CnEVPost ."
+      },
+      "imageUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CnEVPost",
+        "url": "https://cnevpost.com/2026/12/20/byd-presses-ahead-feb-2027-australia-launch-ti-7-jlr-lawsuit/?ref=rss"
+      },
+      "isDemo": false,
+      "details": null
     },
     {
       "brand": "Volkswagen",
@@ -156,6 +240,48 @@
       }
     },
     {
+      "id": "crawl-360379fb6f71",
+      "brand": "Rivian",
+      "brandCountry": "United States",
+      "model": "says R2 is coming to Canada in mid-2027, still without a price",
+      "releaseDate": {
+        "start": "2027-05-01",
+        "end": "2027-08-31",
+        "precision": "part_of_year",
+        "label": "Mid 2027",
+        "originalText": "Rivian says R2 is coming to Canada in mid-2027, still without a price. Rivian has put a rough date on the R2’s Canadian launch: mid-2027. Chief Software Officer Wassym Bensaid shared the timing on X today. \n\n\n\n What he didn’t share is a price. And with Canada charging a 25% tariff on US-built cars, that’s the number that matters most. \n\n\n\n  more…"
+      },
+      "imageUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Electrek",
+        "url": "https://electrek.co/2026/12/18/rivian-r2-canada-mid-2027-price-tariff/"
+      },
+      "isDemo": false,
+      "details": null
+    },
+    {
+      "id": "crawl-01a6520abce3",
+      "brand": "Tesla",
+      "brandCountry": "United States",
+      "model": "Model Y L now costs $64,000, and you’ll wait until spring for one",
+      "releaseDate": {
+        "start": "2027-05-01",
+        "end": "2027-05-31",
+        "precision": "month",
+        "label": "May 2027",
+        "originalText": "Tesla Model Y L now costs $64,000, and you’ll wait until spring for one. Tesla’s six-seat Model Y L now lists at $63,990 in the US, $2,000 more than when orders opened in July. If you order one today, Tesla’s configurator says it will show up sometime between March and May 2027. \n\n\n\n Add Tesla’s $1,390 destination fee and $250 order fee and you’re at $65,630 before tax. And it’s still the only Model Y L you can buy: the “Launch Series.” \n\n\n\n  more…"
+      },
+      "imageUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Electrek",
+        "url": "https://electrek.co/2026/12/14/tesla-model-y-l-price-64000-wait-spring-2027/"
+      },
+      "isDemo": false,
+      "details": null
+    },
+    {
       "brand": "Hyundai",
       "brandCountry": "South Korea",
       "details": {
@@ -187,6 +313,27 @@
         "name": "Demo entry",
         "url": null
       }
+    },
+    {
+      "id": "crawl-c460e657fb58",
+      "brand": "Great Wall",
+      "brandCountry": "China",
+      "model": "GWM unveils stretched six-seat 3.0L V6 Tank 700 GF as GT3 racer targets 2027 debut",
+      "releaseDate": {
+        "start": "2027-07-01",
+        "end": "2027-07-31",
+        "precision": "month",
+        "label": "July 2027",
+        "originalText": "GWM unveils stretched six-seat 3.0L V6 Tank 700 GF as GT3 racer targets 2027 debut. Great Wall Motor unveiled the stretched six-seat Tank 700 GF on December 24, opening blind orders for the first model in its new GF performance line. Chairman Wei Jianjun also confirmed a June or July 2027 debut for its V8 GT3 race car. \n The post  GWM unveils stretched six-seat 3.0L V6 Tank 700 GF as GT3 racer targets 2027 debut  appeared first on  CarNewsChina.com ."
+      },
+      "imageUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CarNewsChina",
+        "url": "https://carnewschina.com/2026/12/24/gwm-tank-700-gf-unveiled-six-seat-gt3-2027/"
+      },
+      "isDemo": false,
+      "details": null
     },
     {
       "brand": "Rivian",
