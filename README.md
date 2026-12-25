@@ -167,8 +167,12 @@ brands/models plug into the Settings placeholder via Capacitor plugins.
   paces requests, uses conditional GETs and stores only short factual
   metadata (brand, model, date, source link) — not article full text.
 - Dates/specs can change; every real entry links to its source so users can
-  verify. Crawled entries need a quick human review pass (model-name
-  extraction is heuristic) before being treated as confirmed.
+  verify. Crawled entries need a quick human review pass before being
+  treated as confirmed: model names are extracted heuristically from
+  headlines (explicit model patterns preferred, clause cut-offs, no LLM),
+  and the relevance filter requires release language in the title (or a
+  strong phrase + date in the summary) and drops price/waiting-time-only
+  stories — both can still misjudge unusual headlines.
 
 ## Roadmap
 
