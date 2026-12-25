@@ -42,6 +42,87 @@ class TestMerge(unittest.TestCase):
         self.assertEqual(len(crawler.merge(merged, new)["releases"]), 2)
 
 
+class TestModelFromTitle(unittest.TestCase):
+    # The 7 headlines from the first real crawl (2026-12-25).
+    CASES = [
+        ("Chery-JLR joint brand ships first Freelander 8 SUVs to Middle East "
+         "ahead of January 2027 launch", "Chery", "", "Freelander 8"),
+        ("Rivian R2 becomes a police SUV, with first US department lined up",
+         "Rivian", "", "R2"),
+        ("Zeekr unveils 2027 South Korea product plan with 3 new models",
+         "Zeekr",
+         "The Zeekr 7GT will go on sale first in South Korea in early 2027, "
+         "followed by the flagship Zeekr 9X and Zeekr 8X SUVs.",
+         "7GT / 9X / 8X"),
+        ("BYD presses ahead with mid-February 2027 Australia launch for Ti 7 "
+         "despite JLR lawsuit", "BYD", "", "Ti 7"),
+        ("Rivian says R2 is coming to Canada in mid-2027, still without a price",
+         "Rivian", "", "R2"),
+        ("Tesla Model Y L now costs $64,000, and you'll wait until spring for one",
+         "Tesla", "", "Model Y L"),
+        ("GWM unveils stretched six-seat 3.0L V6 Tank 700 GF as GT3 racer "
+         "targets 2027 debut", "Great Wall", "", "Tank 700 GF"),
+        # German + other common shapes.
+        ("VW ID. Buzz feiert Weltpremiere im September 2027",
+         "Volkswagen", "", "ID. Buzz"),
+        ("MG4 Marktstart im Frühjahr 2027", "MG", "", "MG4"),
+        ("Hyundai Ioniq 9 enthüllt: Marktstart 2027", "Hyundai", "", "Ioniq 9"),
+    ]
+
+    def test_headlines(self):
+        for title, brand, summary, expected in self.CASES:
+            with self.subTest(title=title):
+                self.assertEqual(
+                    crawler.model_from_title(title, brand, summary), expected)
+
+    def test_fallback_is_short_and_nonempty(self):
+        model = crawler.model_from_title(
+            "Acme unveils its next flagship sedan ahead of the 2027 launch",
+            "Acme")
+        self.assertTrue(model)
+        self.assertLessEqual(len(model), 40)
+
+
+class TestRelevance(unittest.TestCase):
+    def item(self, title, summary=""):
+        return {"title": title, "summary": summary}
+
+    def test_price_only_story_rejected(self):
+        self.assertFalse(crawler.looks_like_release(self.item(
+            "Tesla Model Y L now costs $64,000, and you'll wait until spring",
+            "Orders opened in July; deliveries between March and May 2027.")))
+
+    def test_upfit_story_without_release_language_rejected(self):
+        self.assertFalse(crawler.looks_like_release(self.item(
+            "Rivian R2 becomes a police SUV, with first US department lined up",
+            "The company plans to name the first customer in Q1 2027.")))
+
+    def test_launch_headlines_accepted(self):
+        for title in [
+            "BYD presses ahead with February 2027 Australia launch for Ti 7",
+            "Zeekr unveils 2027 South Korea product plan with 3 new models",
+            "Chery-JLR ships first Freelander 8 ahead of January 2027 launch",
+            "GWM unveils Tank 700 GF as GT3 racer targets 2027 debut",
+            "Rivian says R2 is coming to Canada in mid-2027",
+            "VW ID. Buzz feiert Weltpremiere im September 2027",
+        ]:
+            with self.subTest(title=title):
+                self.assertTrue(crawler.looks_like_release(self.item(title)))
+
+    def test_price_with_launch_in_title_accepted(self):
+        self.assertTrue(crawler.looks_like_release(self.item(
+            "BYD Seal 08 launches in September 2027, price from $30,000")))
+
+    def test_strong_summary_with_date_accepted(self):
+        self.assertTrue(crawler.looks_like_release(self.item(
+            "New details on the upcoming SUV",
+            "It will go on sale in September 2027.")))
+        # Strong words in the summary but no date -> not enough.
+        self.assertFalse(crawler.looks_like_release(self.item(
+            "New details on the upcoming SUV",
+            "A launch is planned at some point.")))
+
+
 if __name__ == "__main__":
     unittest.main()
 
