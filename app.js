@@ -40,7 +40,7 @@ const I18N = {
 };
 
 const state = {
-  releases: [], meta: null,
+  releases: [], meta: null, brands: {},
   country: "", brand: "",
   lang: localStorage.getItem("cwr-lang") || "en",
   theme: localStorage.getItem("cwr-theme") || "dark",
@@ -53,18 +53,52 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":
 function initials(brand) {
   return brand.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
 }
-function logoBadge(r) {
-  if (r.logoUrl) return `<span class="logo-badge"><img src="${esc(r.logoUrl)}" alt="${esc(r.brand)} logo" loading="lazy" onerror="this.parentNode.textContent='${esc(initials(r.brand))}'"></span>`;
-  return `<span class="logo-badge" aria-hidden="true">${esc(initials(r.brand))}</span>`;
+/* Brand logo registry (assets/brands.json): real OEM logos, used as the
+   placeholder until a press/spy photo exists. r.logoUrl in the data wins
+   over the registry; unknown brands degrade to initials. */
+function brandInfo(r) {
+  const reg = state.brands[r.brand] || {};
+  return {
+    logo: r.logoUrl || reg.logo || null,
+    accent: reg.accent || "#22d3ee",
+    mono: r.logoUrl ? false : !!reg.mono, // mono logos are dark artwork -> shown white
+    plate: r.logoUrl ? false : !!reg.plate, // dark colour logos get a light plate
+  };
 }
-/* Image fallback chain: model image -> covered car with brand badge. */
+function logoImg(r, info) {
+  return `<img src="${esc(info.logo)}" alt="${esc(r.brand)} logo" loading="lazy"
+    onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-fallback',textContent:'${esc(initials(r.brand))}'}))">`;
+}
+function logoBadge(r) {
+  const info = brandInfo(r);
+  if (!info.logo) return `<span class="logo-badge" aria-hidden="true">${esc(initials(r.brand))}</span>`;
+  const cls = `logo-badge has-logo${info.mono ? " mono" : ""}${info.plate ? " plate" : ""}`;
+  return `<span class="${cls}" style="--brand-accent:${esc(info.accent)}">${logoImg(r, info)}</span>`;
+}
+/* Logo stage: the real brand logo, large and centred on a dark radar stage
+   (concentric rings + brand-accent glow), model name small beneath. This is
+   the intentional placeholder until a press/spy photo replaces it. */
+function logoStage(r, large) {
+  const info = brandInfo(r);
+  const centre = info.logo
+    ? `<span class="stage-logo${info.mono ? " mono" : ""}${info.plate ? " plate" : ""}">${logoImg(r, info)}</span>`
+    : `<span class="stage-initials" aria-hidden="true">${esc(initials(r.brand))}</span>`;
+  return `<div class="logo-stage${large ? " large" : ""}" style="--brand-accent:${esc(info.accent)}">
+    ${centre}<span class="stage-model">${esc(r.brand)} ${esc(r.model)}</span></div>`;
+}
+/* Press/spy photo failed to load -> fall back to the logo stage. */
+function imageFallback(img, id) {
+  const r = state.releases.find((x) => x.id === id);
+  const host = img.closest(".thumb, .detail-hero");
+  if (r && host) host.innerHTML = logoStage(r, host.classList.contains("detail-hero"));
+}
+/* Image fallback chain: press/spy photo -> brand logo stage -> initials. */
 function thumbHtml(r) {
-  const badge = `<span class="thumb-badge">${logoBadge(r)}</span>`;
   if (r.imageUrl) {
     return `<div class="thumb"><img src="${esc(r.imageUrl)}" alt="${esc(r.brand)} ${esc(r.model)}" loading="lazy"
-      onerror="this.onerror=null;this.src='assets/covered-car.svg'">${badge}</div>`;
+      onerror="imageFallback(this,'${esc(r.id)}')"></div>`;
   }
-  return `<div class="thumb"><img src="assets/covered-car.svg" alt="" loading="lazy">${badge}</div>`;
+  return `<div class="thumb">${logoStage(r, false)}</div>`;
 }
 function parseDate(iso) { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); }
 function isoWeek(date) {
@@ -188,8 +222,8 @@ function openDetail(id) {
     : (r.source && r.source.name ? `<p class="hint">${esc(t("source"))}: ${esc(r.source.name)}</p>` : "");
   $("detailContent").innerHTML = `
     <div class="detail-hero">${r.imageUrl
-      ? `<img src="${esc(r.imageUrl)}" alt="${esc(r.brand)} ${esc(r.model)}" onerror="this.onerror=null;this.src='assets/covered-car.svg'">`
-      : `<img src="assets/covered-car.svg" alt="">`}</div>
+      ? `<img src="${esc(r.imageUrl)}" alt="${esc(r.brand)} ${esc(r.model)}" onerror="imageFallback(this,'${esc(r.id)}')">`
+      : logoStage(r, true)}</div>
     <p class="card-brand">${logoBadge(r)} ${esc(r.brand)} · ${esc(r.brandCountry)}</p>
     <h2 id="detailTitle">${esc(r.model)}</h2>
     <p><strong>${esc(r.releaseDate.label)}</strong>
@@ -261,8 +295,15 @@ async function init() {
     state.theme = e.target.value; localStorage.setItem("cwr-theme", state.theme); applyTheme();
   });
   try {
-    const res = await fetch("data/releases.json", {cache: "no-cache"});
+    const [res, brandsRes] = await Promise.all([
+      fetch("data/releases.json", {cache: "no-cache"}),
+      fetch("assets/brands.json", {cache: "no-cache"}).catch(() => null),
+    ]);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (brandsRes && brandsRes.ok) {
+      const brandsData = await brandsRes.json().catch(() => null);
+      if (brandsData && brandsData.brands) state.brands = brandsData.brands;
+    }
     const data = await res.json();
     state.meta = data; state.releases = Array.isArray(data.releases) ? data.releases : [];
     $("demoBadge").hidden = !state.releases.some((r) => r.isDemo);

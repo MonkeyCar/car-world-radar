@@ -1,0 +1,345 @@
+{
+  "brands": {
+    "Aston Martin": {
+      "logo": "assets/logos/astonmartin.svg",
+      "accent": "#0a7a6d",
+      "mono": true
+    },
+    "Audi": {
+      "logo": "assets/logos/audi.svg",
+      "accent": "#d7dade",
+      "mono": true
+    },
+    "BMW": {
+      "logo": "assets/logos/bmw.svg",
+      "accent": "#2e9be6",
+      "mono": true
+    },
+    "BYD": {
+      "logo": "assets/logos/byd.svg",
+      "accent": "#d70c19",
+      "mono": false
+    },
+    "Chery": {
+      "logo": "assets/logos/chery.svg",
+      "accent": "#c8102e",
+      "mono": true
+    },
+    "Citroën": {
+      "logo": "assets/logos/citroen.svg",
+      "accent": "#da291c",
+      "mono": true
+    },
+    "Cupra": {
+      "logo": "assets/logos/cupra.svg",
+      "accent": "#c7a17a",
+      "mono": true
+    },
+    "Dacia": {
+      "logo": "assets/logos/dacia.svg",
+      "accent": "#8a9478",
+      "mono": true
+    },
+    "Ferrari": {
+      "logo": "assets/logos/ferrari.svg",
+      "accent": "#ff2800",
+      "mono": true
+    },
+    "Fiat": {
+      "logo": "assets/logos/fiat.svg",
+      "accent": "#c8102e",
+      "mono": true
+    },
+    "Alfa Romeo": {
+      "logo": "assets/logos/alfaromeo.svg",
+      "accent": "#c8102e",
+      "mono": true
+    },
+    "Ford": {
+      "logo": "assets/logos/ford.svg",
+      "accent": "#2e6fd8",
+      "mono": true
+    },
+    "Geely": {
+      "logo": "assets/logos/geely.svg",
+      "accent": "#2e9be6",
+      "mono": true
+    },
+    "General Motors": {
+      "logo": "assets/logos/generalmotors.svg",
+      "accent": "#2ea3d8",
+      "mono": true
+    },
+    "Genesis": {
+      "logo": "assets/logos/genesis.svg",
+      "accent": "#a98c5f",
+      "mono": true
+    },
+    "Great Wall": {
+      "logo": "assets/logos/greatwall.svg",
+      "accent": "#e60000",
+      "mono": false
+    },
+    "Honda": {
+      "logo": "assets/logos/honda.svg",
+      "accent": "#cc0000",
+      "mono": true
+    },
+    "Hyundai": {
+      "logo": "assets/logos/hyundai.svg",
+      "accent": "#4a7fc9",
+      "mono": true
+    },
+    "Iran Khodro": {
+      "logo": "assets/logos/irankhodro.svg",
+      "accent": "#2e9be6",
+      "mono": true
+    },
+    "Jaecoo": {
+      "logo": "assets/logos/jaecoo.svg",
+      "accent": "#9aa0a6",
+      "mono": true
+    },
+    "Jaguar": {
+      "logo": "assets/logos/jaguar.svg",
+      "accent": "#c8102e",
+      "mono": true
+    },
+    "Jeep": {
+      "logo": "assets/logos/jeep.svg",
+      "accent": "#7a8b4f",
+      "mono": true
+    },
+    "KG Mobility": {
+      "logo": "assets/logos/kgmobility.svg",
+      "accent": "#ec0382",
+      "mono": false
+    },
+    "Kia": {
+      "logo": "assets/logos/kia.svg",
+      "accent": "#e4002b",
+      "mono": true
+    },
+    "Lada": {
+      "logo": "assets/logos/lada.svg",
+      "accent": "#2e9be6",
+      "mono": true
+    },
+    "Lamborghini": {
+      "logo": "assets/logos/lamborghini.svg",
+      "accent": "#f5c518",
+      "mono": true
+    },
+    "Land Rover": {
+      "logo": "assets/logos/landrover.svg",
+      "accent": "#1a7a4a",
+      "mono": true
+    },
+    "Li Auto": {
+      "logo": "assets/logos/liauto.svg",
+      "accent": "#2ea3d8",
+      "mono": true
+    },
+    "Lucid": {
+      "logo": "assets/logos/lucid.svg",
+      "accent": "#c8a96a",
+      "mono": true
+    },
+    "Mahindra": {
+      "logo": "assets/logos/mahindra.svg",
+      "accent": "#dd1a22",
+      "mono": true
+    },
+    "Mazda": {
+      "logo": "assets/logos/mazda.svg",
+      "accent": "#9aa0a6",
+      "mono": true
+    },
+    "Mercedes-Benz": {
+      "logo": "assets/logos/mercedes.svg",
+      "accent": "#d7dade",
+      "mono": true
+    },
+    "MG": {
+      "logo": "assets/logos/mg.svg",
+      "accent": "#c8102e",
+      "mono": true
+    },
+    "NIO": {
+      "logo": "assets/logos/nio.svg",
+      "accent": "#00b3a4",
+      "mono": true
+    },
+    "Nissan": {
+      "logo": "assets/logos/nissan.svg",
+      "accent": "#c3002f",
+      "mono": true
+    },
+    "Omoda": {
+      "logo": "assets/logos/omoda.svg",
+      "accent": "#c8102e",
+      "mono": true
+    },
+    "Opel": {
+      "logo": "assets/logos/opel.svg",
+      "accent": "#f7d117",
+      "mono": true
+    },
+    "Perodua": {
+      "logo": "assets/logos/perodua.svg",
+      "accent": "#8a9ba8",
+      "mono": false,
+      "plate": true
+    },
+    "Peugeot": {
+      "logo": "assets/logos/peugeot.svg",
+      "accent": "#2e9be6",
+      "mono": true
+    },
+    "Polestar": {
+      "logo": "assets/logos/polestar.svg",
+      "accent": "#f5a623",
+      "mono": true
+    },
+    "Porsche": {
+      "logo": "assets/logos/porsche.svg",
+      "accent": "#d5001c",
+      "mono": true
+    },
+    "Proton": {
+      "logo": "assets/logos/proton.svg",
+      "accent": "#ffd200",
+      "mono": true
+    },
+    "Renault": {
+      "logo": "assets/logos/renault.svg",
+      "accent": "#ffcc33",
+      "mono": true
+    },
+    "Rimac": {
+      "logo": "assets/logos/rimac.svg",
+      "accent": "#e4002b",
+      "mono": true
+    },
+    "Rivian": {
+      "logo": "assets/logos/rivian.svg",
+      "accent": "#f5c518",
+      "mono": true
+    },
+    "SEAT": {
+      "logo": "assets/logos/seat.svg",
+      "accent": "#ea5d3c",
+      "mono": true
+    },
+    "Skoda": {
+      "logo": "assets/logos/skoda.svg",
+      "accent": "#3ecf8e",
+      "mono": true
+    },
+    "Subaru": {
+      "logo": "assets/logos/subaru.svg",
+      "accent": "#2f6fd0",
+      "mono": true
+    },
+    "Suzuki": {
+      "logo": "assets/logos/suzuki.svg",
+      "accent": "#e60012",
+      "mono": true
+    },
+    "Tata Motors": {
+      "logo": "assets/logos/tata.svg",
+      "accent": "#2e9be6",
+      "mono": false
+    },
+    "Tesla": {
+      "logo": "assets/logos/tesla.svg",
+      "accent": "#cc0000",
+      "mono": true
+    },
+    "Togg": {
+      "logo": "assets/logos/togg.svg",
+      "accent": "#00c1e6",
+      "mono": false
+    },
+    "Toyota": {
+      "logo": "assets/logos/toyota.svg",
+      "accent": "#eb0a1e",
+      "mono": true
+    },
+    "VinFast": {
+      "logo": "assets/logos/vinfast.svg",
+      "accent": "#2e7cf6",
+      "mono": true
+    },
+    "Volkswagen": {
+      "logo": "assets/logos/volkswagen.svg",
+      "accent": "#00b0e6",
+      "mono": true
+    },
+    "Volvo": {
+      "logo": "assets/logos/volvo.svg",
+      "accent": "#4a90c9",
+      "mono": true
+    },
+    "Xiaomi Auto": {
+      "logo": "assets/logos/xiaomi.svg",
+      "accent": "#ff6900",
+      "mono": true
+    },
+    "XPeng": {
+      "logo": "assets/logos/xpeng.svg",
+      "accent": "#ff6a00",
+      "mono": true
+    },
+    "Zeekr": {
+      "logo": "assets/logos/zeekr.svg",
+      "accent": "#c8a96a",
+      "mono": true
+    },
+    "GWM": {
+      "logo": "assets/logos/greatwall.svg",
+      "accent": "#e60000",
+      "mono": false
+    },
+    "Haval": {
+      "logo": "assets/logos/greatwall.svg",
+      "accent": "#e60000",
+      "mono": false
+    },
+    "Mercedes": {
+      "logo": "assets/logos/mercedes.svg",
+      "accent": "#d7dade",
+      "mono": true
+    },
+    "Xiaomi": {
+      "logo": "assets/logos/xiaomi.svg",
+      "accent": "#ff6900",
+      "mono": true
+    },
+    "AvtoVAZ": {
+      "logo": "assets/logos/lada.svg",
+      "accent": "#2e9be6",
+      "mono": true
+    },
+    "GM": {
+      "logo": "assets/logos/generalmotors.svg",
+      "accent": "#2ea3d8",
+      "mono": true
+    },
+    "Citroen": {
+      "logo": "assets/logos/citroen.svg",
+      "accent": "#da291c",
+      "mono": true
+    },
+    "Škoda": {
+      "logo": "assets/logos/skoda.svg",
+      "accent": "#3ecf8e",
+      "mono": true
+    },
+    "SsangYong": {
+      "logo": "assets/logos/kgmobility.svg",
+      "accent": "#ec0382",
+      "mono": false
+    }
+  }
+}

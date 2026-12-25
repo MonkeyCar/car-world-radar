@@ -40,8 +40,9 @@ crawler or an LLM from the frontend, so cost/abuse stays bounded.
 
 - **Timeline** — vertical list grouped by release day; header shows date +
   ISO calendar week (vague dates show their full period). Each entry:
-  manufacturer logo/initials, model, image (fallback: covered-car artwork +
-  brand badge → covered car). Brand + country filters (country narrows the
+  real manufacturer logo, model, image (fallback chain: press/spy photo →
+  brand logo on a dark "radar stage" → initials). Brand + country filters
+  (country narrows the
   brand list). Tap an entry for details.
 - **Calendar** — month grid; release days show manufacturer logo/initial
   badges; tapping jumps to the Timeline entry, scrolls it into view and
@@ -159,10 +160,19 @@ brands/models plug into the Settings placeholder via Capacitor plugins.
 
 ## Legal notes
 
-- **Images & logos are trademarks/copyrighted.** The app never hotlinks
-  brand logos; it renders styled initials badges unless `logoUrl`/`imageUrl`
-  are set. Only add press images/logos where the OEM's press terms allow
-  editorial use, keep attribution + source links, and honour takedown requests.
+- **Images & logos are trademarks of their owners.** Brand logos in
+  `assets/logos/` are shown nominatively — only to identify the manufacturer
+  of each listed release, never as endorsement. Sources: Simple Icons
+  (simpleicons.org, CC0 icon set) and Wikimedia Commons logo files (mostly
+  public-domain textlogo/emblem files). To add a logo for a new brand: drop
+  the SVG/PNG into `assets/logos/`, add an entry to `assets/brands.json`
+  (`logo`, brand `accent` colour, `mono: true` if the artwork is dark
+  monochrome and should render white on the dark stage, `plate: true` if a
+  dark colour logo needs a light plate). Unknown brands fall back to
+  initials; a per-entry `logoUrl` in the data overrides the registry, and a
+  press/spy `imageUrl` replaces the logo stage entirely. Only add press
+  images where the OEM's press terms allow editorial use, keep attribution
+  + source links, and honour takedown requests.
 - Respect each source's `robots.txt`/ToS; the crawler identifies itself,
   paces requests, uses conditional GETs and stores only short factual
   metadata (brand, model, date, source link) — not article full text.

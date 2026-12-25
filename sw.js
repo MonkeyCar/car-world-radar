@@ -1,6 +1,6 @@
 /* Car World Radar service worker: cache the app shell, network-first for data. */
-const CACHE = "car-world-radar-v1";
-const SHELL = ["./", "index.html", "styles.css", "app.js", "manifest.webmanifest", "assets/covered-car.svg"];
+const CACHE = "car-world-radar-v2";
+const SHELL = ["./", "index.html", "styles.css", "app.js", "manifest.webmanifest", "assets/favicon.svg", "assets/brands.json"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
@@ -10,7 +10,7 @@ self.addEventListener("activate", (e) => {
 });
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
-  if (url.pathname.endsWith("data/releases.json")) {
+  if (url.pathname.endsWith("data/releases.json") || url.pathname.endsWith("assets/brands.json")) {
     e.respondWith(fetch(e.request).then((res) => {
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(e.request, copy));
