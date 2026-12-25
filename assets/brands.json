@@ -674,6 +674,11 @@
    "accent": "#4a90c9",
    "mono": true
   },
+  "Voyah": {
+   "logo": "assets/logos/voyah.svg",
+   "accent": "#4a90c9",
+   "mono": true
+  },
   "W Motors": {
    "logo": "assets/logos/wmotors.svg",
    "accent": "#8a8d8f",

@@ -104,7 +104,7 @@ function logoImg(r, info) {
 }
 function logoBadge(r) {
   const info = brandInfo(r);
-  if (!info.logo) return `<span class="logo-badge" aria-hidden="true">${esc(initials(r.brand))}</span>`;
+  if (!info.logo) return `<span class="logo-badge initials" aria-hidden="true">${esc(initials(r.brand))}</span>`;
   const cls = `logo-badge has-logo${info.mono ? " mono" : ""}${info.plate ? " plate" : ""}`;
   return `<span class="${cls}" style="--brand-accent:${esc(info.accent)}">${logoImg(r, info)}</span>`;
 }

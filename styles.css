@@ -64,16 +64,24 @@ select{background:var(--surface-2);color:var(--text);border:1px solid var(--bord
   filter:brightness(0) invert(1) drop-shadow(0 0 10px color-mix(in srgb,var(--brand-accent,#22d3ee) 55%,transparent))}
 .logo-stage .stage-logo.plate{background:#f4f6fa;border-radius:12px;padding:6px 10px;width:88%;height:84%}
 .logo-stage .stage-logo.plate img{filter:none}
-.logo-stage .stage-initials{font-size:1.9rem;font-weight:800;letter-spacing:.04em;color:var(--brand-accent,#22d3ee);
-  text-shadow:0 0 16px color-mix(in srgb,var(--brand-accent,#22d3ee) 70%,transparent)}
+/* Initials fallback (brand without a logo): always white on the dark stage,
+   never accent-coloured (a dark accent would vanish), inside a light ring. */
+.logo-stage .stage-initials{display:inline-flex;align-items:center;justify-content:center;
+  width:56px;height:56px;border-radius:50%;flex:none;
+  border:2px solid color-mix(in srgb,var(--brand-accent,#22d3ee) 65%,#ffffff);
+  background:rgba(255,255,255,.06);
+  font-size:1.55rem;font-weight:800;letter-spacing:.04em;color:#ffffff;
+  text-shadow:0 0 14px color-mix(in srgb,var(--brand-accent,#22d3ee) 70%,transparent)}
 .logo-stage .stage-model{display:none}
 .logo-stage.large{position:relative;aspect-ratio:16/9;padding:18px}
 .logo-stage.large .stage-logo{width:min(460px,80%);height:72%}
 .logo-stage.large .stage-logo.plate{width:min(420px,72%);height:68%}
-.logo-stage.large .stage-initials{font-size:3.4rem}
+.logo-stage.large .stage-initials{width:104px;height:104px;font-size:2.9rem;border-width:3px}
 .logo-stage.large .stage-model{display:block;font-size:.8rem;font-weight:650;text-transform:uppercase;
   letter-spacing:.09em;color:#aebdd2;max-width:100%;line-height:1.35}
 .logo-fallback{font-weight:800}
+.logo-stage .logo-fallback{color:#ffffff;font-size:1.55rem}
+.logo-badge .logo-fallback{color:var(--text)}
 @media(max-width:560px){.thumb{flex-basis:118px}}
 .card-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
 .card-brand{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin:0}
@@ -86,6 +94,9 @@ select{background:var(--surface-2);color:var(--text);border:1px solid var(--bord
    card (black silhouette in light theme). .plate = opaque artwork exception. */
 .logo-badge{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 2px;
   background:transparent;color:var(--accent);font-weight:800;font-size:.78rem;letter-spacing:.03em;flex:none}
+/* Initials chip (no logo): light text in a ring, no plate — visible in both
+   themes (white on dark cards, dark on light cards) and in the calendar. */
+.logo-badge.initials{color:var(--text);border:1.5px solid var(--accent);border-radius:999px;padding:0 7px}
 .logo-badge img{max-width:52px;max-height:26px;object-fit:contain}
 .logo-badge.has-logo{background:transparent;border:none;padding:2px}
 .logo-badge.has-logo img{width:auto;height:24px;max-width:52px;object-fit:contain;display:block;filter:brightness(0) invert(1)}
