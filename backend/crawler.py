@@ -9,8 +9,9 @@ Design goals (see README):
   unchanged feeds/items cost no parsing, no LLM tokens, nothing.
 - Polite: identifiable User-Agent, >=2s between requests, one pass, no retries
   hammering (single attempt per source per run).
-- Keyword filter for release/premiere/launch language (EN/DE + a few ZH terms)
-  before any date parsing; date parsing is rule-based (date_normalizer.py).
+- Keyword filter for release/premiere/launch language (EN/DE/ES/FR/IT/PT/
+  NL/PL/TR/JA/KO/ZH/VI/ID/TH) before any date parsing; date parsing is
+  rule-based (date_normalizer.py).
   The optional LLM fallback is off by default and only sees unresolvable
   snippets, with on-disk caching (llm_fallback.py).
 - Merges into data/releases.json, preserving manual/demo entries untouched.
@@ -39,15 +40,49 @@ import llm_fallback  # noqa: E402
 
 USER_AGENT = "CarWorldRadar/0.1 (+https://github.com/; release-date aggregator; contact via repo issues)"
 KEYWORDS = [
-    # English
-    "premiere", "world premiere", "debut", "launch", "launches", "launching",
-    "release date", "unveil", "revealed", "reveal", "coming soon", "on sale",
-    "market launch", "production start", "deliveries begin",
+    # English (incl. YouTube premiere-video titles)
+    "premiere", "world premiere", "global debut", "debut", "launch",
+    "launches", "launching", "release date", "unveil", "unveiling",
+    "revealed", "reveal", "the reveal", "first look", "coming soon",
+    "on sale", "market launch", "production start", "deliveries begin",
     # German
-    "weltpremiere", "premiere", "marktstart", "markteinführung", "enthüllt",
+    "weltpremiere", "marktstart", "markteinführung", "enthüllt",
     "vorgestellt", "verkaufsstart", "auslieferung", "erscheint",
+    # Spanish
+    "estreno", "presentación", "presentacion", "lanzamiento", "llega",
+    "llegará", "a la venta", "saldrá a la venta", "preventa",
+    # French
+    "première", "présentation", "presentation", "lancement", "dévoile",
+    "dévoilé", "devoile", "commercialisation", "mise en vente",
+    "début des ventes",
+    # Italian
+    "anteprima", "presentazione", "lancio", "debutto", "in vendita", "arriva",
+    # Portuguese
+    "estreia", "apresentação", "apresentacao", "lançamento", "lancamento",
+    "chega", "chegará", "à venda", "pré-venda",
+    # Dutch
+    "onthulling", "onthuld", "lancering", "introductie", "marktintroductie",
+    "verkoopstart", "in de verkoop",
+    # Polish (stems cover inflections: prezentacja/prezentację/...)
+    "premiera", "premierę", "premiery", "debiut", "zadebiutuje",
+    "prezentacj", "wprowadzenie", "wprowadzenia", "w sprzedaży",
+    # Turkish
+    "tanıtım", "tanıtımı", "tanıtıldı", "tanıtılacak", "lansman",
+    "satışa sunulacak", "satışa çıkacak", "ön satış",
+    # Japanese
+    "発表", "発売", "登場", "世界初公開", "初公開", "公開", "デビュー",
+    # Korean
+    "출시", "공개", "발표", "데뷔", "사전계약", "사전예약",
     # Chinese (common in CN press releases)
-    "上市", "发布", "首发", "亮相", "交付",
+    "上市", "发布", "首发", "亮相", "交付", "预售", "全球首发",
+    "正式发布", "上市发布",
+    # Vietnamese
+    "ra mắt", "giới thiệu", "mở bán", "trình làng",
+    # Indonesian
+    "meluncur", "diluncurkan", "peluncuran", "diperkenalkan", "dirilis",
+    "rilis",
+    # Thai
+    "เปิดตัว", "วางจำหน่าย", "เปิดให้จอง",
 ]
 TAG_RE = re.compile(r"<[^>]+>")
 
@@ -65,12 +100,20 @@ def parse_feed(xml_bytes: bytes) -> list[dict]:
     root = ET.fromstring(xml_bytes)
     items = []
     ns = {"atom": "http://www.w3.org/2005/Atom"}
-    for node in root.iter("item"):  # RSS
+    def local(node, name):
+        for child in node:
+            if child.tag.rsplit("}", 1)[-1] == name:
+                return child.text or ""
+        return ""
+    # RSS 2.0 (<item>) and RSS 1.0/RDF (namespaced <item>, e.g. Car Watch JP)
+    for node in root.iter():
+        if node.tag.rsplit("}", 1)[-1] != "item":
+            continue
         items.append({
-            "title": strip_html(node.findtext("title", "")),
-            "link": (node.findtext("link", "") or "").strip(),
-            "summary": strip_html(node.findtext("description", "")),
-            "published": (node.findtext("pubDate", "") or "").strip(),
+            "title": strip_html(local(node, "title")),
+            "link": local(node, "link").strip(),
+            "summary": strip_html(local(node, "description")),
+            "published": local(node, "pubDate").strip() or local(node, "date").strip(),
         })
     for node in root.findall(".//atom:entry", ns):  # Atom
         link = ""
@@ -108,18 +151,73 @@ def fetch(url: str, cache_entry: dict) -> tuple[bytes | None, dict]:
 
 
 # Strong release language: enough on its own in a title, or in the summary
-# when a date is stated there too.
+# when a date is stated there too. Generic announcement words (JA 発表/公開,
+# KO 발표/공개, ID rilis, bare ES llega / PT chega) are deliberately only in
+# KEYWORDS above, so a passing mention in body text is not enough.
 STRONG_KEYWORDS = [
-    "launch", "debut", "unveil", "premiere", "reveal", "on sale",
-    "goes on sale", "go on sale", "market launch", "deliveries begin",
-    "coming to", "arrives in", "arriving in", "production start",
+    "launch", "debut", "unveil", "unveiling", "premiere", "reveal",
+    "the reveal", "first look", "on sale", "goes on sale", "go on sale",
+    "market launch", "deliveries begin", "coming to", "arrives in",
+    "arriving in", "production start",
     "weltpremiere", "marktstart", "markteinführung", "enthüllt",
     "vorgestellt", "verkaufsstart", "auslieferung beginnt",
-    "上市", "首发", "亮相", "交付",
+    # ES / FR / IT / PT
+    "estreno", "presentación", "presentacion", "lanzamiento", "a la venta",
+    "llega en", "llega a", "llegará",
+    "première", "présentation", "presentation", "lancement", "dévoile",
+    "dévoilé", "devoile", "commercialisation", "mise en vente",
+    "anteprima", "presentazione", "lancio", "debutto", "in vendita",
+    "estreia", "apresentação", "apresentacao", "lançamento", "lancamento",
+    "à venda", "chega em", "chegará",
+    # NL / PL / TR
+    "onthulling", "onthuld", "lancering", "introductie", "verkoopstart",
+    "premiera", "premierę", "debiut", "zadebiutuje", "prezentacj",
+    "wprowadzenie", "wprowadzenia", "w sprzedaży",
+    "tanıtım", "tanıtıldı", "tanıtılacak", "lansman",
+    "satışa sunulacak", "satışa çıkacak",
+    # JA / KO / ZH
+    "発売", "登場", "世界初公開", "初公開", "デビュー",
+    "출시", "데뷔", "사전계약", "사전예약",
+    "上市", "首发", "亮相", "交付", "预售", "全球首发", "正式发布",
+    # VI / ID / TH
+    "ra mắt", "giới thiệu", "mở bán", "trình làng",
+    "meluncur", "diluncurkan", "peluncuran", "diperkenalkan",
+    "เปิดตัว", "วางจำหน่าย",
 ]
 # Title words that make a story price/waiting-time news rather than a release.
-PRICE_MARKERS = ["now costs", "costs $", "costs €", "price", "pricing",
-                 "wait until", "waiting time", "$", "€"]
+PRICE_MARKERS = ["now costs", "costs $", "costs €", "price", "prices",
+                 "pricing", "wait until", "waiting time", "$", "€",
+                 "precio", "precios", "prix", "prezzo", "prezzi",
+                 "preço", "preços", "preco", "prijs", "prijzen",
+                 "cena", "ceny", "cenę", "cenie", "fiyat", "fiyatı", "fiyatlar",
+                 "価格", "가격", "价格", "售价", "giá", "harga", "ราคา"]
+
+
+def _contains_any(text: str, terms: list[str]) -> bool:
+    """Any term in text? Latin-script terms must start at a word boundary
+    (prefix match, so "launch" still hits "launches"), which keeps IT
+    "bilancio" (balance sheet) from matching "lancio" and ES "escena"
+    from matching PL "cena". CJK/Thai/Hangul terms match as substrings,
+    since those scripts do not delimit words with spaces."""
+    for term in terms:
+        if term[0].isascii() or ord(term[0]) < 0x250:  # Latin script
+            if re.search(r"(?<!\w)" + re.escape(term), text):
+                return True
+        elif term in text:
+            return True
+    return False
+
+
+def _contains_price_marker(text: str) -> bool:
+    """Price markers as whole words, so "priceless" is not price news and
+    ES "escena" does not trip PL "cena". Symbols/CJK match as substrings."""
+    for term in PRICE_MARKERS:
+        if term[0].isalpha() and ord(term[0]) < 0x250:
+            if re.search(r"(?<!\w)" + re.escape(term) + r"(?!\w)", text):
+                return True
+        elif term in text:
+            return True
+    return False
 
 
 def looks_like_release(item: dict) -> bool:
@@ -133,12 +231,20 @@ def looks_like_release(item: dict) -> bool:
     """
     title = item["title"].lower()
     summary = item.get("summary", "").lower()
-    title_strong = any(kw in title for kw in STRONG_KEYWORDS)
-    if any(p in title for p in PRICE_MARKERS) and not title_strong:
+    # Corporate/lifestyle press noise (appointments, golf, Christmas, art):
+    # OEM press feeds mix these in; they are never vehicle releases.
+    if any(w in title for w in (
+            "appointment", "appoints", "leadership", "regional director",
+            "christmas", "golf", "handmade", "paper cutting", "art exhibition",
+            "sponsorship", "partnership with", "financial results",
+            "sales figures", "deliveries in", "record sales")):
         return False
-    if title_strong or any(kw in title for kw in KEYWORDS):
+    title_strong = _contains_any(title, STRONG_KEYWORDS)
+    if _contains_price_marker(title) and not title_strong:
+        return False
+    if title_strong or _contains_any(title, KEYWORDS):
         return True
-    if any(kw in summary for kw in STRONG_KEYWORDS) \
+    if _contains_any(summary, STRONG_KEYWORDS) \
             and normalize_date(item.get("summary", "")):
         return True
     return False
@@ -171,7 +277,9 @@ def detect_brand(text: str, sources: list[dict]) -> tuple[str, str] | None:
     """
     best = None  # (position, -len(alias), brand, country)
     for source in sources:
-        if source.get("type") != "oem":
+        # OEM press feeds and official social channels (e.g. YouTube) both
+        # register their brand; news outlets never do.
+        if source.get("type") not in ("oem", "social"):
             continue
         aliases = [a.strip() for a in source["brand"].split(" / ")]
         aliases += [a for a, canon in BRAND_ALIASES.items()
@@ -322,22 +430,25 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0) -> tuple[list[di
     print(f"{len(enabled)} enabled source(s) with verified feeds "
           f"({len(sources)} registered in total).")
     for i, source in enumerate(enabled):
+        label = source.get("name") or source["brand"]
         if i:
             time.sleep(delay)  # polite pacing between hosts/requests
         url = source["feedUrl"]
         try:
             body, cache_entry = fetch(url, feed_cache.get(url, {}))
         except Exception as e:  # one bad source must not kill the run
-            print(f"  ! {source['brand']}: fetch failed ({e}); skipping")
+            print(f"  ! {label}: fetch failed ({e}); skipping")
             continue
         feed_cache[url] = cache_entry
         if body is None:
-            print(f"  = {source['brand']}: unchanged (304)")
+            print(f"  = {label}: unchanged (304)")
             continue
         try:
-            items = parse_feed(body)
+            # Cap per feed: some press feeds carry 1000+ archive items;
+            # feeds are newest-first, daily runs only need the head.
+            items = parse_feed(body)[:60]
         except ET.ParseError as e:
-            print(f"  ! {source['brand']}: feed parse failed ({e}); skipping")
+            print(f"  ! {label}: feed parse failed ({e}); skipping")
             continue
         fresh = 0
         for item in items:
@@ -360,6 +471,10 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0) -> tuple[list[di
                     continue  # outlet is not a brand; unknown maker -> skip
                 brand, brand_country = detected
             else:
+                # "oem" press feeds and "social" channels (official YouTube
+                # etc.) speak for their own brand: attribute directly,
+                # never via detect_brand (a rival mentioned in the text
+                # must not steal the entry).
                 brand, brand_country = source["brand"], source["country"]
             fresh += 1
             new_entries.append({
@@ -370,11 +485,11 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0) -> tuple[list[di
                 "releaseDate": release_date,
                 "imageUrl": None,  # press-image rights: only add with permission/licence
                 "logoUrl": None,
-                "source": {"name": source["brand"], "url": item["link"]},
+                "source": {"name": label, "url": item["link"]},
                 "isDemo": False,
                 "details": None,  # filled in by editors / later enrichment
             })
-        print(f"  + {source['brand']}: {len(items)} items, {fresh} new release candidate(s)")
+        print(f"  + {label}: {len(items)} items, {fresh} new release candidate(s)")
     state = {"seenHashes": sorted(seen), "feeds": feed_cache}
     return new_entries, state
 

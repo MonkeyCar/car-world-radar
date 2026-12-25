@@ -17,7 +17,7 @@ India, Iran, Malaysia, UAE, …).
 │  OEM press portals + auto news/blogs   (backend/sources.json — curated registry)            │
 │            │  RSS/Atom only, conditional requests (ETag), polite pacing, keyword filter     │
 │            ▼                                                                                 │
-│  backend/crawler.py ──► backend/date_normalizer.py (rule-based EN/DE, zero tokens)         │
+│  backend/crawler.py ──► backend/date_normalizer.py (rule-based, 15 languages, zero tokens)         │
 │            │                     └─► backend/llm_fallback.py (optional, OFF by default,      │
 │            │                          free/local model, cached, unresolvable snippets only)│
 │            ▼  merge (manual/demo entries preserved, dedupe by content hash)                 │
@@ -127,20 +127,49 @@ No build step, no dependencies: plain HTML/CSS/JS + Python 3 stdlib.
    `CWR_LLM_API_KEY` (hosted free tier only). Leave unset to stay 100 %
    rule-based.
 
-## Sources: curation TODO (important)
+## Sources: global radar (verified 2026-12-25)
 
-`backend/sources.json` is a curated registry of ~64 sources worldwide
-(OEM press portals + news/blogs incl. CarNewsChina, CnEVPost, ArenaEV…).
-**Every entry ships with `feedUrl: null, enabled: false`** — feed URLs were
-deliberately not guessed. To activate a source:
+`backend/sources.json` holds 257 registered sources; **89 feeds are enabled**
+— every one fetched and verified (HTTP 200, parses as RSS/Atom, recent
+items) before enabling. Feed URLs are never guessed. Coverage:
 
-1. Find its official RSS/Atom feed or press-release listing.
-2. Check `robots.txt` and the site's terms for automated access; prefer
-   official feeds/press APIs over scraping HTML.
-3. Set `feedUrl` + `enabled: true`, run `python3 backend/crawler.py --dry-run`,
-   inspect the candidates, then enable for the daily job.
+| Tier | Enabled | What |
+| --- | ---: | --- |
+| OEM press portals (`oem`) | 13 | BMW Group, Volkswagen, Audi, Toyota, Honda, Nissan, Hyundai, Rivian, Subaru, Skoda, Rolls-Royce, Smart, Daihatsu (Polestar/Genesis feeds return HTML to automated clients, disabled) |
+| Official social (`social`) | 32 | Official OEM **YouTube** channels via YouTube RSS (VW, BMW, Mercedes-Benz, Audi, Porsche, Toyota, Hyundai, Kia, Ford, Tesla, BYD, NIO, XPeng, Geely, Chery, VinFast, Tata, Renault, Volvo, Nissan, Honda, Peugeot, Stellantis, MG, Xiaomi, Rivian, Lucid, Skoda, Dacia, Mahindra, Proton, Togg) |
+| News (`news`) | 44 | CarNewsChina, CnEVPost, Electrek + 41 more across languages/regions |
 
-Until feeds are verified, the crawler is a no-op and the app shows demo data.
+Enabled-feed languages: en 48, es 6, ja 4, tr 4, de 3, it 3, ko 3, fr/nl/pl/pt/zh/vi 2 each,
+cs/el/ro/ru/sv/th 1 each. Keyword filter and date parser cover
+EN/DE/ES/FR/IT/PT/NL/PL/TR/JA/KO/ZH/VI/ID/TH (e.g. "septiembre de 2027",
+"été 2027", 2027年9月, 2027년 9월).
+
+Honest gaps:
+- Many OEMs offer **no public RSS** on their press portals (Mercedes-Benz,
+  Porsche, GM, Ferrari, Lamborghini, Lucid and essentially all Chinese OEMs
+  checked: BYD, NIO, XPeng, Geely, GWM, SAIC/MG, Dongfeng, GAC, Changan,
+  Chery, Li Auto — plus VinFast, Tata, Mahindra, Togg, Proton). Those brands
+  are covered via their YouTube channels and the news feeds instead.
+- Some press sites block automated clients (403: Stellantis media, Ford,
+  Volvo, Leapmotor, Hongqi, Lada) or were unreachable from the research
+  network (Kia, Renault, Mazda, Lexus EU, Aston Martin, Bentley, and a
+  number of EU news sites like auto-motor-und-sport, L'Argus, Quattroruote).
+  Worth one re-probe from the GitHub Actions runner before writing them off.
+- **Social policy:** X, Instagram, Weibo, Xiaohongshu and Douyin have no
+  free official feed/API suitable for this; scraping them would violate
+  their ToS, so they are deliberately not crawled. Official YouTube RSS is
+  the social channel we can do cleanly. Most videos state no release date
+  and are filtered out; premieres/debuts with a date get through.
+- No auto-specific Chinese news RSS was verified (Gasgoo/Autohome/D1EV have
+  no discoverable feed); zh coverage is general-tech feeds (IT之家, 快科技)
+  behind the relevance filter, plus CnEVPost/CarNewsChina in English.
+
+To add a source: find its official RSS/Atom feed, check `robots.txt`/ToS,
+fetch it to verify it parses with recent items, then add the entry
+(`type`: oem/social/news, `language`, `feedUrl`, `enabled: true`) and run
+`python3 backend/crawler.py --dry-run` to inspect candidates first.
+The crawler fetches each enabled feed once per daily run, conditional GET,
+2 s pacing, max 60 items per feed.
 
 ## Android & iOS path (Capacitor)
 
@@ -212,8 +241,9 @@ appear in CnEVPost/CarNewsChina headlines):
 
 ## Roadmap
 
-- [ ] Verify & enable real source feeds (start: a few OEM press feeds +
-      CarNewsChina/CnEVPost for Chinese brands)
+- [x] Verify & enable real source feeds (89 enabled: OEM press, OEM YouTube,
+      multilingual news — see Sources)
+- [ ] Re-probe 403/unreachable press sites from GitHub Actions; more OEM feeds
 - [ ] Editorial review queue for crawled candidates; details enrichment
 - [ ] Replace demo data with verified releases
 - [ ] Favourites/watchlist + notifications; units; precision/drivetrain filters

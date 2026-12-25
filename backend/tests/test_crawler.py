@@ -28,6 +28,20 @@ class TestFeedParsing(unittest.TestCase):
         items = crawler.parse_feed(ATOM)
         self.assertEqual(items[0]["link"], "https://example.com/suv")
 
+    def test_rdf_rss1(self):
+        # RSS 1.0/RDF with namespaced items (e.g. Car Watch Japan)
+        rdf = ('<?xml version="1.0" encoding="UTF-8"?>'
+               '<rdf:RDF xmlns="http://purl.org/rss/1.0/" '
+               'xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" '
+               'xmlns:dc="http://purl.org/dc/elements/1.1/">'
+               '<channel rdf:about="https://example.jp/feed"><title>CW</title></channel>'
+               '<item rdf:about="https://example.jp/1"><title>新型EV発表</title>'
+               '<link>https://example.jp/1</link><description>2027年9月発売</description>'
+               '<dc:date>2026-12-25T10:00:00+09:00</dc:date></item></rdf:RDF>').encode()
+        items = crawler.parse_feed(rdf)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["link"], "https://example.jp/1")
+
 
 class TestMerge(unittest.TestCase):
     def test_preserves_demo_and_manual(self):
@@ -123,10 +137,6 @@ class TestRelevance(unittest.TestCase):
             "A launch is planned at some point.")))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestDetectBrand(unittest.TestCase):
     SOURCES = [
         {"brand": "BYD", "country": "China", "type": "oem"},
@@ -175,3 +185,138 @@ class TestDetectBrand(unittest.TestCase):
         sources = self.SOURCES + [{"brand": "SEAT / Cupra", "country": "Spain", "type": "oem"}]
         self.assertIsNone(crawler.detect_brand("Six-seat SUV unveiled", sources))
         self.assertEqual(crawler.detect_brand("SEAT Ibiza debuts", sources), ("SEAT", "Spain"))
+
+
+class TestMultilingualRelevance(unittest.TestCase):
+    def item(self, title, summary=""):
+        return {"title": title, "summary": summary}
+
+    def test_headlines_pass(self):
+        for title in [
+            # ES / FR / IT / PT
+            "Estreno mundial del nuevo SUV en septiembre de 2027",
+            "El nuevo SUV saldrá a la venta en septiembre de 2027",
+            "Première mondiale du nouveau SUV en septembre 2027",
+            "Le constructeur dévoile son nouveau SUV, lancement en 2027",
+            "Anteprima mondiale del nuovo SUV a settembre 2027",
+            "Il nuovo SUV sarà in vendita da settembre 2027",
+            "Estreia do novo SUV em setembro de 2027",
+            "Novo SUV chega em setembro de 2027",
+            # NL / PL / TR
+            "Onthulling van de nieuwe SUV in september 2027",
+            "Premiera nowego SUV we wrześniu 2027",
+            "Nowy SUV zadebiutuje we wrześniu 2027",
+            "Yeni SUV tanıtımı Eylül 2027'de yapılacak",
+            "Yeni model Eylül 2027'de satışa sunulacak",
+            # JA / KO / ZH
+            "新型SUVを2027年9月に発売",
+            "新型SUVが世界初公開",
+            "신형 SUV 2027년 9월 출시",
+            "신형 SUV 사전계약 시작",
+            "新车将于2027年9月开启预售",
+            "新车全球首发",
+            # VI / ID / TH
+            "Ra mắt SUV mới vào tháng 9 năm 2027",
+            "SUV baru meluncur September 2027",
+            "SUV baru diluncurkan September 2027",
+            "เปิดตัว SUV รุ่นใหม่ กันยายน 2570",
+        ]:
+            with self.subTest(title=title):
+                self.assertTrue(crawler.looks_like_release(self.item(title)))
+
+    def test_price_only_rejected_in_other_languages(self):
+        for title in [
+            "El nuevo SUV tendrá un precio de 30.000 euros",
+            "Le prix du nouveau SUV augmente de 2.000 euros",
+            "Il prezzo del nuovo SUV sale a 30.000 euro",
+            "Novo SUV tem preço de 30.000 euros",
+            "Prijs van de nieuwe SUV stijgt",
+            "Cena nowego SUV rośnie",
+            "Yeni SUV fiyatı açıklandı",
+            "新型SUVの価格を発表",  # price announcement; 発表 alone is weak
+            "신형 SUV 가격 발표",
+        ]:
+            with self.subTest(title=title):
+                self.assertFalse(crawler.looks_like_release(
+                    self.item(title, "Septiembre de 2027.")))
+
+    def test_price_with_launch_in_title_accepted_es(self):
+        self.assertTrue(crawler.looks_like_release(self.item(
+            "Lanzamiento en septiembre de 2027, precio desde 30.000 euros")))
+
+    def test_strong_summary_with_date_other_languages(self):
+        self.assertTrue(crawler.looks_like_release(self.item(
+            "Novedades del nuevo SUV",
+            "Saldrá a la venta en septiembre de 2027.")))
+        self.assertTrue(crawler.looks_like_release(self.item(
+            "新型SUVの詳細", "2027年9月に発売予定。")))
+        self.assertTrue(crawler.looks_like_release(self.item(
+            "신형 SUV 소식", "2027년 9월 출시 예정.")))
+        # Generic announcement word + date in summary is not enough.
+        self.assertFalse(crawler.looks_like_release(self.item(
+            "新型SUVの詳細", "2027年9月に発表予定。")))
+
+    def test_word_boundary_guards(self):
+        # IT bilancio (balance sheet) must not match lancio;
+        # "priceless" is not price news, but also has no release language.
+        self.assertFalse(crawler.looks_like_release(self.item(
+            "Bilancio 2027: ricavi in crescita",
+            "I risultati saranno presentati a settembre 2027.")))
+        self.assertFalse(crawler.looks_like_release(self.item(
+            "Priceless classic car collection goes on display")))
+
+
+class TestYouTubePremiereTitles(unittest.TestCase):
+    def test_premiere_titles_with_future_date_pass(self):
+        for title in [
+            "World premiere | September 2027",
+            "Global debut of the new SUV — September 2027",
+            "Unveiling the new SUV in September 2027",
+            "The Reveal — September 2027",
+            "First look: new SUV arriving September 2027",
+        ]:
+            with self.subTest(title=title):
+                self.assertTrue(crawler.looks_like_release(
+                    {"title": title, "summary": ""}))
+
+
+class TestSocialSourceAttribution(unittest.TestCase):
+    """type "social" (official YouTube etc.) is attributed like "oem":
+    brand/country come from the source, never from detect_brand."""
+
+    FEED = b"""<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom">
+    <entry><title>World premiere of the new SUV in September 2027</title>
+    <link rel="alternate" href="https://example.com/video"/>
+    <summary>A rival for the BYD Seal, on sale September 2027.</summary></entry></feed>"""
+
+    def crawl_one(self, source, sources):
+        original_fetch = crawler.fetch
+        crawler.fetch = lambda url, cache: (self.FEED, {})
+        try:
+            entries, _ = crawler.crawl(sources, {}, delay=0)
+        finally:
+            crawler.fetch = original_fetch
+        return entries
+
+    def test_social_brand_from_source_not_text(self):
+        social = {"brand": "Toyota", "country": "Japan", "type": "social",
+                  "enabled": True, "feedUrl": "https://example.com/feed"}
+        byd = {"brand": "BYD", "country": "China", "type": "oem"}
+        entries = self.crawl_one(social, [social, byd])
+        self.assertEqual(len(entries), 1)
+        # BYD is mentioned in the summary but must not steal the entry.
+        self.assertEqual((entries[0]["brand"], entries[0]["brandCountry"]),
+                         ("Toyota", "Japan"))
+
+    def test_social_source_registers_brand_for_news_detection(self):
+        sources = [{"brand": "Toyota", "country": "Japan", "type": "social"},
+                   {"brand": "Some Outlet", "country": "USA", "type": "news"}]
+        self.assertEqual(
+            crawler.detect_brand("Toyota SUV premiere in 2027", sources),
+            ("Toyota", "Japan"))
+        self.assertIsNone(
+            crawler.detect_brand("Some Outlet weekly roundup", sources))
+
+
+if __name__ == "__main__":
+    unittest.main()
