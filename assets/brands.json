@@ -166,6 +166,16 @@
    "accent": "#8a8d8f",
    "mono": false
   },
+  "Denza": {
+   "logo": "assets/logos/denza.svg",
+   "accent": "#043492",
+   "mono": false
+  },
+  "DENZA": {
+   "logo": "assets/logos/denza.svg",
+   "accent": "#043492",
+   "mono": false
+  },
   "Dongfeng": {
    "logo": "assets/logos/dongfeng.svg",
    "accent": "#e60012",
@@ -260,6 +270,11 @@
   "Honda": {
    "logo": "assets/logos/honda.svg",
    "accent": "#cc0000",
+   "mono": true
+  },
+  "Hongqi": {
+   "logo": "assets/logos/hongqi.svg",
+   "accent": "#e60012",
    "mono": true
   },
   "Human Horizons": {
@@ -505,6 +520,11 @@
    "mono": true
   },
   "Ora": {
+   "logo": "assets/logos/ora.svg",
+   "accent": "#e4002b",
+   "mono": false
+  },
+  "ORA": {
    "logo": "assets/logos/ora.svg",
    "accent": "#e4002b",
    "mono": false

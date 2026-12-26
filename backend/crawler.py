@@ -81,7 +81,7 @@ KEYWORDS = [
     "上市", "发布", "首发", "亮相", "交付", "预售", "全球首发",
     "正式发布", "上市发布",
     # Vietnamese
-    "ra mắt", "giới thiệu", "mở bán", "trình làng",
+    "ra mắt", "giới thiệu", "mở bán", "发布", "推出", "trình làng",
     # Indonesian
     "meluncur", "diluncurkan", "peluncuran", "diperkenalkan", "dirilis",
     "rilis",
@@ -549,7 +549,7 @@ STRONG_KEYWORDS = [
     "출시", "데뷔", "사전계약", "사전예약",
     "上市", "首发", "亮相", "交付", "预售", "全球首发", "正式发布",
     # VI / ID / TH
-    "ra mắt", "giới thiệu", "mở bán", "trình làng",
+    "ra mắt", "giới thiệu", "mở bán", "发布", "推出", "trình làng",
     "meluncur", "diluncurkan", "peluncuran", "diperkenalkan",
     "เปิดตัว", "วางจำหน่าย",
     # CS/EL/RO/RU/SV strong release language
@@ -658,7 +658,7 @@ _ROAD_SALE_TERMS = [
     "order books", "pre-order", "preorder", "vorbestell", "a la venta",
     "mise en vente", "in vendita", "à venda", "in de verkoop",
     "w sprzedaży", "satışa sunulacak", "発売", "출시", "上市", "预售",
-    "mở bán",
+    "mở bán", "发布", "推出",
 ]
 
 
@@ -776,7 +776,8 @@ def looks_like_release(item: dict) -> bool:
 BRAND_ALIASES = {
     "vw": "Volkswagen", "mercedes": "Mercedes-Benz", "citroen": "Citroën",
     "xpeng": "XPeng", "nio": "NIO", "skoda": "Skoda", "cupra": "Cupra",
-    "xiaomi": "Xiaomi Auto", "gwm": "Great Wall",
+    "xiaomi": "Xiaomi", "xiaomi auto": "Xiaomi", "denza": "Denza",
+    "ora": "ORA", "freelander": "Freelander", "aiva": "AIVA", "emta": "EMTA", "emt": "EMTA", "gwm": "Great Wall",
     "great wall motors": "Great Wall", "saic motor": "SAIC", "mg motor": "MG",
     "lynk&co": "Lynk & Co", "lynk and co": "Lynk & Co",
     "chang'an": "Changan", "gac aion": "Aion",
@@ -784,7 +785,7 @@ BRAND_ALIASES = {
     # the Latin registry names — 0/120 brand detections on 2026-12-26)
     "比亚迪": "BYD", "奇瑞": "Chery", "吉利": "Geely", "长安": "Changan",
     "长城": "Great Wall", "哈弗": "Haval", "坦克": "Tank", "蔚来": "NIO",
-    "小鹏": "XPeng", "理想": "Li Auto", "小米": "Xiaomi Auto",
+    "小鹏": "XPeng", "理想": "Li Auto", "小米": "Xiaomi",
     "特斯拉": "Tesla", "大众": "Volkswagen", "宝马": "BMW", "奔驰": "Mercedes-Benz",
     "奥迪": "Audi", "保时捷": "Porsche", "丰田": "Toyota", "本田": "Honda",
     "日产": "Nissan", "现代": "Hyundai", "起亚": "Kia", "极氪": "Zeekr",
@@ -807,7 +808,7 @@ BRAND_ALIASES = {
     "兰博基尼": "Lamborghini", "宾利": "Bentley", "劳斯莱斯": "Rolls-Royce",
     "阿斯顿马丁": "Aston Martin", "迈凯伦": "McLaren", "布加迪": "Bugatti",
     "斯柯达": "Skoda", "西雅特": "SEAT", "达契亚": "Dacia",
-    "欧拉": "Ora", "魏牌": "Wey", "智跑": "Kia",
+    "欧拉": "ORA", "神行者": "Freelander", "魏牌": "Wey", "智跑": "Kia",
     # Japanese katakana/kanji brand names
     "トヨタ": "Toyota", "ホンダ": "Honda", "ニッサン": "Nissan",
     "日産": "Nissan", "マツダ": "Mazda", "スバル": "Subaru",
@@ -825,7 +826,7 @@ BRAND_ALIASES = {
     "폭스바겐": "Volkswagen", "아우디": "Audi", "포르쉐": "Porsche",
     "메르세데스": "Mercedes-Benz", "벤츠": "Mercedes-Benz",
     "볼보": "Volvo", "르노": "Renault", "푸조": "Peugeot",
-    "샤오펑": "XPeng", "니오": "NIO", "샤오미": "Xiaomi Auto",
+    "샤오펑": "XPeng", "니오": "NIO", "샤오미": "Xiaomi",
 }
 # Brand names that are also ordinary words: only count them when written
 # like a brand (not lowercase) and followed by a model-ish token, so
@@ -834,26 +835,94 @@ _GENERIC_BRAND_WORDS = {"smart", "mini", "tank", "ora", "alpine", "karma",
                         "lotus", "ram", "ds", "century", "morgan", "freelander"}
 
 
+# Canonical display names: the registry still says "Xiaomi Auto" / "Ora",
+# but entries show "Xiaomi" / "ORA" (2026-12-26 cleanup). Normalising at
+# detection/attribution time keeps new entries consistent with cleaned
+# data without editing sources.json.
+_BRAND_DISPLAY = {"xiaomi auto": "Xiaomi", "xiaomi": "Xiaomi",
+                  "ora": "ORA", "denza": "Denza"}
+
+
+def normalize_brand_name(brand: str | None) -> str:
+    brand = (brand or "").strip()
+    return _BRAND_DISPLAY.get(brand.lower(), brand)
+
+
+# Sub-brands whose model in the headline determines the entry brand even
+# when the parent is named first: "BYD to launch Denza Z" / "BYD's Denza Z"
+# is a Denza, "长城ORA 5" is an ORA, not a BYD/Great Wall. Only these two:
+# Tank/Freelander keep their existing attribution (Great Wall/Chery) when
+# the parent leads, and dedupe canonicalises them either way.
+_SUB_BRAND_PARENTS = {"Denza": "BYD", "ORA": "Great Wall",
+                      "Alpina": "BMW", "Freelander": "Chery",
+                      "Tank": "Great Wall"}
+_SUB_BRAND_PATTERNS = {
+    "Denza": re.compile(r"\bDenza\s+(?=[A-Z0-9])|腾势\s*(?=[A-Za-z0-9])"),
+    "ORA": re.compile(r"(?<![A-Za-z0-9])ORA\s+(?=\d)|欧拉\s*(?=[A-Za-z0-9])"),
+    "Alpina": re.compile(r"\bALPINA\s+(?=[A-Z0-9])", re.IGNORECASE),
+    "Freelander": re.compile(r"\bFreelander\s+(?=\d)|神行者\s*(?=\d)"),
+    "Tank": re.compile(r"\bTank\s+(?=\d)"),
+}
+
+
+def _registered_brand_country(brand: str, sources: list[dict]) -> str | None:
+    for source in sources:
+        if source.get("type") not in ("oem", "social"):
+            continue
+        names = [normalize_brand_name(a.strip())
+                 for a in source["brand"].split(" / ")]
+        if brand in names or normalize_brand_name(source["brand"]) == brand:
+            return source["country"]
+    return None
+
+
+def _sub_brand_override(text: str, brand: str, brand_end: int,
+                        sources: list[dict]) -> tuple[str, str] | None:
+    """(sub-brand, country) when `text` names a sub-brand model of `brand`
+    ("BYD's Denza Z"), else None. A model candidate between the parent
+    mention and the sub-brand ("BYD Seal 08 ..., following Denza Z")
+    means the parent model is the subject, so no override."""
+    for sub, parent in _SUB_BRAND_PARENTS.items():
+        if normalize_brand_name(brand) != parent:
+            continue
+        m = _SUB_BRAND_PATTERNS[sub].search(text)
+        if not m or m.start() < brand_end:
+            continue
+        if _model_candidates(text[brand_end:m.start()]):
+            continue
+        country = _registered_brand_country(sub, sources)
+        if country:
+            return (sub, country)
+    return None
+
+
 def detect_brand(text: str, sources: list[dict]) -> tuple[str, str] | None:
     """Find a known OEM brand in a news headline/summary.
 
     News feeds (CnEVPost, Electrek, ...) cover many manufacturers, so the
     entry's brand must come from the article, not the outlet. Returns
     (brand, brandCountry) for the earliest mention (longest alias wins ties),
-    or None when no known brand is mentioned.
+    or None when no known brand is mentioned. Brand names are canonical
+    display names (Xiaomi, not Xiaomi Auto; ORA, not Ora), and a named
+    sub-brand model overrides its parent (BYD's Denza Z -> Denza).
     """
-    best = None  # (position, -len(alias), brand, country)
+    best = None  # (position, -len(alias), brand, country, end)
     for source in sources:
         # OEM press feeds and official social channels (e.g. YouTube) both
         # register their brand; news outlets never do.
         if source.get("type") not in ("oem", "social"):
             continue
         aliases = [a.strip() for a in source["brand"].split(" / ")]
+        canonical = {normalize_brand_name(a) for a in aliases}
+        canonical.add(normalize_brand_name(source["brand"]))
         aliases += [a for a, canon in BRAND_ALIASES.items()
-                    if canon in aliases or canon == source["brand"]]
+                    if normalize_brand_name(canon) in canonical]
         for alias in aliases:
-            # Trailing digits allowed (MG4-style model names).
-            m = re.search(r"(?<![A-Za-z0-9-])" + re.escape(alias) + r"(?![A-Za-z])",
+            # Trailing digits allowed (MG4-style model names). A native
+            # alias glued to a Latin model code is the normal CJK headline
+            # shape (宝马i3, 红旗EHS4), so it gets no trailing-letter block.
+            trailing = r"(?![A-Za-z])" if alias.isascii() else ""
+            m = re.search(r"(?<![A-Za-z0-9-])" + re.escape(alias) + trailing,
                           text, re.IGNORECASE)
             if not m:
                 continue
@@ -865,11 +934,18 @@ def detect_brand(text: str, sources: list[dict]) -> tuple[str, str] | None:
                     continue
                 if m.group(0).islower() and not (rest[0].isdigit() or rest[0] == "#"):
                     continue
-            brand = BRAND_ALIASES.get(alias.lower(), alias)
-            cand = (m.start(), -len(alias), brand, source["country"])
+            brand = normalize_brand_name(
+                BRAND_ALIASES.get(alias.lower(), alias))
+            cand = (m.start(), -len(alias), brand, source["country"],
+                    m.end())
             if best is None or cand[:2] < best[:2]:
                 best = cand
-    return (best[2], best[3]) if best else None
+    if best is None:
+        if re.search(r"\bID\.[A-Za-z0-9]", text):
+            return ("Volkswagen", "Germany")
+        return None
+    return (_sub_brand_override(text, best[2], best[4], sources)
+            or (best[2], best[3]))
 
 
 def detect_brand_prominent(title: str, summary: str,
@@ -888,8 +964,14 @@ def detect_brand_prominent(title: str, summary: str,
 # --- Model-name extraction -------------------------------------------------
 # Headlines are sentences ("BYD presses ahead with ... launch for Ti 7
 # despite ..."), but the app needs just the model ("Ti 7"). Heuristics only,
-# no LLM: prefer explicit model patterns, cut at clause boundaries, and fall
-# back to a shortened headline. Editors can still fix entries by hand.
+# no LLM: prefer explicit model patterns and short Latin/digit tokens near
+# the brand, translate known native-script model aliases, and validate the
+# result with _clean_model(). A headline fragment must never become the
+# model (2026-12-26 cleanup: "to launch Denza Z electric supercar",
+# "'s Denza Z", long native-script strings, Italian/Indonesian roundups):
+# when no clean model token exists, model_from_title() returns "" and
+# crawl() skips the candidate -- except a strong OEM world premiere, which
+# becomes model="Announced model" at rumour confidence (see crawl()).
 
 # Words that are never part of a model name (headline verbs, descriptors).
 _NON_MODEL_WORDS = {
@@ -901,6 +983,17 @@ _NON_MODEL_WORDS = {
     "suv", "suvs", "sedan", "hatchback", "coupe", "convertible", "wagon",
     "pickup", "truck", "van", "racer", "police", "concept", "production",
     "version", "edition", "series", "model", "models", "flagship",
+    # Roundup / headline words in other feed languages (IT/FR/ES/ID):
+    # "Novità 2027 Lancia, i nuovi modelli", "Suzuki Fronx Terbaru ...",
+    # "Subaru Bakal Luncurkan Mobil ..." (mobil = car, no model named).
+    "novità", "novita", "nouveautés", "nouveautes", "novedades", "nuovi",
+    "modelli", "nouveaux", "modèles", "modelos", "awal", "bakal",
+    "luncurkan", "diluncurkan", "meluncur", "mobil", "listrik", "terbaru",
+    "kepergok", "dites", "lagi", "kini", "wujudnya", "spirit", "lives",
+    "celebration", "heritage", "venture", "automotive", "get", "gets",
+    "has", "have", "will", "with", "from", "for", "and", "the",
+    "opens", "presents", "introduces", "announces", "shows", "brings",
+    "makes", "takes", "goes", "times",
 }
 # Clause starters: everything from here on is headline, not model name.
 _CLAUSE_CUT = re.compile(
@@ -909,7 +1002,10 @@ _CLAUSE_CUT = re.compile(
     r"plans?|says?|said|unveils?|reveals?|launches?|debuts?|ships?|"
     r"costs?|gets?|goes|coming|arrives?|reportedly|allegedly|"
     r"feiert|kommt|startet|"
-    r"enthüllt|stellt|präsentiert)\b.*$", re.IGNORECASE)
+    r"enthüllt|stellt|präsentiert|"
+    r"terbaru|kepergok|dites|bakal|luncurkan|diluncurkan|meluncur|"
+    r"in arrivo|nuovi modelli|nouveaux modèles|nuevos modelos)\b.*$",
+    re.IGNORECASE)
 
 _MODEL_PATTERNS = [
     # Tesla-style: "Model Y L", "Model 3"
@@ -920,6 +1016,7 @@ _MODEL_PATTERNS = [
     # "Seal 08", "Golf 8" — number must not be a year.
     (re.compile(r"\b[A-Z][a-zA-Z]{1,14}\s+(?!(?:19|20)\d\d\b)\d{1,4}"
                 r"(?:\s+[A-Z]{1,3})?\b"), 90),
+    (re.compile(r"\b\d{3}\s+[A-Z][a-z]{2,14}\b"), 88),
     # Alphanumeric codes: "R2", "MG4", "ET9", "7GT", "9X"
     (re.compile(r"\b[A-Z]{1,3}\d{1,3}[A-Za-z]{0,2}\b|\b\d[A-Z]{1,3}\b"), 80),
     # Mixed-case codes without space: "Ti7", "Seal08", "Ioniq9"
@@ -949,6 +1046,9 @@ def _model_candidates(text: str) -> list[tuple[int, int, str]]:
                 continue  # "September2027" is a date, not a model
             if re.fullmatch(r"(?:19|20)\d\d", cand):
                 continue  # a year, not a model
+            if re.match(r"-(?:seater|seat|door|speed|inch|litre|liter)\b",
+                        text[m.end():m.end() + 10], re.IGNORECASE):
+                continue  # "Beacon 7-Seater": seat count, not "Beacon 7"
             if re.match(r"\s*(?:%|CV\b|cv\b|PS\b|hp\b|kW\b|km\b|万元|万辆|台\b)",
                         text[m.end():m.end() + 8]):
                 continue  # "100% hybrid", "476 CV" are specs, not models
@@ -976,15 +1076,210 @@ def _multi_model(text: str, context: str = "") -> str | None:
     return None
 
 
+# Known native-script model names -> Latin model name. Only names verified
+# in real headlines; unknown native strings are rejected, never guessed.
+_NATIVE_MODEL_ALIASES = {
+    "神行者": "Freelander",   # Chery-JLR Freelander (神行者8 = Freelander 8)
+    "蓝山": "Lanshan",        # Wey Lanshan (二代蓝山 = 2nd-gen Lanshan)
+    "海鲸": "Haijing",        # BYD Haijing flagship MPV
+    "セリカ": "Celica",       # Toyota GR Celica (GRセリカ)
+    "レヴエルト": "Revuelto",  # Lamborghini Revuelto (レヴエルト SV)
+}
+# Words that mark a string as a headline fragment, not a model name:
+# launch verbs, roundup vocabulary and generic descriptors in the feed
+# languages. ("Concept" is allowed as a trailing word: "SxS Concept".)
+_HEADLINE_WORDS = {
+    "launch", "launches", "launched", "launching", "unveil", "unveils",
+    "unveiled", "unveiling", "reveal", "reveals", "revealed", "debut",
+    "debuts", "premiere", "coming", "arrives", "arriving", "spied",
+    "spotted", "reportedly", "allegedly", "supercar", "flagship",
+    "novità", "novita", "nouveautés", "nouveautes", "novedades",
+    "novelties", "nuovi", "modelli", "nouveaux", "modèles", "nuevos",
+    "modelos", "models", "awal", "bakal", "luncurkan", "diluncurkan",
+    "meluncur", "mobil", "listrik", "terbaru", "kepergok", "dites",
+    "lagi", "kini", "wujudnya", "spirit", "lives", "celebration",
+    "heritage", "venture", "automotive", "event", "sets", "to",
+}
+# Brand prefixes that are part of the conventional model name and stay:
+# "Denza Z", "ORA 5 HEV", "Freelander 8", "Tank 700 GF". Other brand
+# prefixes are stripped ("Zeekr 009" -> "009", "Honda CR-V" -> "CR-V").
+_KEEP_BRAND_PREFIX = {"denza", "ora", "freelander", "tank"}
+_NATIVE_RE = re.compile(r"[぀-ヿ㐀-鿿가-힯]")
+
+
+def _native_alias_model(text: str) -> str | None:
+    """Known native model alias in text -> Latin model, keeping an adjacent
+    Latin prefix/suffix code: GRセリカ -> GR Celica, 神行者8 -> Freelander 8,
+    レヴエルト SV -> Revuelto SV, 海鲸全球首秀 -> Haijing."""
+    for native, latin in _NATIVE_MODEL_ALIASES.items():
+        m = re.search(re.escape(native), text)
+        if not m:
+            continue
+        prefix = re.search(r"([A-Z]{1,3})\s*$", text[:m.start()])
+        if prefix and prefix.group(1) in ("MPV", "SUV", "EV", "HEV", "PHEV"):
+            prefix = None  # body/powertrain descriptor, not a trim prefix
+        suffix = re.match(r"\s*(\d{1,3}|[A-Z]{1,3})(?![A-Za-z0-9])",
+                          text[m.end():])
+        parts = [prefix.group(1)] if prefix else []
+        parts.append(latin)
+        if suffix:
+            parts.append(suffix.group(1))
+        return " ".join(parts)
+    return None
+
+
+def _clean_model(model: str, brand: str = "") -> str:
+    """Validate/normalise a model candidate; "" when it is a headline
+    fragment rather than a model name. Rejects: >4 words, quotes or
+    headline punctuation, launch verbs / roundup words, a bare year, and
+    long native-script-only strings. Strips leading articles/descriptors
+    and a redundant brand prefix, trailing body descriptors
+    ("Beacon Electric SUV" -> "Beacon") and plural codes ("E5s" -> "E5").
+    """
+    s = re.sub(r"\s+", " ", model or "").strip(" ,:;–-")
+    s = re.sub(r"\s*\([^)]*\)\s*$", "", s).strip()  # "SxS Concept (Scion)"
+    s = re.sub(r"^['’]s\s+", "", s)  # "'s Denza Z" fragment
+    if not s or len(s) > 40:
+        return ""
+    # BMW Chinese series naming: 宝马5系曜影限量2000台 -> "5 Series".
+    series = re.search(r"(?<![\dA-Za-z])(\d)\s*系", s)
+    if series and (normalize_brand_name(brand) == "BMW"
+                   or "宝马" in s or s[0].isdigit()):
+        return f"{series.group(1)} Series"
+    native = _native_alias_model(s)
+    if native:
+        # The alias is the model; surrounding native headline text is not.
+        # (A long Latin headline merely mentioning the alias is still a
+        # fragment, e.g. "to launch Haijing electric supercar".)
+        if len(s.split()) <= 4 and not _HEADLINE_WORDS.intersection(
+                w.lower().strip(".,:;") for w in s.split()):
+            return native
+        return ""
+    if re.search(r"[\"“”«»『』「」…]|[,:;?!]", s):
+        return ""  # quoted headline / clause punctuation
+    s = re.sub(r"^(?:all-new|new|the|a|an|der|die|das|den)\s+", "", s,
+               flags=re.IGNORECASE)
+    # Strip a redundant brand prefix ("All-New Honda CR-V" -> "CR-V"),
+    # keeping conventional sub-brand prefixes (see _KEEP_BRAND_PREFIX).
+    for name in {brand, normalize_brand_name(brand)}:
+        if name and name.lower() not in _KEEP_BRAND_PREFIX:
+            stripped = re.sub(r"^" + re.escape(name) + r"[\s:–-]+", "",
+                              s, flags=re.IGNORECASE)
+            if stripped != s and stripped:
+                s = stripped
+                break
+    s = re.sub(r"\s+(?:electric\s+)?(?:suv|suvs)$", "", s,
+               flags=re.IGNORECASE)
+    s = re.sub(r"^([A-Z]+\d+)s$", r"\1", s)  # plural code: E5s -> E5
+    words = s.split()
+    if not words or len(words) > 4:
+        return ""
+    lowered = [w.lower().strip(".'-") for w in words]
+    if any(w in _HEADLINE_WORDS for w in lowered):
+        return ""
+    if any(re.fullmatch(r"(?:19|20)\d\d", w) for w in words):
+        return ""  # a year is not a model ("Novità 2027 ...", "Event 2026")
+    native_chars = len(_NATIVE_RE.findall(s))
+    if native_chars > 6 or (native_chars and len(s) > 12):
+        return ""  # long native-script headline, no known alias
+    if len(words) == 1 and words[0].islower() and not re.fullmatch(
+            r"i\d|i[A-Z]\d?", words[0]):
+        return ""  # bare lowercase word is prose, not a model (BMW i3 ok)
+    if all(w in _NON_MODEL_WORDS for w in lowered):
+        return ""
+    return s
+
+
+def _brand_aliases(brand: str) -> list[str]:
+    canonical = normalize_brand_name(brand)
+    aliases = [brand, canonical]
+    aliases += [a for a, canon in BRAND_ALIASES.items()
+                if normalize_brand_name(canon) == canonical]
+    return sorted({a for a in aliases if a}, key=len, reverse=True)
+
+
+def _brand_word_model(text: str, brand: str) -> str:
+    """Model word right after a brand mention: "Suzuki Fronx Terbaru ...",
+    "Mahindra Beacon Electric SUV", "Honda CR-V", "Nissan Juke ...".
+    One capitalised word (plus a second proper word / "GLE and GLS");
+    descriptors, verbs, months and ALL-CAPS headline words stop it."""
+    for alias in _brand_aliases(brand):
+        if not alias.isascii():
+            continue
+        for m in re.finditer(r"(?<![A-Za-z0-9-])" + re.escape(alias)
+                             + r"(?![A-Za-z])\s+", text, re.IGNORECASE):
+            words = text[m.end():].split()
+            if not words:
+                continue
+            first = words[0].strip(",:;")
+            if not re.fullmatch(r"[A-Z][A-Za-z0-9]*(?:-[A-Z0-9]+)?", first):
+                continue
+            if first.lower() in _NON_MODEL_WORDS \
+                    or first.lower() in _HEADLINE_WORDS \
+                    or first.lower() in _MONTH_WORDS:
+                continue
+            if first.isupper() and len(first) > 4:
+                continue  # ALL-CAPS headline ("BLACK BADGE SPECTRE ...")
+            if len(words) >= 3 and words[1].lower() == "and" \
+                    and re.fullmatch(r"[A-Z]{2,4}", words[2].strip(",:;")):
+                return _clean_model(
+                    f"{first} and {words[2].strip(',:;')}", brand)
+            second = words[1].strip(",:;") if len(words) > 1 else ""
+            if re.fullmatch(r"[A-Z][a-z]{2,14}", second) \
+                    and second.lower() not in _NON_MODEL_WORDS \
+                    and second.lower() not in _HEADLINE_WORDS \
+                    and second.lower() not in _MONTH_WORDS:
+                return _clean_model(f"{first} {second}", brand)
+            return _clean_model(first, brand)
+    return ""
+
+
+def _specific_model(text: str, brand: str) -> str:
+    """Sub-brand / glued-code shapes generic patterns mangle:
+    "BYD's Denza Z" -> Denza Z, "长城ORA 5混动版" -> ORA 5 HEV,
+    "新宝马i3广州车展" -> i3. A model candidate before the sub-brand
+    mention means another car is the subject, so no hijack."""
+    for pattern, build in (
+            (r"\bDenza\s+([A-Z]\d?|\d{1,3}|[A-Z][a-z]{2,12}(?:\s?\d)?)\b",
+             lambda m: f"Denza {m.group(1)}"),
+            (r"腾势\s*([A-Z]\d?|\d{1,3})\b",
+             lambda m: f"Denza {m.group(1)}"),
+            (r"(?<![A-Za-z0-9])ORA\s+(\d{1,2})\s*(混动版|插混版|HEV|PHEV)?",
+             lambda m: "ORA " + m.group(1)
+             + (" HEV" if m.group(2) in ("混动版", "HEV") else
+                " PHEV" if m.group(2) in ("插混版", "PHEV") else "")),
+            (r"欧拉\s*(\d{1,2})\s*(混动版|HEV)?",
+             lambda m: "ORA " + m.group(1)
+             + (" HEV" if m.group(2) else ""))):
+        m = re.search(pattern, text)
+        if m and not _model_candidates(text[:m.start()]):
+            return _clean_model(build(m), brand)
+    if normalize_brand_name(brand) == "BMW" or "宝马" in text:
+        m = re.search(r"(?<![A-Za-z0-9])(i\d|i[A-Z]\d?)(?![A-Za-z0-9])",
+                      text)
+        if m:
+            return m.group(1)
+        series = re.search(r"(?<![\dA-Za-z])(\d)\s*系", text)
+        if series:
+            return f"{series.group(1)} Series"
+    return ""
+
+
 def model_from_title(title: str, brand: str, summary: str = "") -> str:
-    """Extract a clean model name from a headline (see notes above)."""
+    """Extract a clean model name from a headline, or "" when the headline
+    names no clean model (roundup, quoted slogan, generic announcement).
+    Callers must not invent a model from the headline fragment."""
     t = re.sub(r"\s+", " ", title).strip()
-    # Drop a "Brand: ..." / "Brand – ..." prefix segment.
+    # Drop a "Brand: ... " / "Brand – ..." prefix segment.
     for sep in (":", " – ", " - ", " | "):
         if sep in t:
             head, rest = t.split(sep, 1)
-            if brand.lower() in head.lower() and len(rest.strip()) > 3 \
-                    and not _model_candidates(head):
+            # Only a bare-brand head is a prefix segment ("BYD: World
+            # premiere ..."); "Bentley Torcal: ..." / "Mahindra Scorpio
+            # Lifestyler | ..." carry the model in the head.
+            if head.strip().lower() in {a.lower()
+                                        for a in _brand_aliases(brand)} \
+                    and len(rest.strip()) > 3:
                 t = rest.strip()
             break
 
@@ -993,8 +1288,31 @@ def model_from_title(title: str, brand: str, summary: str = "") -> str:
     if multi and not _model_candidates(t):
         return multi[:40]
 
-    # Best explicit model pattern in the title; ties -> earliest mention.
-    candidates = _model_candidates(t)
+    # Roundups name no single model: "Novità 2027 Lancia, i nuovi modelli
+    # in arrivo", "Nouveautés 2027 ...", "2027 novelties ...". (A specific
+    # model before the roundup word, "Bentley Torcal: toutes les
+    # nouveautés", is not anchored at the start and still extracts.)
+    if re.match(r"(?:20\d\d\s+)?(?:novità|novita|nouveautés|nouveautes|"
+                r"novedades|novelties|new models|nuovi modelli)\b",
+                t, re.IGNORECASE):
+        return ""
+
+    specific = _specific_model(t, brand)
+    if specific:
+        return specific
+
+    # Best explicit model pattern in the title; candidates must clean,
+    # and short tokens near the brand mention are preferred.
+    brand_ends = [m.end() for alias in _brand_aliases(brand)
+                  for m in re.finditer(re.escape(alias), t, re.IGNORECASE)]
+    candidates = []
+    for score, pos, cand in _model_candidates(t):
+        cleaned = _clean_model(cand, brand)
+        if not cleaned:
+            continue
+        if any(0 <= pos - end <= 30 for end in brand_ends):
+            score += 15  # right after the brand: almost surely the car
+        candidates.append((score, pos, cleaned))
     if candidates:
         # A candidate right after "launch for / unveils / reveals" etc. is
         # almost certainly the announced car, even if another code appears.
@@ -1011,35 +1329,59 @@ def model_from_title(title: str, brand: str, summary: str = "") -> str:
                 return min(strong, key=lambda c: c[1])[2][:40]
         return max(candidates, key=lambda c: (c[0], -c[1]))[2][:40]
 
-    # Fallback: strip brand/alias + leading verbs, cut the clause, cap it.
-    aliases = [brand] + [a for a, canon in BRAND_ALIASES.items() if canon == brand]
+    # Known native-script model alias (神行者8, GRセリカ, レヴエルト SV).
+    native = _native_alias_model(t)
+    if native:
+        return native
+
+    # Capitalised model word right after the brand (Fronx, Beacon, CR-V).
+    brand_word = _brand_word_model(t, brand)
+    if brand_word:
+        return brand_word
+
+    # Quoted model name in a CJK headline (『...』/「...」), cleaned: a
+    # quoted slogan (Korean "...다 비켜라"... headlines) does not pass.
+    quoted = re.search(r"[『「]([^』」]{2,24})[』」]", t)
+    if quoted and _NATIVE_RE.search(t):
+        cleaned = _native_alias_model(quoted.group(1)) \
+            or _clean_model(quoted.group(1), brand)
+        if cleaned:
+            return cleaned
+
+    # "... unveils the new Skyline": named model after the unveil verb.
+    m = re.search(r"(?:unveils?|reveals?|debut of|premiere of)\s+"
+                  r"(?:the\s+)?(?:new\s+)?([A-Z][a-zA-Z-]{2,14})\b", t)
+    if m:
+        cleaned = _clean_model(m.group(1), brand)
+        if cleaned:
+            return cleaned
+
+    # Fallback: strip brand/alias + leading verbs, cut the clause, then
+    # validate. Whatever does not clean is a headline fragment -> "".
     s = t
-    for alias in sorted(aliases, key=len, reverse=True):
-        s = re.sub(r"^" + re.escape(alias) + r"\b[\s:–-]*", "", s, flags=re.I)
+    for alias in _brand_aliases(brand):
+        s = re.sub(r"^" + re.escape(alias) + r"\b[\s:–-]*", "", s,
+                   flags=re.IGNORECASE)
     s = re.sub(r"^(?:unveils?|reveals?|launches?|says?|ships? first|"
                r"presses ahead with|enthüllt|stellt vor|präsentiert)\s+",
                "", s, flags=re.IGNORECASE)
     s = _CLAUSE_CUT.sub("", s).strip(" ,:–-")
-    # CJK headline fallback: quoted model name wins (『GRセリカ』,
-    # 「レヴエルト SV」); otherwise strip native brand alias and cut at
-    # the first clause particle/punctuation instead of dumping the
-    # whole headline as the model name.
-    quoted = re.search(r"[『「]([^』」]{2,24})[』」]", t)
-    if quoted and re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", t):
-        return quoted.group(1).strip()[:40]
-    if re.search(r"[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]", s):
-        for alias, canon in BRAND_ALIASES.items():
-            if canon == brand and s.startswith(alias):
+    if _NATIVE_RE.search(s):
+        for alias in _brand_aliases(brand):
+            if s.startswith(alias):
                 s = s[len(alias):].lstrip(" :：・")
                 break
         s = re.split(r"[、。・:：|｜]|正式|开启|将于|亮相|上市|发布|発売|登場|출시|공개",
                      s)[0].strip()
-        if len(s) > 24:
-            s = s[:24]
-    s = re.sub(r"^(?:the|a|an|der|die|das|den)\s+", "", s, flags=re.I)
-    if len(s) > 40:  # shorten at a word boundary
-        s = s[:40].rsplit(" ", 1)[0].strip(" ,:–-")
-    return s or t[:40]
+    cleaned = _clean_model(s, brand)
+    if cleaned or not summary:
+        return cleaned
+    lead = re.sub(r"\s+", " ", summary)[:240]
+    m = re.search(r"[Ww]ith the ([A-Z][a-zA-Z-]{2,14})\b", lead)
+    if m:
+        return _clean_model(m.group(1), brand)
+    return (_specific_model(lead, brand) or _native_alias_model(lead)
+            or _brand_word_model(lead, brand) or "")
 
 
 # --- Release-kind classification (world premiere / market premiere / showcar)
@@ -1249,7 +1591,7 @@ _LAUNCH_TERMS = [
     "출시", "시판", "판매 시작",
     "正式上市", "上市", "开售",
     # VI / ID / TH
-    "mở bán", "diluncurkan", "peluncuran", "meluncur", "mulai dijual",
+    "mở bán", "发布", "推出", "diluncurkan", "peluncuran", "meluncur", "mulai dijual",
     "วางจำหน่าย", "เปิดขาย",
 ]
 _PREMIERE_TERMS = [
@@ -1788,6 +2130,7 @@ _TBA_FUTURE_TERMS = [
 ]
 _TBA_PAST_TERMS = [
     "launched today", "launched yesterday", "has launched", "have launched",
+    "has been launched", " launched from",
     "now on sale", "goes on sale today", "unveiled today", "debuted today",
     "officially launched", "正式上市", "今日上市", "오늘 출시", "正式发布",
     "本日発売", "heute vorgestellt", "jetzt erhältlich", "ab sofort erhältlich",
@@ -1881,6 +2224,28 @@ def fetch_article_date(item: dict, reference=None,
     return None
 
 
+def _sane_release_date(release_date: dict | None, snippet: str,
+                       published) -> dict | None:
+    """Reject an exact day invented far in the future. The parser no
+    longer rolls a just-passed month-day a year forward (Dec-2027
+    cluster), but the LLM fallback / article rescue must not either:
+    a day-precision date >300 days after publication whose year is not
+    even stated in the snippet is not evidence. Explicitly stated
+    far-future dates ("17 December 2027") pass."""
+    if not release_date or published is None \
+            or release_date.get("precision") != "day":
+        return release_date
+    try:
+        from datetime import date as _date, timedelta as _timedelta
+        start = _date.fromisoformat(release_date["start"])
+    except (KeyError, ValueError):
+        return release_date
+    if start > published + _timedelta(days=300) \
+            and str(start.year) not in snippet:
+        return None
+    return release_date
+
+
 def crawl(sources: list[dict], state: dict, delay: float = 2.0,
           translate_fn=translate.translate_text,
           og_image_fn=fetch_og_image,
@@ -1924,8 +2289,10 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
                 continue
             snippet = f"{item['title']}. {item['summary']}"
             published = parse_published(item.get("published"))
-            release_date = normalize_date(snippet, published) \
-                or llm_fallback.normalize_with_llm(snippet)
+            release_date = _sane_release_date(
+                normalize_date(snippet, published)
+                or llm_fallback.normalize_with_llm(snippet),
+                snippet, published)
             if source.get("type") == "news":
                 # Brand must be prominent (title / summary lead); a brand
                 # mentioned only in passing must not claim the entry.
@@ -1939,7 +2306,14 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
                 # etc.) speak for their own brand: attribute directly,
                 # never via detect_brand (a rival mentioned in the text
                 # must not steal the entry).
-                brand, brand_country = source["brand"], source["country"]
+                brand = normalize_brand_name(source["brand"])
+                brand_country = source["country"]
+                # A parent channel announcing its sub-brand's model is
+                # still that sub-brand's entry (BYD channel, Denza Z).
+                override = _sub_brand_override(item["title"], brand, 0,
+                                               sources)
+                if override:
+                    brand, brand_country = override
             if not release_date and article_date_fn is not None \
                     and article_fetches < 40:
                 # Truncated summaries often omit the date that the
@@ -1960,9 +2334,27 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
             if release_date["precision"] == "year" \
                     and int(release_date["start"][:4]) <= today.year:
                 continue  # "launched in 2026" is not an upcoming release
-            fresh += 1
             release_kind, market = classify_release(
                 item["title"], item["summary"], source.get("country"))
+            model = model_from_title(item["title"], brand, item["summary"])
+            confidence = classify_confidence(
+                source.get("type"), item["title"], item["summary"],
+                has_date=bool(release_date))
+            if not model:
+                # No clean model token: a headline fragment must not
+                # become the model. Skip, unless this is a strong OEM
+                # world premiere (official channel + world-premiere
+                # signal), which is kept as an unnamed announcement at
+                # rumour confidence until a later report names it.
+                strong_oem_premiere = source.get("type") in ("oem", "social") \
+                    and (release_kind == "world_premiere"
+                         or _contains_any(item["title"].lower(),
+                                          _WORLD_PREMIERE_TERMS))
+                if not strong_oem_premiere:
+                    continue
+                model = "Announced model"
+                confidence = "rumour"
+            fresh += 1
             image_url = press_image(source, item)
             image_credit_url = None
             if not image_url and og_image_fn is not None:
@@ -1973,7 +2365,6 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
                 image_url = og_image_fn(source, item)
                 if image_url:
                     image_credit_url = item["link"]
-            model = model_from_title(item["title"], brand, item["summary"])
             variant_kind, derivative_type = classify_variant(
                 item["title"], item["summary"], model)
             entry = {
@@ -2003,9 +2394,7 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
                 "market": market,  # {code, label} for market premieres
                 "eventPhase": classify_event_phase(
                     item["title"], item["summary"], release_kind),
-                "confidence": classify_confidence(
-                    source.get("type"), item["title"], item["summary"],
-                    has_date=bool(release_date)),
+                "confidence": confidence,
                 # New model vs derivative of an existing model
                 # (police/L/performance/facelift/...), see classify_variant.
                 "variantKind": variant_kind,
@@ -2043,32 +2432,76 @@ def load_blocklist(path: Path) -> set[str]:
 
 # --- Duplicate merging -------------------------------------------------------
 # The same release reported by several outlets must become ONE entry with
-# all sources collected. Same release = same brand + same/similar model
-# (case/punctuation/spacing-insensitive: "Ti 7" == "Ti7") + overlapping
-# release period + same releaseKind + same market code + compatible
-# eventPhase. Different markets (BYD Ti7 KR vs AU), world vs market
-# premiere, and premiere vs deliveries are NOT duplicates.
-# Demo entries never merge (editorial placeholders, removed as a block).
+# all sources collected. Same release = same canonical brand + same
+# normalised model + overlapping or adjacent period (starts within ~45
+# days), even when releaseKind/market/eventPhase differ slightly between
+# reports (2026-12-26 cleanup pairs: Denza Z late-Dec vs 29 Dec, Freelander
+# Jan vs H1, ID. Tiguan Q1 world-premiere vs Early showcar, Zeekr 001
+# launch vs deliveries same day, Mahindra Beacon vs Beacon Electric SUV).
+# Canonicalisation is sub-brand aware only when the model itself names the
+# sub-brand: BYD + "Denza Z" == Denza + "Z", Chery + "Freelander 8" ==
+# Freelander + "8", but BYD + "Z" alone never merges into Denza.
+# NOT duplicates: different country markets (BYD Ti7 KR vs AU stay two
+# entries; a region code vs a country, EU vs DE, is only a reporting
+# difference), a world premiere vs a specific country market premiere,
+# periods that neither overlap nor start within ~45 days (premiere in
+# January vs deliveries in June), "Announced model" placeholders, and demo
+# entries (editorial placeholders, removed as a block).
 
 def _normalize_name(text: str) -> str:
     return "".join(c for c in (text or "").lower() if c.isalnum())
 
 
 def _canonical_brand(brand: str) -> str:
-    return _normalize_name(BRAND_ALIASES.get((brand or "").lower(), brand))
+    return _normalize_name(normalize_brand_name(
+        BRAND_ALIASES.get((brand or "").lower(), brand)))
+
+
+def _extracted_model(brand: str, model: str) -> str:
+    """Model as extraction would name it today, so legacy headline-fragment
+    models ("to launch Denza Z electric supercar", "长城ORA 5混动版马来西亚")
+    canonicalise to the same key as their clean twin. Multi-model lists
+    ("7GT / 9X / 8X") stay whole."""
+    model = model or ""
+    if " / " in model:
+        return model
+    return model_from_title(model, brand) or model
 
 
 def _normalize_model(brand: str, model: str) -> str:
-    norm = _normalize_name(model)
-    # Older extractions could glue rumour adverbs onto the model
-    # ("Ti7 reportedly"); they are wording, not part of the name.
-    for word in ("reportedly", "allegedly", "rumoured", "rumored"):
-        if norm.endswith(word) and len(norm) > len(word):
-            norm = norm[:-len(word)]
-    brand_norm = _canonical_brand(brand)
-    if brand_norm and norm.startswith(brand_norm) and len(norm) > len(brand_norm):
-        norm = norm[len(brand_norm):]  # "BYD Ti7" == "Ti 7"
+    norm = _normalize_name(_extracted_model(brand, model))
+    # Wording glued onto older extractions is not part of the name:
+    # rumour adverbs ("Ti7 reportedly"), body/powertrain descriptors
+    # ("Beacon Electric SUV", "Juke Electric", "ORA 5 HEV" vs "ORA 5").
+    suffixes = ("reportedly", "allegedly", "rumoured", "rumored",
+                "electricsuv", "electric", "suvs", "suv", "facelifts",
+                "facelift", "hybrid", "phev", "hev", "ev")
+    changed = True
+    while changed:
+        changed = False
+        for word in suffixes:
+            if norm.endswith(word) and len(norm) > len(word):
+                norm = norm[:-len(word)]
+                changed = True
+    # Brand/sub-brand prefix is attribution, not model identity:
+    # "BYD Ti7" == "Ti 7", "Denza Z" == "Z" (brand checked separately).
+    for prefix in {_canonical_brand(brand), "denza", "ora",
+                   "freelander", "tank"}:
+        if prefix and norm.startswith(prefix) and len(norm) > len(prefix):
+            norm = norm[len(prefix):]
+            break
     return norm
+
+
+def _canonical_pair(brand: str, model: str) -> tuple[str, str]:
+    """(canonical brand, normalised model) for duplicate detection."""
+    canonical = _canonical_brand(brand)
+    extracted = _extracted_model(brand, model).lower()
+    for sub in ("denza", "ora", "freelander", "tank"):
+        if extracted.startswith(sub) and len(extracted) > len(sub):
+            canonical = sub  # model names its sub-brand (see above)
+            break
+    return canonical, _normalize_model(brand, model)
 
 
 def _period(entry: dict) -> tuple[str, str] | None:
@@ -2077,33 +2510,52 @@ def _period(entry: dict) -> tuple[str, str] | None:
     return (start, date.get("end") or start) if start else None
 
 
+_REGION_MARKETS = {"EU", "AS", "NA", "SA", "AF", "OC", "ME"}
+
+
+def _periods_adjacent(period_a: tuple[str, str],
+                      period_b: tuple[str, str]) -> bool:
+    if period_a[0] <= period_b[1] and period_b[0] <= period_a[1]:
+        return True  # overlapping periods (incl. vague year/half/TBA)
+    try:
+        from datetime import date as _date
+        start_a = _date.fromisoformat(period_a[0])
+        start_b = _date.fromisoformat(period_b[0])
+    except ValueError:
+        return False
+    return abs((start_a - start_b).days) <= 45
+
+
 def is_duplicate(a: dict, b: dict) -> bool:
     """Same release reported twice? (See section comment above.)"""
     if a.get("isDemo") or b.get("isDemo"):
         return False
-    if _canonical_brand(a.get("brand", "")) != _canonical_brand(b.get("brand", "")):
+    pair_a = _canonical_pair(a.get("brand", ""), a.get("model", ""))
+    pair_b = _canonical_pair(b.get("brand", ""), b.get("model", ""))
+    if not pair_a[1] or pair_a != pair_b:
         return False
-    model_a = _normalize_model(a.get("brand", ""), a.get("model", ""))
-    if not model_a or model_a != _normalize_model(b.get("brand", ""),
-                                                  b.get("model", "")):
-        return False
+    if pair_a[1] == "announcedmodel":
+        return False  # unnamed placeholders are not the same car
     period_a, period_b = _period(a), _period(b)
     if not period_a or not period_b:
         return False
-    kind_a, kind_b = a.get("releaseKind"), b.get("releaseKind")
-    if kind_a and kind_b and kind_a != kind_b:
-        return False  # unknown kind never blocks (same model+period)
-    # A premiere and the later start of deliveries are different events;
-    # "unknown"/missing phase does not distinguish, so it never blocks.
-    phase_a, phase_b = a.get("eventPhase"), b.get("eventPhase")
-    if phase_a not in (None, "unknown") and phase_b not in (None, "unknown") \
-            and phase_a != phase_b:
-        return False
     market_a = (a.get("market") or {}).get("code")
     market_b = (b.get("market") or {}).get("code")
-    if market_a and market_b and market_a != market_b:
+    if market_a and market_b and market_a != market_b \
+            and market_a not in _REGION_MARKETS \
+            and market_b not in _REGION_MARKETS:
+        return False  # different countries: BYD Ti7 KR vs AU
+    # A world premiere and a specific country's market premiere are two
+    # events; other kind differences (world vs showcar, market vs none)
+    # are reporting differences for the same overlapping release.
+    kinds = {a.get("releaseKind"), b.get("releaseKind")}
+    if kinds == {"world_premiere", "market_premiere"} \
+            and (market_a or market_b):
         return False
-    return period_a[0] <= period_b[1] and period_b[0] <= period_a[1]
+    # eventPhase no longer blocks: launch vs deliveries reported for the
+    # same day/period are the same release (Zeekr 001, Freelander 8);
+    # genuinely separate phases are separated by their periods instead.
+    return _periods_adjacent(period_a, period_b)
 
 
 def _entry_sources(entry: dict) -> list[dict]:
@@ -2120,7 +2572,9 @@ _PRECISION_RANK = {"day": 6, "month": 5, "quarter": 4, "season": 3,
 def _merge_pair(primary: dict, other: dict) -> dict:
     """Fold `other` into `primary` (mutated): richest fields win,
     sources are collected, earliest createdAt is kept, the primary's
-    id/model/source stay stable for links and the blocklist."""
+    id/source stay stable for links and the blocklist. Brand/model adopt
+    the cleaner twin (Denza over BYD for a Denza Z, a clean model over a
+    headline fragment) so merging also repairs legacy entries."""
     seen = {(s.get("name"), s.get("url")) for s in _entry_sources(primary)}
     sources = _entry_sources(primary)
     for source in _entry_sources(other):
@@ -2130,6 +2584,31 @@ def _merge_pair(primary: dict, other: dict) -> dict:
     if sources:
         primary["sources"] = sources
         primary["source"] = sources[0]  # singular field kept for compat
+    primary["brand"] = normalize_brand_name(primary.get("brand", ""))
+    pair_brand = _canonical_pair(primary.get("brand", ""),
+                                 primary.get("model", ""))[0]
+    if _canonical_brand(other.get("brand", "")) == pair_brand \
+            and _canonical_brand(primary["brand"]) != pair_brand:
+        primary["brand"] = normalize_brand_name(other.get("brand", ""))
+        if other.get("brandCountry"):
+            primary["brandCountry"] = other["brandCountry"]
+    def model_quality(entry):
+        model = entry.get("model", "")
+        return (bool(_clean_model(model, entry.get("brand", ""))),
+                -len(model))
+    if model_quality(other) > model_quality(primary):
+        primary["model"] = other.get("model", "")
+    # Repair legacy attribution/naming on the merged entry: a Denza/ORA
+    # model under its parent brand becomes that sub-brand, and a model
+    # that only cleans to a shorter name ("'s Denza Z" -> "Denza Z")
+    # is stored cleaned. (Freelander/Tank keep parent attribution.)
+    if pair_brand in ("denza", "ora"):
+        primary["brand"] = {"denza": "Denza", "ora": "ORA"}[pair_brand]
+    cleaned_model = _clean_model(primary.get("model", ""),
+                                 primary["brand"]) \
+        or _extracted_model(primary["brand"], primary.get("model", ""))
+    if cleaned_model and cleaned_model != primary.get("model"):
+        primary["model"] = cleaned_model
     def desc_score(entry):
         desc = entry.get("description") or {}
         return ((2 if desc.get("method") == "manual" else 0),
@@ -2150,19 +2629,34 @@ def _merge_pair(primary: dict, other: dict) -> dict:
     if _CONFIDENCE_RANK.get(other.get("confidence"), 0) \
             > _CONFIDENCE_RANK.get(primary.get("confidence"), 0):
         primary["confidence"] = other.get("confidence")
-    for field in ("logoUrl", "brandCountry", "market", "releaseKind"):
+    for field in ("logoUrl", "brandCountry"):
         if not primary.get(field) and other.get(field):
             primary[field] = copy.deepcopy(other[field])
+    # Richest kind/market win: world premiere over showcar, a specific
+    # country market over a region or none.
+    kind_rank = {None: 0, "showcar": 1, "market_premiere": 2,
+                 "world_premiere": 3}
+    if kind_rank.get(other.get("releaseKind"), 0) \
+            > kind_rank.get(primary.get("releaseKind"), 0):
+        primary["releaseKind"] = other.get("releaseKind")
+    market_a = (primary.get("market") or {}).get("code")
+    market_b = (other.get("market") or {}).get("code")
+    if market_b and (not market_a
+                     or (market_a in _REGION_MARKETS
+                         and market_b not in _REGION_MARKETS)):
+        primary["market"] = copy.deepcopy(other["market"])
     # Image and its attribution always travel together.
     if not primary.get("imageUrl") and other.get("imageUrl"):
         primary["imageUrl"] = other["imageUrl"]
         primary["imageSource"] = other.get("imageSource")
         primary["imageCreditUrl"] = other.get("imageCreditUrl")
         primary["imageOriginalUrl"] = other.get("imageOriginalUrl")
-    # A known phase beats "unknown"/missing on the primary.
-    if primary.get("eventPhase") in (None, "unknown") \
-            and other.get("eventPhase") not in (None, "unknown"):
-        primary["eventPhase"] = other["eventPhase"]
+    # Richest phase wins: premiere over launch over deliveries.
+    phase_rank = {None: 0, "unknown": 0, "deliveries": 1, "launch": 2,
+                  "premiere": 3}
+    if phase_rank.get(other.get("eventPhase"), 0) \
+            > phase_rank.get(primary.get("eventPhase"), 0):
+        primary["eventPhase"] = other.get("eventPhase")
     # A classified variant beats an unclassified primary; the pair
     # (variantKind, derivativeType) always travels together.
     if not primary.get("variantKind") and other.get("variantKind"):

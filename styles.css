@@ -110,6 +110,11 @@ select{background:var(--surface-2);color:var(--text);border:1px solid var(--bord
 html[data-theme="light"] .logo-badge.has-logo img{filter:brightness(0)}
 .logo-badge.has-logo.plate{background:#f4f6fa;border-radius:9px;padding:3px 7px}
 .logo-badge.has-logo.plate img{filter:none;height:22px}
+/* Light theme: the black-silhouette rule above outranks .plate's filter:none
+   (html+attr+2 classes vs 3 classes), which turned plate artwork into a solid
+   black block; restore it, and outline the near-white plate on white cards. */
+html[data-theme="light"] .logo-badge.has-logo.plate{border:1px solid var(--border)}
+html[data-theme="light"] .logo-badge.has-logo.plate img{filter:none}
 .cal-nav{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .cal-nav h2{flex:1;text-align:center;margin:0;font-size:1.15rem}
 .cal-nav>button:not(.ghost-btn){background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;width:40px;height:40px;font-size:1.3rem;cursor:pointer}

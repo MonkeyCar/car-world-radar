@@ -322,7 +322,9 @@ def normalize_date(text: str, reference: date | None = None) -> dict | None:
     """Parse a date phrase (or a snippet containing one). None if unresolved.
 
     `reference` (default: today) anchors relative phrases: "next year",
-    month-without-year ("January 8" -> next such date), "end of December".
+    month-day-without-year ("January 8" -> that date when it is upcoming
+    within ~6 months; a just-passed month-day stays in the past and is
+    never rolled a year forward), "end of December".
     The crawler passes the item's publication date when known."""
     if not text:
         return None
@@ -510,23 +512,57 @@ def normalize_date(text: str, reference: date | None = None) -> dict | None:
             return _period(y, 1, 3, "part_of_year", f"Early {y}", original)
         return _period(y, 10, 12, "part_of_year", f"Late {y}", original)
 
-    # Month + day without year ("launch set for January 8", "6 de janeiro"):
-    # infer the next such date on/after the reference (publication) date.
-    m = re.search(rf"\b{_MONTH_RE}\s+(\d{{1,2}})(?:st|nd|rd|th)?\b(?!\s*,?\s*20\d\d)", s) or \
-        re.search(rf"\b(\d{{1,2}})\.?\s+(?:de\s+)?{_MONTH_RE}\b(?!\s+(?:de\s+)?20\d\d)", s)
-    if m:
-        if m.lastindex == 2 and m.group(1) in MONTHS:
+    # Month + day without year ("launch set for January 8", "6 de janeiro").
+    # Date-sanity guard (Dec-2027 cluster, 2026-12-26): articles published
+    # in late Dec 2026 reporting an event "on 17 December" / "on November 9"
+    # were rolled a full year forward, inventing exact Dec/Nov 2027 release
+    # days. A month-day that just passed (within 60 days before the
+    # reference/publication date, incl. late-December dates read in
+    # January) is that recent past event, never next year's. It is kept
+    # aside and only returned if no genuinely future phrase below matches
+    # ("revealed 19 December, launch in 2027" still yields 2027); the
+    # crawler then drops it as past instead of resurrecting it as TBA.
+    # Symmetrically, a month-day more than ~6 months ahead is ambiguous
+    # (a December date mentioned in January is usually last December's
+    # event), so no exact day is invented for it either. A bare month name
+    # or bare future year elsewhere in the snippet never supplies the
+    # missing year for such a day.
+    past_month_day = None
+    month_day_matches = []
+    for pattern, month_first in (
+            (rf"\b{_MONTH_RE}\s+(\d{{1,2}})(?:st|nd|rd|th)?\b"
+             rf"(?!\s*,?\s*20\d\d)", True),
+            (rf"\b(\d{{1,2}})\.?\s+(?:de\s+)?{_MONTH_RE}\b"
+             rf"(?!\s+(?:de\s+)?20\d\d)", False)):
+        for m in re.finditer(pattern, s):
+            month_day_matches.append((m.start(), month_first, m))
+    for _pos, month_first, m in sorted(month_day_matches,
+                                       key=lambda item: item[0]):
+        if month_first:
             mo, d = MONTHS[m.group(1)], int(m.group(2))
         else:
             d, mo = int(m.group(1)), MONTHS[m.group(2)]
-        for y in (ref.year, ref.year + 1):
+        candidates = []
+        for y in (ref.year - 1, ref.year, ref.year + 1):
             try:
-                dt = date(y, mo, d)
+                candidates.append(date(y, mo, d))
             except ValueError:
-                break
-            if dt >= ref:
-                return _result(dt, dt, "day",
-                               f"{d} {MONTH_NAMES_EN[mo]} {y}", original)
+                pass
+        recent_past = [dt for dt in candidates
+                       if 0 < (ref - dt).days <= 60]
+        if recent_past:
+            if past_month_day is None:
+                dt = recent_past[-1]
+                past_month_day = _result(
+                    dt, dt, "day", f"{d} {MONTH_NAMES_EN[mo]} {dt.year}",
+                    original)
+            continue  # a later phrase may still state a future date
+        future = [dt for dt in candidates if dt >= ref]
+        if future and (future[0] - ref).days <= 183:
+            dt = future[0]
+            return _result(dt, dt, "day",
+                           f"{d} {MONTH_NAMES_EN[mo]} {dt.year}", original)
+        # >6 months ahead without a year: ambiguous, invent nothing.
 
     # End/beginning of a named month without year ("end of December").
     m = re.search(rf"\b(end|beginning|start|late|early)\s+of\s+{_MONTH_RE}\b", s)
@@ -584,4 +620,7 @@ def normalize_date(text: str, reference: date | None = None) -> dict | None:
     if m:
         y = int(m.group(1))
         return _result(date(y, 1, 1), date(y, 12, 31), "year", str(y), original)
-    return None
+    # Only a recent-past month-day was found: report it as the past date it
+    # is (callers filtering to upcoming releases drop it), rather than
+    # None, which would let "announced, date TBA" logic resurrect it.
+    return past_month_day

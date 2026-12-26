@@ -1,50 +1,140 @@
 {
-  "note": "Editorially removed crawl entries. The crawler excludes these ids on every merge, so removed false positives do not return on the next run (crawler state is not persisted in GitHub Actions).",
-  "blocked": [
-    {
-      "id": "crawl-3d98a4a94ce4",
-      "reason": "Used-car price index (Korea, Dec 2026), not a new-model release; BMW only mentioned among brands",
-      "removedAt": "2026-12-26"
-    },
-    {
-      "id": "crawl-f67bc24679e4",
-      "reason": "Honda SH 350i is a scooter/motorcycle, not a car",
-      "removedAt": "2026-12-26"
-    },
-    {
-      "id": "crawl-bbd7d412e1f2",
-      "reason": "Toyota Robotics organisation launch, corporate news, no vehicle",
-      "removedAt": "2026-12-26"
-    },
-    {
-      "id": "crawl-89c786a91bbc",
-      "reason": "GR Celica Rally1 WRC race car unveil, motorsport, not a production release",
-      "removedAt": "2026-12-26"
-    },
-    {
-      "id": "crawl-f007c4c7b0e8",
-      "reason": "Auction of a 1994 Bugatti EB110 SS, not a new release",
-      "removedAt": "2026-12-26"
-    },
-    {
-      "id": "crawl-7c1785265e15",
-      "reason": "Hyundai Pleos 27 developer conference, tech event, no vehicle model",
-      "removedAt": "2026-12-26"
-    },
-    {
-      "id": "crawl-f8a0205c00a0",
-      "reason": "Alpine F1 A527 livery launch misattributed to Ferrari; Formula 1, not a road car",
-      "removedAt": "2026-12-26"
-    },
-    {
-      "id": "crawl-e83377931c6f",
-      "reason": "Ken Okuyama Kode28 misattributed to Ferrari (designer formerly at Ferrari); not a Ferrari/OEM release",
-      "removedAt": "2026-12-26"
-    },
-    {
-      "id": "crawl-47b6b62b26e5",
-      "reason": "Hyundai autonomous-driving tech roadmap (H1 2028), no vehicle model",
-      "removedAt": "2026-12-26"
-    }
-  ]
+ "note": "Editorially removed crawl entries. The crawler excludes these ids on every merge, so removed false positives do not return on the next run (crawler state is not persisted in GitHub Actions).",
+ "blocked": [
+  {
+   "id": "crawl-3d98a4a94ce4",
+   "reason": "Used-car price index (Korea, Dec 2026), not a new-model release; BMW only mentioned among brands",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-f67bc24679e4",
+   "reason": "Honda SH 350i is a scooter/motorcycle, not a car",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-bbd7d412e1f2",
+   "reason": "Toyota Robotics organisation launch, corporate news, no vehicle",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-89c786a91bbc",
+   "reason": "GR Celica Rally1 WRC race car unveil, motorsport, not a production release",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-f007c4c7b0e8",
+   "reason": "Auction of a 1994 Bugatti EB110 SS, not a new release",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-7c1785265e15",
+   "reason": "Hyundai Pleos 27 developer conference, tech event, no vehicle model",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-f8a0205c00a0",
+   "reason": "Alpine F1 A527 livery launch misattributed to Ferrari; Formula 1, not a road car",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-e83377931c6f",
+   "reason": "Ken Okuyama Kode28 misattributed to Ferrari (designer formerly at Ferrari); not a Ferrari/OEM release",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-47b6b62b26e5",
+   "reason": "Hyundai autonomous-driving tech roadmap (H1 2028), no vehicle model",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-680e5be386d9",
+   "reason": "ORA 5 HEV already launched in Malaysia 20 Nov 2026; 31 Dec was rebate deadline",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-b65cb9e531f3",
+   "reason": "Kia PV5 Cargo High Roof contracts opened 22 Dec 2026, no future milestone",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-8ddfa75d6cc0",
+   "reason": "Toyota GR Celica Rally1 WRC race car, motorsport not production release",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-4fe3cc1df169",
+   "reason": "Rolls-Royce Black Badge Spectre Airspeed unveiled 8 Dec 2026; March date was 1956 record",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-abb44a96d872",
+   "reason": "Rolls-Royce Noosa Ghost retrospective, event 18 Jul 2026 past",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-860e7188b798",
+   "reason": "Toyota Scion brand launch 9 Nov 2026, no vehicle",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-d48849a5ebc7",
+   "reason": "BYD Ti7 court ruling news, not a release",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-9a90da17b695",
+   "reason": "VW ID. Era 9X already launched Vietnam 24 Dec 2026",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-33828b771cc5",
+   "reason": "Wey Lanshan II launched 30 Nov 2026",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-0476afad7a35",
+   "reason": "Hyundai Motional/Atlas teaser, no model or date",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-a0f137320b49",
+   "reason": "duplicate Denza Z launch (merged into kept entry)",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-40f9875d4537",
+   "reason": "duplicate Freelander 8 Middle East launch (merged into kept entry)",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-21b9fa8f6209",
+   "reason": "duplicate Kia PV7 H2 2027 launch (merged into kept entry)",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-f855ac12192a",
+   "reason": "duplicate VW ID. Tiguan early 2027 launch (merged into kept entry)",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-f1550a6f6228",
+   "reason": "duplicate Zeekr 001 8 Jan launch (merged into kept entry)",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-a7c7cd2c0a57",
+   "reason": "duplicate Mahindra Beacon unveil (merged into kept entry)",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-a2d89170153a",
+   "reason": "same NIO ET5T gen2, Dec 2026 launch merged into Mar 2027 milestone (merged into kept entry)",
+   "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-2965ce7f34fa",
+   "reason": "duplicate Geely E5 Canada launch (merged into kept entry)",
+   "removedAt": "2026-12-26"
+  }
+ ]
 }

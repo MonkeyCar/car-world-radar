@@ -221,5 +221,72 @@ class TestRelativeAndBareYear(unittest.TestCase):
         self.assertIsNone(normalize_date("2027 model year", self.REF))
 
 
+class TestMonthDayWithoutYearSanity(unittest.TestCase):
+    """Dec-2027 cluster (2026-12-26): articles published in late Dec 2026
+    reporting "launched on 17 December" / "on November 9" were rolled a
+    full year forward, inventing exact Dec/Nov 2027 release days. A
+    just-passed month-day stays past; a bare future year or month name
+    elsewhere in the snippet never supplies its missing year."""
+
+    REF = __import__("datetime").date(2026, 12, 26)
+
+    def start(self, text, ref=None):
+        result = normalize_date(text, ref or self.REF)
+        return result["start"] if result else None
+
+    def test_recent_past_month_day_not_rolled_forward(self):
+        # The actual cluster shapes (Zeekr/NIO/BYD/Geely/VW + Toyota).
+        for text, expected in [
+                ("launched the 009 Guanghui in Shanghai on 17 December",
+                 "2026-12-17"),
+                ("revealed the ET5T at NIO Day 2026 on 19 December",
+                 "2026-12-19"),
+                ("the judge ruled on 22 December", "2026-12-22"),
+                ("announced the arrival on 22 December, sales in 2027",
+                 "2026-12-22"),
+                ("stacked the load on Dec 23 ahead of its European launch",
+                 "2026-12-23"),
+                ("first customers collected their cars on December 24",
+                 "2026-12-24"),
+                ("On November 9 in Texas, Toyota unveiled Scion",
+                 "2026-11-09")]:
+            with self.subTest(text=text):
+                self.assertEqual(self.start(text), expected)
+
+    def test_december_date_read_in_january_is_last_december(self):
+        ref = __import__("datetime").date(2027, 1, 10)
+        self.assertEqual(self.start("launched on December 17", ref),
+                         "2026-12-17")
+
+    def test_upcoming_month_day_still_inferred(self):
+        self.assertEqual(self.start("launch set for January 8"),
+                         "2027-01-08")
+        self.assertEqual(self.start("to launch on December 29"),
+                         "2026-12-29")
+        ref = __import__("datetime").date(2027, 7, 1)
+        self.assertEqual(self.start("launch on December 17", ref),
+                         "2027-12-17")
+
+    def test_far_future_month_day_without_year_invents_nothing(self):
+        # December mentioned in January, no year: ambiguous, no exact day.
+        ref = __import__("datetime").date(2027, 1, 10)
+        self.assertIsNone(normalize_date("launch in December", ref))
+        # Month-day >6 months ahead without a year: ambiguous, no day.
+        ref = __import__("datetime").date(2027, 3, 1)
+        self.assertIsNone(normalize_date("coming December 17", ref))
+
+    def test_past_event_plus_future_year_uses_future_year(self):
+        result = normalize_date(
+            "revealed on 19 December, launch in 2027", self.REF)
+        self.assertEqual((result["start"], result["precision"]),
+                         ("2027-01-01", "year"))
+
+    def test_explicit_future_date_unchanged(self):
+        self.assertEqual(self.start("launch on 17 December 2027"),
+                         "2027-12-17")
+        self.assertEqual(self.start("launch in December 2027"),
+                         "2027-12-01")
+
+
 if __name__ == "__main__":
     unittest.main()

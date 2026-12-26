@@ -2361,6 +2361,22 @@
       "enabled": true,
       "verifiedAt": "2026-12-26",
       "language": "es"
+    },
+    {
+      "brand": "AIVA",
+      "country": "China",
+      "type": "oem",
+      "homepageUrl": null,
+      "feedUrl": null,
+      "enabled": false
+    },
+    {
+      "brand": "EMTA",
+      "country": "Japan",
+      "type": "oem",
+      "homepageUrl": "https://www.emtacar.com",
+      "feedUrl": null,
+      "enabled": false
     }
   ]
 }
