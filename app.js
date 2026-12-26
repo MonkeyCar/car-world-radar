@@ -23,7 +23,7 @@ const I18N = {
     loadError:"Could not load release data. Please check your connection and reload.",
     noInfo:"No further information known yet.",source:"Source",announcedAs:"Announced as",originalAnnouncement:"Original announcement",
     vehicleType:"Vehicle type",drivetrain:"Drivetrain",seats:"Seats",power:"Power",range:"Range",
-    dimensions:"Dimensions",price:"Price",highlights:"Highlights",seatUnit:"seats",imageCredit:"Image",demoNote:"Demo entry — illustrative only, not a verified announcement.",
+    dimensions:"Dimensions",price:"Price",highlights:"Highlights",seatUnit:"seats",imageCredit:"Photo",demoNote:"Demo entry — illustrative only, not a verified announcement.",
     dataUpdated:"Data generated",entries:"entries"},
   de: {tagline:"Kommende Auto-Releases weltweit",demoData:"Demo-Daten",country:"Land",manufacturer:"Hersteller",
     clear:"Zurücksetzen",allCountries:"Alle Länder",allManufacturers:"Alle Hersteller",timeline:"Timeline",
@@ -43,7 +43,7 @@ const I18N = {
     loadError:"Release-Daten konnten nicht geladen werden. Bitte Verbindung prüfen und neu laden.",
     noInfo:"Noch keine weiteren Informationen bekannt.",source:"Quelle",announcedAs:"Angekündigt als",originalAnnouncement:"Originalmeldung",
     vehicleType:"Fahrzeugtyp",drivetrain:"Antrieb",seats:"Sitze",power:"Leistung",range:"Reichweite",
-    dimensions:"Maße",price:"Preis",highlights:"Highlights",seatUnit:"Sitze",imageCredit:"Bild",demoNote:"Demo-Eintrag — nur zur Veranschaulichung, keine verifizierte Ankündigung.",
+    dimensions:"Maße",price:"Preis",highlights:"Highlights",seatUnit:"Sitze",imageCredit:"Foto",demoNote:"Demo-Eintrag — nur zur Veranschaulichung, keine verifizierte Ankündigung.",
     dataUpdated:"Daten erstellt",entries:"Einträge"}
 };
 
@@ -509,7 +509,9 @@ function openDetail(id) {
   $("detailContent").innerHTML = `
     <div class="detail-hero">${r.imageUrl
       ? `<img src="${esc(r.imageUrl)}" alt="${esc(r.brand)} ${esc(r.model)}" onerror="imageFallback(this,'${esc(r.id)}')">` +
-        (r.imageSource ? `<p class="image-credit">${esc(t("imageCredit"))}: ${esc(r.imageSource)}</p>` : "")
+        (r.imageSource ? `<p class="image-credit">${esc(t("imageCredit"))}: ${r.imageCreditUrl
+          ? `<a href="${esc(r.imageCreditUrl)}" target="_blank" rel="noopener">${esc(r.imageSource)}</a>`
+          : esc(r.imageSource)}</p>` : "")
       : logoStage(r, true)}</div>
     ${brandRow(r)}
     <h2 id="detailTitle">${esc(r.model)}</h2>

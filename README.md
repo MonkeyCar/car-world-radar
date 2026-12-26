@@ -83,8 +83,9 @@ crawler or an LLM from the frontend, so cost/abuse stays bounded.
       "label": "15 January 2027",        // canonical English label
       "originalText": "15 January 2027"  // as announced (any language)
     },
-    "imageUrl": null,                    // press image (OEM/YouTube feeds only, see below)
-    "imageSource": null,                 // attribution for imageUrl (source name)
+    "imageUrl": "https://…",             // official OEM press photo (see below)
+    "imageSource": "Audi",               // attribution for imageUrl (brand)
+    "imageCreditUrl": "https://…",       // official press page the photo came from
     "logoUrl": null,                     // brand logo (only with usage rights!)
     "source": { "name": "Audi", "url": "https://…" },
     "sources": [ /* all sources that reported it; [0] == source */ ],
@@ -120,12 +121,22 @@ numbers (years, screen counts, top speed, fees, tariffs) never become
 specs. Existing entries are backfilled from their stored original
 announcement; editorial details are never overwritten.
 
-Press images (`imageUrl` + `imageSource` attribution) come **only**
-from OEM press feeds and official YouTube channels (media:content /
-media:thumbnail / image enclosure declared in the feed, or the YouTube
-thumbnail). News outlets' photos are never hotlinked — their rights
-are theirs or their agencies' — and article pages are never scraped
-for images. Without an image, the brand-logo stage is shown.
+Press images (`imageUrl` + `imageSource` attribution + `imageCreditUrl`
+link to the official press page) come **only** from official OEM
+sources: media:content / media:thumbnail / image enclosure declared in
+an OEM press feed, the YouTube thumbnail of an official channel, or —
+when the feed declares no image (typical, e.g. Audi) — the `og:image`
+of the linked official press-release page, fetched once server-side at
+crawl time and only when the article URL is on the source's official
+domain from `sources.json`. News outlets' photos are never hotlinked
+and news article pages are never fetched for images — their rights are
+theirs or their agencies'. Entries discovered via news can still carry
+a photo when an official OEM press/product page for the model exists
+(editorial backfill, same attribution rules). The detail view credits
+"Photo: <brand>" linking to the press page; without a photo, the
+brand-logo stage is shown. Photos remain © their manufacturers, shown
+editorially with attribution; takedown requests are honoured promptly
+(remove `imageUrl`/`imageSource`/`imageCreditUrl` for the entry).
 
 ### Description translation (EN/DE)
 

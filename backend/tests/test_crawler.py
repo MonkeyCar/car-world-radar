@@ -931,6 +931,54 @@ class TestPressImages(unittest.TestCase):
         self.assertIsNone(crawler.youtube_thumbnail(
             "https://www.audi.com/en/media-releases/x-18001"))
 
+    # Fixture shaped like an Audi press-release page: og:image on the
+    # uploads CDN, twitter:image as a later fallback.
+    AUDI_PAGE = """<!doctype html><html><head>
+      <meta property="og:title" content="Audi presents its first supercar">
+      <meta name="twitter:image" content="https://uploads.audi.com/tw.jpg">
+      <meta property="og:image"
+            content="https://uploads.audi.com/content/dam/audi/A263143_blog.jpg">
+      </head><body>press release</body></html>"""
+    AUDI_SOURCE = {"brand": "Audi", "country": "Germany", "type": "oem",
+                   "homepageUrl": "https://www.audi-mediacenter.com/en",
+                   "feedUrl": "https://www.audi.com/en/feeds/media-releases"}
+
+    def test_extract_og_image_prefers_og_over_twitter(self):
+        self.assertEqual(
+            crawler.extract_og_image(self.AUDI_PAGE,
+                                     "https://www.audi.com/en/x-18001"),
+            "https://uploads.audi.com/content/dam/audi/A263143_blog.jpg")
+        rel = '<meta property="og:image" content="/img/press.jpg">'
+        self.assertEqual(
+            crawler.extract_og_image(rel, "https://www.audi.com/en/x"),
+            "https://www.audi.com/img/press.jpg")
+        tw = '<meta name="twitter:image" content="https://e.com/t.jpg">'
+        self.assertEqual(crawler.extract_og_image(tw, "https://e.com/"),
+                         "https://e.com/t.jpg")
+        self.assertIsNone(crawler.extract_og_image("<html></html>",
+                                                   "https://e.com/"))
+
+    def test_official_domain_gate(self):
+        # Article on the feed's domain (audi.com) counts even though the
+        # homepage is audi-mediacenter.com; lookalike/news domains do not.
+        self.assertTrue(crawler.is_official_url(
+            self.AUDI_SOURCE, "https://www.audi.com/en/media-releases/x"))
+        self.assertTrue(crawler.is_official_url(
+            self.AUDI_SOURCE, "https://uploads.audi.com/a.jpg"))
+        self.assertFalse(crawler.is_official_url(
+            self.AUDI_SOURCE, "https://audi.com.evil.example/x"))
+        self.assertFalse(crawler.is_official_url(
+            self.AUDI_SOURCE, "https://www.electrek.co/x"))
+
+    def test_fetch_og_image_never_fetches_news_or_foreign(self):
+        # News sources and off-domain links return None without a request
+        # (these URLs would fail/hang if actually fetched).
+        item = {"link": "https://www.audi.com/en/media-releases/x-18001"}
+        self.assertIsNone(crawler.fetch_og_image(
+            {"type": "news", "homepageUrl": "https://www.audi.com"}, item))
+        self.assertIsNone(crawler.fetch_og_image(
+            self.AUDI_SOURCE, {"link": "https://example.com/not-official"}))
+
     def test_merge_backfills_details_and_youtube_image_only(self):
         existing = {"schemaVersion": 1, "releases": [
             {"id": "yt-1", "brand": "Audi", "model": "X", "isDemo": False,
@@ -1022,13 +1070,20 @@ class TestCurrentDataQualityGate(unittest.TestCase):
                 self.assertIn("imageSource", r)
                 self.assertEqual(r["imageUrl"] is None,
                                  r["imageSource"] is None)
+                # Photo attribution travels with the photo.
+                self.assertIn("imageCreditUrl", r)
+                if r["imageUrl"]:
+                    self.assertTrue(r["imageCreditUrl"].startswith("http"))
                 # Description in both UI languages (step: translations).
                 self.assertTrue(r["description"]["en"])
                 self.assertTrue(r["description"]["de"])
         audi = next(r for r in self.releases if r["brand"] == "Audi")
         self.assertEqual(audi["details"]["powerPs"], 1001)
-        # OEM article URL alone yields no image (no article scraping).
-        self.assertIsNone(audi["imageUrl"])
+        # Official Audi press photo (og:image of the press release,
+        # backfilled 2026-12-26; crawler fetches it for new OEM entries).
+        self.assertIn("uploads.audi.com", audi["imageUrl"])
+        self.assertEqual(audi["imageSource"], "Audi")
+        self.assertIn("audi.com/en/media-releases", audi["imageCreditUrl"])
 
     def test_no_duplicates_in_current_data(self):
         _deduped, merged = crawler.dedupe_releases(self.releases)

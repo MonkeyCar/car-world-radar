@@ -184,6 +184,7 @@ html[data-theme="light"] .pill.kind-show{color:#1a1402}
 .card-meta{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
 .card-meta .pill{margin-right:0}
 .image-credit{margin:0;padding:6px 12px;font-size:.75rem;color:#aebdd2;background:#0b0f18}
+.image-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 /* Calendar: release days strongly highlighted (full-cell tint). */
 .cal-day.has-release{background:color-mix(in srgb,var(--accent) 20%,var(--surface));
   border:1.5px solid var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent)}

@@ -30,7 +30,9 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
+from html.parser import HTMLParser
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
@@ -149,6 +151,104 @@ def youtube_thumbnail(url: str | None) -> str | None:
     (no scraping). None for non-YouTube links."""
     m = _YOUTUBE_ID_RE.search(url or "")
     return f"https://i.ytimg.com/vi/{m.group(1)}/hqdefault.jpg" if m else None
+
+
+# --- Official press-page og:image -------------------------------------------
+# Many OEM press feeds (e.g. Audi) declare no image in the feed item, while
+# the linked press release page carries the official press photo as
+# og:image. For OEM/social entries without a feed image we fetch that ONE
+# official page server-side (once, at crawl time) and take its og:image.
+# News article pages are never fetched for images.
+
+class _OgImageParser(HTMLParser):
+    """Collect og:image / twitter:image meta contents in document order."""
+
+    def __init__(self):
+        super().__init__()
+        self.candidates: list[tuple[int, str]] = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "meta":
+            return
+        a = {k.lower(): (v or "") for k, v in attrs}
+        key = (a.get("property") or a.get("name") or "").lower()
+        content = a.get("content", "").strip()
+        if not content:
+            return
+        rank = {"og:image": 0, "og:image:url": 1,
+                "og:image:secure_url": 1, "twitter:image": 2,
+                "twitter:image:src": 2}.get(key)
+        if rank is not None:
+            self.candidates.append((rank, content))
+
+
+def extract_og_image(html_text: str, base_url: str) -> str | None:
+    """First og:image (else twitter:image) of a page, resolved absolute."""
+    parser = _OgImageParser()
+    try:
+        parser.feed(html_text or "")
+    except Exception:
+        return None
+    for _rank, content in sorted(parser.candidates):
+        url = _valid_image_url(urllib.parse.urljoin(base_url, content))
+        if url:
+            return url
+    return None
+
+
+def _registrable_domain(host: str) -> str:
+    """Approximate eTLD+1 (audi.com from www.audi.com / uploads.audi.com)."""
+    parts = (host or "").lower().strip(".").split(".")
+    if len(parts) <= 2:
+        return ".".join(parts)
+    # Common second-level suffixes: co.uk, com.au, co.jp, com.cn, ...
+    if parts[-2] in ("co", "com", "org", "net", "ac", "gov") \
+            and len(parts[-1]) == 2:
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:])
+
+
+def _official_domains(source: dict) -> set[str]:
+    domains = set()
+    for key in ("homepageUrl", "feedUrl"):
+        host = urllib.parse.urlparse(source.get(key) or "").hostname
+        if host:
+            domains.add(_registrable_domain(host))
+    return domains
+
+
+def is_official_url(source: dict, url: str | None) -> bool:
+    """True if url is on the source's own official domain(s) from
+    sources.json (homepage/feed domain, subdomains included)."""
+    host = urllib.parse.urlparse(url or "").hostname
+    return bool(host) and _registrable_domain(host) in _official_domains(source)
+
+
+def fetch_og_image(source: dict, item: dict, timeout: float = 15.0) -> str | None:
+    """Fetch an OEM/social entry's official press page once and return its
+    og:image. Only for oem/social sources and only when the article URL is
+    on the source's official domain; anything else returns None without a
+    request. Failures are silent (logo stage remains the fallback)."""
+    if source.get("type") not in ("oem", "social"):
+        return None
+    url = item.get("link") or ""
+    if not is_official_url(source, url):
+        return None
+    req = urllib.request.Request(url, headers={
+        "User-Agent": USER_AGENT,
+        "Accept": "text/html,application/xhtml+xml",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            if "html" not in (resp.headers.get("Content-Type") or "html"):
+                return None
+            body = resp.read(512_000)  # head/meta only; cap the download
+            final_url = resp.geturl()
+    except Exception:
+        return None
+    if not is_official_url(source, final_url):
+        return None  # redirected off the official domain: do not trust it
+    return extract_og_image(body.decode("utf-8", "replace"), final_url)
 
 
 def press_image(source: dict, item: dict) -> str | None:
@@ -1236,7 +1336,8 @@ def extract_details(title: str, summary: str = "") -> dict | None:
 
 
 def crawl(sources: list[dict], state: dict, delay: float = 2.0,
-          translate_fn=translate.translate_text) -> tuple[list[dict], dict]:
+          translate_fn=translate.translate_text,
+          og_image_fn=fetch_og_image) -> tuple[list[dict], dict]:
     """Returns (new release entries, updated state)."""
     seen: set[str] = set(state.get("seenHashes", []))
     feed_cache: dict = state.get("feeds", {})
@@ -1297,6 +1398,15 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
             release_kind, market = classify_release(
                 item["title"], item["summary"], source.get("country"))
             image_url = press_image(source, item)
+            image_credit_url = None
+            if not image_url and og_image_fn is not None:
+                # Feed declared no image (typical for OEM press feeds):
+                # one polite fetch of the official press page for its
+                # og:image. News sources never reach this (fetch_og_image
+                # gates on type + official domain).
+                image_url = og_image_fn(source, item)
+                if image_url:
+                    image_credit_url = item["link"]
             entry = {
                 "id": f"crawl-{h[:12]}",
                 "brand": brand,
@@ -1306,7 +1416,11 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
                 # Press image only from OEM press / official YouTube
                 # feeds (press_image); news photos are never hotlinked.
                 "imageUrl": image_url,
-                "imageSource": label if image_url else None,
+                "imageSource": (source.get("brand") or label)
+                               if image_url else None,
+                # Official press page the photo came from (attribution
+                # link in the detail view); None for feed-declared images.
+                "imageCreditUrl": image_credit_url,
                 "logoUrl": None,
                 "source": {"name": label, "url": item["link"]},
                 # All sources reporting this release; duplicate merging
@@ -1464,6 +1578,7 @@ def _merge_pair(primary: dict, other: dict) -> dict:
     if not primary.get("imageUrl") and other.get("imageUrl"):
         primary["imageUrl"] = other["imageUrl"]
         primary["imageSource"] = other.get("imageSource")
+        primary["imageCreditUrl"] = other.get("imageCreditUrl")
     # A known phase beats "unknown"/missing on the primary.
     if primary.get("eventPhase") in (None, "unknown") \
             and other.get("eventPhase") not in (None, "unknown"):
@@ -1521,7 +1636,8 @@ def merge(existing: dict, new_entries: list[dict],
     # demo details are never overwritten; entries whose text states no
     # specs honestly stay null. Press images backfill only from a stored
     # YouTube watch URL (thumbnail derivation, no article scraping) —
-    # an OEM/news article URL alone yields no image.
+    # Existing entries are NOT re-fetched here (backfill is editorial);
+    # new OEM entries get og:image at crawl time (fetch_og_image).
     for entry in by_id.values():
         if entry.get("isDemo"):
             continue
@@ -1534,13 +1650,18 @@ def merge(existing: dict, new_entries: list[dict],
             if thumb:
                 entry["imageUrl"] = thumb
                 entry["imageSource"] = (entry.get("source") or {}).get("name")
-        if "imageSource" not in entry:  # keep key order: after imageUrl
+        if "imageSource" not in entry or "imageCreditUrl" not in entry:
+            # keep key order: imageUrl, imageSource, imageCreditUrl
             rebuilt = {}
             for key, value in entry.items():
+                if key in ("imageSource", "imageCreditUrl"):
+                    continue
                 rebuilt[key] = value
                 if key == "imageUrl":
-                    rebuilt["imageSource"] = None
+                    rebuilt["imageSource"] = entry.get("imageSource")
+                    rebuilt["imageCreditUrl"] = entry.get("imageCreditUrl")
             rebuilt.setdefault("imageSource", None)
+            rebuilt.setdefault("imageCreditUrl", None)
             entry.clear()
             entry.update(rebuilt)
     deduped, merged_count = dedupe_releases(list(by_id.values()))
@@ -1581,7 +1702,8 @@ def main() -> int:
     state_path = Path(args.state)
     state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
     translate_fn = (lambda *a: None) if args.dry_run else translate.translate_text
-    new_entries, state = crawl(sources, state, translate_fn=translate_fn)
+    new_entries, state = crawl(sources, state, translate_fn=translate_fn,
+                               og_image_fn=None if args.dry_run else fetch_og_image)
 
     output_path = Path(args.output)
     existing = json.loads(output_path.read_text(encoding="utf-8")) if output_path.exists() \
