@@ -1,10 +1,17 @@
+# PROPOSED replacement for .github/workflows/crawl.yml
+# (Timo: replace the workflow file contents with this file — the Muse
+# GitHub App cannot write .github/workflows/. Changes vs current:
+#  1. pip install Pillow so press photos are resized server-side
+#     (max 1200px JPEG) into assets/photos/.
+#  2. Commit step also adds assets/photos, and triggers on photo-only
+#     changes too, not just data/releases.json.)
 name: Crawl release sources (daily)
 on:
   schedule:
     - cron: "17 5 * * *" # once a day, 05:17 UTC — deliberately low-frequency
   workflow_dispatch:
 permissions:
-  contents: write # only to commit data/releases.json when it changed
+  contents: write # only to commit data/releases.json + assets/photos when changed
 jobs:
   crawl:
     runs-on: ubuntu-latest
@@ -13,26 +20,31 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install Pillow (press-photo resizing; crawler falls back to remote URLs without it)
+        run: pip install --quiet Pillow
       - name: Run unit tests
         run: python -m unittest discover -s backend/tests -v
       - name: Run crawler
         # Optional LLM fallback stays OFF unless these repo variables/secrets
         # are set deliberately (see backend/llm_fallback.py). Default: rule-based only.
+        # Optional: set repo variable CWR_TRANSLATE_EMAIL for a higher free
+        # MyMemory translation quota (see backend/translate.py).
         env:
           CWR_LLM_ENABLED: ${{ vars.CWR_LLM_ENABLED }}
           CWR_LLM_PROVIDER: ${{ vars.CWR_LLM_PROVIDER }}
           CWR_LLM_MODEL: ${{ vars.CWR_LLM_MODEL }}
           CWR_LLM_BASE_URL: ${{ vars.CWR_LLM_BASE_URL }}
           CWR_LLM_API_KEY: ${{ secrets.CWR_LLM_API_KEY }}
+          CWR_TRANSLATE_EMAIL: ${{ vars.CWR_TRANSLATE_EMAIL }}
         run: python backend/crawler.py
       - name: Commit data changes (only if changed)
         run: |
-          if git diff --quiet -- data/releases.json; then
+          git add data/releases.json assets/photos 2>/dev/null || git add data/releases.json
+          if git diff --cached --quiet; then
             echo "No data changes."
           else
             git config user.name "car-world-radar-bot"
             git config user.email "actions@users.noreply.github.com"
-            git add data/releases.json
             git commit -m "data: update releases from daily crawl"
             git push
           fi
