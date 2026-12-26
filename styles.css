@@ -89,7 +89,7 @@ select{background:var(--surface-2);color:var(--text);border:1px solid var(--bord
 .card-brand .brand-name{margin-left:auto;text-align:right;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card-model{font-size:1.12rem;font-weight:750;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .card-meta{color:var(--muted);font-size:.88rem}
-.pill{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:1px 9px;font-size:.75rem;color:var(--accent);margin-right:6px}
+.pill{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:1px 9px;font-size:.75rem;color:var(--accent);margin-right:6px;white-space:nowrap;flex-shrink:0}
 /* Small brand logo: no background plate — white silhouette directly on the
    card (black silhouette in light theme). .plate = opaque artwork exception. */
 .logo-badge{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 2px;
@@ -170,5 +170,6 @@ html[data-theme="light"] .pill.kind-show{color:#1a1402}
   background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:12px;
   padding:8px 12px;margin-bottom:6px;font:inherit}
 .cal-period-row:hover,.cal-period-row:focus-visible{border-color:var(--accent);outline:none}
-.cal-period-name{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cal-period-label{margin-left:auto;color:var(--accent);font-weight:700;font-size:.85rem;white-space:nowrap}
+.cal-period-name{font-weight:700;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal-period-row .pill{margin-right:0}
+.cal-period-label{margin-left:auto;color:var(--accent);font-weight:700;font-size:.85rem;white-space:nowrap;flex-shrink:0}
