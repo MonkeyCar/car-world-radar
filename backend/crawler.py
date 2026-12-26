@@ -494,10 +494,27 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0) -> tuple[list[di
     return new_entries, state
 
 
-def merge(existing: dict, new_entries: list[dict]) -> dict:
-    by_id = {r["id"]: r for r in existing.get("releases", [])}
+def load_blocklist(path: Path) -> set[str]:
+    """Ids of editorially removed entries (backend/blocklist.json).
+
+    Crawler state is not persisted between GitHub Actions runs, so without
+    this list the next crawl would re-add every removed false positive.
+    Missing file -> empty set; entries may be plain ids or {"id": ...}."""
+    if not path.exists():
+        return set()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    blocked = data.get("blocked", []) if isinstance(data, dict) else data
+    return {b["id"] if isinstance(b, dict) else b for b in blocked}
+
+
+def merge(existing: dict, new_entries: list[dict],
+          blocked_ids: set[str] | None = None) -> dict:
+    blocked = blocked_ids or set()
+    by_id = {r["id"]: r for r in existing.get("releases", [])
+             if r["id"] not in blocked}
     for entry in new_entries:  # manual/demo entries are never overwritten
-        by_id.setdefault(entry["id"], entry)
+        if entry["id"] not in blocked:
+            by_id.setdefault(entry["id"], entry)
     releases = sorted(by_id.values(),
                         key=lambda r: (r["releaseDate"]["start"], r["brand"], r["model"]))
     return {**existing, "schemaVersion": existing.get("schemaVersion", 1),
@@ -511,6 +528,7 @@ def main() -> int:
     ap.add_argument("--sources", default=str(root / "backend" / "sources.json"))
     ap.add_argument("--output", default=str(root / "data" / "releases.json"))
     ap.add_argument("--state", default=str(root / "backend" / ".cache" / "state.json"))
+    ap.add_argument("--blocklist", default=str(root / "backend" / "blocklist.json"))
     ap.add_argument("--dry-run", action="store_true", help="fetch/parse but write nothing")
     args = ap.parse_args()
 
@@ -522,7 +540,7 @@ def main() -> int:
     output_path = Path(args.output)
     existing = json.loads(output_path.read_text(encoding="utf-8")) if output_path.exists() \
         else {"schemaVersion": 1, "releases": []}
-    merged = merge(existing, new_entries)
+    merged = merge(existing, new_entries, load_blocklist(Path(args.blocklist)))
     changed = merged["releases"] != existing.get("releases")
     print(f"{len(new_entries)} new entr{'y' if len(new_entries) == 1 else 'ies'}; "
           f"total {len(merged['releases'])}; changed={changed}")

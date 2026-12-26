@@ -318,5 +318,32 @@ class TestSocialSourceAttribution(unittest.TestCase):
             crawler.detect_brand("Some Outlet weekly roundup", sources))
 
 
+class TestBlocklist(unittest.TestCase):
+    def entry(self, id_):
+        return {"id": id_, "brand": "Acme", "model": "X", "isDemo": False,
+                "releaseDate": {"start": "2027-01-01"}}
+
+    def test_blocked_ids_never_return(self):
+        # Removed false positive is in neither the existing data nor a
+        # re-crawl, even though crawler state does not persist in CI.
+        existing = {"schemaVersion": 1, "releases": [self.entry("crawl-bad"),
+                                                     self.entry("crawl-good")]}
+        merged = crawler.merge(existing, [self.entry("crawl-bad")],
+                               blocked_ids={"crawl-bad"})
+        self.assertEqual([r["id"] for r in merged["releases"]], ["crawl-good"])
+
+    def test_load_blocklist(self):
+        import json as _json
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "blocklist.json"
+            self.assertEqual(crawler.load_blocklist(path), set())  # missing
+            path.write_text(_json.dumps({"blocked": [
+                {"id": "crawl-a", "reason": "auction"}, "crawl-b"]}),
+                encoding="utf-8")
+            self.assertEqual(crawler.load_blocklist(path),
+                             {"crawl-a", "crawl-b"})
+
+
 if __name__ == "__main__":
     unittest.main()

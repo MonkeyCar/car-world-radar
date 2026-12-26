@@ -1,0 +1,50 @@
+{
+  "note": "Editorially removed crawl entries. The crawler excludes these ids on every merge, so removed false positives do not return on the next run (crawler state is not persisted in GitHub Actions).",
+  "blocked": [
+    {
+      "id": "crawl-3d98a4a94ce4",
+      "reason": "Used-car price index (Korea, Dec 2026), not a new-model release; BMW only mentioned among brands",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-f67bc24679e4",
+      "reason": "Honda SH 350i is a scooter/motorcycle, not a car",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-bbd7d412e1f2",
+      "reason": "Toyota Robotics organisation launch, corporate news, no vehicle",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-89c786a91bbc",
+      "reason": "GR Celica Rally1 WRC race car unveil, motorsport, not a production release",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-f007c4c7b0e8",
+      "reason": "Auction of a 1994 Bugatti EB110 SS, not a new release",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-7c1785265e15",
+      "reason": "Hyundai Pleos 27 developer conference, tech event, no vehicle model",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-f8a0205c00a0",
+      "reason": "Alpine F1 A527 livery launch misattributed to Ferrari; Formula 1, not a road car",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-e83377931c6f",
+      "reason": "Ken Okuyama Kode28 misattributed to Ferrari (designer formerly at Ferrari); not a Ferrari/OEM release",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-47b6b62b26e5",
+      "reason": "Hyundai autonomous-driving tech roadmap (H1 2028), no vehicle model",
+      "removedAt": "2026-12-26"
+    }
+  ]
+}

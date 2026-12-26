@@ -1,34 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T12:16:49Z",
+  "generatedAt": "2026-12-26T07:27:46Z",
   "note": "DEMO DATA: every entry below has isDemo=true and is illustrative only. Model names, dates and specs are examples to demonstrate the UI and schema, not verified real-world announcements. The crawler preserves demo/manual entries and adds real entries (isDemo=false) with a source link.",
   "releases": [
-    {
-      "id": "crawl-3d98a4a94ce4",
-      "brand": "BMW",
-      "brandCountry": "Germany",
-      "model": "연말에 눈 여겨 볼 중고차는? 엔카, 12월 중고차 시세 공개",
-      "releaseDate": {
-        "start": "2026-12-01",
-        "end": "2026-12-31",
-        "precision": "month",
-        "label": "December 2026",
-        "originalText": "연말에 눈 여겨 볼 중고차는? 엔카, 12월 중고차 시세 공개. 국내 최대 자동차 거래 플랫폼 엔카(대표 김상범)가 자체 빅데이터를 바탕으로 2026년 12월 중고차 시세를 공개했다. 조사 대상은 현대자동차, 기아, 르노코리아, KG모빌리티 등 국내 완성차 브랜드와 메르세데스-벤츠, BMW, 아우디, 볼보 등 수입 브랜드의 인기 모델 37종이다. 각 모델의 시세는 주행거리 6만km인 2023년식 무사고 매물을 기준으로 산정했다.12월에는 완성차 업체의 연말 할인이 집중되면서 신차로 눈을 돌리는 소비자가 늘고, 연식 변경을 앞두고 타던 차를 매물로 내놓는 소비자는 늘어난다. 중고차 시장에서 12월"
-      },
-      "imageUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "Motorgraph",
-        "url": "https://www.motorgraph.com/news/articleView.html?idxno=45150"
-      },
-      "isDemo": false,
-      "details": null
-    },
     {
       "id": "crawl-1c8a48107cae",
       "brand": "Audi",
       "brandCountry": "Germany",
-      "model": "presents its first supercar",
+      "model": "Nuvolari",
       "releaseDate": {
         "start": "2027-01-01",
         "end": "2027-06-30",
@@ -49,7 +28,7 @@
       "id": "crawl-ba8a7c3c6b7f",
       "brand": "BYD",
       "brandCountry": "China",
-      "model": "내년 초 국내 출시할 BYD 준대형 SUV Ti7..디펜더 모방",
+      "model": "Ti 7",
       "releaseDate": {
         "start": "2027-01-01",
         "end": "2027-03-31",
@@ -88,31 +67,10 @@
       "details": null
     },
     {
-      "id": "crawl-f67bc24679e4",
-      "brand": "Honda",
-      "brandCountry": "Japan",
-      "model": "SH 350i 2027 ra mắt Việt Nam, giá từ",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-03-31",
-        "precision": "part_of_year",
-        "label": "Early 2027",
-        "originalText": "Honda SH 350i 2027 ra mắt Việt Nam, giá từ 153,89 triệu đồng. Mẫu xe ga 350 phân khối phiên bản mới, tinh chỉnh động cơ, bổ sung công nghệ và tính năng, bán ba phiên bản từ đầu năm 2027."
-      },
-      "imageUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "VnExpress Xe",
-        "url": "https://vnexpress.net/honda-sh-350i-2027-ra-mat-viet-nam-gia-tu-153-89-trieu-dong-5159789.html"
-      },
-      "isDemo": false,
-      "details": null
-    },
-    {
       "id": "crawl-eb73ae61803a",
       "brand": "Nissan",
       "brandCountry": "Japan",
-      "model": "El nuevo Nissan Juke eléctrico enciende",
+      "model": "Juke Electric",
       "releaseDate": {
         "start": "2027-01-01",
         "end": "2027-01-31",
@@ -146,27 +104,6 @@
       "source": {
         "name": "Electrek",
         "url": "https://electrek.co/2026/12/22/rivian-r2-police-suv-hedfleet-r2pd/"
-      },
-      "isDemo": false,
-      "details": null
-    },
-    {
-      "id": "crawl-bbd7d412e1f2",
-      "brand": "Toyota",
-      "brandCountry": "Japan",
-      "model": "From Factory Floors",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-01-31",
-        "precision": "month",
-        "label": "January 2027",
-        "originalText": "[Toyota Times] Toyota's Robotics Ambitions: From Factory Floors to Everyday Life. As global competition in robotics intensifies, Toyota is preparing to launch a new organization, Toyota Robotics, in January 2027. What competitive advantages can decades of experience in carmaking bring to the robotics industry?"
-      },
-      "imageUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "Toyota",
-        "url": "https://toyotatimes.jp/en/business/010.html?padid=ag478_from_newsroom"
       },
       "isDemo": false,
       "details": null
@@ -217,7 +154,7 @@
       "id": "crawl-495e36f5573b",
       "brand": "Mahindra",
       "brandCountry": "India",
-      "model": "Beacon 7",
+      "model": "Beacon",
       "releaseDate": {
         "start": "2027-01-11",
         "end": "2027-01-11",
@@ -269,31 +206,10 @@
       }
     },
     {
-      "id": "crawl-89c786a91bbc",
-      "brand": "Toyota",
-      "brandCountry": "Japan",
-      "model": "トヨタ、「セリカ」のWRC参戦車を東京オートサロン2027で世界初公開",
-      "releaseDate": {
-        "start": "2027-01-15",
-        "end": "2027-01-15",
-        "precision": "day",
-        "label": "15 January 2027",
-        "originalText": "トヨタ、「セリカ」のWRC参戦車を東京オートサロン2027で世界初公開. GAZOO Racing（GR）は12月24日、2027年シーズンのWRC（FIA世界ラリー選手権）にTOYOTA RACINGから参戦する「GR Celica Rally1」を「東京オートサロン2027」（幕張メッセ：2027年1月15日〜17日開催）で世界初公開すると発表した。"
-      },
-      "imageUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "Car Watch",
-        "url": "https://car.watch.impress.co.jp/docs/news/2167695.html"
-      },
-      "isDemo": false,
-      "details": null
-    },
-    {
       "id": "crawl-2da857140ceb",
       "brand": "Toyota",
       "brandCountry": "Japan",
-      "model": "ランクルBASE、SCION",
+      "model": "SxS Concept (Scion)",
       "releaseDate": {
         "start": "2027-01-15",
         "end": "2027-01-15",
@@ -396,73 +312,10 @@
       }
     },
     {
-      "id": "crawl-f007c4c7b0e8",
-      "brand": "Bugatti",
-      "brandCountry": "France",
-      "model": "EB110",
-      "releaseDate": {
-        "start": "2027-02-03",
-        "end": "2027-02-03",
-        "precision": "day",
-        "label": "3 February 2027",
-        "originalText": "F1 七冠王舒马赫旧藏：1994 款布加迪 EB110 SS 将在卢浮宫拍卖，估价 700~800 万欧元. IT之家 12 月 25 日消息，一辆曾属于七届 F1 世界冠军迈克尔・舒马赫的 1994 款布加迪 EB110 Super Sport（EB110 SS）即将进入拍卖市场。  RM 苏富比拍卖行宣布，该车将于 2027 年 2 月 3 日在法国巴黎卢浮宫卡鲁塞尔厅举行的拍卖会上亮相，预估成交价在 700 万至 800 万欧元 （IT之家注：现汇率约合 5,005.2 万至 5,720.2 万元人民币） 。     根据 RM 苏富比公布的拍卖资料，这辆 EB110 SS 仅生产约 30 辆，其底盘编号为 39020。苏富比称其是现存最著名、最容易辨认的布加迪 EB110。  该车采用独特的 Giallo Bugatti 黄色车漆，搭配 Blu Scuro 深蓝色内饰，目前累计行驶里程仅 6047 公里。  据介绍，这辆车与舒马赫的缘分始于 1994 年。当年，德国汽车媒体《Auto Bild》邀请舒马赫参与一场超级跑车的对比测试，参赛车型包括法拉利 F40、捷豹 XJ220、兰博基尼 Diablo、保时捷 911 Turbo 以及布加迪 EB110 GT。  测试结束后，布加迪给舒马赫留下了深刻印象。他随后决定购买一辆性能更强的 EB110 SS，并根据个人喜好定制车辆。1994 年 4 月 28 日，舒马赫亲自前往意大利坎波加利亚诺的布加迪工厂提车。同时也是这一年，舒马赫首次夺得 F1 车手世界冠军。  IT之家注：迈克尔 · 舒马赫（Michael Schumacher）是德国传奇 F1 赛车手，职业生涯共斩获 7 次 F1 车手总冠军和 91 个分站冠军，被公认为现代最伟大的“车王”之一。     动力方面，这台车搭载 3.5 升 V12 发动机，配备四个涡轮增压器，最大功率达 602 马力，匹配六速手动变速箱和全时四轮驱动系统，百公里加速 3.26 秒，最高时速可达 351 公里。  舒马赫对车辆内饰也提出了个性化要求。他希望保留 EB110 SS 的性能配置，同时采用 EB110 GT 更注重舒适性的座舱设计，因此选择了 GT 车型的内饰，并保留 Super Sport 方向盘。     这辆布加迪首任车主为舒马赫，直到 2003 年才转手。此后，车辆还经历过一些意外：在舒马赫持有期间曾发生碰撞，2021 年德国洪灾期间又遭遇水浸损坏。随后，专业维修人员对车辆进行了重新整备，包括使用干冰清洁发动机和传动系统。     根据 RM 苏富比披露的资料，车辆于 2025 年 11 月接受了详细检查，相关评估报告于同年 12 月出具，认为车辆整体保存状况良好。     这辆 EB110 SS 近年来还曾公开亮相，2025 年参加摩纳哥大奖赛相关活动，2026 年则出现在法国莫尔塞姆举行的布加迪节上。   相关阅读：     《 助力传奇车手舒马赫首次夺冠的 F1 赛车即将拍卖，估值近千万美元 》    《 车王舒马赫已能在家观看 F1 转播，但沟通依旧困难 》"
-      },
-      "imageUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "IT之家",
-        "url": "https://www.ithome.com/1/047/659.htm"
-      },
-      "isDemo": false,
-      "details": null
-    },
-    {
-      "id": "crawl-7c1785265e15",
-      "brand": "Hyundai",
-      "brandCountry": "South Korea",
-      "model": "Pleos 27",
-      "releaseDate": {
-        "start": "2027-02-04",
-        "end": "2027-02-04",
-        "precision": "day",
-        "label": "4 February 2027",
-        "originalText": "Hyundai Motor Group to Preview SDV, Autonomous Driving and Robotics Technologies at Pleos 27 Developer Conference. Hyundai Motor Group’s developer conference will take place on February 4, 2027, at COEX in Seoul  Innovations in SDV and autonomous driving technologies will demonstrate tangible progress in realizing the software-centric mobility vision unveiled at Pleos 25  The Group will present its Data Flywheel-based technology strategy spanning software-defined vehicles (SDVs), AI, autonomous driving and robotics  The program will feature keynotes, technology exhibitions, technical sessions and hands-on vehicle app development workshops  Pleos 27 official website (  https://pleos.ai/pleos27  ) launches December 23, providing event details"
-      },
-      "imageUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "Hyundai",
-        "url": "https://www.hyundai.com/worldwide/en/newsroom/detail/0000001326"
-      },
-      "isDemo": false,
-      "details": null
-    },
-    {
-      "id": "crawl-f8a0205c00a0",
-      "brand": "Ferrari",
-      "brandCountry": "Italy",
-      "model": "A527",
-      "releaseDate": {
-        "start": "2027-02-17",
-        "end": "2027-02-17",
-        "precision": "day",
-        "label": "17 February 2027",
-        "originalText": "F1, Alpine diventa Gucci Racing e si presenta a Milano: il 17 febbraio il lancio della A527. Il calendario delle presentazioni in vista del Campionato Mondiale di Formula 1 2027 prende forma con un nuovo appuntamento di primo piano a Milano. Dopo la mossa della Williams, che ha scelto Londra per svelare la livrea celebrativa del proprio cinquantesimo anniversario, anche la struttura di Enstone ha ufficializzato la data del proprio evento inaugurale: la scuderia diretta da Flavio Briatore presenterà la nuova stagione nel capoluogo lombardo nella giornata di mercoledì 17 febbraio 2027 (nelle stesse ore in cui la Ferrari svelerà a Maranello la nuova SF-27). Una collocazione temporale e una location non casuali visto che l'evento è ..."
-      },
-      "imageUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "MotorBox",
-        "url": "https://www.motorbox.com/auto/sport/f1/news/f1-alpine-diventa-gucci-racing-e-si-presenta-a-milano-il-1702"
-      },
-      "isDemo": false,
-      "details": null
-    },
-    {
       "id": "crawl-73c390c4bc5d",
       "brand": "Porsche",
       "brandCountry": "Germany",
-      "model": "Porsche 718",
+      "model": "718 Boxster Electric",
       "releaseDate": {
         "start": "2027-02-23",
         "end": "2027-02-23",
@@ -695,27 +548,6 @@
       }
     },
     {
-      "id": "crawl-e83377931c6f",
-      "brand": "Ferrari",
-      "brandCountry": "Italy",
-      "model": "Ha disegnato la Ferrari Enzo, ora Ken",
-      "releaseDate": {
-        "start": "2027-08-01",
-        "end": "2027-08-31",
-        "precision": "month",
-        "label": "August 2027",
-        "originalText": "Ha disegnato la Ferrari Enzo, ora Ken Okuyama mostra la sua nuova Kode28. Ken Okuyama, il designer giapponese che ha firmato alcune delle Ferrari più riconoscibili degli ultimi decenni, torna con una nuova supercar destinata a portare la sua firma. La Kode28 è un progetto da osservare soprattutto per il suo design e per il legame con la storia professionale del suo creatore.\n\nLa notizia è che il primo prototipo ha già completato lo shakedown, cioè il primo collaudo dinamico. La presentazione mondiale è invece prevista per agosto 2027, in occasione del Pebble Beach Concours d'Elegance, in California. Per ora, però, le informazioni tecniche sono ancora molto limitate.\n\nL'eredità della Ferrari Enzo e ..."
-      },
-      "imageUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "MotorBox",
-        "url": "https://www.motorbox.com/auto/magazine/ha-disegnato-la-ferrari-enzo-ora-ken-okuyama-mostra-la-sua-nuova-kode28"
-      },
-      "isDemo": false,
-      "details": null
-    },
-    {
       "brand": "Tata Motors",
       "brandCountry": "India",
       "details": null,
@@ -802,27 +634,6 @@
         "name": "Demo entry",
         "url": null
       }
-    },
-    {
-      "id": "crawl-47b6b62b26e5",
-      "brand": "Hyundai",
-      "brandCountry": "South Korea",
-      "model": "Motor Group Accelerates Autonomous",
-      "releaseDate": {
-        "start": "2028-01-01",
-        "end": "2028-06-30",
-        "precision": "half",
-        "label": "H1 2028",
-        "originalText": "Hyundai Motor Group Accelerates Autonomous Driving Innovation with AI-Powered Data Flywheel. Hyundai Motor Group hosts “HMG Autonomous Driving Media Day”, outlining its roadmap for the next era of autonomous driving; first showcase of Level 2++ technology  Dual-Track strategy accelerates Level 2+ production through NVIDIA collaboration while internalizing key autonomous driving technologies through proprietary Atria AI ⋯NVIDIA solutions-based Level 2+ production targeted for the H1 2028 and Level 2++ in H2 2028, followed by Atria AI-powered Level 2++ vehicles in H2 2029 ⋯Progressive sensor standardization across Hyundai Motor, Kia, 42dot and Motional brings together autonomous driving capabilities across the Group  Data Flywheel strategy establishes a virtuous cycle of data collection, training, validation and deployment to continuously advance AI capabilities   ⋯Expands the Group’s data ecosystem by leveraging its annual sales of 7 million vehicles and Data Union framework, while implementing a data-centric development framework based on hard example mining, continuous training and SER ⋯Real-world Level 4 pilot to launch in Gwangju by year-end in partnership with Korea’s Ministry of Land, Infrastructure and Transport to secure large-scale validation data  42dot shares Vision-Language-Action (VLA)-based autonomous driving technology that integrates visual information and language-based reasoning to guide driving decisions ⋯VLA research focuses on addressing edge cases, while parallel development of end-to-end (E2E) autonomy and VLA models enhances technical stability and scalability ⋯VLA model validation currently underway, with on-road testing and the full development process scheduled to run through early next year  New Atria AI urban driving videos — an   executive ride-along  ,   one-take footage  , and   edge-case handling   — are live on the Group’s YouTube channel"
-      },
-      "imageUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "Hyundai",
-        "url": "https://www.hyundai.com/worldwide/en/newsroom/detail/0000001273"
-      },
-      "isDemo": false,
-      "details": null
     },
     {
       "brand": "Renault",

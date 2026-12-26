@@ -20,7 +20,7 @@ India, Iran, Malaysia, UAE, …).
 │  backend/crawler.py ──► backend/date_normalizer.py (rule-based, 15 languages, zero tokens)         │
 │            │                     └─► backend/llm_fallback.py (optional, OFF by default,      │
 │            │                          free/local model, cached, unresolvable snippets only)│
-│            ▼  merge (manual/demo entries preserved, dedupe by content hash)                 │
+│            ▼  merge (manual/demo preserved, dedupe by hash, backend/blocklist.json applied)  │
 │  data/releases.json  ──committed only when changed──►  GitHub repo                          │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                      │ static hosting (GitHub Pages)
