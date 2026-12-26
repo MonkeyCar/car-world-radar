@@ -293,7 +293,8 @@ class TestSocialSourceAttribution(unittest.TestCase):
         original_fetch = crawler.fetch
         crawler.fetch = lambda url, cache: (self.FEED, {})
         try:
-            entries, _ = crawler.crawl(sources, {}, delay=0)
+            entries, _ = crawler.crawl(sources, {}, delay=0,
+                                       translate_fn=lambda t, a, b: "Übersetzt.")
         finally:
             crawler.fetch = original_fetch
         return entries
@@ -307,6 +308,9 @@ class TestSocialSourceAttribution(unittest.TestCase):
         # BYD is mentioned in the summary but must not steal the entry.
         self.assertEqual((entries[0]["brand"], entries[0]["brandCountry"]),
                          ("Toyota", "Japan"))
+        # Description is built server-side in EN+DE at crawl time.
+        self.assertEqual(entries[0]["description"]["de"], "Übersetzt.")
+        self.assertIn("World premiere", entries[0]["description"]["en"])
 
     def test_social_source_registers_brand_for_news_detection(self):
         sources = [{"brand": "Toyota", "country": "Japan", "type": "social"},

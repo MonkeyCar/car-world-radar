@@ -78,6 +78,11 @@ crawler or an LLM from the frontend, so cost/abuse stays bounded.
     "logoUrl": null,                     // brand logo (only with usage rights!)
     "source": { "name": "BYD press", "url": "https://…" },
     "isDemo": true,
+    "description": {                     // translated server-side, see below
+      "en": "…", "de": "…",             // concise summary per UI language
+      "original": "…",                   // announcement excerpt (source language)
+      "sourceLang": "ko", "method": "manual|mymemory|template|…"
+    },
     "details": {                         // or null
       "vehicleType": "Sedan", "drivetrain": "Electric (BEV)", "seats": 5,
       "powerPs": 530, "powerKw": 390, "rangeKm": 700,
@@ -87,6 +92,20 @@ crawler or an LLM from the frontend, so cost/abuse stays bounded.
   }]
 }
 ```
+
+### Description translation (EN/DE)
+
+Detail descriptions follow the selected UI language. Translation happens
+**once, server-side in the crawler** (`backend/translate.py`) and is stored
+in the data file — the frontend never calls a translation API. Provider
+chain (all free): MyMemory free API (no key; set the repo variable/secret
+`CWR_TRANSLATE_EMAIL` to a contact e-mail to raise the daily quota),
+optionally a LibreTranslate instance via `CWR_LIBRETRANSLATE_URL`, and
+finally a structured EN/DE template built from the entry's own fields, so
+a foreign-language text is never the main description. Only new entries
+are translated (input truncated to ~450 chars, hard cap per run); stored
+descriptions are the cache. The original announcement excerpt stays
+available in the detail sheet under "Original announcement".
 
 ### Date normalization
 

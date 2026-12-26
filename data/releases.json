@@ -24,7 +24,14 @@
       "isDemo": false,
       "details": null,
       "releaseKind": null,
-      "market": null
+      "market": null,
+      "description": {
+        "en": "Audi presents its first supercar, the Nuvolari, with a high-performance hybrid powertrain. With 1,001 PS and a top speed of more than 350 km/h, it is set to become the most powerful and fastest production vehicle in Audi's history. Deliveries of the supercar, limited to 499 units, will begin in the first half of 2027.",
+        "de": "Audi präsentiert mit dem Nuvolari seinen ersten Supersportwagen mit Hochleistungs-Hybridantrieb. Mit 1.001 PS und über 350 km/h Höchstgeschwindigkeit soll er das stärkste und schnellste Serienfahrzeug der Audi-Geschichte werden. Die Auslieferung des auf 499 Stück limitierten Supersportwagens beginnt im ersten Halbjahr 2027.",
+        "original": "Audi presents its first supercar with a high-performance hybrid powertrain. With the Nuvolari, Audi is unveiling its first supercar with a high-performance hybrid powertrain — further accelerating technological progress. With 1,001 PS and a top speed of more than 350 km/h, the Nuvolari is set to become the most powerful vehicle and the fastest production vehicle in the history of the four rings. Deliveries of the supercar, limited to 499 units, will begin in the first half of 2027.",
+        "sourceLang": "en",
+        "method": "manual"
+      }
     },
     {
       "id": "crawl-ba8a7c3c6b7f",
@@ -50,6 +57,13 @@
       "market": {
         "code": "KR",
         "label": "South Korea"
+      },
+      "description": {
+        "en": "BYD will launch the mid-size Ti 7 SUV (Fangchengbao Tai 7 in China) in South Korea in early 2027. BYD Korea completed emissions and noise certification last November and is preparing final certification for sales early next year. The Ti 7 comes as a pure EV and as a DM-i plug-in hybrid; the EV is expected first in the first half of 2027, with the PHEV to follow. A design-imitation lawsuit over the Land Rover Defender in Europe may also affect Korea.",
+        "de": "BYD bringt den mittelgroßen SUV Ti 7 (in China Fangchengbao Tai 7) Anfang 2027 in Südkorea auf den Markt. BYD Korea hat die Emissions- und Geräuschzertifizierung vergangenen November abgeschlossen und bereitet die letzte Zertifizierung für den Verkaufsstart vor. Den Ti 7 gibt es als Elektroauto und als DM-i-Plug-in-Hybrid; zuerst soll in der ersten Jahreshälfte 2027 die Elektroversion kommen, der PHEV später.",
+        "original": "내년 초 국내 출시할 BYD 준대형 SUV Ti7..디펜더 모방 소송으로 급제동?. BYD코리아가 2027년 초 출시할 준대형 SUV Ti7(중국명 팡청바오 타이7)이 유럽에서 진행되고 있는 디펜더 디자인 모방 소송으로 한국에도 영향을 줄 것으로 보여 이목을 끌고 있다. BYD코리아는 지난 11월 Ti7 한국 배출가스·소음 인증을 마치고 내년 초 시판을 위해 마지막 인증을 준비하고 있다. Ti7은 순수 전기차와 DM-I PHEV 파워트레인 두 가지 모델이 있다. 전기차 버전이 먼저 내년 상반기 나오고 PHEV 모델은 나중에 추가될 것으로 보인다. BYD는 이미 올해 국내에서 씨라이언 6 DM-I를 통해 PHEV 검",
+        "sourceLang": "ko",
+        "method": "manual"
       }
     },
     {
@@ -76,6 +90,13 @@
       "market": {
         "code": "ME",
         "label": "Middle East"
+      },
+      "description": {
+        "en": "The Chery–JLR joint brand has shipped the first Freelander 8 SUVs to the Middle East ahead of the January 2027 launch. The first batch set sail from Guangzhou, making the Middle East the brand's first stop in its overseas expansion.",
+        "de": "Die Gemeinschaftsmarke von Chery und JLR hat die ersten Freelander 8 vor dem Marktstart im Januar 2027 in den Nahen Osten verschifft. Die erste Charge legte in Guangzhou ab – der Nahe Osten ist damit die erste Station der Auslandsexpansion der Marke.",
+        "original": "Chery-JLR joint brand ships first Freelander 8 SUVs to Middle East ahead of January 2027 launch. The first batch of Freelander 8 SUVs has set sail from Guangzhou, making the Middle East the brand's first stop in its overseas expansion.",
+        "sourceLang": "en",
+        "method": "manual"
       }
     },
     {
@@ -102,6 +123,13 @@
       "market": {
         "code": "EU",
         "label": "Europe"
+      },
+      "description": {
+        "en": "The new electric Nissan Juke shows its rear lights and its boldest design yet. Nissan is revealing the rear light signature of its future urban SUV ahead of its European premiere in January 2027 and its market arrival during spring.",
+        "de": "Der neue elektrische Nissan Juke zeigt seine Rückleuchten und sein bisher mutigstes Design. Nissan enthüllt die Heck-Lichtsignatur seines künftigen Stadt-SUV vor der Europapremiere im Januar 2027 und dem Marktstart im Frühjahr.",
+        "original": "El nuevo Nissan Juke eléctrico enciende sus luces traseras y deja al descubierto su diseño más atrevido. El nuevo Nissan Juke eléctrico vuelve a sorprender con su peculiar diseño. Nissan muestra la firma lumínica trasera de su futuro SUV urbano antes de su estreno europeo en enero de 2027 y su llegada al mercado durante la primavera.",
+        "sourceLang": "es",
+        "method": "manual"
       }
     },
     {
@@ -125,7 +153,14 @@
       "isDemo": false,
       "details": null,
       "releaseKind": null,
-      "market": null
+      "market": null,
+      "description": {
+        "en": "The Rivian R2 is getting a police version: upfitter HedFleet in Irvine, California, has unveiled the R2PD Adventure Patrol, billed as the world's first Rivian R2 police vehicle. Validation is complete and the first customer, a US police department, is planned for the first quarter of 2027. There is no price yet.",
+        "de": "Der Rivian R2 bekommt eine Polizeiversion: Der Ausrüster HedFleet aus Irvine, Kalifornien, hat den R2PD Adventure Patrol vorgestellt, das erste Rivian-R2-Polizeifahrzeug der Welt. Die Validierung ist abgeschlossen, der erste Kunde – eine US-Polizeibehörde – ist für das erste Quartal 2027 geplant. Einen Preis gibt es noch nicht.",
+        "original": "Rivian R2 becomes a police SUV, with first US department lined up. The Rivian R2 is getting a badge. HedFleet, a police vehicle upfitter in Irvine, California, has unveiled the R2PD Adventure Patrol, which it calls the “world’s first Rivian R2 police vehicle.” The company says validation is done on its lead build, and it plans to name the first customer, a US police department, in the first quarter of 2027. There’s no price yet",
+        "sourceLang": "en",
+        "method": "manual"
+      }
     },
     {
       "id": "crawl-cb0f99d4d1d1",
@@ -151,6 +186,13 @@
       "market": {
         "code": "MY",
         "label": "Malaysia"
+      },
+      "description": {
+        "en": "A camouflaged Voyah Dream 9 MPV has been spied in Malaysia on the NKVE highway ahead of its Q1 2027 launch there.",
+        "de": "Ein getarnter Voyah Dream 9 wurde in Malaysia auf der NKVE-Autobahn gesichtet – vor dem dortigen Marktstart im ersten Quartal 2027.",
+        "original": "Voyah Dream 9 spied in Malaysia – camouflaged MPV seen on NKVE ahead of Q1 2027 launch. A camouflaged MPV spotted on the NKVE looks like the Voyah Dream 9, which is due here in the first quarter of 2027. Threads user padisawah posted a photo and a short video of it",
+        "sourceLang": "en",
+        "method": "manual"
       }
     },
     {
@@ -177,6 +219,13 @@
       "market": {
         "code": "KR",
         "label": "South Korea"
+      },
+      "description": {
+        "en": "Zeekr has unveiled its 2027 South Korea product plan with three new models. The Zeekr 7GT will go on sale first in South Korea in early 2027, followed by the flagship Zeekr 9X and 8X SUVs.",
+        "de": "Zeekr hat seinen Produktplan 2027 für Südkorea mit drei neuen Modellen vorgestellt. Der Zeekr 7GT kommt Anfang 2027 zuerst in Südkorea in den Verkauf, gefolgt von den Flaggschiff-SUVs Zeekr 9X und 8X.",
+        "original": "Zeekr unveils 2027 South Korea product plan with 3 new models. The Zeekr 7GT will go on sale first in South Korea in early 2027, followed by the flagship Zeekr 9X and Zeekr 8X SUVs.",
+        "sourceLang": "en",
+        "method": "manual"
       }
     },
     {
@@ -200,7 +249,14 @@
       "isDemo": false,
       "details": null,
       "releaseKind": "world_premiere",
-      "market": null
+      "market": null,
+      "description": {
+        "en": "Mahindra's new flagship electric SUV, the seven-seat Beacon, could have five screens inside its cabin — three dashboard displays plus two monitors for its camera-based exterior digital mirror system — when it makes its global debut in Udaipur on 11 January 2027.",
+        "de": "Mahindras neues elektrisches Flaggschiff-SUV, der siebensitzige Beacon, könnte fünf Bildschirme im Innenraum haben – drei Displays im Armaturenbrett plus zwei Monitore für das kamerabasierte digitale Außenspiegel-System –, wenn er am 11. Januar 2027 in Udaipur seine Weltpremiere feiert.",
+        "original": "Mahindra Beacon 7-Seater EV To Get 5 Screens, Will Be Loaded With Tech. GaadiWaadi - The Mahindra Beacon is expected to have three dashboard displays and two monitors for its camera-based exterior digital mirror system Mahindra’s new flagship electric SUV could have five screens inside its cabin when it makes its global debut in Udaipur on January 11, 2027. Images from a recent spy video of the Beacon reveal a",
+        "sourceLang": "en",
+        "method": "manual"
+      }
     },
     {
       "brand": "BYD",
@@ -236,7 +292,15 @@
         "url": null
       },
       "releaseKind": null,
-      "market": null
+      "market": null,
+      "description": {
+        "en": "BYD Seal 08 (Demo) (Sedan, Electric (BEV)), announced for 15 January 2027. No further details are known yet. (Demo entry.)",
+        "de": "BYD Seal 08 (Demo) (Limousine, Elektroantrieb (BEV)), angekündigt für 15 January 2027. Weitere Details sind noch nicht bekannt. (Demo-Eintrag.)",
+        "original": "15 January 2027",
+        "sourceLang": "en",
+        "method": "template",
+        "attempts": 3
+      }
     },
     {
       "id": "crawl-2da857140ceb",
@@ -259,7 +323,14 @@
       "isDemo": false,
       "details": null,
       "releaseKind": "showcar",
-      "market": null
+      "market": null,
+      "description": {
+        "en": "Toyota's Land Cruiser BASE will exhibit the SCION BY TOYOTA concept model 'SxS Concept' at Tokyo Auto Salon 2027, where it will be shown in Japan for the first time. The show runs 15–17 January 2027 at Makuhari Messe.",
+        "de": "Toyotas Land Cruiser BASE stellt das Konzeptmodell „SxS Concept“ von SCION BY TOYOTA auf dem Tokyo Auto Salon 2027 aus, wo es erstmals in Japan gezeigt wird. Die Messe läuft vom 15. bis 17. Januar 2027 in der Makuhari Messe.",
+        "original": "ランクルBASE、SCION BY TOYOTAのコンセプトモデル「SxS Concept」を東京オートサロン2027で日本初公開. トヨタ自動車が運営するランクルBASEは12月24日、幕張メッセで2027年1月15日～17日に開催される「東京オートサロン 2027」に出展すると発表した。",
+        "sourceLang": "ja",
+        "method": "manual"
+      }
     },
     {
       "brand": "VinFast",
@@ -292,7 +363,15 @@
         "url": null
       },
       "releaseKind": null,
-      "market": null
+      "market": null,
+      "description": {
+        "en": "VinFast VF 9 Facelift (Demo) (SUV, Electric (BEV)), announced for 15 January 2027. No further details are known yet. (Demo entry.)",
+        "de": "VinFast VF 9 Facelift (Demo) (SUV, Elektroantrieb (BEV)), angekündigt für 15 January 2027. Weitere Details sind noch nicht bekannt. (Demo-Eintrag.)",
+        "original": "15. Januar 2027",
+        "sourceLang": "en",
+        "method": "template",
+        "attempts": 3
+      }
     },
     {
       "id": "crawl-a39f9bf1a31d",
@@ -318,6 +397,13 @@
       "market": {
         "code": "AU",
         "label": "Australia"
+      },
+      "description": {
+        "en": "BYD is pressing ahead with the mid-February 2027 Australia launch of the Ti 7, despite a lawsuit by JLR seeking to block the model's launch over alleged design similarities to the Land Rover Defender.",
+        "de": "BYD hält am Australien-Start des Ti 7 Mitte Februar 2027 fest, trotz einer Klage von JLR, die den Marktstart des Modells wegen angeblicher Design-Ähnlichkeiten zum Land Rover Defender blockieren will.",
+        "original": "BYD presses ahead with mid-February 2027 Australia launch for Ti 7 despite JLR lawsuit. JLR filed a lawsuit in Australia seeking to block the model's launch over alleged design similarities to the Land Rover Defender.",
+        "sourceLang": "en",
+        "method": "manual"
       }
     },
     {
@@ -353,7 +439,15 @@
         "url": null
       },
       "releaseKind": null,
-      "market": null
+      "market": null,
+      "description": {
+        "en": "Volkswagen ID. Golf (Demo) (Hatchback, Electric (BEV)), announced for February 2027. No further details are known yet. (Demo entry.)",
+        "de": "Volkswagen ID. Golf (Demo) (Kompaktwagen, Elektroantrieb (BEV)), angekündigt für February 2027. Weitere Details sind noch nicht bekannt. (Demo-Eintrag.)",
+        "original": "Februar 2027",
+        "sourceLang": "en",
+        "method": "template",
+        "attempts": 3
+      }
     },
     {
       "id": "crawl-73c390c4bc5d",
@@ -376,7 +470,14 @@
       "isDemo": false,
       "details": null,
       "releaseKind": null,
-      "market": null
+      "market": null,
+      "description": {
+        "en": "The electric Porsche 718 Boxster now has a presentation date: Porsche has confirmed it will be presented on 23 February 2027. The German convertible will inherit technology from the 911, feature an 800-volt battery and hide its charging port where the exhaust pipes used to be.",
+        "de": "Der elektrische Porsche 718 Boxster hat jetzt einen Präsentationstermin: Porsche hat bestätigt, dass er am 23. Februar 2027 vorgestellt wird. Das deutsche Cabrio erbt Technik vom 911, bekommt eine 800-Volt-Batterie und versteckt den Ladeanschluss dort, wo früher die Auspuffrohre waren.",
+        "original": "El Porsche 718 Boxster eléctrico ya tiene fecha de presentación y una curiosa sorpresa donde antes estaban los escapes. Porsche ha confirmado que el nuevo 718 Boxster eléctrico se presentará el 23 de febrero de 2027. El descapotable alemán heredará tecnología del 911, contará con una batería de 800 voltios y esconderá su toma de carga en el lugar donde tradicionalmente se encontraban las salidas de escape.",
+        "sourceLang": "es",
+        "method": "manual"
+      }
     },
     {
       "brand": "Togg",
@@ -399,7 +500,15 @@
         "url": null
       },
       "releaseKind": null,
-      "market": null
+      "market": null,
+      "description": {
+        "en": "Togg T10F (Demo), announced for Spring 2027. No further details are known yet. (Demo entry.)",
+        "de": "Togg T10F (Demo), angekündigt für Spring 2027. Weitere Details sind noch nicht bekannt. (Demo-Eintrag.)",
+        "original": "Frühjahr 2027",
+        "sourceLang": "en",
+        "method": "template",
+        "attempts": 3
+      }
     },
     {
       "brand": "Toyota",
@@ -434,7 +543,15 @@
         "url": null
       },
       "releaseKind": null,
-      "market": null
+      "market": null,
+      "description": {
+        "en": "Toyota GR Celica (Demo) (Coupé, Petrol (ICE)), announced for 10 April 2027. No further details are known yet. (Demo entry.)",
+        "de": "Toyota GR Celica (Demo) (Coupé, Benziner (ICE)), angekündigt für 10 April 2027. Weitere Details sind noch nicht bekannt. (Demo-Eintrag.)",
+        "original": "April 10, 2027",
+        "sourceLang": "en",
+        "method": "template",
+        "attempts": 3
+      }
     },
     {
       "id": "crawl-360379fb6f71",
@@ -460,6 +577,13 @@
       "market": {
         "code": "CA",
         "label": "Canada"
+      },
+      "description": {
+        "en": "Rivian says the R2 is coming to Canada in mid-2027, still without a price. Chief Software Officer Wassym Bensaid shared the timing on X; with Canada charging a 25% tariff on US-built cars, the price is the number that matters most.",
+        "de": "Rivian bringt den R2 Mitte 2027 nach Kanada, noch ohne Preis. Chief Software Officer Wassym Bensaid teilte den Termin auf X mit; da Kanada 25 % Zoll auf in den USA gebaute Autos erhebt, ist der Preis die entscheidende Zahl.",
+        "original": "Rivian says R2 is coming to Canada in mid-2027, still without a price. Rivian has put a rough date on the R2’s Canadian launch: mid-2027. Chief Software Officer Wassym Bensaid shared the timing on X today. What he didn’t share is a price. And with Canada charging a 25% tariff on US-built cars, that’s the number that matters most",
+        "sourceLang": "en",
+        "method": "manual"
       }
     },
     {
@@ -483,7 +607,14 @@
       "isDemo": false,
       "details": null,
       "releaseKind": null,
-      "market": null
+      "market": null,
+      "description": {
+        "en": "Tesla's six-seat Model Y L now lists at $63,990 in the US, $2,000 more than when orders opened in July. Ordered today, Tesla's configurator says it will arrive sometime between March and May 2027; with destination and order fees the total comes to $65,630 before tax. The only version available is the 'Launch Series'.",
+        "de": "Teslas sechssitziges Model Y L kostet in den USA jetzt 63.990 US-Dollar, 2.000 Dollar mehr als zum Bestellstart im Juli. Wer heute bestellt, bekommt es laut Tesla-Konfigurator zwischen März und Mai 2027; mit Überführungs- und Bestellgebühren sind es 65.630 Dollar vor Steuern. Verfügbar ist nur die „Launch Series“.",
+        "original": "Tesla Model Y L now costs $64,000, and you’ll wait until spring for one. Tesla’s six-seat Model Y L now lists at $63,990 in the US, $2,000 more than when orders opened in July. If you order one today, Tesla’s configurator says it will show up sometime between March and May 2027. Add Tesla’s $1,390 destination fee and $250 order fee and you’re at $65,630 before tax. And it’s still the only Model Y L you can buy: the “Launch Series.”",
+        "sourceLang": "en",
+        "method": "manual"
+      }
     },
     {
       "brand": "Hyundai",
@@ -518,7 +649,15 @@
         "url": null
       },
       "releaseKind": null,
-      "market": null
+      "market": null,
+      "description": {
+        "en": "Hyundai IONIQ 7 (Demo) (SUV, Electric (BEV)), announced for Summer 2027. No further details are known yet. (Demo entry.)",
+        "de": "Hyundai IONIQ 7 (Demo) (SUV, Elektroantrieb (BEV)), angekündigt für Summer 2027. Weitere Details sind noch nicht bekannt. (Demo-Eintrag.)",
+        "original": "Sommer 2027",
+        "sourceLang": "en",
+        "method": "template",
+        "attempts": 3
+      }
     },
     {
       "id": "crawl-c460e657fb58",
@@ -541,7 +680,14 @@
       "isDemo": false,
       "details": null,
       "releaseKind": null,
-      "market": null
+      "market": null,
+      "description": {
+        "en": "Great Wall Motor has unveiled the stretched six-seat Tank 700 GF with a 3.0-litre V6, opening blind orders for the first model in its new GF performance line. Chairman Wei Jianjun also confirmed a June or July 2027 debut for its V8 GT3 race car.",
+        "de": "Great Wall Motor hat den verlängerten sechssitzigen Tank 700 GF mit 3,0-Liter-V6 vorgestellt und Blindbestellungen für das erste Modell seiner neuen GF-Performance-Linie eröffnet. Chairman Wei Jianjun bestätigte außerdem ein Debüt seines V8-GT3-Rennwagens im Juni oder Juli 2027.",
+        "original": "GWM unveils stretched six-seat 3.0L V6 Tank 700 GF as GT3 racer targets 2027 debut. Great Wall Motor unveiled the stretched six-seat Tank 700 GF on December 24, opening blind orders for the first model in its new GF performance line. Chairman Wei Jianjun also confirmed a June or July 2027 debut for its V8 GT3 race car.",
+        "sourceLang": "en",
+        "method": "manual"
+      }
     },
     {
       "brand": "Rivian",
@@ -574,7 +720,15 @@
         "url": null
       },
       "releaseKind": null,
-      "market": null
+      "market": null,
+      "description": {
+        "en": "Rivian R2 (Demo) (SUV, Electric (BEV)), announced for H2 2027. No further details are known yet. (Demo entry.)",
+        "de": "Rivian R2 (Demo) (SUV, Elektroantrieb (BEV)), angekündigt für H2 2027. Weitere Details sind noch nicht bekannt. (Demo-Eintrag.)",
+        "original": "second half of 2027",
+        "sourceLang": "en",
+        "method": "template",
+        "attempts": 3
+      }
     },
     {
       "brand": "XPeng",
@@ -610,7 +764,15 @@
         "url": null
       },
       "releaseKind": null,
-      "market": null
+      "market": null,
+      "description": {
+        "en": "XPeng G7 EREV (Demo) (SUV, Range-extended EV (REEV)), announced for Q3 2027. No further details are known yet. (Demo entry.)",
+        "de": "XPeng G7 EREV (Demo) (SUV, Range-Extender-EV (REEV)), angekündigt für Q3 2027. Weitere Details sind noch nicht bekannt. (Demo-Eintrag.)",
+        "original": "Q3 2027",
+        "sourceLang": "en",
+        "method": "template",
+        "attempts": 3
+      }
     },
     {
       "brand": "Tata Motors",
@@ -633,7 +795,15 @@
         "url": null
       },
       "releaseKind": null,
-      "market": null
+      "market": null,
+      "description": {
+        "en": "Tata Motors Sierra EV (Demo), announced for September 2027. No further details are known yet. (Demo entry.)",
+        "de": "Tata Motors Sierra EV (Demo), angekündigt für September 2027. Weitere Details sind noch nicht bekannt. (Demo-Eintrag.)",
+        "original": "September 2027",
+        "sourceLang": "en",
+        "method": "template",
+        "attempts": 3
+      }
     },
     {
       "brand": "BMW",
@@ -668,7 +838,15 @@
         "url": null
       },
       "releaseKind": null,
-      "market": null
+      "market": null,
+      "description": {
+        "en": "BMW iX3 Neue Klasse (Demo) (SUV, Electric (BEV)), announced for 18 September 2027. No further details are known yet. (Demo entry.)",
+        "de": "BMW iX3 Neue Klasse (Demo) (SUV, Elektroantrieb (BEV)), angekündigt für 18 September 2027. Weitere Details sind noch nicht bekannt. (Demo-Eintrag.)",
+        "original": "18. September 2027",
+        "sourceLang": "en",
+        "method": "template",
+        "attempts": 3
+      }
     },
     {
       "brand": "NIO",
@@ -704,7 +882,15 @@
         "url": null
       },
       "releaseKind": null,
-      "market": null
+      "market": null,
+      "description": {
+        "en": "NIO ET9 Touring (Demo) (Estate / Wagon, Electric (BEV)), announced for Late 2027. No further details are known yet. (Demo entry.)",
+        "de": "NIO ET9 Touring (Demo) (Kombi, Elektroantrieb (BEV)), angekündigt für Late 2027. Weitere Details sind noch nicht bekannt. (Demo-Eintrag.)",
+        "original": "Ende 2027",
+        "sourceLang": "en",
+        "method": "template",
+        "attempts": 3
+      }
     },
     {
       "brand": "Renault",
@@ -727,7 +913,15 @@
         "url": null
       },
       "releaseKind": null,
-      "market": null
+      "market": null,
+      "description": {
+        "en": "Renault Twingo E-Tech (Demo), announced for 2028. No further details are known yet. (Demo entry.)",
+        "de": "Renault Twingo E-Tech (Demo), angekündigt für 2028. Weitere Details sind noch nicht bekannt. (Demo-Eintrag.)",
+        "original": "2028",
+        "sourceLang": "en",
+        "method": "template",
+        "attempts": 3
+      }
     },
     {
       "brand": "Volvo",
@@ -762,7 +956,15 @@
         "url": null
       },
       "releaseKind": null,
-      "market": null
+      "market": null,
+      "description": {
+        "en": "Volvo EX60 (Demo) (SUV, Electric (BEV)), announced for Early 2028. No further details are known yet. (Demo entry.)",
+        "de": "Volvo EX60 (Demo) (SUV, Elektroantrieb (BEV)), angekündigt für Early 2028. Weitere Details sind noch nicht bekannt. (Demo-Eintrag.)",
+        "original": "early 2028",
+        "sourceLang": "en",
+        "method": "template",
+        "attempts": 3
+      }
     },
     {
       "brand": "Kia",
@@ -795,7 +997,15 @@
         "url": null
       },
       "releaseKind": null,
-      "market": null
+      "market": null,
+      "description": {
+        "en": "Kia EV4 Convertible (Demo) (Convertible, Electric (BEV)), announced for Spring 2028. No further details are known yet. (Demo entry.)",
+        "de": "Kia EV4 Convertible (Demo) (Cabrio, Elektroantrieb (BEV)), angekündigt für Spring 2028. Weitere Details sind noch nicht bekannt. (Demo-Eintrag.)",
+        "original": "Spring 2028",
+        "sourceLang": "en",
+        "method": "template",
+        "attempts": 3
+      }
     }
   ]
 }

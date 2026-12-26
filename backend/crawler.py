@@ -37,6 +37,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from date_normalizer import normalize_date  # noqa: E402
 import llm_fallback  # noqa: E402
+import translate  # noqa: E402
 
 USER_AGENT = "CarWorldRadar/0.1 (+https://github.com/; release-date aggregator; contact via repo issues)"
 KEYWORDS = [
@@ -546,7 +547,8 @@ def classify_release(title: str, summary: str = "",
     return None, None
 
 
-def crawl(sources: list[dict], state: dict, delay: float = 2.0) -> tuple[list[dict], dict]:
+def crawl(sources: list[dict], state: dict, delay: float = 2.0,
+          translate_fn=translate.translate_text) -> tuple[list[dict], dict]:
     """Returns (new release entries, updated state)."""
     seen: set[str] = set(state.get("seenHashes", []))
     feed_cache: dict = state.get("feeds", {})
@@ -604,7 +606,7 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0) -> tuple[list[di
             fresh += 1
             release_kind, market = classify_release(
                 item["title"], item["summary"], source.get("country"))
-            new_entries.append({
+            entry = {
                 "id": f"crawl-{h[:12]}",
                 "brand": brand,
                 "brandCountry": brand_country,
@@ -617,7 +619,16 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0) -> tuple[list[di
                 "releaseKind": release_kind,  # world/market premiere, showcar
                 "market": market,  # {code, label} for market premieres
                 "details": None,  # filled in by editors / later enrichment
-            })
+            }
+            # Description in EN+DE, translated once here (server-side);
+            # the frontend only renders the selected UI language.
+            original = f"{item['title']}. {item['summary']}".strip()
+            source_lang = translate.detect_language(original, source.get("language"))
+            entry["description"] = translate.build_description(
+                entry, original, source_lang, translate_fn)
+            if entry["description"]["method"] == "template":
+                entry["description"]["attempts"] = 1  # retried on later runs
+            new_entries.append(entry)
         print(f"  + {label}: {len(items)} items, {fresh} new release candidate(s)")
     state = {"seenHashes": sorted(seen), "feeds": feed_cache}
     return new_entries, state
@@ -664,12 +675,19 @@ def main() -> int:
     sources = json.loads(Path(args.sources).read_text(encoding="utf-8"))["sources"]
     state_path = Path(args.state)
     state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
-    new_entries, state = crawl(sources, state)
+    translate_fn = (lambda *a: None) if args.dry_run else translate.translate_text
+    new_entries, state = crawl(sources, state, translate_fn=translate_fn)
 
     output_path = Path(args.output)
     existing = json.loads(output_path.read_text(encoding="utf-8")) if output_path.exists() \
         else {"schemaVersion": 1, "releases": []}
     merged = merge(existing, new_entries, load_blocklist(Path(args.blocklist)))
+    if not args.dry_run:
+        # Backfill/retry descriptions for older entries (cached in the
+        # data file; template fallbacks get a few retries across runs).
+        calls = translate.enrich_descriptions(merged["releases"], sources)
+        if calls:
+            print(f"Description translation calls this run: {calls}")
     changed = merged["releases"] != existing.get("releases")
     print(f"{len(new_entries)} new entr{'y' if len(new_entries) == 1 else 'ies'}; "
           f"total {len(merged['releases'])}; changed={changed}")

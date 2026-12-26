@@ -173,3 +173,8 @@ html[data-theme="light"] .pill.kind-show{color:#1a1402}
 .cal-period-name{font-weight:700;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cal-period-row .pill{margin-right:0}
 .cal-period-label{margin-left:auto;color:var(--accent);font-weight:700;font-size:.85rem;white-space:nowrap;flex-shrink:0}
+
+.detail-desc{line-height:1.55;margin:10px 0}
+.original{margin:14px 0;border:1px solid var(--border,rgba(148,163,184,.25));border-radius:12px;padding:10px 14px}
+.original summary{cursor:pointer;color:var(--muted);font-size:.9rem;font-weight:600}
+.original p{color:var(--muted);font-size:.9rem;line-height:1.55;margin:8px 0 2px}

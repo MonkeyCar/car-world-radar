@@ -7,7 +7,7 @@
 const I18N = {
   en: {tagline:"Upcoming car releases worldwide",demoData:"Demo data",country:"Country",manufacturer:"Manufacturer",
     clear:"Clear",allCountries:"All countries",allManufacturers:"All manufacturers",timeline:"Timeline",
-    calendar:"Calendar",settings:"Settings",today:"Today",language:"Language",languageHint:"UI language. Release data stays in its source language for now.",
+    calendar:"Calendar",settings:"Settings",today:"Today",language:"Language",languageHint:"UI language. Descriptions are translated server-side into English and German.",
     appearance:"Appearance",dark:"Dark",light:"Light",region:"Home market / region",worldwide:"Worldwide",
     regionHint:"Placeholder for now — later this can prioritise launches in your market and local pricing.",
     notifications:"Release notifications",notificationsHint:"Coming later: reminders for favourite brands/models (needs the native app or web push).",
@@ -18,13 +18,13 @@ const I18N = {
     kindNew:"NEW",kindShow:"SHOW",kindWorld:"World premiere",kindMarket:"Market premiere",kindShowcar:"Show car",periodReleases:"Period releases",
     week:"Week",releases:"releases",release:"release",noResults:"No releases match these filters.",
     loadError:"Could not load release data. Please check your connection and reload.",
-    noInfo:"No further information known yet.",source:"Source",announcedAs:"Announced as",
+    noInfo:"No further information known yet.",source:"Source",announcedAs:"Announced as",originalAnnouncement:"Original announcement",
     vehicleType:"Vehicle type",drivetrain:"Drivetrain",seats:"Seats",power:"Power",range:"Range",
     dimensions:"Dimensions",price:"Price",highlights:"Highlights",demoNote:"Demo entry — illustrative only, not a verified announcement.",
     dataUpdated:"Data generated",entries:"entries"},
   de: {tagline:"Kommende Auto-Releases weltweit",demoData:"Demo-Daten",country:"Land",manufacturer:"Hersteller",
     clear:"Zurücksetzen",allCountries:"Alle Länder",allManufacturers:"Alle Hersteller",timeline:"Timeline",
-    calendar:"Kalender",settings:"Einstellungen",today:"Heute",language:"Sprache",languageHint:"Sprache der Oberfläche. Release-Daten bleiben vorerst in der Quellsprache.",
+    calendar:"Kalender",settings:"Einstellungen",today:"Heute",language:"Sprache",languageHint:"Sprache der Oberfläche. Beschreibungen werden serverseitig auf Englisch und Deutsch übersetzt.",
     appearance:"Erscheinungsbild",dark:"Dunkel",light:"Hell",region:"Heimatmarkt / Region",worldwide:"Weltweit",
     regionHint:"Noch ein Platzhalter — später können damit Launches in deinem Markt und lokale Preise priorisiert werden.",
     notifications:"Release-Benachrichtigungen",notificationsHint:"Kommt später: Erinnerungen für Lieblingsmarken/-modelle (braucht die native App oder Web-Push).",
@@ -35,7 +35,7 @@ const I18N = {
     kindNew:"NEU",kindShow:"SHOW",kindWorld:"Weltpremiere",kindMarket:"Marktpremiere",kindShowcar:"Showcar",periodReleases:"Zeitraum-Releases",
     week:"KW",releases:"Releases",release:"Release",noResults:"Keine Releases für diese Filter.",
     loadError:"Release-Daten konnten nicht geladen werden. Bitte Verbindung prüfen und neu laden.",
-    noInfo:"Noch keine weiteren Informationen bekannt.",source:"Quelle",announcedAs:"Angekündigt als",
+    noInfo:"Noch keine weiteren Informationen bekannt.",source:"Quelle",announcedAs:"Angekündigt als",originalAnnouncement:"Originalmeldung",
     vehicleType:"Fahrzeugtyp",drivetrain:"Antrieb",seats:"Sitze",power:"Leistung",range:"Reichweite",
     dimensions:"Maße",price:"Preis",highlights:"Highlights",demoNote:"Demo-Eintrag — nur zur Veranschaulichung, keine verifizierte Ankündigung.",
     dataUpdated:"Daten erstellt",entries:"Einträge"}
@@ -307,19 +307,30 @@ function openDetail(id) {
   const source = r.source && r.source.url
     ? `<p class="hint">${esc(t("source"))}: <a class="source-link" href="${esc(r.source.url)}" target="_blank" rel="noopener noreferrer">${esc(r.source.name || r.source.url)}</a></p>`
     : (r.source && r.source.name ? `<p class="hint">${esc(t("source"))}: ${esc(r.source.name)}</p>` : "");
+  // Description in the selected UI language (translated server-side by
+  // the crawler; the original announcement stays available collapsed).
+  const desc = r.description || {};
+  const descText = desc[state.lang] || desc.en || desc.de || "";
+  const original = desc.original || "";
+  const originalToggle = original.length > 80
+    ? `<details class="original"><summary>${esc(t("originalAnnouncement"))}${desc.sourceLang ? ` (${esc(desc.sourceLang.toUpperCase())})` : ""}</summary><p>${esc(original)}</p></details>` : "";
+  // "Announced as" only for a short date phrase, never the full excerpt.
+  const announced = r.releaseDate.originalText
+    && r.releaseDate.originalText !== r.releaseDate.label
+    && r.releaseDate.originalText.length <= 40
+    ? ` <span class="hint">(${esc(t("announcedAs"))}: “${esc(r.releaseDate.originalText)}”)</span>` : "";
   $("detailContent").innerHTML = `
     <div class="detail-hero">${r.imageUrl
       ? `<img src="${esc(r.imageUrl)}" alt="${esc(r.brand)} ${esc(r.model)}" onerror="imageFallback(this,'${esc(r.id)}')">`
       : logoStage(r, true)}</div>
     ${brandRow(r)}
     <h2 id="detailTitle">${esc(r.model)}</h2>
-    <p><strong>${esc(r.releaseDate.label)}</strong>
-      ${r.releaseDate.originalText && r.releaseDate.originalText !== r.releaseDate.label
-        ? `<span class="hint">(${esc(t("announcedAs"))}: “${esc(r.releaseDate.originalText)}”)</span>` : ""}</p>
+    <p><strong>${esc(r.releaseDate.label)}</strong>${announced}</p>
     ${r.releaseKind ? `<p class="detail-kind">${kindBadge(r)} <span>${esc(kindLabel(r))}</span></p>` : ""}
     ${r.isDemo ? `<p class="hint">⚠ ${esc(t("demoNote"))}</p>` : ""}
-    ${specs.length ? `<dl class="spec-grid">${specs.join("")}</dl>` : `<p>${esc(t("noInfo"))}</p>`}
-    ${highlights}${source}`;
+    ${descText ? `<p class="detail-desc">${esc(descText)}</p>` : ""}
+    ${specs.length ? `<dl class="spec-grid">${specs.join("")}</dl>` : (descText ? "" : `<p>${esc(t("noInfo"))}</p>`)}
+    ${highlights}${originalToggle}${source}`;
   $("detailOverlay").hidden = false;
   $("detailClose").focus();
 }

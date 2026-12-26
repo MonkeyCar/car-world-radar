@@ -1,5 +1,5 @@
 /* Car World Radar service worker: cache the app shell, network-first for data. */
-const CACHE = "car-world-radar-v4";
+const CACHE = "car-world-radar-v5";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "manifest.webmanifest", "assets/favicon.svg", "assets/brands.json"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
