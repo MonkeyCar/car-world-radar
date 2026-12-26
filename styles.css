@@ -29,6 +29,13 @@ main{max-width:880px;margin:0 auto;padding:16px 16px 32px}
 .chip.active{background:var(--accent);border-color:var(--accent);color:#06202b}
 html[data-theme="light"] .chip.active{color:#fff}
 .chip-clear{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 55%,transparent)}
+/* Kind/phase row: only five fixed chips, so it must fit a 360px phone
+   without scrolling (unlike country/brand rows). Smaller chips, wrap as
+   fallback instead of clipping the last chip.
+   Math at 360px: 302px row - 20px gaps - 70px chip padding/border
+   = 212px text budget; DE/EN labels need ~191-206px. */
+.chip-row-kind{flex-wrap:wrap;overflow-x:visible;gap:5px}
+.chip-row-kind .chip{flex:1 1 auto;padding:4px 6px;font-size:.76rem;text-align:center}
 select{background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 10px;font:inherit;font-size:.95rem}
 .ghost-btn{background:transparent;color:var(--accent);border:1px solid var(--border);border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer}
 .ghost-btn:hover{border-color:var(--accent)}
