@@ -1,8 +1,163 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T11:16:28Z",
+  "generatedAt": "2026-12-26T12:37:47Z",
   "note": "Real entries only: every entry has isDemo=false and a source link. Demo entries were removed on 2026-12-26 and are kept only as a test fixture (backend/tests/fixtures/demo_releases.json).",
   "releases": [
+    {
+      "id": "crawl-a0f137320b49",
+      "brand": "BYD",
+      "brandCountry": "China",
+      "model": "to launch Denza Z electric supercar",
+      "releaseDate": {
+        "start": "2026-12-21",
+        "end": "2026-12-31",
+        "precision": "part_of_year",
+        "label": "Late December 2026",
+        "originalText": "BYD to launch Denza Z electric supercar in China at end of December after Nürburgring record. Pre-sales of the Denza Z began in China in July, with prices ranging from 680,000 yuan ($101,400) to 1,180,000 yuan across 3 variants. \n Read the full article on  CnEVPost ."
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CnEVPost",
+        "url": "https://cnevpost.com/2026/12/19/byd-to-launch-denza-z-china-end-dec/?ref=rss"
+      },
+      "sources": [
+        {
+          "name": "CnEVPost",
+          "url": "https://cnevpost.com/2026/12/19/byd-to-launch-denza-z-china-end-dec/?ref=rss"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "CN",
+        "label": "China"
+      },
+      "eventPhase": "premiere",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "vehicleType": "Supercar",
+        "drivetrain": "BEV",
+        "price": {
+          "amount": 101400,
+          "currency": "USD"
+        }
+      },
+      "description": {
+        "en": "BYD to launch Denza Z electric supercar in China at end of December after Nürburgring record. Pre-sales of the Denza Z began in China in July, with prices ranging from 680,000 yuan ($101,400) to 1,180,000 yuan across 3 variants.",
+        "de": "BYD to launch Denza Z electric supercar (Supersportwagen, Elektroantrieb (BEV)) – Marktpremiere in China, angekündigt für Late December 2026. Weitere Details sind noch nicht bekannt.",
+        "original": "BYD to launch Denza Z electric supercar in China at end of December after Nürburgring record. Pre-sales of the Denza Z began in China in July, with prices ranging from 680,000 yuan ($101,400) to 1,180,000 yuan across 3 variants.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-a035dda1dce2",
+      "brand": "BYD",
+      "brandCountry": "China",
+      "model": "'s Denza Z",
+      "releaseDate": {
+        "start": "2026-12-29",
+        "end": "2026-12-29",
+        "precision": "day",
+        "label": "29 December 2026",
+        "originalText": "BYD's Denza Z to launch on December 29 after setting Nürburgring EV lap record. The electric supercar began pre-sales in China in July, with pre-sales prices for its 3 variants ranging from 680,000 yuan ($101,370) to 1,180,000 yuan. \n Read the full article on  CnEVPost ."
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CnEVPost",
+        "url": "https://cnevpost.com/2026/12/21/byd-denza-z-to-launch-dec-29/?ref=rss"
+      },
+      "sources": [
+        {
+          "name": "CnEVPost",
+          "url": "https://cnevpost.com/2026/12/21/byd-denza-z-to-launch-dec-29/?ref=rss"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "launch",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "vehicleType": "Supercar",
+        "drivetrain": "BEV",
+        "price": {
+          "amount": 101370,
+          "currency": "USD"
+        }
+      },
+      "description": {
+        "en": "BYD's Denza Z to launch on December 29 after setting Nürburgring EV lap record. The electric supercar began pre-sales in China in July, with pre-sales prices for its 3 variants ranging from 680,000 yuan ($101,370) to 1,180,000 yuan.",
+        "de": "BYD 's Denza Z (Supersportwagen, Elektroantrieb (BEV)), angekündigt für 29 December 2026. Weitere Details sind noch nicht bekannt.",
+        "original": "BYD's Denza Z to launch on December 29 after setting Nürburgring EV lap record. The electric supercar began pre-sales in China in July, with pre-sales prices for its 3 variants ranging from 680,000 yuan ($101,370) to 1,180,000 yuan.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-680e5be386d9",
+      "brand": "Ora",
+      "brandCountry": "China",
+      "model": "长城ORA 5混动版马来西亚",
+      "releaseDate": {
+        "start": "2026-12-31",
+        "end": "2026-12-31",
+        "precision": "day",
+        "label": "31 December 2026",
+        "originalText": "长城ORA 5混动版马来西亚上市 售10.68万林吉特. 盖世汽车讯 11月20日，长城汽车马来西亚公司发布全新ORA 5 Hi2 HEV。新车为本地组装的紧凑级五座混动SUV，不含保险上路售价为106,800林吉特；前1,000名购车者，或在2026年12月31日前完成注册的消费者，可享5,000林吉特购车回扣，折后起售价为101,800林吉特。     图片来源：欧拉汽车  动力方面，ORA 5 Hi2 HEV搭载长城Hi2智能混动系统，由1.5T涡轮增压汽油发动机、驱动电机与两速DHT混动变速箱组成，综合输出223 PS、峰值扭矩476 Nm，0至100 km/h加速7.7秒。官方NEDC工况油耗为4.4 升/100公里，综合续航超过1,100公里。  作为油电混动车型，新车无需外接充电。车身尺寸为4,471×1,833×1,641毫米，轴距2,720毫米，提供翡翠绿、崖白、山灰、日黑四种车身颜色。  新车上市权益还包括前五次定期保养免工时费、五年免费车联网服务，以及月供500林吉特起的金融方案。质保政策为整车六年不限里程，发动机与变速箱六年不限里程，高压电池提供八年或18万公里保修。  目前，欧拉在全球连续5个月月销量破万，已登陆泰国、巴西等全球50多个国家和地区。下一站，ORA 5将登陆香港市场。"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "盖世汽车 Gasgoo 新车",
+        "url": "https://auto.gasgoo.com/news/202611/23I70478815C107.shtml"
+      },
+      "sources": [
+        {
+          "name": "盖世汽车 Gasgoo 新车",
+          "url": "https://auto.gasgoo.com/news/202611/23I70478815C107.shtml"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "launch",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "HEV",
+        "powerPs": 223,
+        "powerKw": 164
+      },
+      "description": {
+        "en": "Ora 长城ORA 5混动版马来西亚 (SUV, HEV), announced for 31 December 2026. No further details are known yet.",
+        "de": "Ora 长城ORA 5混动版马来西亚 (SUV, Hybridantrieb (HEV)), angekündigt für 31 December 2026. Weitere Details sind noch nicht bekannt.",
+        "original": "长城ORA 5混动版马来西亚上市 售10.68万林吉特. 盖世汽车讯 11月20日，长城汽车马来西亚公司发布全新ORA 5 Hi2 HEV。新车为本地组装的紧凑级五座混动SUV，不含保险上路售价为106,800林吉特；前1,000名购车者，或在2026年12月31日前完成注册的消费者，可享5,000林吉特购车回扣，折后起售价为101,800林吉特。 图片来源：欧拉汽车 动力方面，ORA 5 Hi2 HEV搭载长城Hi2智能混动系统，由1.5T涡轮增压汽油发动机、驱动电机与两速DHT混动变速箱组成，综合输出223 PS、峰值扭矩476 Nm，0至100 km/h加速7.7秒。官方NEDC工况油耗为4.4 升/100公里，综合续航超过1,100公里。 作为油电混动车型，新车无需外接充电。车身尺寸为4,471×1,833×1,641毫米，轴距2,720毫米，提供翡翠绿、崖白、山灰、日黑四种车身颜色。 新车上市权益还包括前五次定期保养免工时费、五年免费车联网服务，以及月供500林吉特起的金融方案。质保政策为整车六年不限里程，发动机与变速箱六年不限里程，高压电池提供八年或18万公里保修。 目前，欧拉在全球连续5个月月销量破万，已登陆泰国、巴西等全球50多个国家和地区。下一站，ORA 5将登陆香港市场。",
+        "sourceLang": "zh",
+        "method": "template",
+        "attempts": 2
+      }
+    },
     {
       "id": "crawl-1c8a48107cae",
       "brand": "Audi",
@@ -15,9 +170,10 @@
         "label": "H1 2027",
         "originalText": "Audi presents its first supercar with a high-performance hybrid powertrain. With the Nuvolari, Audi is unveiling its first supercar with a high-performance hybrid powertrain — further accelerating technological progress. With 1,001 PS and a top speed of more than 350 km/h, the Nuvolari is set to become the most powerful vehicle and the fastest production vehicle in the history of the four rings. Deliveries of the supercar, limited to 499 units, will begin in the first half of 2027. \n read on"
       },
-      "imageUrl": "https://uploads.audi.com/system/production/media/132296/images/a9c6002df08f4792e6913b9845a6058c3cf090ad/A263139_blog.jpg?1781099138",
+      "imageUrl": "assets/photos/crawl-1c8a48107cae.jpg",
       "imageSource": "Audi",
       "imageCreditUrl": "https://www.audi.com/en/media-releases/audi-presents-its-first-supercar-with-a-high-performance-hybrid-powertrain-18001",
+      "imageOriginalUrl": "https://uploads.audi.com/system/production/media/132296/images/a9c6002df08f4792e6913b9845a6058c3cf090ad/A263139_blog.jpg?1781099138",
       "logoUrl": null,
       "source": {
         "name": "Audi",
@@ -54,51 +210,206 @@
       }
     },
     {
-      "id": "crawl-ba8a7c3c6b7f",
-      "brand": "BYD",
-      "brandCountry": "China",
-      "model": "Ti 7",
+      "id": "crawl-051e0715e991",
+      "brand": "BMW",
+      "brandCountry": "Germany",
+      "model": "5系曜影限量2000台",
       "releaseDate": {
         "start": "2027-01-01",
-        "end": "2027-03-31",
-        "precision": "part_of_year",
-        "label": "Early 2027",
-        "originalText": "내년 초 국내 출시할 BYD 준대형 SUV Ti7..디펜더 모방 소송으로 급제동?. BYD코리아가 2027년 초 출시할 준대형 SUV Ti7(중국명 팡청바오 타이7)이 유럽에서 진행되고 있는 디펜더 디자인 모방 소송으로 한국에도 영향을 줄 것으로 보여 이목을 끌고 있다. BYD코리아는 지난 11월 Ti7 한국 배출가스·소음 인증을 마치고 내년 초 시판을 위해 마지막 인증을 준비하고 있다. Ti7은 순수 전기차와 DM-I PHEV 파워트레인 두 가지 모델이 있다. 전기차 버전이 먼저 내년 상반기 나오고 PHEV 모델은 나중에 추가될 것으로 보인다. BYD는 이미 올해 국내에서 씨라이언 6 DM-I를 통해 PHEV 검"
+        "end": "2027-12-31",
+        "precision": "year",
+        "label": "2027",
+        "originalText": "宝马5系曜影限量2000台上市，售价46.8万元. 盖世汽车获悉 12月17日，宝马中国宣布BMW 5系曜影限量版正式上市，建议零售价46.8万元，全国限量2000台。新车基于国产长轴距5系打造，此前已于11月27日广州车展完成首发亮相，按规划将于明年1月起陆续抵达经销商门店。     图片来源：宝马中国  曜影限量版的核心变化集中于外观与内饰的专属定制。外观方面，该车是宝马国产车型首次应用BMW Individual个性化定制磨砂深灰色车漆，并配备黑色大灯装饰条、20英寸黑色M型空气动力学轮圈及红色M高性能刹车卡钳。座舱内首次在5系长轴距版上搭载个性化定制Merino真皮内饰，采用黑色与阿特拉斯灰双色搭配，辅以M暗银色镶边、碳纤维饰条及BMW Individual专属标识。据汽车之家报道，这套专属升级配置相对普通版的价值接近6万元，同款磨砂车漆在5系标轴版上的选装价格为23100元。  动力系统未作调整，尾标为530Li，继续搭载2.0T涡轮增压发动机与48V轻混系统，最大功率190kW，峰值扭矩400N·m，匹配8速手自一体变速箱，采用后驱布局。宝马同步推出岁末购车礼遇，包括10000元购置税补贴及老车主增购、置换专项方案。"
       },
-      "imageUrl": "https://www.fangchengbao.com/material/__CN/fangchengbao/product-detail/tai7/260917/pc-xin.jpg",
-      "imageSource": "Fangchengbao",
-      "imageCreditUrl": "https://www.fangchengbao.com/tai7",
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
-        "name": "CarGuy Korea",
-        "url": "https://www.carguy.kr/news/articleView.html?idxno=62566"
+        "name": "盖世汽车 Gasgoo 新车",
+        "url": "https://auto.gasgoo.com/news/202612/17I70481296C107.shtml"
       },
       "sources": [
         {
-          "name": "CarGuy Korea",
-          "url": "https://www.carguy.kr/news/articleView.html?idxno=62566"
+          "name": "盖世汽车 Gasgoo 新车",
+          "url": "https://auto.gasgoo.com/news/202612/17I70481296C107.shtml"
         }
       ],
       "isDemo": false,
-      "details": {
-        "vehicleType": "SUV",
-        "drivetrain": "BEV + PHEV"
-      },
       "releaseKind": "market_premiere",
       "market": {
-        "code": "KR",
-        "label": "South Korea"
+        "code": "CN",
+        "label": "China"
       },
+      "eventPhase": "premiere",
+      "confidence": "likely",
+      "variantKind": "derivative",
+      "derivativeType": "long_wheelbase",
+      "createdAt": "2026-12-26",
+      "details": {
+        "powerPs": 258,
+        "powerKw": 190,
+        "price": {
+          "amount": 468000,
+          "currency": "CNY"
+        },
+        "highlights": [
+          "Limited to 2000 units"
+        ]
+      },
+      "description": {
+        "en": "BMW 5系曜影限量2000台 — market premiere in China, announced for 2027. No further details are known yet.",
+        "de": "BMW 5系曜影限量2000台 – Marktpremiere in China, angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "宝马5系曜影限量2000台上市，售价46.8万元. 盖世汽车获悉 12月17日，宝马中国宣布BMW 5系曜影限量版正式上市，建议零售价46.8万元，全国限量2000台。新车基于国产长轴距5系打造，此前已于11月27日广州车展完成首发亮相，按规划将于明年1月起陆续抵达经销商门店。 图片来源：宝马中国 曜影限量版的核心变化集中于外观与内饰的专属定制。外观方面，该车是宝马国产车型首次应用BMW Individual个性化定制磨砂深灰色车漆，并配备黑色大灯装饰条、20英寸黑色M型空气动力学轮圈及红色M高性能刹车卡钳。座舱内首次在5系长轴距版上搭载个性化定制Merino真皮内饰，采用黑色与阿特拉斯灰双色搭配，辅以M暗银色镶边、碳纤维饰条及BMW Individual专属标识。据汽车之家报道，这套专属升级配置相对普通版的价值接近6万元，同款磨砂车漆在5系标轴版上的选装价格为23100元。 动力系统未作调整，尾标为530Li，继续搭载2.0T涡轮增压发动机与48V轻混系统，最大功率190kW，峰值扭矩400N·m，匹配8速手自一体变速箱，采用后驱布局。宝马同步推出岁末购车礼遇，包括10000元购置税补贴及老车主增购、置换专项方案。",
+        "sourceLang": "zh",
+        "method": "template",
+        "attempts": 2
+      }
+    },
+    {
+      "id": "crawl-9833a245902c",
+      "brand": "BMW",
+      "brandCountry": "Germany",
+      "model": "XB7",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "precision": "year",
+        "label": "2027",
+        "originalText": "BMW ALPINA CONFIRMS MODEL PORTFOLIO FOR 2027: BMW ALPINA B7 AND BMW ALPINA XB7.. The first production model launched by the exclusive BMW Group brand will be the BMW ALPINA B7 sedan, which will make its debut in 2027. The BMW ALPINA XB7 will follow soon after. These iconic model names establish a clear link to the brand’s heritage.    The custom testing programmes that the BMW ALPINA B7 and BMW ALPINA XB7 are currently undergoing are designed to maintain the brand’s unique character. This includes the hallmark combination of exceptional high-speed performance and outstanding comfort – with a clear focus on long-distance journeys. The BMW ALPINA B7 – still clothed in camouflage wrap – recently demonstrated its capabilities on the high-speed test track in Nardò, Italy.    The model designations that have been announced conform to the traditional ALPINA naming convention. As far back as 1978, ALPINA models started with a “B”. From the late 1990s onwards, this letter was used to identify vehicles with petrol engines – the “B” deriving from German    Benzin   . In the early 2000s, the following digit was used to define the model series. The “7” corresponds to the luxury class, while SUV model names are prefixed with an “X”. The resulting model designations are clear and concise.    By continuing the long-standing tradition of independent model naming, the BMW Group emphasises its commitment to BMW ALPINA as an exclusive manufacturer of sophisticated, standalone automobiles.    The BMW ALPINA B7 will be launched in 2027, followed later that year by the BMW ALPI"
+      },
+      "imageUrl": "https://content.presspage.com/uploads/3228/b7a71673-9c27-4dbd-99f5-0ef9362d092a/500_DI26_000552031.jpg?10000",
+      "imageSource": "BMW",
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "BMW",
+        "url": "https://newsroom.bmwgroup.com/global/bmw-alpina-confirms-model-portfolio-for-2027-bmw-alpina-b7-and-bmw-alpina-xb7/"
+      },
+      "sources": [
+        {
+          "name": "BMW",
+          "url": "https://newsroom.bmwgroup.com/global/bmw-alpina-confirms-model-portfolio-for-2027-bmw-alpina-b7-and-bmw-alpina-xb7/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "premiere",
+      "confidence": "confirmed",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "vehicleType": "Sedan",
+        "drivetrain": "ICE"
+      },
+      "description": {
+        "en": "BMW ALPINA CONFIRMS MODEL PORTFOLIO FOR 2027: BMW ALPINA B7 AND BMW ALPINA XB7.. The first production model launched by the exclusive BMW Group brand will be the BMW ALPINA B7 sedan, which will make its debut in 2027. The BMW ALPINA XB7 will follow soon after. These iconic model names establish a clear link to the brand’s heritage. The custom testing programmes that the BMW ALPINA B7 and BMW ALPINA XB7 are currently undergoing are designed to maintain the brand’s unique character.",
+        "de": "BMW XB7 (Limousine, Verbrenner (ICE)), angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "BMW ALPINA CONFIRMS MODEL PORTFOLIO FOR 2027: BMW ALPINA B7 AND BMW ALPINA XB7.. The first production model launched by the exclusive BMW Group brand will be the BMW ALPINA B7 sedan, which will make its debut in 2027. The BMW ALPINA XB7 will follow soon after. These iconic model names establish a clear link to the brand’s heritage. The custom testing programmes that the BMW ALPINA B7 and BMW ALPINA XB7 are currently undergoing are designed to maintain the brand’s unique character. This includes the hallmark combination of exceptional high-speed performance and outstanding comfort – with a clear focus on long-distance journeys. The BMW ALPINA B7 – still clothed in camouflage wrap – recently demonstrated its capabilities on the high-speed test track in Nardò, Italy. The model designations that have been announced conform to the traditional ALPINA naming convention.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-0b375983f944",
+      "brand": "BMW",
+      "brandCountry": "Germany",
+      "model": "新宝马i3广州车展",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-01-31",
+        "precision": "month",
+        "label": "January 2027",
+        "originalText": "新宝马i3广州车展上市：24.99万元起，全系标配Momenta辅助驾驶. 11月27日，盖世汽车获悉，在2026广州车展上，新世代BMW i3正式上市，共推出30L、40L、50L三款车型，全国统一售价分别为24.99万元、27.99万元和31.99万元。其中，40L版本将于2027年1月率先开启交付，其余两款车型计划于明年4月交付。     图片来源：宝马  作为宝马新世代平台的重要国产车型，新世代i3全系标配第六代BMW eDrive电驱技术、800V高压平台、驾控超级大脑及近40项高价值配置，三款车型CLTC续航分别为708km、802km和1028km。  电池方面，入门版30L搭载宝马与宁德时代联合开发的磷酸铁锂电池，采用麒麟电池技术；40L和50L则分别搭载86.9kWh和113.4kWh大圆柱电池，10%至80%直流快充均约需21分钟。     图片来源：宝马  智能化方面，宝马与Momenta联合开发的新一代智能驾驶辅助系统实现全系标配，基于Momenta R7强化学习与世界模型技术架构，覆盖城区、高速及开放道路等场景。视平线全景显示、宝马新世代操作系统X、华为HiCar等也纳入全系标配。     图片来源：宝马  值得关注的是，新世代i3采用全国统一价模式，消费者在全国宝马经销店享受统一售价。继今年成都车展推出新世代iX3之后，宝马新世代平台第二款国产车型正式落地。  随着两款核心产品相继入市，宝马将在中国市场以全新的电动化平台、本土辅助驾驶方案及定价模式，参与主流豪华新能源市场竞争。"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "盖世汽车 Gasgoo 新车",
+        "url": "https://auto.gasgoo.com/news/202611/27I70479340C109.shtml"
+      },
+      "sources": [
+        {
+          "name": "盖世汽车 Gasgoo 新车",
+          "url": "https://auto.gasgoo.com/news/202611/27I70479340C109.shtml"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "deliveries",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "price": {
+          "amount": 249900,
+          "currency": "CNY"
+        }
+      },
+      "description": {
+        "en": "BMW 新宝马i3广州车展, announced for January 2027. No further details are known yet.",
+        "de": "BMW 新宝马i3广州车展, angekündigt für January 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "新宝马i3广州车展上市：24.99万元起，全系标配Momenta辅助驾驶. 11月27日，盖世汽车获悉，在2026广州车展上，新世代BMW i3正式上市，共推出30L、40L、50L三款车型，全国统一售价分别为24.99万元、27.99万元和31.99万元。其中，40L版本将于2027年1月率先开启交付，其余两款车型计划于明年4月交付。 图片来源：宝马 作为宝马新世代平台的重要国产车型，新世代i3全系标配第六代BMW eDrive电驱技术、800V高压平台、驾控超级大脑及近40项高价值配置，三款车型CLTC续航分别为708km、802km和1028km。 电池方面，入门版30L搭载宝马与宁德时代联合开发的磷酸铁锂电池，采用麒麟电池技术；40L和50L则分别搭载86.9kWh和113.4kWh大圆柱电池，10%至80%直流快充均约需21分钟。 图片来源：宝马 智能化方面，宝马与Momenta联合开发的新一代智能驾驶辅助系统实现全系标配，基于Momenta R7强化学习与世界模型技术架构，覆盖城区、高速及开放道路等场景。视平线全景显示、宝马新世代操作系统X、华为HiCar等也纳入全系标配。 图片来源：宝马 值得关注的是，新世代i3采用全国统一价模式，消费者在全国宝马经销店享受统一售价。继今年成都车展推出新世代iX3之后，宝马新世代平台第二款国产车型正式落地。 随着两款核心产品相继入市，宝马将在中国市场以全新的电动化平台、本土辅助驾驶方案及定价模式，参与主流豪华新能源市场竞争。",
+        "sourceLang": "zh",
+        "method": "template",
+        "attempts": 2
+      }
+    },
+    {
+      "id": "crawl-4023c31c2d65",
+      "brand": "BYD",
+      "brandCountry": "China",
+      "model": "海洋网首款旗舰MPV海鲸全球首秀，预计明年一季度",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "precision": "year",
+        "label": "2027",
+        "originalText": "比亚迪海洋网首款旗舰MPV海鲸全球首秀，预计明年一季度上市. 盖世汽车讯 11月27日，在2026广州车展上，比亚迪海洋网正式发布第五大IP，旗下首款旗舰MPV——海鲸迎来全球首发亮相。作为海洋网独立9系产品，海鲸承担着补齐MPV品类、完善高端旗舰矩阵、拓展家庭全场景出行布局的战略使命。  官方表示，新车将锚定30万级家用MPV市场，预计于明年第一季度正式上市。与此同时，海洋网成立五年来累计销量已突破800万辆。     图片来源：比亚迪  从产品定位来看，海鲸基于比亚迪专为下一代MPV独立打造的全新专属平台开发，在空间布局、底盘设计和整车结构上均采用全新设计。官方称，该车既能在家庭多人出行时提供宽敞舒适的空间，也能在单人驾驶时保持灵活好开的体验，兼顾家庭旗舰MPV的舒适性与日常驾驶的便利性。  设计方面，海鲸采用海洋美学2.0设计理念，以海鲸为灵感，将舒展气质融入整车姿态。前脸配备星雨贯穿式大灯，寒冰之眼日行灯采用近9000个切割面；侧面以前低后高的流动腰线营造俯冲姿态，独特D柱造型进一步强化利落感；车尾采用深海回响尾灯，与前灯形成呼应。新车提供琉璃紫、鲸辉蓝等多款外观配色，满足家庭用户多样化审美需求。  空间是海鲸的核心卖点之一。车身长宽高分别为5270mm、1996mm、1815mm，轴距达3130mm。官方表示，海鲸以“全排舒适平权”为原则，让每排都有好空间、每个座位都有好体验；座椅布局灵活多变，可适配自行车、婴儿车、露营装备等大件物品装载需求。后备箱在全家七口出行时，每位乘员至少可携带一个行李箱，实现“座位不用让，行李不用减”。     图片来源：比亚迪  动力与补能方面，海鲸提供纯电、插混两种动力选择。其中，纯电版CLTC续航超900km，插混版纯电续航超400km；双动力版本均支持闪充。官方称其可实现“5分钟充好、9分钟充饱、零下30度只多3分钟”的高效补能体验。智能化方面，海鲸搭载比亚迪最新智能驾驶辅助黑科技，旨在将科技转化为可感知的安心与从容。  随着海鲸的到来，海洋网高端化布局补齐关键一环，新车能否在30万级家用MPV市场打开新局面，值得关注。更多产品信息，盖世汽车将持续跟进。"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "盖世汽车 Gasgoo 新车",
+        "url": "https://auto.gasgoo.com/news/202611/27I70479302C109.shtml"
+      },
+      "sources": [
+        {
+          "name": "盖世汽车 Gasgoo 新车",
+          "url": "https://auto.gasgoo.com/news/202611/27I70479302C109.shtml"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "world_premiere",
+      "market": null,
       "eventPhase": "premiere",
       "confidence": "likely",
       "variantKind": null,
       "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "vehicleType": "MPV",
+        "drivetrain": "BEV + PHEV"
+      },
       "description": {
-        "en": "BYD will launch the mid-size Ti 7 SUV (Fangchengbao Tai 7 in China) in South Korea in early 2027. BYD Korea completed emissions and noise certification last November and is preparing final certification for sales early next year. The Ti 7 comes as a pure EV and as a DM-i plug-in hybrid; the EV is expected first in the first half of 2027, with the PHEV to follow. A design-imitation lawsuit over the Land Rover Defender in Europe may also affect Korea.",
-        "de": "BYD bringt den mittelgroßen SUV Ti 7 (in China Fangchengbao Tai 7) Anfang 2027 in Südkorea auf den Markt. BYD Korea hat die Emissions- und Geräuschzertifizierung vergangenen November abgeschlossen und bereitet die letzte Zertifizierung für den Verkaufsstart vor. Den Ti 7 gibt es als Elektroauto und als DM-i-Plug-in-Hybrid; zuerst soll in der ersten Jahreshälfte 2027 die Elektroversion kommen, der PHEV später.",
-        "original": "내년 초 국내 출시할 BYD 준대형 SUV Ti7..디펜더 모방 소송으로 급제동?. BYD코리아가 2027년 초 출시할 준대형 SUV Ti7(중국명 팡청바오 타이7)이 유럽에서 진행되고 있는 디펜더 디자인 모방 소송으로 한국에도 영향을 줄 것으로 보여 이목을 끌고 있다. BYD코리아는 지난 11월 Ti7 한국 배출가스·소음 인증을 마치고 내년 초 시판을 위해 마지막 인증을 준비하고 있다. Ti7은 순수 전기차와 DM-I PHEV 파워트레인 두 가지 모델이 있다. 전기차 버전이 먼저 내년 상반기 나오고 PHEV 모델은 나중에 추가될 것으로 보인다. BYD는 이미 올해 국내에서 씨라이언 6 DM-I를 통해 PHEV 검",
-        "sourceLang": "ko",
-        "method": "manual"
+        "en": "BYD 海洋网首款旗舰MPV海鲸全球首秀，预计明年一季度 (MPV, BEV + PHEV) — world premiere, announced for 2027. No further details are known yet.",
+        "de": "BYD 海洋网首款旗舰MPV海鲸全球首秀，预计明年一季度 (Van, Elektroantrieb (BEV) + Plug-in-Hybrid (PHEV)) – Weltpremiere, angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "比亚迪海洋网首款旗舰MPV海鲸全球首秀，预计明年一季度上市. 盖世汽车讯 11月27日，在2026广州车展上，比亚迪海洋网正式发布第五大IP，旗下首款旗舰MPV——海鲸迎来全球首发亮相。作为海洋网独立9系产品，海鲸承担着补齐MPV品类、完善高端旗舰矩阵、拓展家庭全场景出行布局的战略使命。 官方表示，新车将锚定30万级家用MPV市场，预计于明年第一季度正式上市。与此同时，海洋网成立五年来累计销量已突破800万辆。 图片来源：比亚迪 从产品定位来看，海鲸基于比亚迪专为下一代MPV独立打造的全新专属平台开发，在空间布局、底盘设计和整车结构上均采用全新设计。官方称，该车既能在家庭多人出行时提供宽敞舒适的空间，也能在单人驾驶时保持灵活好开的体验，兼顾家庭旗舰MPV的舒适性与日常驾驶的便利性。 设计方面，海鲸采用海洋美学2.0设计理念，以海鲸为灵感，将舒展气质融入整车姿态。前脸配备星雨贯穿式大灯，寒冰之眼日行灯采用近9000个切割面；侧面以前低后高的流动腰线营造俯冲姿态，独特D柱造型进一步强化利落感；车尾采用深海回响尾灯，与前灯形成呼应。新车提供琉璃紫、鲸辉蓝等多款外观配色，满足家庭用户多样化审美需求。 空间是海鲸的核心卖点之一。车身长宽高分别为5270mm、1996mm、1815mm，轴距达3130mm。官方表示，海鲸以“全排舒适平权”为原则，让每排都有好空间、每个座位都有好体验；座椅布局灵活多变，可适配自行车、婴儿车、露营装备等大件物品装载需求。后备箱在全家七口出行时，每位乘员至少可携带一个行李箱，实现“座位不用让，行李不用减”。 图片来源：比亚迪 动力与补能方面，海鲸提供纯电、插混两种动力选择。其中，纯电版CLTC续航超900km，插混版纯电续航超400km；双动力版本均支持闪充。官方称其可实现“5分钟充好、9分钟充饱、零下30度只多3分钟”的高效补能体验。智能化方面，海鲸搭载比亚迪最新智能驾驶辅助黑科技，旨在将科技转化为可感知的安心与从容。 随着海鲸的到来，海洋网高端化布局补齐关键一环，新车能否在30万级家用MPV市场打开新局面，值得关注。更多产品信息，盖世汽车将持续跟进。",
+        "sourceLang": "zh",
+        "method": "template",
+        "attempts": 2
       }
     },
     {
@@ -113,9 +424,10 @@
         "label": "January 2027",
         "originalText": "Chery-JLR joint brand ships first Freelander 8 SUVs to Middle East ahead of January 2027 launch. The first batch of Freelander 8 SUVs has set sail from Guangzhou, making the Middle East the brand's first stop in its overseas expansion. \n Read the full article on  CnEVPost ."
       },
-      "imageUrl": "https://cms-freelander-cdn.mychery.com/platform/public/fr/image/20261106/20261106145800_55.jpeg",
+      "imageUrl": "assets/photos/crawl-78dfcaa375e9.jpg",
       "imageSource": "Freelander",
       "imageCreditUrl": "https://freelander-ev.com/freelander8Model",
+      "imageOriginalUrl": "https://cms-freelander-cdn.mychery.com/platform/public/fr/image/20261106/20261106145800_55.jpeg",
       "logoUrl": null,
       "source": {
         "name": "CnEVPost",
@@ -149,6 +461,390 @@
       }
     },
     {
+      "id": "crawl-40f9875d4537",
+      "brand": "Chery",
+      "brandCountry": "China",
+      "model": "首批神行者8国际左舵版发运中东，计划2027年1",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-06-30",
+        "precision": "half",
+        "label": "H1 2027",
+        "originalText": "首批神行者8国际左舵版发运中东，计划2027年1月上市. 盖世汽车讯 12月21日，FREELANDER神行者宣布，首批神行者8国际左舵版车型已于12月20日从广州新沙港装船启航，目的地为阿联酋。该批车辆此前在奇瑞捷豹路虎常熟工厂下线，运输过程中采用全包覆防护车衣。     图片来源：神行者  中东是神行者8进入的首个海外市场。按照品牌规划，神行者8将于2027年1月在中东上市；阿联酋经销商包括Al Tayer Motors和Premier Motors，迪拜、阿布扎比的旗舰展厅正在建设。官方新闻稿称，品牌计划进入11个中东市场，并于2027年上半年完成海湾阿拉伯国家合作委员会市场的全面进入。  此前，国际左舵版已于11月30日在常熟工厂启动整车总装，本次发运标志着该车型从海外生产准备进入到港和上市筹备阶段。  需要区分的是，品牌未披露本次发运车辆数量，“首批”不等同于当地批量交付；车辆到港后仍需完成清关、经销商整备和上市前准备。神行者8在不同市场的动力形式、配置和售价存在差异，中东市场的最终规格与价格将在当地上市时公布。"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "盖世汽车 Gasgoo 车企",
+        "url": "https://auto.gasgoo.com/news/202612/21I70481705C109.shtml"
+      },
+      "sources": [
+        {
+          "name": "盖世汽车 Gasgoo 车企",
+          "url": "https://auto.gasgoo.com/news/202612/21I70481705C109.shtml"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "deliveries",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": null,
+      "description": {
+        "en": "Chery 首批神行者8国际左舵版发运中东，计划2027年1, announced for H1 2027. No further details are known yet.",
+        "de": "Chery 首批神行者8国际左舵版发运中东，计划2027年1, angekündigt für H1 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "首批神行者8国际左舵版发运中东，计划2027年1月上市. 盖世汽车讯 12月21日，FREELANDER神行者宣布，首批神行者8国际左舵版车型已于12月20日从广州新沙港装船启航，目的地为阿联酋。该批车辆此前在奇瑞捷豹路虎常熟工厂下线，运输过程中采用全包覆防护车衣。 图片来源：神行者 中东是神行者8进入的首个海外市场。按照品牌规划，神行者8将于2027年1月在中东上市；阿联酋经销商包括Al Tayer Motors和Premier Motors，迪拜、阿布扎比的旗舰展厅正在建设。官方新闻稿称，品牌计划进入11个中东市场，并于2027年上半年完成海湾阿拉伯国家合作委员会市场的全面进入。 此前，国际左舵版已于11月30日在常熟工厂启动整车总装，本次发运标志着该车型从海外生产准备进入到港和上市筹备阶段。 需要区分的是，品牌未披露本次发运车辆数量，“首批”不等同于当地批量交付；车辆到港后仍需完成清关、经销商整备和上市前准备。神行者8在不同市场的动力形式、配置和售价存在差异，中东市场的最终规格与价格将在当地上市时公布。",
+        "sourceLang": "zh",
+        "method": "template",
+        "attempts": 2
+      }
+    },
+    {
+      "id": "crawl-9689449222b1",
+      "brand": "Geely",
+      "brandCountry": "China",
+      "model": "E5",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "precision": "year",
+        "label": "2027",
+        "originalText": "Geely's first Canadian-spec E5 electric SUVs arrive at Port of Vancouver ahead of 2027 launch. The Geely E5 is Geely's first model for the Canadian market, with more than 1,000 units expected to arrive in Canada by year-end. \n Read the full article on  CnEVPost ."
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CnEVPost",
+        "url": "https://cnevpost.com/2026/12/23/geely-e5-arrive-port-of-vancouver-canada-2027-launch/?ref=rss"
+      },
+      "sources": [
+        {
+          "name": "CnEVPost",
+          "url": "https://cnevpost.com/2026/12/23/geely-e5-arrive-port-of-vancouver-canada-2027-launch/?ref=rss"
+        },
+        {
+          "name": "Automotive World",
+          "url": "https://www.automotiveworld.com/news/first-geely-e5-shipment-lands-in-canada-ahead-of-launch/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "CA",
+        "label": "Canada"
+      },
+      "eventPhase": "premiere",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "vehicleType": "SUV"
+      },
+      "description": {
+        "en": "Geely's first Canadian-spec E5 electric SUVs arrive at Port of Vancouver ahead of 2027 launch. The Geely E5 is Geely's first model for the Canadian market, with more than 1,000 units expected to arrive in Canada by year-end.",
+        "de": "Geely E5 (SUV) – Marktpremiere in Canada, angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "Geely's first Canadian-spec E5 electric SUVs arrive at Port of Vancouver ahead of 2027 launch. The Geely E5 is Geely's first model for the Canadian market, with more than 1,000 units expected to arrive in Canada by year-end.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-b3a6b5ab5c73",
+      "brand": "Honda",
+      "brandCountry": "Japan",
+      "model": "All-New Honda CR-V",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "precision": "year",
+        "label": "2027",
+        "originalText": "All-New Honda CR-V to Go 100% Hybrid Next Year; America’s Best-Selling SUV to Debut New Platform, Powertrain and Design. Honda today announced that the next-generation, 2028 Honda CR-V will arrive next year, powered exclusively by an all-new two-motor Honda Hybrid system."
+      },
+      "imageUrl": "assets/photos/crawl-b3a6b5ab5c73.jpg",
+      "imageSource": "Honda",
+      "imageCreditUrl": "http://hondanews.com/en-US/releases/all-new-honda-cr-v-to-go-100-hybrid-next-year-americas-best-selling-suv-to-debut-new-platform-powertrain-and-design",
+      "imageOriginalUrl": "https://wieck-honda-production.s3.amazonaws.com/photos/da6a57ad025cb69315f6b2a751d89504a59a2bd2/thumbnail-364x204.jpg",
+      "logoUrl": null,
+      "source": {
+        "name": "Honda",
+        "url": "http://hondanews.com/en-US/releases/all-new-honda-cr-v-to-go-100-hybrid-next-year-americas-best-selling-suv-to-debut-new-platform-powertrain-and-design"
+      },
+      "sources": [
+        {
+          "name": "Honda",
+          "url": "http://hondanews.com/en-US/releases/all-new-honda-cr-v-to-go-100-hybrid-next-year-americas-best-selling-suv-to-debut-new-platform-powertrain-and-design"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "premiere",
+      "confidence": "confirmed",
+      "variantKind": "new_model",
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "HEV"
+      },
+      "description": {
+        "en": "All-New Honda CR-V to Go 100% Hybrid Next Year; America’s Best-Selling SUV to Debut New Platform, Powertrain and Design. Honda today announced that the next-generation, 2028 Honda CR-V will arrive next year, powered exclusively by an all-new two-motor Honda Hybrid system.",
+        "de": "Honda All-New Honda CR-V (SUV, Hybridantrieb (HEV)), angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "All-New Honda CR-V to Go 100% Hybrid Next Year; America’s Best-Selling SUV to Debut New Platform, Powertrain and Design. Honda today announced that the next-generation, 2028 Honda CR-V will arrive next year, powered exclusively by an all-new two-motor Honda Hybrid system.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-2e8594a0b33b",
+      "brand": "Kia",
+      "brandCountry": "South Korea",
+      "model": "\"스타리아·카니발 다 비켜라\"... 7만 대",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "precision": "year",
+        "label": "2027",
+        "originalText": "\"스타리아·카니발 다 비켜라\"... 7만 대 팔아치운 기아, 내년엔 '더 큰 괴물' 낸다. [오토트리뷴=한민구 기자] 기아의 첫 번째 전동화 목적기반차량(PBV)인 PV5가 출시 이후 글로벌 누적 판매 7만 대를 돌파했다. 올해 1월부터 10월까지 5만 5,221대를 판매한 데 이어 주요 자동차 시상식에서도 30건 이상을 수상하며 유럽 전기 밴 시장까지 입지를 넓혔다.기아 IR 기준 올해 1~10월 판매 실적은 국내 2만 3,792대, 해외 3만 1,429대로 지난해 연간 판매 1만 5,853대를 더하면 누적 7만 1,074대에 달한다. 시장조사업체 데이터포스에 따르면 같은 기간 유럽 C세그먼트 전기 밴 시장에서 점유율"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "오토트리뷴 AutoTribune",
+        "url": "https://www.autotribune.co.kr/news/articleView.html?idxno=48465"
+      },
+      "sources": [
+        {
+          "name": "오토트리뷴 AutoTribune",
+          "url": "https://www.autotribune.co.kr/news/articleView.html?idxno=48465"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "KR",
+        "label": "South Korea"
+      },
+      "eventPhase": "premiere",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": null,
+      "description": {
+        "en": "Kia \"스타리아·카니발 다 비켜라\"... 7만 대 — market premiere in South Korea, announced for 2027. No further details are known yet.",
+        "de": "Kia \"스타리아·카니발 다 비켜라\"... 7만 대 – Marktpremiere in South Korea, angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "\"스타리아·카니발 다 비켜라\"... 7만 대 팔아치운 기아, 내년엔 '더 큰 괴물' 낸다. [오토트리뷴=한민구 기자] 기아의 첫 번째 전동화 목적기반차량(PBV)인 PV5가 출시 이후 글로벌 누적 판매 7만 대를 돌파했다. 올해 1월부터 10월까지 5만 5,221대를 판매한 데 이어 주요 자동차 시상식에서도 30건 이상을 수상하며 유럽 전기 밴 시장까지 입지를 넓혔다.기아 IR 기준 올해 1~10월 판매 실적은 국내 2만 3,792대, 해외 3만 1,429대로 지난해 연간 판매 1만 5,853대를 더하면 누적 7만 1,074대에 달한다. 시장조사업체 데이터포스에 따르면 같은 기간 유럽 C세그먼트 전기 밴 시장에서 점유율",
+        "sourceLang": "ko",
+        "method": "template",
+        "attempts": 2
+      }
+    },
+    {
+      "id": "crawl-b65cb9e531f3",
+      "brand": "Kia",
+      "brandCountry": "South Korea",
+      "model": "PV5",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "precision": "year",
+        "label": "2027",
+        "originalText": "기아 PV5 카고 하이루프 계약.. 2200mm 전고, 주행거리 340km. 기아가 ‘더 기아 PV5 카고 하이루프(이하 PV5 카고 하이루프)’의 사양 구성과 가격을 공개하고 22일(화)부터 계약을 시작한다고 밝혔다. \n\n   \n\n 지난 6월 ‘2026 부산모빌리티쇼’에서 실차가 공개된 PV5 카고 하이루프는 밴형 전기 화물차 수요 확대와 차량 실내 공간을 활용하는 작업 방식 변화에 맞춰 개발된 모델로, 특히 부피가 큰 화물 운송 수요에 활용도가 높을 것으로 기대된다. \n\n \n  \n 기아, ‘더 기아 PV5 카고 하이루프’ 계약 개시 \n \n \n\n \n  \n 기아, ‘더 기아 PV5 카고 하이루프’ 계약 개시 \n \n \n\n \n  \n 기아, ‘더 기아 PV5 카고 하이루프’ 계약 개시 \n \n \n\n   \n\n PV5 카고 하이루프는 PV5 카고 롱 대비 295mm 높아진 2,200mm의 전고를 바탕으로 5,165ℓ의 넉넉한 적재 용량을 확보했다. \n\n   \n\n   \n\n 또한 최대 1,815mm의 실내고를 구현해 국내 남성 평균 신장(172.5cm) 수준의 작업자는 화물 공간 내에서 허리를 굽히지 않고 작업할 수 있어 화물을 싣고 정리하는 등 전반적인 작업 편의성이 한층 높아졌다. \n\n   \n\n   \n\n 71.2kWh의 NCM 배터리가 탑재된 PV5 카고 하이루프의 1회 충전 시 주행 가능 거리는 340km, 복합 전비는 4.2km/kWh다. (※ 한국에너지공단 신고 기준) \n\n   \n\n   \n\n PV5 카고 하이루프는 뛰어난 공간 활용성과 작업 편의성에 더해, 소상공인의 다양한 업무 환경을 고려한 안전·편의사양을 갖춰 차별화된 상품 경쟁력을 확보했다. \n\n   \n\n   \n\n 기아는 PV5 카고 하이루프에 ▲7 에어백 ▲전방 충돌 방지 보조 ▲내비게이션 기반 스마트 크루즈 컨트롤 ▲차로 유지 보조 2 ▲고속도로 주행 보조 ▲페달 오조작 안전 보조 ▲가속 제한 보조 등 핵심적인 안전 사양을 기본 탑재했다. \n\n   \n\n   \n\n 또한 ▲스티어링 휠 그립 감지 ▲워크 어웨이 락 ▲기아 애드기어 ▲100W C타입 USB 충전 포트 ▲윈드실드·1열 이중접합 차음 유리 등 고객 선호도가 높은 편의 사양을 기본 적용하고, ▲서라운드 뷰 모니터 ▲후측방 모니터 ▲스마트폰 무선 충전 시스템 ▲기아 디지털 키 2 ▲실내외 V2L 등을 선택 사양으로 운영해 고객 선택권을 넓혔다. \n\n   \n\n   \n\n PV5 카고 하이루프의 판매 가격은 4,790만 원이다. 내년 중 PV5 카고 하이루프의 워크스루 모델도 출시할 예정이다. \n\n   \n\n 워크스루 모델은 동승석에 ‘팝업 싱킹 시트’가 적용돼 시트를 폴딩해 차체 바닥으로 넣은 후 차에서 내리지 않고 화물 공간으로 이동할 수 있어 작업 효율성을 더욱 높였다. \n\n   \n\n   \n\n   \n\n 기아는 PV5 카고 하이루프 출시로 PBV 라인업을 확대해 ▲패신저 5인승(2-3-0) ▲패신저 5인승(1-2-2) ▲패신저 7인승(2-2-3) ▲프라임 ▲WAV ▲패신저 도너모델 ▲카고 롱 ▲카고 컴팩트 ▲오픈베드 ▲샤시캡 도너모델을 포함해 총 11종에 달하는 폭넓은 라인업 체제를 갖추게 됐다."
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CarGuy Korea",
+        "url": "https://www.carguy.kr/news/articleView.html?idxno=62594"
+      },
+      "sources": [
+        {
+          "name": "CarGuy Korea",
+          "url": "https://www.carguy.kr/news/articleView.html?idxno=62594"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "KR",
+        "label": "South Korea"
+      },
+      "eventPhase": "premiere",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "seats": 5
+      },
+      "description": {
+        "en": "Kia PV5 — market premiere in South Korea, announced for 2027. No further details are known yet.",
+        "de": "Kia PV5 – Marktpremiere in South Korea, angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "기아 PV5 카고 하이루프 계약.. 2200mm 전고, 주행거리 340km. 기아가 ‘더 기아 PV5 카고 하이루프(이하 PV5 카고 하이루프)’의 사양 구성과 가격을 공개하고 22일(화)부터 계약을 시작한다고 밝혔다. 지난 6월 ‘2026 부산모빌리티쇼’에서 실차가 공개된 PV5 카고 하이루프는 밴형 전기 화물차 수요 확대와 차량 실내 공간을 활용하는 작업 방식 변화에 맞춰 개발된 모델로, 특히 부피가 큰 화물 운송 수요에 활용도가 높을 것으로 기대된다. 기아, ‘더 기아 PV5 카고 하이루프’ 계약 개시 기아, ‘더 기아 PV5 카고 하이루프’ 계약 개시 기아, ‘더 기아 PV5 카고 하이루프’ 계약 개시 PV5 카고 하이루프는 PV5 카고 롱 대비 295mm 높아진 2,200mm의 전고를 바탕으로 5,165ℓ의 넉넉한 적재 용량을 확보했다. 또한 최대 1,815mm의 실내고를 구현해 국내 남성 평균 신장(172.5cm) 수준의 작업자는 화물 공간 내에서 허리를 굽히지 않고 작업할 수 있어 화물을 싣고 정리하는 등 전반적인 작업 편의성이 한층 높아졌다. 71.2kWh의 NCM 배터리가 탑재된 PV5 카고 하이루프의 1회 충전 시 주행 가능 거리는 340km, 복합 전비는 4.2km/kWh다. (※ 한국에너지공단 신고 기준) PV5 카고 하이루프는 뛰어난 공간 활용성과 작업 편의성에 더해, 소상공인의 다양한 업무 환경을 고려한 안전·편의사양을 갖춰 차별화된 상품 경쟁력을 확보했다. 기아는 PV5 카고 하이루프에 ▲7 에어백 ▲전방 충돌 방지 보조 ▲내비게이션 기반 스마트 크루즈 컨트롤 ▲차로 유지 보조 2 ▲고속도로 주행 보조 ▲페달 오조작 안전 보조 ▲가속 제한 보조 등 핵심적인 안전 사양을 기본 탑재했다.",
+        "sourceLang": "ko",
+        "method": "template",
+        "attempts": 2
+      }
+    },
+    {
+      "id": "crawl-8982a112b506",
+      "brand": "Kia",
+      "brandCountry": "South Korea",
+      "model": "PV7",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "precision": "year",
+        "label": "2027",
+        "originalText": "기아, CES 2027서 PBV 콘셉트카 4종 공개... “PV7, 드디어 공개될까\". [오토트리뷴=김해미 기자] 기아가 내년 1월 미국 라스베이거스에서 열리는 CES 2027에서 PBV와 인공지능(AI), 로보틱스를 결합한 미래 모빌리티 전략을 공개한다. 차량의 용도에 맞춰 모듈을 교체하는 기술을 실물 크기로 시연하고 PBV 콘셉트카 4종도 처음 선보인다.기아는 21일 CES 2027의 전시 주제를 ‘Every Journey, Unbound(고객의 모든 순간에서의 혁신)’로 정했다고 밝혔다. 지난 CES 2024에서 PBV를 ‘Platform Beyond Vehicle’로 재정의하고 미래 핵심 사업으로 육성하겠다는"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "오토트리뷴 AutoTribune",
+        "url": "https://www.autotribune.co.kr/news/articleView.html?idxno=48406"
+      },
+      "sources": [
+        {
+          "name": "오토트리뷴 AutoTribune",
+          "url": "https://www.autotribune.co.kr/news/articleView.html?idxno=48406"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "showcar",
+      "market": null,
+      "eventPhase": "premiere",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "highlights": [
+          "AI"
+        ]
+      },
+      "description": {
+        "en": "Kia PV7 — show car, announced for 2027. No further details are known yet.",
+        "de": "Kia PV7 – Showcar, angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "기아, CES 2027서 PBV 콘셉트카 4종 공개... “PV7, 드디어 공개될까\". [오토트리뷴=김해미 기자] 기아가 내년 1월 미국 라스베이거스에서 열리는 CES 2027에서 PBV와 인공지능(AI), 로보틱스를 결합한 미래 모빌리티 전략을 공개한다. 차량의 용도에 맞춰 모듈을 교체하는 기술을 실물 크기로 시연하고 PBV 콘셉트카 4종도 처음 선보인다.기아는 21일 CES 2027의 전시 주제를 ‘Every Journey, Unbound(고객의 모든 순간에서의 혁신)’로 정했다고 밝혔다. 지난 CES 2024에서 PBV를 ‘Platform Beyond Vehicle’로 재정의하고 미래 핵심 사업으로 육성하겠다는",
+        "sourceLang": "ko",
+        "method": "template",
+        "attempts": 2
+      }
+    },
+    {
+      "id": "crawl-21b9fa8f6209",
+      "brand": "Kia",
+      "brandCountry": "South Korea",
+      "model": "유럽 1위로 시장 평정한 기아, 내년엔 ‘끝",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "precision": "year",
+        "label": "2027",
+        "originalText": "유럽 1위로 시장 평정한 기아, 내년엔 ‘끝판왕 형님’ 출격... 대체 어떤 차?. [오토트리뷴=한민구 기자] 첫 전용 목적기반차량(PBV)인 PV5로 글로벌 7만 대 판매와 30관왕 달성이라는 흥행 기록을 세운 기아가 내년에는 체급을 키운 대형 모델 ‘PV7’을 앞세워 시장 굳히기에 나선다.중형급 PV5로 유럽 C세그먼트 전기 밴 점유율 1위(32.2%)를 꿰찬 여세를 몰아 대형 상용·다인승 모빌리티 시장까지 본격적으로 공략하겠다는 구상이다.선봉장 역할을 맡은 PV5는 출시 이후 올해 10월까지 누적 7만 1,074대가 팔려나가며 연말 누적 8만 대 돌파를 눈앞에 두고 있다. 특히 해외 판매량(올해 1~10월 3"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "오토트리뷴 AutoTribune",
+        "url": "https://www.autotribune.co.kr/news/articleView.html?idxno=48468"
+      },
+      "sources": [
+        {
+          "name": "오토트리뷴 AutoTribune",
+          "url": "https://www.autotribune.co.kr/news/articleView.html?idxno=48468"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "launch",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": null,
+      "description": {
+        "en": "Kia 유럽 1위로 시장 평정한 기아, 내년엔 ‘끝, announced for 2027. No further details are known yet.",
+        "de": "Kia 유럽 1위로 시장 평정한 기아, 내년엔 ‘끝, angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "유럽 1위로 시장 평정한 기아, 내년엔 ‘끝판왕 형님’ 출격... 대체 어떤 차?. [오토트리뷴=한민구 기자] 첫 전용 목적기반차량(PBV)인 PV5로 글로벌 7만 대 판매와 30관왕 달성이라는 흥행 기록을 세운 기아가 내년에는 체급을 키운 대형 모델 ‘PV7’을 앞세워 시장 굳히기에 나선다.중형급 PV5로 유럽 C세그먼트 전기 밴 점유율 1위(32.2%)를 꿰찬 여세를 몰아 대형 상용·다인승 모빌리티 시장까지 본격적으로 공략하겠다는 구상이다.선봉장 역할을 맡은 PV5는 출시 이후 올해 10월까지 누적 7만 1,074대가 팔려나가며 연말 누적 8만 대 돌파를 눈앞에 두고 있다. 특히 해외 판매량(올해 1~10월 3",
+        "sourceLang": "ko",
+        "method": "template",
+        "attempts": 2
+      }
+    },
+    {
+      "id": "crawl-d6ff53bfbd78",
+      "brand": "Lancia",
+      "brandCountry": "Italy",
+      "model": "Novità 2027 Lancia, i nuovi modelli",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "precision": "year",
+        "label": "2027",
+        "originalText": "Novità 2027 Lancia, i nuovi modelli in arrivo. Il 2027 di Lancia sarà all'insegna del consolidamento dopo il recente arrivo della nuova Gamma. Proprio questo modello proverà a essere protagonista il prossimo anno. La nuova ammiraglia, infatti, è molto importante per i piani di crescita della casa automobilistica. Vediamo quindi come sarà il 2027 di Lancia, almeno stando a quanto sappiamo oggi.\n\n\n\tLancia Gamma\n\tLancia Ypsilon\n\n\nLancia Gamma\n\n\n\nRiuscirà a conquistare gli italiani? Per farlo, la nuova Gamma punterà su di un'offerta di motorizzazioni multienergia. Quali sono? Partiamo dalla Gamma ibrida (qui la nostra prova) che adotta il ben noto 3 cilindri turbo di 1,2 litri da 136 ..."
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "MotorBox",
+        "url": "https://www.motorbox.com/auto/magazine/novita-2027-lancia-nuovi-modelli-arrivo"
+      },
+      "sources": [
+        {
+          "name": "MotorBox",
+          "url": "https://www.motorbox.com/auto/magazine/novita-2027-lancia-nuovi-modelli-arrivo"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "unknown",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "drivetrain": "HEV"
+      },
+      "description": {
+        "en": "Lancia Novità 2027 Lancia, i nuovi modelli (HEV), announced for 2027. No further details are known yet.",
+        "de": "Lancia Novità 2027 Lancia, i nuovi modelli (Hybridantrieb (HEV)), angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "Novità 2027 Lancia, i nuovi modelli in arrivo. Il 2027 di Lancia sarà all'insegna del consolidamento dopo il recente arrivo della nuova Gamma. Proprio questo modello proverà a essere protagonista il prossimo anno. La nuova ammiraglia, infatti, è molto importante per i piani di crescita della casa automobilistica. Vediamo quindi come sarà il 2027 di Lancia, almeno stando a quanto sappiamo oggi. Lancia Gamma Lancia Ypsilon Lancia Gamma Riuscirà a conquistare gli italiani? Per farlo, la nuova Gamma punterà su di un'offerta di motorizzazioni multienergia. Quali sono? Partiamo dalla Gamma ibrida (qui la nostra prova) che adotta il ben noto 3 cilindri turbo di 1,2 litri da 136 ...",
+        "sourceLang": "it",
+        "method": "template",
+        "attempts": 2
+      }
+    },
+    {
       "id": "crawl-eb73ae61803a",
       "brand": "Nissan",
       "brandCountry": "Japan",
@@ -160,9 +856,10 @@
         "label": "January 2027",
         "originalText": "El nuevo Nissan Juke eléctrico enciende sus luces traseras y deja al descubierto su diseño más atrevido. El nuevo Nissan Juke eléctrico vuelve a sorprender con su peculiar diseño. Nissan muestra la firma lumínica trasera de su futuro SUV urbano antes de su estreno europeo en enero de 2027 y su llegada al mercado durante la primavera."
       },
-      "imageUrl": "https://wieck-nissanao-production.s3.amazonaws.com/photos/4870fef247f3ab9f285484bbe72d737303577e80/thumbnail-720x404.jpg",
+      "imageUrl": "assets/photos/crawl-eb73ae61803a.jpg",
       "imageSource": "Nissan",
       "imageCreditUrl": "https://europe.nissannews.com/en-GB/releases/nissan-unveils-all-new-all-electric-juke-advancing-its-european-electrification-strategy",
+      "imageOriginalUrl": "https://wieck-nissanao-production.s3.amazonaws.com/photos/4870fef247f3ab9f285484bbe72d737303577e80/thumbnail-720x404.jpg",
       "logoUrl": null,
       "source": {
         "name": "Somos Eléctricos",
@@ -208,9 +905,10 @@
         "label": "Q1 2027",
         "originalText": "Rivian R2 becomes a police SUV, with first US department lined up. The Rivian R2 is getting a badge. HedFleet, a police vehicle upfitter in Irvine, California, has unveiled the R2PD Adventure Patrol, which it calls the “world’s first Rivian R2 police vehicle.” \n\n\n\n The company says validation is done on its lead build, and it plans to name the first customer, a US police department, in the first quarter of 2027. There’s no price yet. \n\n\n\n  more…"
       },
-      "imageUrl": "https://media.rivian.com/image/upload/f_auto/q_auto:good/c_limit,w_1280/v1/gold-iris/metadata/R2",
+      "imageUrl": "assets/photos/crawl-572e64ab50c9.jpg",
       "imageSource": "Rivian",
       "imageCreditUrl": "https://rivian.com/r2",
+      "imageOriginalUrl": "https://media.rivian.com/image/upload/f_auto/q_auto:good/c_limit,w_1280/v1/gold-iris/metadata/R2",
       "logoUrl": null,
       "source": {
         "name": "Electrek",
@@ -241,6 +939,252 @@
       }
     },
     {
+      "id": "crawl-713c536060df",
+      "brand": "Seres",
+      "brandCountry": "China",
+      "model": "ME7",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-01-31",
+        "precision": "month",
+        "label": "January 2027",
+        "originalText": "赛豆科技AIVA ME7开启预订，预售价25万至35万元. 盖世汽车获悉 12月21日，在“AIVA生命进化日”技术发布会上，赛豆科技旗下AI汽车品牌AIVA首款量产车型ME7正式开启预订，预售价格区间为25万元至35万元，提供不同配置版本供用户选择。     图片来源：AIVA汽车  AIVA ME7定位具身智能SUV/纯电轿跑SUV，基于赛力斯魔方技术平台开发，车长4999毫米，轴距3050毫米。动力电池全系标配宁德时代产品，CLTC续航超过800公里。智舱层面，ME7首搭豆包座舱助手双擎版，火山引擎提供豆包大模型与智能座舱技术服务。  赛豆科技前身为赛力斯旗下蓝电科技，经重组后独立运营，赛力斯以股东身份在整车制造、供应链与质量体系上提供支持，宁德时代亦为股东方之一。预订用户支付2000元意向金可享2万元专属权益，含8000元尾款抵扣与1.2万元选装基金。渠道方面，12月底首批展车将抵达全国17座城市，2027年1月扩展至46城。"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "盖世汽车 Gasgoo 新车",
+        "url": "https://auto.gasgoo.com/news/202612/22I70481809C107.shtml"
+      },
+      "sources": [
+        {
+          "name": "盖世汽车 Gasgoo 新车",
+          "url": "https://auto.gasgoo.com/news/202612/22I70481809C107.shtml"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "unknown",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "BEV",
+        "price": {
+          "amount": 350000,
+          "currency": "CNY"
+        }
+      },
+      "description": {
+        "en": "Seres ME7 (SUV, BEV), announced for January 2027. No further details are known yet.",
+        "de": "Seres ME7 (SUV, Elektroantrieb (BEV)), angekündigt für January 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "赛豆科技AIVA ME7开启预订，预售价25万至35万元. 盖世汽车获悉 12月21日，在“AIVA生命进化日”技术发布会上，赛豆科技旗下AI汽车品牌AIVA首款量产车型ME7正式开启预订，预售价格区间为25万元至35万元，提供不同配置版本供用户选择。 图片来源：AIVA汽车 AIVA ME7定位具身智能SUV/纯电轿跑SUV，基于赛力斯魔方技术平台开发，车长4999毫米，轴距3050毫米。动力电池全系标配宁德时代产品，CLTC续航超过800公里。智舱层面，ME7首搭豆包座舱助手双擎版，火山引擎提供豆包大模型与智能座舱技术服务。 赛豆科技前身为赛力斯旗下蓝电科技，经重组后独立运营，赛力斯以股东身份在整车制造、供应链与质量体系上提供支持，宁德时代亦为股东方之一。预订用户支付2000元意向金可享2万元专属权益，含8000元尾款抵扣与1.2万元选装基金。渠道方面，12月底首批展车将抵达全国17座城市，2027年1月扩展至46城。",
+        "sourceLang": "zh",
+        "method": "template",
+        "attempts": 2
+      }
+    },
+    {
+      "id": "crawl-135dfe993617",
+      "brand": "Suzuki",
+      "brandCountry": "Japan",
+      "model": "Fronx Terbaru Kepergok Dites Lagi, Kini",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-03-31",
+        "precision": "part_of_year",
+        "label": "Early 2027",
+        "originalText": "Suzuki Fronx Terbaru Kepergok Dites Lagi, Kini Wujudnya Lebih Jelas. Suzuki Fronx terbaru tertangkap uji jalan di India. Dikenal sebagai varian CNG, model ini akan meluncur awal 2027 dengan desain dan fitur baru."
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "DetikOto",
+        "url": "https://oto.detik.com/mobil/d-8814355/suzuki-fronx-terbaru-kepergok-dites-lagi-kini-wujudnya-lebih-jelas"
+      },
+      "sources": [
+        {
+          "name": "DetikOto",
+          "url": "https://oto.detik.com/mobil/d-8814355/suzuki-fronx-terbaru-kepergok-dites-lagi-kini-wujudnya-lebih-jelas"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "IN",
+        "label": "India"
+      },
+      "eventPhase": "premiere",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": null,
+      "description": {
+        "en": "Suzuki Fronx Terbaru Kepergok Dites Lagi, Kini — market premiere in India, announced for Early 2027. No further details are known yet.",
+        "de": "Suzuki Fronx Terbaru Kepergok Dites Lagi, Kini – Marktpremiere in India, angekündigt für Early 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "Suzuki Fronx Terbaru Kepergok Dites Lagi, Kini Wujudnya Lebih Jelas. Suzuki Fronx terbaru tertangkap uji jalan di India. Dikenal sebagai varian CNG, model ini akan meluncur awal 2027 dengan desain dan fitur baru.",
+        "sourceLang": "id",
+        "method": "template",
+        "attempts": 2
+      }
+    },
+    {
+      "id": "crawl-931f7198bdf1",
+      "brand": "Volkswagen",
+      "brandCountry": "Germany",
+      "model": "ID. Tiguan",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-03-31",
+        "precision": "quarter",
+        "label": "Q1 2027",
+        "originalText": "En 2027, el Volkswagen ID. Tiguan estrenará una batería de 90 kWh que lo convertirá en uno de los coches eléctricos con mayor autonomía de Europa. El problema, o la ventaja según se mire, de los coches eléctricos es su rápida evolución. El Volkswagen ID.4 ya forma parte del pasado. Ahora vivimos en la era del Volkswagen ID. Tiguan. El cambio va más allá del nombre. El sucesor es mucho mejor que el original en términos de equipamiento, rendimiento y, por supuesto, autonomía. Las primeras unidades llegarán a los concesionarios con el año nuevo, sin embargo, en unos meses presentará una gran mejora que hará de él uno de los coches eléctricos con mayor autonomía de Europa. Volkswagen ha confirmado que el acabado R-Line estrenará en 2027 una batería de 90 kWh de capacidad, con una autonomía provisional de hasta 713 kilómetros según el protocolo armonizado WLTP. Los alemanes esperan que el ID. Tiguan, como ya fuese el ID.4, se convierta en el coche eléctrico más popular de la gama o al menos uno de los más populares teniendo en cuenta la reciente aparición de modelos más económicos como el Volkswagen ID. Cross y el Volkswagen ID. Polo. Una batería más grande para el acabado más deportivo Las primeras matriculaciones del ID. Tiguan están programadas para el primer trimestre de 2027. Hasta ahora, el ID. Tiguan se ofrece con dos baterías. La de acceso, de 58 kWh y química de litio-ferrofosfato (LFP), se combina con un motor trasero de 190 caballos. La de 77 kWh, de níquel, manganeso y cobalto (NMC), se asocia a un motor trasero de 286 caballos o a la versión 4MOTION de tracción total, que reúne 299 caballos. Con ella, la mejor a"
+      },
+      "imageUrl": "assets/photos/crawl-931f7198bdf1.jpg",
+      "imageSource": "Volkswagen",
+      "imageCreditUrl": "https://www.volkswagen-newsroom.com/en/press-releases/a-volkswagen-bestseller-goes-electric-world-premiere-of-the-new-id-tiguan-20728",
+      "imageOriginalUrl": "https://uploads.vw-mms.de/system/production/images/vwn/088/782/images/7cfb6cfc97c3f3a34f558271f47ba852342170e9/DB2026AU00899_web_1600.jpg?1791529001",
+      "logoUrl": null,
+      "source": {
+        "name": "Volkswagen",
+        "url": "https://www.volkswagen-newsroom.com/en/press-releases/a-volkswagen-bestseller-goes-electric-world-premiere-of-the-new-id-tiguan-20728"
+      },
+      "sources": [
+        {
+          "name": "Volkswagen",
+          "url": "https://www.volkswagen-newsroom.com/en/press-releases/a-volkswagen-bestseller-goes-electric-world-premiere-of-the-new-id-tiguan-20728"
+        },
+        {
+          "name": "Híbridos y Eléctricos",
+          "url": "https://www.hibridosyelectricos.com/coches/en-2027-el-volkswagen-id-tiguan-estrenara-una-bateria-de-90-kwh-que-lo-convertira-en-uno-de-los-coches-electricos-con-mayor-autonomia-de-europa_91418_102.html"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "world_premiere",
+      "market": null,
+      "eventPhase": "premiere",
+      "confidence": "confirmed",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "HEV + ICE",
+        "powerPs": 299,
+        "powerKw": 220
+      },
+      "description": {
+        "en": "A Volkswagen bestseller goes electric: world premiere of the new ID. Tiguan. Volkswagen presents the new ID. Tiguan, one of the brand’s most important electric models for the years ahead. The new all-round SUV in the high-volume mid-size class succeeds the ID.4 and ID.5 models. The ID. Tiguan’s hallmark feature is its completely redesigned exterior, which gives it the appearance of a vehicle from the next class up.",
+        "de": "Volkswagen ID. Tiguan (SUV, Hybridantrieb (HEV) + Verbrenner (ICE)) – Weltpremiere, angekündigt für Early 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "A Volkswagen bestseller goes electric: world premiere of the new ID. Tiguan. Volkswagen presents the new ID. Tiguan, one of the brand’s most important electric models for the years ahead. The new all-round SUV in the high-volume mid-size class succeeds the ID.4 and ID.5 models. The ID. Tiguan’s hallmark feature is its completely redesigned exterior, which gives it the appearance of a vehicle from the next class up. And this impression continues seamlessly into the strikingly high-quality interior: the materials used have resulted in a huge leap forwards in terms of quality, complemented by the newly developed, intuitive cockpit landscape. For the first time, the new SUV will be available with a co-driver display . The electrically powered ID. Tiguan will be launched as early as the beginning of 2027 – in parallel to the current Tiguan with petrol, diesel and hybrid drives.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-f855ac12192a",
+      "brand": "Volkswagen",
+      "brandCountry": "Germany",
+      "model": "ID. Tiguan",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-03-31",
+        "precision": "part_of_year",
+        "label": "Early 2027",
+        "originalText": "Electric future, established name: The new ID. Tiguan premieres in October. Volkswagen is continuing its naming strategy with its next model: following the  ID. Polo  and  ID. Cross , the new ID. Tiguan will arrive at the markets in the beginning of 2027. The established name is intended to provide customers with clear orientation and stands as a strong product brand for a clearly defined vehicle concept. The new ID. Tiguan will succeed the  ID.4  and  ID.5  and will be offered alongside the Tiguan with combustion and hybrid powertrains. The world premiere of the ID. Tiguan will take place in early October. Until then, the model will continue testing under camouflage wrap. \n Read on \n \nConsumption data:\nNear-production concept car. The model is not yet available for sale. /// Near-production concept car. The model is not yet available for sale."
+      },
+      "imageUrl": "assets/photos/crawl-f855ac12192a.jpg",
+      "imageSource": "Volkswagen",
+      "imageCreditUrl": "https://www.volkswagen-newsroom.com/en/press-releases/electric-future-established-name-the-new-id-tiguan-premieres-in-october-20709",
+      "imageOriginalUrl": "https://uploads.vw-mms.de/system/production/images/vwn/088/738/images/4ea27008ea5186de68fe8b3799bea47da2a25c9e/DB2026AU00894_web_1600.jpg?1792051045",
+      "logoUrl": null,
+      "source": {
+        "name": "Volkswagen",
+        "url": "https://www.volkswagen-newsroom.com/en/press-releases/electric-future-established-name-the-new-id-tiguan-premieres-in-october-20709"
+      },
+      "sources": [
+        {
+          "name": "Volkswagen",
+          "url": "https://www.volkswagen-newsroom.com/en/press-releases/electric-future-established-name-the-new-id-tiguan-premieres-in-october-20709"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "showcar",
+      "market": null,
+      "eventPhase": "premiere",
+      "confidence": "confirmed",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "drivetrain": "HEV"
+      },
+      "description": {
+        "en": "Electric future, established name: The new ID. Tiguan premieres in October. Volkswagen is continuing its naming strategy with its next model: following the ID. Polo and ID. Cross , the new ID. Tiguan will arrive at the markets in the beginning of 2027. The established name is intended to provide customers with clear orientation and stands as a strong product brand for a clearly defined vehicle concept. The new ID.",
+        "de": "Volkswagen ID. Tiguan (Hybridantrieb (HEV)) – Showcar, angekündigt für Early 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "Electric future, established name: The new ID. Tiguan premieres in October. Volkswagen is continuing its naming strategy with its next model: following the ID. Polo and ID. Cross , the new ID. Tiguan will arrive at the markets in the beginning of 2027. The established name is intended to provide customers with clear orientation and stands as a strong product brand for a clearly defined vehicle concept. The new ID. Tiguan will succeed the ID.4 and ID.5 and will be offered alongside the Tiguan with combustion and hybrid powertrains. The world premiere of the ID. Tiguan will take place in early October. Until then, the model will continue testing under camouflage wrap. Read on Consumption data: Near-production concept car. The model is not yet available for sale. /// Near-production concept car. The model is not yet available for sale.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-b299c029ab29",
+      "brand": "Volkswagen",
+      "brandCountry": "Germany",
+      "model": "ID.3",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-03-31",
+        "precision": "part_of_year",
+        "label": "Early 2027",
+        "originalText": "World premiere of the all-new electric ID.3 GTI: most powerful model in five decades of GTI history. In the 50th year of GTI history, Volkswagen is presenting the first photos and facts about the new  ID.3  GTI1 in a world premiere. It is the most powerful of all GTI models ever built in series production. The electric drive motor of the  ID.3  GTI delivers exactly 240 kW (326 PS) to the rear axle. Especially impressive is the maximum torque of 545 Nm. This means that the electric GTI offers a superior punch in every life situation. This is complemented by the high efficiency of the drive system and ranges of up to 601   km. Also characteristic of a true GTI are the flexible space and unrestricted suitability for everyday use of this compact athlete. Pre-sales of the  ID.3  GTI will start at the beginning of 2027. \n Read on \n \nConsumption data:\nID.3 GTI - Near-production concept vehicle. The model is not yet available for sale. Preliminary forecast values: Combined power consumption 14.5 kWh/100 km; combined CO₂ emissions 0 g/km; CO₂ class: A. /// ID.3 GTI - Near-production concept vehicle. The model is not yet available for sale. Preliminary forecast values: Combined power consumption 14.5 kWh/100 km; combined CO₂ emissions 0 g/km; CO₂ class: A. /// Forecast value."
+      },
+      "imageUrl": "assets/photos/crawl-b299c029ab29.jpg",
+      "imageSource": "Volkswagen",
+      "imageCreditUrl": "https://www.volkswagen-newsroom.com/en/press-releases/world-premiere-of-the-all-new-electric-id3__gti-most-powerful-model-in-five-decades-of-gti-history-20699",
+      "imageOriginalUrl": "https://uploads.vw-mms.de/system/production/images/vwn/088/656/images/ba7e6321094d832df9e76c647f25cbc2d8415b23/DB2026AU00621_web_1600.jpg?1789466309",
+      "logoUrl": null,
+      "source": {
+        "name": "Volkswagen",
+        "url": "https://www.volkswagen-newsroom.com/en/press-releases/world-premiere-of-the-all-new-electric-id3__gti-most-powerful-model-in-five-decades-of-gti-history-20699"
+      },
+      "sources": [
+        {
+          "name": "Volkswagen",
+          "url": "https://www.volkswagen-newsroom.com/en/press-releases/world-premiere-of-the-all-new-electric-id3__gti-most-powerful-model-in-five-decades-of-gti-history-20699"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "showcar",
+      "market": null,
+      "eventPhase": "premiere",
+      "confidence": "confirmed",
+      "variantKind": "new_model",
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "powerPs": 326,
+        "powerKw": 240
+      },
+      "description": {
+        "en": "World premiere of the all-new electric ID.3 GTI: most powerful model in five decades of GTI history. In the 50th year of GTI history, Volkswagen is presenting the first photos and facts about the new ID.3 GTI1 in a world premiere. It is the most powerful of all GTI models ever built in series production. The electric drive motor of the ID.3 GTI delivers exactly 240 kW (326 PS) to the rear axle. Especially impressive is the maximum torque of 545 Nm.",
+        "de": "Volkswagen ID.3 – Showcar, angekündigt für Early 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "World premiere of the all-new electric ID.3 GTI: most powerful model in five decades of GTI history. In the 50th year of GTI history, Volkswagen is presenting the first photos and facts about the new ID.3 GTI1 in a world premiere. It is the most powerful of all GTI models ever built in series production. The electric drive motor of the ID.3 GTI delivers exactly 240 kW (326 PS) to the rear axle. Especially impressive is the maximum torque of 545 Nm. This means that the electric GTI offers a superior punch in every life situation. This is complemented by the high efficiency of the drive system and ranges of up to 601 km. Also characteristic of a true GTI are the flexible space and unrestricted suitability for everyday use of this compact athlete. Pre-sales of the ID.3 GTI will start at the beginning of 2027. Read on Consumption data: ID.3 GTI - Near-production concept vehicle.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
       "id": "crawl-cb0f99d4d1d1",
       "brand": "Voyah",
       "brandCountry": "China",
@@ -252,9 +1196,10 @@
         "label": "Q1 2027",
         "originalText": "Voyah Dream 9 spied in Malaysia – camouflaged MPV seen on NKVE ahead of Q1 2027 launch. A camouflaged MPV spotted on the NKVE looks like the Voyah Dream 9, which is due here in the first quarter of 2027. Threads user padisawah posted a photo and a short video of it […] \n The post  Voyah Dream 9 spied in Malaysia – camouflaged MPV seen on NKVE ahead of Q1 2027 launch  appeared first on  Paul Tan's Automotive News ."
       },
-      "imageUrl": "https://www.voyah.com.cn/voyah-resources/images/car/dreamer9/%E5%B2%9A%E5%9B%BE%E6%A2%A6%E6%83%B3%E5%AE%B69-%E5%A4%A9%E5%9C%B0%E8%B1%AA%E5%8D%8E_1920.jpg?imageMogr2/thumbnail/1920x%3E/format/webp/quality/80",
+      "imageUrl": "assets/photos/crawl-cb0f99d4d1d1.jpg",
       "imageSource": "Voyah",
       "imageCreditUrl": "https://www.voyah.com.cn/dreamer9.html",
+      "imageOriginalUrl": "https://www.voyah.com.cn/voyah-resources/images/car/dreamer9/%E5%B2%9A%E5%9B%BE%E6%A2%A6%E6%83%B3%E5%AE%B69-%E5%A4%A9%E5%9C%B0%E8%B1%AA%E5%8D%8E_1920.jpg?imageMogr2/thumbnail/1920x%3E/format/webp/quality/80",
       "logoUrl": null,
       "source": {
         "name": "Paultan.org",
@@ -299,9 +1244,10 @@
         "label": "Early 2027",
         "originalText": "Zeekr unveils 2027 South Korea product plan with 3 new models. The Zeekr 7GT will go on sale first in South Korea in early 2027, followed by the flagship Zeekr 9X and Zeekr 8X SUVs. \n Read the full article on  CnEVPost ."
       },
-      "imageUrl": "https://cdn.uc.assets.prezly.com/2a8f5a09-d032-48bd-b886-1f836ef96061/-/preview/1200x1200/",
+      "imageUrl": "assets/photos/crawl-e841c3519547.jpg",
       "imageSource": "Zeekr",
       "imageCreditUrl": "https://press.zeekr.eu/all-new-zeekr-7gt-revolutionary-performance-craftsmanship",
+      "imageOriginalUrl": "https://cdn.uc.assets.prezly.com/2a8f5a09-d032-48bd-b886-1f836ef96061/-/preview/1200x1200/",
       "logoUrl": null,
       "source": {
         "name": "CnEVPost",
@@ -335,6 +1281,314 @@
       }
     },
     {
+      "id": "crawl-663553bb5e2a",
+      "brand": "Zeekr",
+      "brandCountry": "China",
+      "model": "8X",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-01-31",
+        "precision": "month",
+        "label": "January 2027",
+        "originalText": "지커 한국서 2027년 공격 경영 ..T007 GT, 8X, 9X 출시에 PHEV 추가. 지리자동차의 프리미엄 브랜드 지커(Zeekr)가 2027년 한국 시장에 공격적인 신차 출시를 선포했다. 올해 7X 전기 SUV 한 대만으로 구성된 라인업으로 부진한 판매 실적을 기록했다. 20207년에는 대폭적인 신차 출시로 수입 전기차 시장에 상위권에 포진하겠다는 전략이다. \n\n \n  \n 지커, 신형 009와 9X, 8X 플래그십 \n \n \n\n   \n\n   \n\n 우선 지커는 국내에 세 가지 신모델을 출시할 예정이다. 순수 전기차인 중형 왜건 007 GT(7 GT)가 1월 가장 먼저 출시되고 이어 3열 대형 SUV 9X, 5인승 대형 SUV 8X 플러그인 하이브리드를 선보일 예정이다. \n\n   \n\n   \n\n   \n\n 중국 자동차 전문 매체 이체(Yiche)에 따르면 007 GT의 한국 판매는 2027년 1월에 시작될 예정이다. 007 GT는 이미 지난 11월 한국 인증을 완료했다. \n\n \n  \n 007 GT \n \n \n\n 007 GT는 유럽 구매자를 염두에 두고 스웨덴 예테보리에서 설계했다. 이 차량은 10월 8일 세 가지 버전으로 한국에서 차량 인증을 완료했다. \n\n 버전     배터리  인증 주행거리 \n\n 기준     75kWh 460km \n\n 장거리  100kWh 580km \n\n 성능 (사륜구동) 100kWh 479km \n\n   \n\n 퍼포먼스 버전은 637마력의 출력을 내며 정지 상태에서 시속 100km까지 3.3초 만에 가속한다. 800V 아키텍처를 사용해 75kWh 배터리는 10%에서 80%까지 충전하는 데 13분이 소요된다. \n\n \n  \n 지커 8X \n \n \n\n \n  \n 지커 8X \n \n \n\n \n  \n 지커 8X \n \n \n\n   \n\n 8X와 9X는 플러그인 하이브리드 파워트레인을 제공한다. 지커 9X는 한국에 출시할 첫 번째 플러그인 하이브리드 모델이다. 길이는 5,239mm이며 2025년 9월 중국에서 출시됐다. \n\n   \n\n   \n\n 최상위 모델은 2.0리터 엔진과 3개의 전기 모터를 결합하여 무려 1030kW(1381마력)의 출력을 낸다. 중국 CLTC 기준으로 최대 전기 주행거리는 380km다. 국내 인증을 받으면 300km 전후가 될 것으로 보인다. \n\n   \n\n   \n\n   \n\n 9X와 같은 플랫폼이지만 조금 작은 8X는 2026년 4월 중국에서 출시됐다. 기간 한정으로 32만9800~47만3800위안(6700만~9600만원)에 판매됐다. 파워트레인은 동일한 구성이라 최대 1030kW(1381마력)의 출력을 제공한다. CLTC 기준 최대 410km까지 전기 주행이 가능하다. \n\n \n  \n 8일 영종도에서 열린 지커 데이에 전시된 8X,7X \n \n \n\n \n  \n 지커 데이 \n \n \n\n   \n\n   \n\n   \n\n 지커는 지난 6월 7X 모델을 한국에 출시했지만 최종 인증이 늦어지면서 10월 21일부터 고객 인도를 시작했다. 가격은 프로 모델이 5299만원, 주력인 맥스가 5999만원, 고성능 울트라 모델이 6999만원이다. \n\n   \n\n   \n\n   \n\n 전 세계적으로 7X 누적 판매량이 25만 대를 돌파했다. 11월에만"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CarGuy Korea",
+        "url": "https://www.carguy.kr/news/articleView.html?idxno=62604"
+      },
+      "sources": [
+        {
+          "name": "CarGuy Korea",
+          "url": "https://www.carguy.kr/news/articleView.html?idxno=62604"
+        },
+        {
+          "name": "CarGuy Korea",
+          "url": "https://www.carguy.kr/news/articleView.html?idxno=62593"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "KR",
+        "label": "South Korea"
+      },
+      "eventPhase": "premiere",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "BEV + PHEV + HEV",
+        "seats": 5,
+        "powerPs": 1400,
+        "powerKw": 1030,
+        "highlights": [
+          "800V architecture"
+        ]
+      },
+      "description": {
+        "en": "Zeekr 8X (SUV, BEV + PHEV + HEV) — market premiere in South Korea, announced for January 2027. No further details are known yet.",
+        "de": "Zeekr 8X (SUV, Elektroantrieb (BEV) + Plug-in-Hybrid (PHEV) + Hybridantrieb (HEV)) – Marktpremiere in South Korea, angekündigt für January 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "지커 한국서 2027년 공격 경영 ..T007 GT, 8X, 9X 출시에 PHEV 추가. 지리자동차의 프리미엄 브랜드 지커(Zeekr)가 2027년 한국 시장에 공격적인 신차 출시를 선포했다. 올해 7X 전기 SUV 한 대만으로 구성된 라인업으로 부진한 판매 실적을 기록했다. 20207년에는 대폭적인 신차 출시로 수입 전기차 시장에 상위권에 포진하겠다는 전략이다. 지커, 신형 009와 9X, 8X 플래그십 우선 지커는 국내에 세 가지 신모델을 출시할 예정이다. 순수 전기차인 중형 왜건 007 GT(7 GT)가 1월 가장 먼저 출시되고 이어 3열 대형 SUV 9X, 5인승 대형 SUV 8X 플러그인 하이브리드를 선보일 예정이다. 중국 자동차 전문 매체 이체(Yiche)에 따르면 007 GT의 한국 판매는 2027년 1월에 시작될 예정이다. 007 GT는 이미 지난 11월 한국 인증을 완료했다. 007 GT 007 GT는 유럽 구매자를 염두에 두고 스웨덴 예테보리에서 설계했다. 이 차량은 10월 8일 세 가지 버전으로 한국에서 차량 인증을 완료했다. 버전 배터리 인증 주행거리 기준 75kWh 460km 장거리 100kWh 580km 성능 (사륜구동) 100kWh 479km 퍼포먼스 버전은 637마력의 출력을 내며 정지 상태에서 시속 100km까지 3.3초 만에 가속한다. 800V 아키텍처를 사용해 75kWh 배터리는 10%에서 80%까지 충전하는 데 13분이 소요된다. 지커 8X 지커 8X 지커 8X 8X와 9X는 플러그인 하이브리드 파워트레인을 제공한다. 지커 9X는 한국에 출시할 첫 번째 플러그인 하이브리드 모델이다. 길이는 5,239mm이며 2025년 9월 중국에서 출시됐다.",
+        "sourceLang": "ko",
+        "method": "template",
+        "attempts": 1
+      }
+    },
+    {
+      "id": "crawl-4cb83faeb82f",
+      "brand": "Subaru",
+      "brandCountry": "Japan",
+      "model": "Awal 2027, Subaru Bakal Luncurkan Mobil",
+      "releaseDate": {
+        "start": "2027-01-05",
+        "end": "2027-01-05",
+        "precision": "day",
+        "label": "5 January 2027",
+        "originalText": "Awal 2027, Subaru Bakal Luncurkan Mobil Listrik yang Jago Blusukan. Model tersebut bakal melakukan debut global pada 5 Januari 2027, sebelum dipamerkan ke publik di Brussels Motor Show pada 8-17 Januari 2027."
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "DetikOto",
+        "url": "https://oto.detik.com/mobil-listrik/d-8812973/awal-2027-subaru-bakal-luncurkan-mobil-listrik-yang-jago-blusukan"
+      },
+      "sources": [
+        {
+          "name": "DetikOto",
+          "url": "https://oto.detik.com/mobil-listrik/d-8812973/awal-2027-subaru-bakal-luncurkan-mobil-listrik-yang-jago-blusukan"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "world_premiere",
+      "market": null,
+      "eventPhase": "premiere",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": null,
+      "description": {
+        "en": "Subaru Awal 2027, Subaru Bakal Luncurkan Mobil — world premiere, announced for 5 January 2027. No further details are known yet.",
+        "de": "Subaru Awal 2027, Subaru Bakal Luncurkan Mobil – Weltpremiere, angekündigt für 5 January 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "Awal 2027, Subaru Bakal Luncurkan Mobil Listrik yang Jago Blusukan. Model tersebut bakal melakukan debut global pada 5 Januari 2027, sebelum dipamerkan ke publik di Brussels Motor Show pada 8-17 Januari 2027.",
+        "sourceLang": "id",
+        "method": "template",
+        "attempts": 1
+      }
+    },
+    {
+      "id": "crawl-d4615aac9843",
+      "brand": "BMW",
+      "brandCountry": "Germany",
+      "model": "M3",
+      "releaseDate": {
+        "start": "2027-01-06",
+        "end": "2027-01-06",
+        "precision": "day",
+        "label": "6 January 2027",
+        "originalText": "CES 2027: WORLD PREMIERE OF THE NEW BMW M3. The BMW Group will celebrate the world premiere of the all-electric BMW M3 at the Consumer Electronics Show (CES) 2027 in Las Vegas. The press conference will begin at 7:15 a.m. local time (4:15 p.m. CET) on Wednesday, January 6, 2027, at the BMW booth on the Silver Lot, directly in front of the South Hall of the Las Vegas Convention Center.   The new BMW M3 is the fastest and most powerful production model in BMW M history. Its all-electric drivetrain uses Neue Klasse technology to deliver the signature BMW M driving experience on the road and on the racetrack. At CES, the BMW M Experience Simulator will give visitors a hands-on preview of the new cockpit. With the latest Neue Klasse models, the BMW Group will show how the Neue Klasse is transforming drivetrain technology and the digital experience beyond BMW M, with features ranging from navigation to voice control.    At the press conference, Dr. Joachim Post, member of the Board of Management of BMW AG responsible for Development, Franciscus van Meel, CEO of BMW M GmbH, and Oliver Heilmer, Head of Design BMW Compact Class, Neue Klasse and BMW M, will present the first all-electric BMW M3. They will offer insights into the development, drivetrain concept and design of the new model.    Those unable to attend in Las Vegas can follow the press conference via a livestream on the BMW Group YouTube channel.    From January 6 to 9, 2027, show visitors and members of the media can experience the new BMW M3 and Neue Klasse technol"
+      },
+      "imageUrl": "https://content.presspage.com/uploads/3228/51805432-e1e8-4f8b-b855-d2a0e627b488/500_DI26_000503007.jpg?72500",
+      "imageSource": "BMW",
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "BMW",
+        "url": "https://newsroom.bmwgroup.com/global/ces-2027-world-premiere-of-the-new-bmw-m3/"
+      },
+      "sources": [
+        {
+          "name": "BMW",
+          "url": "https://newsroom.bmwgroup.com/global/ces-2027-world-premiere-of-the-new-bmw-m3/"
+        },
+        {
+          "name": "Notícias Automotivas",
+          "url": "https://www.noticiasautomotivas.com.br/bmw-registra-no-brasil-o-desenho-do-carro-que-antecipa-o-m3-eletrico-seda-de-850-cv-que-estreia-em-6-de-janeiro/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "world_premiere",
+      "market": null,
+      "eventPhase": "premiere",
+      "confidence": "confirmed",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "drivetrain": "BEV",
+        "powerPs": 850,
+        "powerKw": 625
+      },
+      "description": {
+        "en": "CES 2027: WORLD PREMIERE OF THE NEW BMW M3. The BMW Group will celebrate the world premiere of the all-electric BMW M3 at the Consumer Electronics Show (CES) 2027 in Las Vegas. The press conference will begin at 7:15 a.m. local time (4:15 p.m. CET) on Wednesday, January 6, 2027, at the BMW booth on the Silver Lot, directly in front of the South Hall of the Las Vegas Convention Center. The new BMW M3 is the fastest and most powerful production model in BMW M history.",
+        "de": "BMW M3 (Van, Elektroantrieb (BEV)) – Weltpremiere, angekündigt für 6 January 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "CES 2027: WORLD PREMIERE OF THE NEW BMW M3. The BMW Group will celebrate the world premiere of the all-electric BMW M3 at the Consumer Electronics Show (CES) 2027 in Las Vegas. The press conference will begin at 7:15 a.m. local time (4:15 p.m. CET) on Wednesday, January 6, 2027, at the BMW booth on the Silver Lot, directly in front of the South Hall of the Las Vegas Convention Center. The new BMW M3 is the fastest and most powerful production model in BMW M history. Its all-electric drivetrain uses Neue Klasse technology to deliver the signature BMW M driving experience on the road and on the racetrack. At CES, the BMW M Experience Simulator will give visitors a hands-on preview of the new cockpit.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-a82f8dce5c47",
+      "brand": "Mercedes-Benz",
+      "brandCountry": "Germany",
+      "model": "GLE and GLS Facelifts",
+      "releaseDate": {
+        "start": "2027-01-07",
+        "end": "2027-01-07",
+        "precision": "day",
+        "label": "7 January 2027",
+        "originalText": "Mercedes-Benz GLE and GLS Facelifts to Launch in India on January 7, 2027. Mercedes-Benz India is preparing to kick off 2027 with the launch of the updated GLE and GLS SUVs on January 7. The German luxury carmaker has also confirmed that another product will be introduced in India, although it has not revealed whether this will be a new vehicle or a service offering. The event will also serve as a platform for the company to outline its strategic roadmap and business priorities for the Indian market in 2027.   Also Read:   Mercedes-Benz India Cuts Prices by Up to Rs 65 Lakh on Imported Models After India-EU FTA   Mercedes-Benz GLE and GLS: Exterior Updates  The fourth-generation Mercedes-Benz GLE will receive around 3,000 new or revised components. Exterior changes include an illuminated grille, larger headlamps with three-pointed-star lighting elements and redesigned tail-lamps featuring matching lighting details. The third-generation Mercedes-Benz GLS, meanwhile, gets a redesigned front grille, larger headlamps with dual three-pointed-star daytime running lights and new alloy wheels.  Mercedes-Benz GLE and GLS: Interior   The updated Mercedes-Benz GLE will get the latest MB.OS operating system and a three-screen MBUX Superscreen layout, with each display measuring 12.3 inches. The steering wheel will also feature roller-type controls. The Mercedes-Benz GLS will receive the MBUX Superscreen as standard across the range.  Its feature list will include climate-controlled front seats, power-operated third-row seats, a powered front passenger seat with"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "AutoX",
+        "url": "https://www.autox.com/news/car-news/mercedes-benz-gle-and-gls-facelifts-to-launch-in-india-on-january-7-2027-125298/"
+      },
+      "sources": [
+        {
+          "name": "AutoX",
+          "url": "https://www.autox.com/news/car-news/mercedes-benz-gle-and-gls-facelifts-to-launch-in-india-on-january-7-2027-125298/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "IN",
+        "label": "India"
+      },
+      "eventPhase": "premiere",
+      "confidence": "likely",
+      "variantKind": "derivative",
+      "derivativeType": "facelift",
+      "createdAt": "2026-12-26",
+      "details": {
+        "vehicleType": "SUV"
+      },
+      "description": {
+        "en": "Mercedes-Benz GLE and GLS Facelifts to Launch in India on January 7, 2027. Mercedes-Benz India is preparing to kick off 2027 with the launch of the updated GLE and GLS SUVs on January 7. The German luxury carmaker has also confirmed that another product will be introduced in India, although it has not revealed whether this will be a new vehicle or a service offering.",
+        "de": "Mercedes-Benz GLE and GLS Facelifts (SUV) – Marktpremiere in India, angekündigt für 7 January 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "Mercedes-Benz GLE and GLS Facelifts to Launch in India on January 7, 2027. Mercedes-Benz India is preparing to kick off 2027 with the launch of the updated GLE and GLS SUVs on January 7. The German luxury carmaker has also confirmed that another product will be introduced in India, although it has not revealed whether this will be a new vehicle or a service offering. The event will also serve as a platform for the company to outline its strategic roadmap and business priorities for the Indian market in 2027. Also Read: Mercedes-Benz India Cuts Prices by Up to Rs 65 Lakh on Imported Models After India-EU FTA Mercedes-Benz GLE and GLS: Exterior Updates The fourth-generation Mercedes-Benz GLE will receive around 3,000 new or revised components.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-d27f40c1e473",
+      "brand": "Zeekr",
+      "brandCountry": "China",
+      "model": "001",
+      "releaseDate": {
+        "start": "2027-01-08",
+        "end": "2027-01-08",
+        "precision": "day",
+        "label": "8 January 2027",
+        "originalText": "Zeekr starts pre-sales of refreshed 001, with launch and deliveries set for January 8. The 2027 Zeekr 001 comes standard with a 900-volt high-voltage architecture and a 95-kWh battery, capable of charging from 10% to 80% in as little as 5.5 minutes. \n Read the full article on  CnEVPost ."
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CnEVPost",
+        "url": "https://cnevpost.com/2026/12/24/zeekr-starts-pre-sales-2027-001/?ref=rss"
+      },
+      "sources": [
+        {
+          "name": "CnEVPost",
+          "url": "https://cnevpost.com/2026/12/24/zeekr-starts-pre-sales-2027-001/?ref=rss"
+        },
+        {
+          "name": "CnEVPost",
+          "url": "https://cnevpost.com/2026/12/21/zeekr-sets-jan-8-launch-2027-001/?ref=rss"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "launch",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": null,
+      "description": {
+        "en": "Zeekr starts pre-sales of refreshed 001, with launch and deliveries set for January 8. The 2027 Zeekr 001 comes standard with a 900-volt high-voltage architecture and a 95-kWh battery, capable of charging from 10% to 80% in as little as 5.5 minutes.",
+        "de": "Zeekr 001, angekündigt für 8 January 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "Zeekr starts pre-sales of refreshed 001, with launch and deliveries set for January 8. The 2027 Zeekr 001 comes standard with a 900-volt high-voltage architecture and a 95-kWh battery, capable of charging from 10% to 80% in as little as 5.5 minutes.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-f1550a6f6228",
+      "brand": "Zeekr",
+      "brandCountry": "China",
+      "model": "001",
+      "releaseDate": {
+        "start": "2027-01-08",
+        "end": "2027-01-08",
+        "precision": "day",
+        "label": "8 January 2027",
+        "originalText": "2027款极氪001开启预售，全系标配900V. 盖世汽车讯 12月24日，极氪官方宣布2027款极氪001正式开启预售。新车提供Max、Ultra、Ultra+三个版本，将于2027年1月8日上市并同步开启交付。2026年12月24日至正式上市开启定购前，支付2,000元预售意向金的用户可抵扣7,000元购车尾款。     图片来源：极氪  三电系统方面，新车全系标配900V高性能碳化硅电驱及900V兆瓦智充。电池标配95kWh神盾金砖电池，峰值充电倍率12C，10%-80%最快充电时间5.5分钟；可选103kWh麒麟电池，峰值倍率6C，10%-80%最快充电时间10分钟。  动力与续航方面，Max版为单电机后驱，最大马力503匹，匹配95kWh/103kWh电池的CLTC续航分别为760km和810km，零百加速分别为5.05秒和4.98秒。Ultra版与Ultra+版均为双电机四驱，最大马力925匹；Ultra版对应CLTC续航710km/762km，零百加速3.08秒/2.83秒；Ultra+版对应续航690km/730km，零百加速3.13秒/2.91秒。  底盘部分，全系标配前双叉臂、后集成多连杆悬架及CCD电磁减振系统；四驱版标配闭式双腔空气悬架，并可选装KW高性能绞牙避震系统。  配置上，全系新增副驾零重力座椅，可选极氪001蝙蝠侠限量套装；Ultra+版额外配备浩瀚星空顶、LV分区调光天幕、向日葵旋转屏、智能感应自动门套装及电子防眩目外后视镜。"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "盖世汽车 Gasgoo 车企",
+        "url": "https://auto.gasgoo.com/news/202612/24I70482074C109.shtml"
+      },
+      "sources": [
+        {
+          "name": "盖世汽车 Gasgoo 车企",
+          "url": "https://auto.gasgoo.com/news/202612/24I70482074C109.shtml"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "deliveries",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "powerPs": 503,
+        "powerKw": 370,
+        "rangeKm": 710,
+        "price": {
+          "amount": 7000,
+          "currency": "CNY"
+        }
+      },
+      "description": {
+        "en": "Zeekr 001, announced for 8 January 2027. No further details are known yet.",
+        "de": "Zeekr 001, angekündigt für 8 January 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "2027款极氪001开启预售，全系标配900V. 盖世汽车讯 12月24日，极氪官方宣布2027款极氪001正式开启预售。新车提供Max、Ultra、Ultra+三个版本，将于2027年1月8日上市并同步开启交付。2026年12月24日至正式上市开启定购前，支付2,000元预售意向金的用户可抵扣7,000元购车尾款。 图片来源：极氪 三电系统方面，新车全系标配900V高性能碳化硅电驱及900V兆瓦智充。电池标配95kWh神盾金砖电池，峰值充电倍率12C，10%-80%最快充电时间5.5分钟；可选103kWh麒麟电池，峰值倍率6C，10%-80%最快充电时间10分钟。 动力与续航方面，Max版为单电机后驱，最大马力503匹，匹配95kWh/103kWh电池的CLTC续航分别为760km和810km，零百加速分别为5.05秒和4.98秒。Ultra版与Ultra+版均为双电机四驱，最大马力925匹；Ultra版对应CLTC续航710km/762km，零百加速3.08秒/2.83秒；Ultra+版对应续航690km/730km，零百加速3.13秒/2.91秒。 底盘部分，全系标配前双叉臂、后集成多连杆悬架及CCD电磁减振系统；四驱版标配闭式双腔空气悬架，并可选装KW高性能绞牙避震系统。 配置上，全系新增副驾零重力座椅，可选极氪001蝙蝠侠限量套装；Ultra+版额外配备浩瀚星空顶、LV分区调光天幕、向日葵旋转屏、智能感应自动门套装及电子防眩目外后视镜。",
+        "sourceLang": "zh",
+        "method": "template",
+        "attempts": 1
+      }
+    },
+    {
       "id": "crawl-495e36f5573b",
       "brand": "Mahindra",
       "brandCountry": "India",
@@ -346,9 +1600,10 @@
         "label": "11 January 2027",
         "originalText": "Mahindra Beacon 7-Seater EV To Get 5 Screens, Will Be Loaded With Tech. GaadiWaadi - \n The Mahindra Beacon is expected to have three dashboard displays and two monitors for its camera-based exterior digital mirror system Mahindra’s new flagship electric SUV could have five screens inside its cabin when it makes its global debut in Udaipur on January 11, 2027. Images from a recent spy video of the Beacon reveal a […] \n The post  Mahindra Beacon 7-Seater EV To Get 5 Screens, Will Be Loaded With Tech  appeared first on  Gaadiwaadi.com - Latest Car & Bike News  by  Surendhar M ."
       },
-      "imageUrl": "https://auto.mahindra.com/on/demandware.static/-/Sites-amc-Library/default/dw70ae4c63/press-release/1529x911-7-beacon.jpg",
+      "imageUrl": "assets/photos/crawl-495e36f5573b.jpg",
       "imageSource": "Mahindra",
       "imageCreditUrl": "https://auto.mahindra.com/press-release/mahindra-names-its-all-new-flagship-electric-suv-beacon.html",
+      "imageOriginalUrl": "https://auto.mahindra.com/on/demandware.static/-/Sites-amc-Library/default/dw70ae4c63/press-release/1529x911-7-beacon.jpg",
       "logoUrl": null,
       "source": {
         "name": "GaadiWaadi",
@@ -384,6 +1639,191 @@
       }
     },
     {
+      "id": "crawl-a7c7cd2c0a57",
+      "brand": "Mahindra",
+      "brandCountry": "India",
+      "model": "Beacon Electric SUV",
+      "releaseDate": {
+        "start": "2027-01-11",
+        "end": "2027-01-11",
+        "precision": "day",
+        "label": "11 January 2027",
+        "originalText": "Mahindra Beacon Electric SUV To Be Unveiled On 11 January 2027. Mahindra has officially announced the name of its upcoming flagship electric SUV as the Beacon. Codenamed BE.07 during development, the new electric SUV will be unveiled on 11 January 2027 in Udaipur. It will be part of the brand’s Electric Origin SUV lineup. \n The Mahindra Beacon will be built on the company’s INGLO electric platform and will measure over 4.7 metres in length. It will feature a 7-seater configuration, making it a larger and more practical electric SUV aimed at buyers looking for a premium family vehicle. \n Mahindra says the Beacon has been four years in the making, with its design and engineering teams working on every line, surface and detail of the vehicle. The company is also highlighting its focus on cabin comfort, interior fit and finish, ride quality and overall refinement. \n     \n According to Mahindra, the Beacon represents a new direction for its electric SUV portfolio, combining global technology with Indian manufacturing. The company is positioning it as a premium offering, with an emphasis on design, space and attention to detail. \n While Mahindra has revealed the name and some basic details, specifications such as battery capacity, driving range, power output, charging capabilities and pricing remain under wraps. More details are expected to be announced at its unveiling in January 2027. \n With its 7-seat layout and flagship positioning, the Mahindra Beacon could become an important addition to the company’s growing electric SUV portfolio."
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "MotorBeam",
+        "url": "https://www.motorbeam.com/mahindra-beacon-electric-suv-to-be-unveiled-on-11-january-2027/"
+      },
+      "sources": [
+        {
+          "name": "MotorBeam",
+          "url": "https://www.motorbeam.com/mahindra-beacon-electric-suv-to-be-unveiled-on-11-january-2027/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "premiere",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "BEV",
+        "seats": 7
+      },
+      "description": {
+        "en": "Mahindra Beacon Electric SUV To Be Unveiled On 11 January 2027. Mahindra has officially announced the name of its upcoming flagship electric SUV as the Beacon. Codenamed BE.07 during development, the new electric SUV will be unveiled on 11 January 2027 in Udaipur. It will be part of the brand’s Electric Origin SUV lineup. The Mahindra Beacon will be built on the company’s INGLO electric platform and will measure over 4.7 metres in length.",
+        "de": "Mahindra Beacon Electric SUV (SUV, Elektroantrieb (BEV)), angekündigt für 11 January 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "Mahindra Beacon Electric SUV To Be Unveiled On 11 January 2027. Mahindra has officially announced the name of its upcoming flagship electric SUV as the Beacon. Codenamed BE.07 during development, the new electric SUV will be unveiled on 11 January 2027 in Udaipur. It will be part of the brand’s Electric Origin SUV lineup. The Mahindra Beacon will be built on the company’s INGLO electric platform and will measure over 4.7 metres in length. It will feature a 7-seater configuration, making it a larger and more practical electric SUV aimed at buyers looking for a premium family vehicle. Mahindra says the Beacon has been four years in the making, with its design and engineering teams working on every line, surface and detail of the vehicle. The company is also highlighting its focus on cabin comfort, interior fit and finish, ride quality and overall refinement.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-35ca5dbaeb0c",
+      "brand": "BYD",
+      "brandCountry": "China",
+      "model": "后奇瑞也将杀入日本车腹地！联手日企进军K-Car",
+      "releaseDate": {
+        "start": "2027-01-15",
+        "end": "2027-01-15",
+        "precision": "day",
+        "label": "15 January 2027",
+        "originalText": "比亚迪后奇瑞也将杀入日本车腹地！联手日企进军K-Car市场. 快科技12月26日消息，继比亚迪推出专为日本市场打造的纯电动轻自动车RACCO（海獭）之后，奇瑞汽车也将目光投向了这一由日本本土车企长期占据主导地位的细分市场。  12月25日，由中日五家企业共同出资成立的汽车公司EMT正式公布旗下品牌EMTA的首款纯电动轻自动车预告图。   新车将于2027年1月15日开幕的东京改装车展上全球首发，并计划于明年春季在日本上市。        据了解，EMT成立于2025年，其背后五家股东分别为中国的奇瑞汽车、国轩高科、江苏悦达汽车集团，以及日本汽车用品零售巨头Autobacs Seven和工业设备制造商阿耐思特岩田。  与直接将中国现有车型出口至日本不同，EMTA从产品开发之初便围绕日本消费者的需求展开， 初期车辆开发工作委托奇瑞承担，并在日本开展公路测试，针对当地道路环境及驾驶习惯优化辅助驾驶系统 。        据日本汽车媒体Car Watch披露，EMTA位于江苏盐城的生产基地具备年产6万辆汽车的能力，车身生产环节配备145台机器人，自动化率高达99%。   该工厂利用现有闲置厂房及部分生产设备，将建设周期缩短至7个月，同时安排日本质量管理人员常驻。  销售及售后服务则是EMTA的另一项布局，其已于11月27日举行首批经销商合作伙伴签约仪式，并计划借助Autobacs在日本的渠道资源建设销售及维修网络。   按照规划，EMTA将在2029年之前累计推出4款车型，其目标是在不依赖政府补贴的情况下，将售价控制在能够与同级燃油K-Car竞争的水平。   目前，轻自动车约占日本新车销量的36%，随着比亚迪、EMTA相继入局，日产Sakura、铃木e SKY以及本田N-ONE e:等本土纯电车型也将迎来新的竞争对手。    EMTA首车假想图"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "MyDrivers 快科技",
+        "url": "https://news.mydrivers.com/1/1176/1176202.htm"
+      },
+      "sources": [
+        {
+          "name": "MyDrivers 快科技",
+          "url": "https://news.mydrivers.com/1/1176/1176202.htm"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "world_premiere",
+      "market": null,
+      "eventPhase": "premiere",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "drivetrain": "BEV"
+      },
+      "description": {
+        "en": "BYD 后奇瑞也将杀入日本车腹地！联手日企进军K-Car (BEV) — world premiere, announced for 15 January 2027. No further details are known yet.",
+        "de": "BYD 后奇瑞也将杀入日本车腹地！联手日企进军K-Car (Elektroantrieb (BEV)) – Weltpremiere, angekündigt für 15 January 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "比亚迪后奇瑞也将杀入日本车腹地！联手日企进军K-Car市场. 快科技12月26日消息，继比亚迪推出专为日本市场打造的纯电动轻自动车RACCO（海獭）之后，奇瑞汽车也将目光投向了这一由日本本土车企长期占据主导地位的细分市场。 12月25日，由中日五家企业共同出资成立的汽车公司EMT正式公布旗下品牌EMTA的首款纯电动轻自动车预告图。 新车将于2027年1月15日开幕的东京改装车展上全球首发，并计划于明年春季在日本上市。 据了解，EMT成立于2025年，其背后五家股东分别为中国的奇瑞汽车、国轩高科、江苏悦达汽车集团，以及日本汽车用品零售巨头Autobacs Seven和工业设备制造商阿耐思特岩田。 与直接将中国现有车型出口至日本不同，EMTA从产品开发之初便围绕日本消费者的需求展开， 初期车辆开发工作委托奇瑞承担，并在日本开展公路测试，针对当地道路环境及驾驶习惯优化辅助驾驶系统 。 据日本汽车媒体Car Watch披露，EMTA位于江苏盐城的生产基地具备年产6万辆汽车的能力，车身生产环节配备145台机器人，自动化率高达99%。 该工厂利用现有闲置厂房及部分生产设备，将建设周期缩短至7个月，同时安排日本质量管理人员常驻。 销售及售后服务则是EMTA的另一项布局，其已于11月27日举行首批经销商合作伙伴签约仪式，并计划借助Autobacs在日本的渠道资源建设销售及维修网络。 按照规划，EMTA将在2029年之前累计推出4款车型，其目标是在不依赖政府补贴的情况下，将售价控制在能够与同级燃油K-Car竞争的水平。 目前，轻自动车约占日本新车销量的36%，随着比亚迪、EMTA相继入局，日产Sakura、铃木e SKY以及本田N-ONE e:等本土纯电车型也将迎来新的竞争对手。 EMTA首车假想图",
+        "sourceLang": "zh",
+        "method": "template",
+        "attempts": 1
+      }
+    },
+    {
+      "id": "crawl-5de9314cc484",
+      "brand": "Lamborghini",
+      "brandCountry": "Italy",
+      "model": "レヴエルト SV",
+      "releaseDate": {
+        "start": "2027-01-15",
+        "end": "2027-01-15",
+        "precision": "day",
+        "label": "15 January 2027",
+        "originalText": "ブリヂストン、東京オートサロン2027でランボルギーニ「レヴエルト SV」を国内一般初公開. ブリヂストンは12月23日、幕張メッセで開催される「東京オートサロン2027」（2027年1月15日～17日）の出展概要を発表した。西3ホールのブースでは、ランボルギーニの限定生産モデル「レヴエルト SV」を国内で初めて一般公開するほか、フォーミュラEの新世代マシン「GEN4」や、2027年のSUPER GT GT500クラスに供給する新開発タイヤを展示する。"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Car Watch",
+        "url": "https://car.watch.impress.co.jp/docs/news/2167394.html"
+      },
+      "sources": [
+        {
+          "name": "Car Watch",
+          "url": "https://car.watch.impress.co.jp/docs/news/2167394.html"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "premiere",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": null,
+      "description": {
+        "en": "Lamborghini レヴエルト SV, announced for 15 January 2027. No further details are known yet.",
+        "de": "Lamborghini レヴエルト SV, angekündigt für 15 January 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "ブリヂストン、東京オートサロン2027でランボルギーニ「レヴエルト SV」を国内一般初公開. ブリヂストンは12月23日、幕張メッセで開催される「東京オートサロン2027」（2027年1月15日～17日）の出展概要を発表した。西3ホールのブースでは、ランボルギーニの限定生産モデル「レヴエルト SV」を国内で初めて一般公開するほか、フォーミュラEの新世代マシン「GEN4」や、2027年のSUPER GT GT500クラスに供給する新開発タイヤを展示する。",
+        "sourceLang": "ja",
+        "method": "template",
+        "attempts": 1
+      }
+    },
+    {
+      "id": "crawl-8ddfa75d6cc0",
+      "brand": "Toyota",
+      "brandCountry": "Japan",
+      "model": "GRセリカ",
+      "releaseDate": {
+        "start": "2027-01-15",
+        "end": "2027-01-15",
+        "precision": "day",
+        "label": "15 January 2027",
+        "originalText": "新型トヨタ『GRセリカ』発表予告に「絶対見ないと」「きたぁぁぁ」とSNS歓喜！ 東京オートサロン2027. トヨタGAZOO Racing（GR）は、2027年1月15日から17日に幕張メッセで開催される「東京オートサロン2027」に出展する。注目は「セリカ」の名を冠したトヨタ『GR Celica Rally1』の世界初公開だ。"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Response.jp",
+        "url": "https://response.jp/article/2026/12/26/420735.html"
+      },
+      "sources": [
+        {
+          "name": "Response.jp",
+          "url": "https://response.jp/article/2026/12/26/420735.html"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "world_premiere",
+      "market": null,
+      "eventPhase": "premiere",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": null,
+      "description": {
+        "en": "Toyota GRセリカ — world premiere, announced for 15 January 2027. No further details are known yet.",
+        "de": "Toyota GRセリカ – Weltpremiere, angekündigt für 15 January 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "新型トヨタ『GRセリカ』発表予告に「絶対見ないと」「きたぁぁぁ」とSNS歓喜！ 東京オートサロン2027. トヨタGAZOO Racing（GR）は、2027年1月15日から17日に幕張メッセで開催される「東京オートサロン2027」に出展する。注目は「セリカ」の名を冠したトヨタ『GR Celica Rally1』の世界初公開だ。",
+        "sourceLang": "ja",
+        "method": "template",
+        "attempts": 1
+      }
+    },
+    {
       "id": "crawl-2da857140ceb",
       "brand": "Toyota",
       "brandCountry": "Japan",
@@ -398,6 +1838,7 @@
       "imageUrl": null,
       "imageSource": null,
       "imageCreditUrl": null,
+      "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
         "name": "Car Watch",
@@ -426,6 +1867,108 @@
       }
     },
     {
+      "id": "crawl-fb78354af88f",
+      "brand": "Hongqi",
+      "brandCountry": "China",
+      "model": "EHS4",
+      "releaseDate": {
+        "start": "2027-01-18",
+        "end": "2027-01-18",
+        "precision": "day",
+        "label": "18 January 2027",
+        "originalText": "红旗EHS4澳大利亚开启预售，明年1月交付. 12月18日，盖世汽车获悉，红旗EHS4在澳大利亚布里斯班开启预售。当地媒体披露，新车将于2027年1月18日正式交付，成为红旗在澳大利亚首款进入实际销售阶段的车型。     图片来源：一汽红旗  目前率先公布价格的是高配T2版本，各州落地价存在差异，其中北领地为5.1888万澳元，昆士兰州为5.2888万澳元，西澳州最高达到5.9888万澳元。预订用户支付1万澳元订金，可获得5000澳元优惠；入门版T1价格尚未公布。  值得注意的是，EHS4也是一汽与零跑合作落地的重要车型。该车基于零跑LEAP 3.5架构开发，与零跑B10共享技术基础，澳大利亚版本采用67.8kWh磷酸铁锂电池，WLTP续航约470km。  红旗在澳大利亚由Greentech Smart EV负责进口及销售，首批计划布局5家经销店，并逐步扩展至15家。当地负责人还提出，EHS4月销量目标至少1000辆，红旗计划到2030年在澳大利亚实现年销量3万辆。"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "盖世汽车 Gasgoo 新车",
+        "url": "https://auto.gasgoo.com/news/202612/18I70481505C109.shtml"
+      },
+      "sources": [
+        {
+          "name": "盖世汽车 Gasgoo 新车",
+          "url": "https://auto.gasgoo.com/news/202612/18I70481505C109.shtml"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "deliveries",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "drivetrain": "BEV",
+        "rangeKm": 470
+      },
+      "description": {
+        "en": "Hongqi EHS4 (BEV), announced for 18 January 2027. No further details are known yet.",
+        "de": "Hongqi EHS4 (Elektroantrieb (BEV)), angekündigt für 18 January 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "红旗EHS4澳大利亚开启预售，明年1月交付. 12月18日，盖世汽车获悉，红旗EHS4在澳大利亚布里斯班开启预售。当地媒体披露，新车将于2027年1月18日正式交付，成为红旗在澳大利亚首款进入实际销售阶段的车型。 图片来源：一汽红旗 目前率先公布价格的是高配T2版本，各州落地价存在差异，其中北领地为5.1888万澳元，昆士兰州为5.2888万澳元，西澳州最高达到5.9888万澳元。预订用户支付1万澳元订金，可获得5000澳元优惠；入门版T1价格尚未公布。 值得注意的是，EHS4也是一汽与零跑合作落地的重要车型。该车基于零跑LEAP 3.5架构开发，与零跑B10共享技术基础，澳大利亚版本采用67.8kWh磷酸铁锂电池，WLTP续航约470km。 红旗在澳大利亚由Greentech Smart EV负责进口及销售，首批计划布局5家经销店，并逐步扩展至15家。当地负责人还提出，EHS4月销量目标至少1000辆，红旗计划到2030年在澳大利亚实现年销量3万辆。",
+        "sourceLang": "zh",
+        "method": "template",
+        "attempts": 1
+      }
+    },
+    {
+      "id": "crawl-ba8a7c3c6b7f",
+      "brand": "BYD",
+      "brandCountry": "China",
+      "model": "Ti 7",
+      "releaseDate": {
+        "start": "2027-02-01",
+        "end": "2027-02-28",
+        "precision": "month",
+        "label": "February 2027",
+        "originalText": "BYD seeks Aussie buyers for Ti7 despite legal action from Jaguar Land Rover. BYD  is forging ahead with the Australian launch of its  Ti7  plug-in hybrid (PHEV) SUV, despite Jaguar Land Rover (JLR) seeking court orders to prevent its sale over alleged similarities to the  Land Rover Defender .  The Chinese automaker opened expressions of interest (EOI) for the Ti7 over the weekend, inviting prospective buyers to get in touch ahead of sales commencing in mid-February 2027.  The move comes just days after JLR initiated legal proceedings “to prevent the further misleading promotion and the sale of the alleged copycat”, according to local communications firm Patterson Advisory.  The company said JLR has filed a claim “for misleading conduct under the Australian Consumer Law and passing off”.  “JLR continues to invest in creativity and innovation. We protect our intellectual property and take legal action when necessary,” a spokesperson for JLR Australia previously told  CarExpert .      BYD Australia has since spoken out in defence of its big, boxy new SUV and by extension the designers behind it.  “BYD categorically rejects any suggestion that the BYD Ti 7 infringes Jaguar Land Rover’s intellectual property rights,\" said a BYD Australia spokesperson in a statement.  “The BYD Ti 7 is the result of our own independent design work. We stand firmly behind our designers, their creativity and the originality of their work.  “We have consistently stated that we would pursue every legal avenue available to defend our position. That is precisely what we are doing"
+      },
+      "imageUrl": "assets/photos/crawl-ba8a7c3c6b7f.jpg",
+      "imageSource": "Fangchengbao",
+      "imageCreditUrl": "https://www.fangchengbao.com/tai7",
+      "imageOriginalUrl": "https://www.fangchengbao.com/material/__CN/fangchengbao/product-detail/tai7/260917/pc-xin.jpg",
+      "logoUrl": null,
+      "source": {
+        "name": "CarGuy Korea",
+        "url": "https://www.carguy.kr/news/articleView.html?idxno=62566"
+      },
+      "sources": [
+        {
+          "name": "CarGuy Korea",
+          "url": "https://www.carguy.kr/news/articleView.html?idxno=62566"
+        },
+        {
+          "name": "CarExpert",
+          "url": "https://www.carexpert.com.au/car-news/byd-seeks-aussie-buyers-for-ti7-despite-legal-action-from-jaguar-land-rover"
+        }
+      ],
+      "isDemo": false,
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "BEV + PHEV"
+      },
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "KR",
+        "label": "South Korea"
+      },
+      "eventPhase": "premiere",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "description": {
+        "en": "BYD will launch the mid-size Ti 7 SUV (Fangchengbao Tai 7 in China) in South Korea in early 2027. BYD Korea completed emissions and noise certification last November and is preparing final certification for sales early next year. The Ti 7 comes as a pure EV and as a DM-i plug-in hybrid; the EV is expected first in the first half of 2027, with the PHEV to follow. A design-imitation lawsuit over the Land Rover Defender in Europe may also affect Korea.",
+        "de": "BYD bringt den mittelgroßen SUV Ti 7 (in China Fangchengbao Tai 7) Anfang 2027 in Südkorea auf den Markt. BYD Korea hat die Emissions- und Geräuschzertifizierung vergangenen November abgeschlossen und bereitet die letzte Zertifizierung für den Verkaufsstart vor. Den Ti 7 gibt es als Elektroauto und als DM-i-Plug-in-Hybrid; zuerst soll in der ersten Jahreshälfte 2027 die Elektroversion kommen, der PHEV später.",
+        "original": "내년 초 국내 출시할 BYD 준대형 SUV Ti7..디펜더 모방 소송으로 급제동?. BYD코리아가 2027년 초 출시할 준대형 SUV Ti7(중국명 팡청바오 타이7)이 유럽에서 진행되고 있는 디펜더 디자인 모방 소송으로 한국에도 영향을 줄 것으로 보여 이목을 끌고 있다. BYD코리아는 지난 11월 Ti7 한국 배출가스·소음 인증을 마치고 내년 초 시판을 위해 마지막 인증을 준비하고 있다. Ti7은 순수 전기차와 DM-I PHEV 파워트레인 두 가지 모델이 있다. 전기차 버전이 먼저 내년 상반기 나오고 PHEV 모델은 나중에 추가될 것으로 보인다. BYD는 이미 올해 국내에서 씨라이언 6 DM-I를 통해 PHEV 검",
+        "sourceLang": "ko",
+        "method": "manual"
+      },
+      "createdAt": "2026-12-26"
+    },
+    {
       "id": "crawl-a39f9bf1a31d",
       "brand": "BYD",
       "brandCountry": "China",
@@ -437,9 +1980,10 @@
         "label": "February 2027",
         "originalText": "BYD presses ahead with mid-February 2027 Australia launch for Ti 7 despite JLR lawsuit. JLR filed a lawsuit in Australia seeking to block the model's launch over alleged design similarities to the Land Rover Defender. \n Read the full article on  CnEVPost ."
       },
-      "imageUrl": "https://www.fangchengbao.com/material/__CN/fangchengbao/product-detail/tai7/260917/pc-xin.jpg",
+      "imageUrl": "assets/photos/crawl-a39f9bf1a31d.jpg",
       "imageSource": "Fangchengbao",
       "imageCreditUrl": "https://www.fangchengbao.com/tai7",
+      "imageOriginalUrl": "https://www.fangchengbao.com/material/__CN/fangchengbao/product-detail/tai7/260917/pc-xin.jpg",
       "logoUrl": null,
       "source": {
         "name": "CnEVPost",
@@ -482,9 +2026,10 @@
         "label": "23 February 2027",
         "originalText": "El Porsche 718 Boxster eléctrico ya tiene fecha de presentación y una curiosa sorpresa donde antes estaban los escapes. Porsche ha confirmado que el nuevo 718 Boxster eléctrico se presentará el 23 de febrero de 2027. El descapotable alemán heredará tecnología del 911, contará con una batería de 800 voltios y esconderá su toma de carga en el lugar donde tradicionalmente se encontraban las salidas de escape."
       },
-      "imageUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?id=341550&w=1200&h=675&crop=0&public=1&cs=a7fe204a7336df13",
+      "imageUrl": "assets/photos/crawl-73c390c4bc5d.jpg",
       "imageSource": "Porsche",
       "imageCreditUrl": "https://newsroom.porsche.com/en/2026/products/porsche-all-electric-718-boxster-development-43799.html",
+      "imageOriginalUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?id=341550&w=1200&h=675&crop=0&public=1&cs=a7fe204a7336df13",
       "logoUrl": null,
       "source": {
         "name": "Somos Eléctricos",
@@ -519,6 +2064,332 @@
       }
     },
     {
+      "id": "crawl-ea8adfa665f1",
+      "brand": "Chery",
+      "brandCountry": "China",
+      "model": "Japan-China Automotive Venture Sets EV",
+      "releaseDate": {
+        "start": "2027-03-01",
+        "end": "2027-05-31",
+        "precision": "season",
+        "label": "Spring 2027",
+        "originalText": "Japan-China Automotive Venture Sets EV Kei Car for 2027 launch. Launched on Christmas Day, Chery-backed EMT prepares is dedicated electric kei car for Japan, targets gasoline-car pricing CHRISTMAS Day was specifically chosen by the automotive venture backed by Chery Automobile to tease the Japanese market with a dedicated electric kei car to be sold in spring 2027 but will come   ... [continued] \n The post  Japan-China Automotive Venture Sets EV Kei Car for 2027 launch  appeared first on  CleanTechnica ."
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CleanTechnica",
+        "url": "https://cleantechnica.com/2026/12/25/japan-china-automotive-venture-sets-ev-kei-car-for-2027-launch/"
+      },
+      "sources": [
+        {
+          "name": "CleanTechnica",
+          "url": "https://cleantechnica.com/2026/12/25/japan-china-automotive-venture-sets-ev-kei-car-for-2027-launch/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "CN",
+        "label": "China"
+      },
+      "eventPhase": "premiere",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "drivetrain": "BEV + ICE"
+      },
+      "description": {
+        "en": "Japan-China Automotive Venture Sets EV Kei Car for 2027 launch. Launched on Christmas Day, Chery-backed EMT prepares is dedicated electric kei car for Japan, targets gasoline-car pricing CHRISTMAS Day was specifically chosen by the automotive venture backed by Chery Automobile to tease the Japanese market with a dedicated electric kei car to be sold in spring 2027 but will come ... [continued]",
+        "de": "Chery Japan-China Automotive Venture Sets EV (Elektroantrieb (BEV) + Verbrenner (ICE)) – Marktpremiere in China, angekündigt für Spring 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "Japan-China Automotive Venture Sets EV Kei Car for 2027 launch. Launched on Christmas Day, Chery-backed EMT prepares is dedicated electric kei car for Japan, targets gasoline-car pricing CHRISTMAS Day was specifically chosen by the automotive venture backed by Chery Automobile to tease the Japanese market with a dedicated electric kei car to be sold in spring 2027 but will come ... [continued]",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-9bb69ea065a5",
+      "brand": "NIO",
+      "brandCountry": "China",
+      "model": "ET5T",
+      "releaseDate": {
+        "start": "2027-03-01",
+        "end": "2027-03-31",
+        "precision": "month",
+        "label": "March 2027",
+        "originalText": "0) including the battery, or RMB 170,800 under its BaaS (battery as a service) battery rental plan. \n The new model is scheduled to arrive at showrooms and open for order lock-ins in March 2027, with deliveries starting in early April. Nio founder, chairman, and CEO William Li revealed during a media roundtable on Sunday that  pre-orders for the all-new ET5T  have surpassed those of all previous Nio main-br"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CnEVPost",
+        "url": "https://cnevpost.com/2026/12/21/nio-jumps-hk-trading-new-et5t-launch/?ref=rss"
+      },
+      "sources": [
+        {
+          "name": "CnEVPost",
+          "url": "https://cnevpost.com/2026/12/21/nio-jumps-hk-trading-new-et5t-launch/?ref=rss"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "unknown",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": null,
+      "description": {
+        "en": "Nio jumps 7% in early Hong Kong trading after new ET5T launch draws optimism. Pre-orders for the all-new ET5T hit a record high for the Nio brand over the same post-launch period, with Deutsche Bank projecting annual sales of 80,000 units.",
+        "de": "NIO ET5T, angekündigt für March 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "Nio jumps 7% in early Hong Kong trading after new ET5T launch draws optimism. Pre-orders for the all-new ET5T hit a record high for the Nio brand over the same post-launch period, with Deutsche Bank projecting annual sales of 80,000 units.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-d67063fac128",
+      "brand": "Nissan",
+      "brandCountry": "Japan",
+      "model": "GT spirit lives",
+      "releaseDate": {
+        "start": "2027-03-01",
+        "end": "2027-05-31",
+        "precision": "season",
+        "label": "Spring 2027",
+        "originalText": "pter begins in spring 2027\\nThe details of new Nissan Skyline will be officially announced in spring 2027.\\nFurther information about specifications, pricing and availability will be shared closer to launch.\\r\\n\\nFor generations of enthusiasts, the new Skyline marks the next chapter of a story that began in 1957.\\r\\n\\n\\r\\n\\nFor more information about our products, services and commitment to sustainable"
+      },
+      "imageUrl": "assets/photos/crawl-d67063fac128.jpg",
+      "imageSource": "Nissan",
+      "imageCreditUrl": "http://global.nissannews.com/en/releases/the-gt-spirit-lives-on_nissan-unveils-the-new-skyline",
+      "imageOriginalUrl": "https://wieck-nissanao-production.s3.us-west-1.amazonaws.com/releaseInlineImages/cd0d24cea85c6c3532fa26631d52ab871aa36820",
+      "logoUrl": null,
+      "source": {
+        "name": "Nissan",
+        "url": "http://global.nissannews.com/en/releases/the-gt-spirit-lives-on_nissan-unveils-the-new-skyline"
+      },
+      "sources": [
+        {
+          "name": "Nissan",
+          "url": "http://global.nissannews.com/en/releases/the-gt-spirit-lives-on_nissan-unveils-the-new-skyline"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "premiere",
+      "confidence": "confirmed",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": null,
+      "description": {
+        "en": "The GT spirit lives on: Nissan unveils the new Skyline. Nissan Motor Co., Ltd. today unveiled the new Nissan Skyline, introducing a new generation of one of Japan's most celebrated grand touring sports sedans and reaffirming its commitment to creating cars that inspire driving passion.",
+        "de": "Nissan GT spirit lives, angekündigt für Spring 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "The GT spirit lives on: Nissan unveils the new Skyline. Nissan Motor Co., Ltd. today unveiled the new Nissan Skyline, introducing a new generation of one of Japan's most celebrated grand touring sports sedans and reaffirming its commitment to creating cars that inspire driving passion.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-4fe3cc1df169",
+      "brand": "Rolls-Royce",
+      "brandCountry": "United Kingdom",
+      "model": "BLACK BADGE SPECTRE AIRSPEED PRIVATE",
+      "releaseDate": {
+        "start": "2027-03-10",
+        "end": "2027-03-10",
+        "precision": "day",
+        "label": "10 March 2027",
+        "originalText": "BLACK BADGE SPECTRE AIRSPEED PRIVATE COLLECTION: A BESPOKE MARVEL FROM BEYOND THE SOUND BARRIER. Black Badge Spectre Airspeed honours Peter Twiss’s 1956 Rolls-Royce-powered World Air Speed Record    A Rolls-Royce first: bookmatched aluminium roof and bonnet hand-brushed at a 60-degree angle    Animated Starlight Headliner uses 1,149 ‘stars’ to recreate the record-breaking flight    Illuminated Fascia maps Twiss’s 1,000 mph route using more than 1,400 lasered ‘stars’    Bespoke 23-inch wheels inspired by Rolls-Royce Avon jet engine turbine blades    Starlight Doors inspired by shockwaves generated as the aircraft broke the sound barrier    Black Badge Spectre Series II, the most powerful Rolls-Royce ever, reflects the collection’s boundary-breaking spirit    Completes trilogy of speed-inspired Private Collections, following Waterspeed and Landspeed     Rolls-Royce Motor Cars unveils Black Badge Spectre Airspeed, an extraordinary Private Collection commissioned in tribute to one of aviation’s most audacious achievements. On 10 March 1956, test pilot Peter Twiss became the first person in history to officially exceed 1,000 mph in level flight, setting a World Air Speed Record averaging 1,132 mph (1,822 km/h) across two runs in the Rolls-Royce Avon turbojet-powered Fairey Delta 2 aircraft. The nine-mile course between Chichester and Ford, West Sussex, crossed the skies above today’s Home of Rolls-Royce at Goodwood, England. Only 24 motor cars will be created – one for each minute of Twiss’s historic flight.    This landmark Private Collection reflects the spirit of Twiss’s r"
+      },
+      "imageUrl": "https://content.presspage.com/uploads/3244/294c0640-ec0b-46a0-b74a-198b34348ac7/500_rr-as-f34-r4-16x9-hi-res.jpg?10000",
+      "imageSource": "Rolls-Royce",
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Rolls-Royce",
+        "url": "https://newsroom.rolls-roycemotorcars.com/black-badge-spectre-airspeed-private-collection-a-bespoke-marvel-from-beyond-the-sound-barrier/"
+      },
+      "sources": [
+        {
+          "name": "Rolls-Royce",
+          "url": "https://newsroom.rolls-roycemotorcars.com/black-badge-spectre-airspeed-private-collection-a-bespoke-marvel-from-beyond-the-sound-barrier/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "premiere",
+      "confidence": "confirmed",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": null,
+      "description": {
+        "en": "BLACK BADGE SPECTRE AIRSPEED PRIVATE COLLECTION: A BESPOKE MARVEL FROM BEYOND THE SOUND BARRIER. Black Badge Spectre Airspeed honours Peter Twiss’s 1956 Rolls-Royce-powered World Air Speed Record A Rolls-Royce first: bookmatched aluminium roof and bonnet hand-brushed at a 60-degree angle Animated Starlight Headliner uses 1,149 ‘stars’ to recreate the record-breaking flight Illuminated Fascia maps Twiss’s 1,000 mph route using more than 1,400 lasered ‘stars’ Bespoke 23-inch wheels inspired by…",
+        "de": "Rolls-Royce BLACK BADGE SPECTRE AIRSPEED PRIVATE, angekündigt für 10 March 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "BLACK BADGE SPECTRE AIRSPEED PRIVATE COLLECTION: A BESPOKE MARVEL FROM BEYOND THE SOUND BARRIER. Black Badge Spectre Airspeed honours Peter Twiss’s 1956 Rolls-Royce-powered World Air Speed Record A Rolls-Royce first: bookmatched aluminium roof and bonnet hand-brushed at a 60-degree angle Animated Starlight Headliner uses 1,149 ‘stars’ to recreate the record-breaking flight Illuminated Fascia maps Twiss’s 1,000 mph route using more than 1,400 lasered ‘stars’ Bespoke 23-inch wheels inspired by Rolls-Royce Avon jet engine turbine blades Starlight Doors inspired by shockwaves generated as the aircraft broke the sound barrier Black Badge Spectre Series II, the most powerful Rolls-Royce ever, reflects the collection’s boundary-breaking spirit Completes trilogy of speed-inspired Private Collections, following Waterspeed and Landspeed Rolls-Royce Motor Cars unveils Black Badge Spectre Airspeed,…",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-9d2692deeb4a",
+      "brand": "Chery",
+      "brandCountry": "China",
+      "model": "QQ5",
+      "releaseDate": {
+        "start": "2027-03-30",
+        "end": "2027-03-30",
+        "precision": "day",
+        "label": "30 March 2027",
+        "originalText": "(adsbygoogle = window.adsbygoogle || []).push({}); \n              \n\n\n\n     Interior of the Chery QQ concept car.  \n\n\n\n  QQ3 sets the pace  \n\n\n\n The QQ5 follows the QQ3 EV, which launched in China on  March 30  with 56,879 reported orders. Limited-time launch prices ran from 58,900 to 78,900 yuan (8,790 – 11,780 USD).  \n                   \n                  (adsbygoogle = window.ads"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CarNewsChina",
+        "url": "https://carnewschina.com/2026/12/25/chery-qq5-ev-revealed-in-official-images-with-lidar-following-qq3s-20000-unit-month/"
+      },
+      "sources": [
+        {
+          "name": "CarNewsChina",
+          "url": "https://carnewschina.com/2026/12/25/chery-qq5-ev-revealed-in-official-images-with-lidar-following-qq3s-20000-unit-month/"
+        },
+        {
+          "name": "Kolesa.ru",
+          "url": "https://www.kolesa.ru/news/stilnyi-xetcbek-chery-qq5-gotovitsia-k-premere-i-xocet-povtorit-uspex-chery-qq3"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "premiere",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "drivetrain": "BEV",
+        "highlights": [
+          "LiDAR"
+        ]
+      },
+      "description": {
+        "en": "Chery QQ5 EV revealed in official images with LiDAR, following QQ3’s 20,000-unit month. Chery expands revived QQ family with QQ5 electric car.",
+        "de": "Chery QQ5 (Elektroantrieb (BEV)), angekündigt für 30 March 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "Chery QQ5 EV revealed in official images with LiDAR, following QQ3’s 20,000-unit month. Chery expands revived QQ family with QQ5 electric car.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-0099f57c2301",
+      "brand": "Mahindra",
+      "brandCountry": "India",
+      "model": "Event 2026",
+      "releaseDate": {
+        "start": "2027-04-01",
+        "end": "2027-04-30",
+        "precision": "month",
+        "label": "April 2027",
+        "originalText": "Mahindra Scorpio Lifestyler | Reveal Event 2026. The world is big. Meet the Scorpio Lifestyler - built for a bigger world. The Scorpio Lifestyler evolved from the Global Pik Up concept first shown in Cape Town in 2023, and now heads to India by April 2027. Built on Mahindra’s next-generation body-on-frame architecture, it arrives in three lifestyle expressions: Reef, Trail, and Valley."
+      },
+      "imageUrl": "assets/photos/crawl-0099f57c2301.jpg",
+      "imageSource": "Mahindra",
+      "imageCreditUrl": null,
+      "imageOriginalUrl": "https://i2.ytimg.com/vi/5GFy7hoegO8/hqdefault.jpg",
+      "logoUrl": null,
+      "source": {
+        "name": "Mahindra (YouTube)",
+        "url": "https://www.youtube.com/watch?v=5GFy7hoegO8"
+      },
+      "sources": [
+        {
+          "name": "Mahindra (YouTube)",
+          "url": "https://www.youtube.com/watch?v=5GFy7hoegO8"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "premiere",
+      "confidence": "confirmed",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": null,
+      "description": {
+        "en": "Mahindra Scorpio Lifestyler | Reveal Event 2026. The world is big. Meet the Scorpio Lifestyler - built for a bigger world. The Scorpio Lifestyler evolved from the Global Pik Up concept first shown in Cape Town in 2023, and now heads to India by April 2027. Built on Mahindra’s next-generation body-on-frame architecture, it arrives in three lifestyle expressions: Reef, Trail, and Valley.",
+        "de": "Mahindra Event 2026, angekündigt für April 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "Mahindra Scorpio Lifestyler | Reveal Event 2026. The world is big. Meet the Scorpio Lifestyler - built for a bigger world. The Scorpio Lifestyler evolved from the Global Pik Up concept first shown in Cape Town in 2023, and now heads to India by April 2027. Built on Mahindra’s next-generation body-on-frame architecture, it arrives in three lifestyle expressions: Reef, Trail, and Valley.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-feca52799911",
+      "brand": "Xiaomi Auto",
+      "brandCountry": "China",
+      "model": "SU7",
+      "releaseDate": {
+        "start": "2027-04-01",
+        "end": "2027-06-30",
+        "precision": "quarter",
+        "label": "Q2 2027",
+        "originalText": "官宣：新款小米 SU7 Ultra 预计 2027 年第二季度发布. IT之家 12 月 26 日消息，小米汽车「Ultra Club 年度之夜」今日在上海国际赛车场启幕。     据博主 @苏黎世贝勒爷 分享，小米汽车副总裁李肖爽今晚宣布， 小米 SU7 Ultra 2027 年预计第二季度发布 。     据IT之家此前报道， 新款小米 SU7 Ultra 已完成申报 ；车长区间为 5086mm - 5315mm，车宽为 1970mm 或 2014mm，车高为 1465mm 或 1509mm，轴距固定为 3000mm。     新车采用 三电机四驱布局，前电机峰值功率 288kW，左右后电机峰值功率均为 425kW，系统综合最大功率达 1138kW ，对应的最高车速为  318km/h 。     外观方面，新车提供丰富的选装项，包括不同样式的前舱盖、前车标、车身拉花、车顶、后视镜、尾部拖车钩安装孔、翼子板装饰件、电动尾翼、侧裙装饰件、前后保险杠、轮辋样式、制动钳颜色等，用户可根据需求定制车辆外观细节。           工信部数据显示，新款小米 SU7 Ultra 搭载 93.7kWh 电池包，纯电续航申报了  475km、506km、530km、555km、616km、630km  多个版本，整车整备质量 2380kg 或 2375kg。"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "IT之家",
+        "url": "https://www.ithome.com/1/047/972.htm"
+      },
+      "sources": [
+        {
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/047/972.htm"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "unknown",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "powerPs": 392,
+        "powerKw": 288
+      },
+      "description": {
+        "en": "Xiaomi Auto SU7, announced for Q2 2027. No further details are known yet.",
+        "de": "Xiaomi Auto SU7, angekündigt für Q2 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "官宣：新款小米 SU7 Ultra 预计 2027 年第二季度发布. IT之家 12 月 26 日消息，小米汽车「Ultra Club 年度之夜」今日在上海国际赛车场启幕。 据博主 @苏黎世贝勒爷 分享，小米汽车副总裁李肖爽今晚宣布， 小米 SU7 Ultra 2027 年预计第二季度发布 。 据IT之家此前报道， 新款小米 SU7 Ultra 已完成申报 ；车长区间为 5086mm - 5315mm，车宽为 1970mm 或 2014mm，车高为 1465mm 或 1509mm，轴距固定为 3000mm。 新车采用 三电机四驱布局，前电机峰值功率 288kW，左右后电机峰值功率均为 425kW，系统综合最大功率达 1138kW ，对应的最高车速为 318km/h 。 外观方面，新车提供丰富的选装项，包括不同样式的前舱盖、前车标、车身拉花、车顶、后视镜、尾部拖车钩安装孔、翼子板装饰件、电动尾翼、侧裙装饰件、前后保险杠、轮辋样式、制动钳颜色等，用户可根据需求定制车辆外观细节。 工信部数据显示，新款小米 SU7 Ultra 搭载 93.7kWh 电池包，纯电续航申报了 475km、506km、530km、555km、616km、630km 多个版本，整车整备质量 2380kg 或 2375kg。",
+        "sourceLang": "zh",
+        "method": "template",
+        "attempts": 1
+      }
+    },
+    {
       "id": "crawl-360379fb6f71",
       "brand": "Rivian",
       "brandCountry": "United States",
@@ -530,9 +2401,10 @@
         "label": "Mid 2027",
         "originalText": "Rivian says R2 is coming to Canada in mid-2027, still without a price. Rivian has put a rough date on the R2’s Canadian launch: mid-2027. Chief Software Officer Wassym Bensaid shared the timing on X today. \n\n\n\n What he didn’t share is a price. And with Canada charging a 25% tariff on US-built cars, that’s the number that matters most. \n\n\n\n  more…"
       },
-      "imageUrl": "https://media.rivian.com/image/upload/f_auto/q_auto:good/c_limit,w_1280/v1/gold-iris/metadata/R2",
+      "imageUrl": "assets/photos/crawl-360379fb6f71.jpg",
       "imageSource": "Rivian",
       "imageCreditUrl": "https://rivian.com/r2",
+      "imageOriginalUrl": "https://media.rivian.com/image/upload/f_auto/q_auto:good/c_limit,w_1280/v1/gold-iris/metadata/R2",
       "logoUrl": null,
       "source": {
         "name": "Electrek",
@@ -575,9 +2447,10 @@
         "label": "May 2027",
         "originalText": "Tesla Model Y L now costs $64,000, and you’ll wait until spring for one. Tesla’s six-seat Model Y L now lists at $63,990 in the US, $2,000 more than when orders opened in July. If you order one today, Tesla’s configurator says it will show up sometime between March and May 2027. \n\n\n\n Add Tesla’s $1,390 destination fee and $250 order fee and you’re at $65,630 before tax. And it’s still the only Model Y L you can buy: the “Launch Series.” \n\n\n\n  more…"
       },
-      "imageUrl": "https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Social-Model-Y-L-Premium-NA.jpg",
+      "imageUrl": "assets/photos/crawl-01a6520abce3.jpg",
       "imageSource": "Tesla",
       "imageCreditUrl": "https://www.tesla.cn/modely/l",
+      "imageOriginalUrl": "https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Social-Model-Y-L-Premium-NA.jpg",
       "logoUrl": null,
       "source": {
         "name": "Electrek",
@@ -626,6 +2499,7 @@
       "imageUrl": null,
       "imageSource": null,
       "imageCreditUrl": null,
+      "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
         "name": "CarNewsChina",
@@ -653,6 +2527,563 @@
         "original": "GWM unveils stretched six-seat 3.0L V6 Tank 700 GF as GT3 racer targets 2027 debut. Great Wall Motor unveiled the stretched six-seat Tank 700 GF on December 24, opening blind orders for the first model in its new GF performance line. Chairman Wei Jianjun also confirmed a June or July 2027 debut for its V8 GT3 race car.",
         "sourceLang": "en",
         "method": "manual"
+      }
+    },
+    {
+      "id": "crawl-abb44a96d872",
+      "brand": "Rolls-Royce",
+      "brandCountry": "United Kingdom",
+      "model": "CELEBRATION OF COASTAL ELEGANCE AND",
+      "releaseDate": {
+        "start": "2027-07-18",
+        "end": "2027-07-18",
+        "precision": "day",
+        "label": "18 July 2027",
+        "originalText": "A CELEBRATION OF COASTAL ELEGANCE AND TIMELESS HERITAGE: ROLLS-ROYCE MOTOR CARS DEBUTS AT NOOSA CONCOURS D’ELEGANCE. Rolls-Royce Motor Cars reflects on its inaugural participation in\n    the Noosa Concours d’Élégance, held on Hastings Street on 18 July \n   Its Brisbane dealership commissioned a Bespoke Ghost Extended\n    inspired by Noosa’s coastal spirit to commemorate the occasion \n   Named Noosa Collection Series #1, the motor car marks the first of\n    an ongoing series of Bespoke commissions by Rolls-Royce Motor Cars\n    Brisbane, with the second Noosa Collection commission scheduled to\n    begin later this year  \n   The motor car led this year’s procession and was presented at the\n    Noosa Concours Long Lunch hosted by Rolls-Royce Motor Cars Brisbane \n   The event continues a relationship between Rolls-Royce and\n    Australia that began in 1906 and endures today through Rolls-Royce\n    Motor Cars’ Bespoke commissioning tradition \n     \n   \n \n \n   \n     “Australia occupies a distinguished place in the story of\n    Rolls-Royce, one that began in 1906 and has been sustained across\n    generations of clients, coachbuilders and custodians who have kept\n    the spirit of the marque alive on some of the world’s most demanding\n    roads. Noosa, with its own tradition of understated coastal\n    elegance, is a natural place for that story to continue. It has been\n    a pleasure to see Rolls-Royce Motor Cars Brisbane bring this history\n    to life through a motor car that is entirely its own, and to share\n    it with a community of enthusiasts who clearly value provenance,\n    craftsmanship and"
+      },
+      "imageUrl": "https://content.presspage.com/uploads/3244/0f8b93b8-8f80-4add-aabe-6bdd71d72305/500_P90651075_highRes_rolls-royce-ghost-ex.jpg?10000",
+      "imageSource": "Rolls-Royce",
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Rolls-Royce",
+        "url": "https://newsroom.rolls-roycemotorcars.com/a-celebration-of-coastal-elegance-and-timeless-heritage-rolls-royce-motor-cars-debuts-at-noosa-concours-delegance/"
+      },
+      "sources": [
+        {
+          "name": "Rolls-Royce",
+          "url": "https://newsroom.rolls-roycemotorcars.com/a-celebration-of-coastal-elegance-and-timeless-heritage-rolls-royce-motor-cars-debuts-at-noosa-concours-delegance/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "premiere",
+      "confidence": "confirmed",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": null,
+      "description": {
+        "en": "A CELEBRATION OF COASTAL ELEGANCE AND TIMELESS HERITAGE: ROLLS-ROYCE MOTOR CARS DEBUTS AT NOOSA CONCOURS D’ELEGANCE. Rolls-Royce Motor Cars reflects on its inaugural participation in the Noosa Concours d’Élégance, held on Hastings Street on 18 July Its Brisbane dealership commissioned a Bespoke Ghost Extended inspired by Noosa’s coastal spirit to commemorate the occasion Named Noosa Collection Series #1, the motor car marks the first of an ongoing series of Bespoke commissions by Rolls-Royce…",
+        "de": "Rolls-Royce CELEBRATION OF COASTAL ELEGANCE AND, angekündigt für 18 July 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "A CELEBRATION OF COASTAL ELEGANCE AND TIMELESS HERITAGE: ROLLS-ROYCE MOTOR CARS DEBUTS AT NOOSA CONCOURS D’ELEGANCE. Rolls-Royce Motor Cars reflects on its inaugural participation in the Noosa Concours d’Élégance, held on Hastings Street on 18 July Its Brisbane dealership commissioned a Bespoke Ghost Extended inspired by Noosa’s coastal spirit to commemorate the occasion Named Noosa Collection Series #1, the motor car marks the first of an ongoing series of Bespoke commissions by Rolls-Royce Motor Cars Brisbane, with the second Noosa Collection commission scheduled to begin later this year The motor car led this year’s procession and was presented at the Noosa Concours Long Lunch hosted by Rolls-Royce Motor Cars Brisbane The event continues a relationship between Rolls-Royce and Australia that began in 1906 and endures today through Rolls-Royce Motor Cars’ Bespoke commissioning…",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-860e7188b798",
+      "brand": "Toyota",
+      "brandCountry": "Japan",
+      "model": "Scion",
+      "releaseDate": {
+        "start": "2027-11-09",
+        "end": "2027-11-09",
+        "precision": "day",
+        "label": "9 November 2027",
+        "originalText": "[Toyota Times] Beyond the Automobile: Scion by Toyota Opens the Door to New Mobility Ideas. On November 9 in Texas, Toyota unveiled Scion by Toyota, a new brand dedicated to exploring new possibilities in mobility. During the launch event, Simon Humphries, Chief Branding Officer of Toyota Motor Corporation, presented the thinking behind the new venture and the role it will play in Toyota's future."
+      },
+      "imageUrl": "assets/photos/crawl-860e7188b798.jpg",
+      "imageSource": "Toyota",
+      "imageCreditUrl": null,
+      "imageOriginalUrl": "https://global.toyota/pages/news/images/2026/11/11/toyotatimes_01/20261111_01_t_w610_en.jpg",
+      "logoUrl": null,
+      "source": {
+        "name": "Toyota",
+        "url": "https://toyotatimes.jp/en/toyota_news/scion_by_toyota/001.html?padid=ag478_from_newsroom"
+      },
+      "sources": [
+        {
+          "name": "Toyota",
+          "url": "https://toyotatimes.jp/en/toyota_news/scion_by_toyota/001.html?padid=ag478_from_newsroom"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "premiere",
+      "confidence": "confirmed",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": null,
+      "description": {
+        "en": "[Toyota Times] Beyond the Automobile: Scion by Toyota Opens the Door to New Mobility Ideas. On November 9 in Texas, Toyota unveiled Scion by Toyota, a new brand dedicated to exploring new possibilities in mobility. During the launch event, Simon Humphries, Chief Branding Officer of Toyota Motor Corporation, presented the thinking behind the new venture and the role it will play in Toyota's future.",
+        "de": "Toyota Scion, angekündigt für 9 November 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "[Toyota Times] Beyond the Automobile: Scion by Toyota Opens the Door to New Mobility Ideas. On November 9 in Texas, Toyota unveiled Scion by Toyota, a new brand dedicated to exploring new possibilities in mobility. During the launch event, Simon Humphries, Chief Branding Officer of Toyota Motor Corporation, presented the thinking behind the new venture and the role it will play in Toyota's future.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-e9d283e51cbf",
+      "brand": "Zeekr",
+      "brandCountry": "China",
+      "model": "Zeekr 009",
+      "releaseDate": {
+        "start": "2027-12-17",
+        "end": "2027-12-17",
+        "precision": "day",
+        "label": "17 December 2027",
+        "originalText": "Updated Zeekr 009 Guanghui launched from RMB 799,000 with 900V and a projection-screen partition. Zeekr has launched the updated 009 Guanghui four-seat luxury MPV from RMB 799,000 (approx. US$117,500), with a 900-volt platform and a privacy partition with a built-in projection screen.  \n\n\n\n  Zeekr , the premium electric brand of  Geely Auto , launched the 009 Guanghui in Shanghai on 17 December. It costs RMB 799,000, or RMB 899,000 (approx. US$132,200) for the Collector’s Edition, and deliveries start in January. Zeekr and 009 Guanghui owners can get up to RMB 120,000 off. \n\n\n\n \n   \n\n\n\n   \n\n\n\n   \n \n\n\n\n The Guanghui is the four-seat flagship version of the 009 MPV, with two executive seats in the rear. The update adds what Zeekr calls the industry’s first retractable central privacy partition, which holds a 40-inch projection screen and a 35.6-inch Mini-LED display. The cabin also has a Naim Imperial sound system, an onboard oxygen generator, and hot-stone massage in the rear seats. \n\n\n\n \n   \n\n\n\n   \n\n\n\n   \n \n\n\n\n 900 volts \n\n\n\n The 009 moves from an 800-volt to a 900-volt platform. It has a 115kWh battery and a CLTC range of 720km, and Zeekr says five minutes of charging adds more than 300km, with 10 to 80% taking about 10.2 minutes. Two motors make a combined 680kW, and it reaches 100km/h in 3.9 seconds. \n\n\n\n The chassis gets dual-chamber air suspension and dual-valve adaptive dampers. Driver assistance is the Qianli Haohan H7 system on an Nvidia Thor-U chip, and the 009 keeps its LiDAR. It measures 5,217mm long on a 3,205mm wheelbase. MIIT filings revealed an all-electric"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "InsideChinaAuto",
+        "url": "https://insidechinaauto.com/2026/12/18/updated-zeekr-009-guanghui-launched-from-rmb-799000-with-900v-and-a-projection-screen-partition/"
+      },
+      "sources": [
+        {
+          "name": "InsideChinaAuto",
+          "url": "https://insidechinaauto.com/2026/12/18/updated-zeekr-009-guanghui-launched-from-rmb-799000-with-900v-and-a-projection-screen-partition/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "deliveries",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "vehicleType": "MPV",
+        "drivetrain": "BEV",
+        "seats": 4,
+        "powerPs": 925,
+        "powerKw": 680,
+        "rangeKm": 720,
+        "price": {
+          "amount": 117500,
+          "currency": "USD"
+        },
+        "highlights": [
+          "LiDAR",
+          "800V architecture"
+        ]
+      },
+      "description": {
+        "en": "Updated Zeekr 009 Guanghui launched from RMB 799,000 with 900V and a projection-screen partition. Zeekr has launched the updated 009 Guanghui four-seat luxury MPV from RMB 799,000 (approx. US$117,500), with a 900-volt platform and a privacy partition with a built-in projection screen. Zeekr , the premium electric brand of Geely Auto , launched the 009 Guanghui in Shanghai on 17 December. It costs RMB 799,000, or RMB 899,000 (approx.",
+        "de": "Zeekr Zeekr 009 (Van, Elektroantrieb (BEV)), angekündigt für 17 December 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "Updated Zeekr 009 Guanghui launched from RMB 799,000 with 900V and a projection-screen partition. Zeekr has launched the updated 009 Guanghui four-seat luxury MPV from RMB 799,000 (approx. US$117,500), with a 900-volt platform and a privacy partition with a built-in projection screen. Zeekr , the premium electric brand of Geely Auto , launched the 009 Guanghui in Shanghai on 17 December. It costs RMB 799,000, or RMB 899,000 (approx. US$132,200) for the Collector’s Edition, and deliveries start in January. Zeekr and 009 Guanghui owners can get up to RMB 120,000 off. The Guanghui is the four-seat flagship version of the 009 MPV, with two executive seats in the rear. The update adds what Zeekr calls the industry’s first retractable central privacy partition, which holds a 40-inch projection screen and a 35.6-inch Mini-LED display.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-a2d89170153a",
+      "brand": "NIO",
+      "brandCountry": "China",
+      "model": "ET5T",
+      "releaseDate": {
+        "start": "2027-12-19",
+        "end": "2027-12-19",
+        "precision": "day",
+        "label": "19 December 2027",
+        "originalText": "All-new NIO ET5T launched from RMB 278,800 with up to 805km range. NIO has launched the all-new ET5T electric wagon from RMB 278,800 (approx. US$41,000), RMB 19,200 less than the model it replaces, with a 900-volt platform and up to 805km of CLTC range.  \n\n\n\n  NIO  revealed the second-generation ET5 Touring at NIO Day 2026 in Wuhan on 19 December and opened pre-orders the same evening. Rather than announcing a pre-sale price and cutting it at launch, as most Chinese carmakers do, it went straight to final prices. Test drives and ordering in showrooms start in March, with deliveries from early April in the order deposits were paid. \n\n\n\n     Version  Drive  CLTC range  Price  With battery rental      Long Range Luxury  Single motor, RWD  805km  RMB 278,800 (approx. US$41,000)  RMB 170,800 (approx. US$25,100)    Performance Signature  Dual motor, AWD  755km  RMB 298,800 (approx. US$43,900)  RMB 190,800 (approx. US$28,100)    Contour Special Edition  Dual motor, AWD  700km  RMB 318,800 (approx. US$46,900)  RMB 210,800 (approx. US$31,000)     \n\n\n\n Battery rental under NIO’s Battery as a Service scheme costs RMB 1,128 (approx. US$166) a month. \n\n\n\n   The ET5T can be fitted with NIO’s AeroCruise roof box.  \n\n\n\n Bigger in every direction \n\n\n\n The new ET5T moves up from a mid-size to a mid-to-large wagon. It is 5,060mm long, 270mm more than before, and its 3,050mm wheelbase is 162mm longer and only 10mm short of the ET7’s. It moves to NIO’s NT 3.0 platform, sharing many components with the ES8 and ES9 SUVs, and switches from a 400-volt to a 900-volt"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "InsideChinaAuto",
+        "url": "https://insidechinaauto.com/2026/12/23/all-new-nio-et5t-launched-from-rmb-278800-with-up-to-805km-range/"
+      },
+      "sources": [
+        {
+          "name": "InsideChinaAuto",
+          "url": "https://insidechinaauto.com/2026/12/23/all-new-nio-et5t-launched-from-rmb-278800-with-up-to-805km-range/"
+        },
+        {
+          "name": "CleanTechnica",
+          "url": "https://cleantechnica.com/2026/12/21/the-nio-all-new-et5t-unveiled-starting-at-rmb-278800-41575/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "premiere",
+      "confidence": "likely",
+      "variantKind": "derivative",
+      "derivativeType": "special_edition",
+      "createdAt": "2026-12-26",
+      "details": {
+        "vehicleType": "Wagon",
+        "drivetrain": "BEV",
+        "rangeKm": 805,
+        "price": {
+          "amount": 41000,
+          "currency": "USD"
+        },
+        "highlights": [
+          "All-wheel drive"
+        ]
+      },
+      "description": {
+        "en": "All-new NIO ET5T launched from RMB 278,800 with up to 805km range. NIO has launched the all-new ET5T electric wagon from RMB 278,800 (approx. US$41,000), RMB 19,200 less than the model it replaces, with a 900-volt platform and up to 805km of CLTC range. NIO revealed the second-generation ET5 Touring at NIO Day 2026 in Wuhan on 19 December and opened pre-orders the same evening.",
+        "de": "NIO ET5T (Kombi, Elektroantrieb (BEV)), angekündigt für 19 December 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "All-new NIO ET5T launched from RMB 278,800 with up to 805km range. NIO has launched the all-new ET5T electric wagon from RMB 278,800 (approx. US$41,000), RMB 19,200 less than the model it replaces, with a 900-volt platform and up to 805km of CLTC range. NIO revealed the second-generation ET5 Touring at NIO Day 2026 in Wuhan on 19 December and opened pre-orders the same evening. Rather than announcing a pre-sale price and cutting it at launch, as most Chinese carmakers do, it went straight to final prices. Test drives and ordering in showrooms start in March, with deliveries from early April in the order deposits were paid. Version Drive CLTC range Price With battery rental Long Range Luxury Single motor, RWD 805km RMB 278,800 (approx. US$41,000) RMB 170,800 (approx. US$25,100) Performance Signature Dual motor, AWD 755km RMB 298,800 (approx. US$43,900) RMB 190,800 (approx.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-d48849a5ebc7",
+      "brand": "BYD",
+      "brandCountry": "China",
+      "model": "Ti7",
+      "releaseDate": {
+        "start": "2027-12-22",
+        "end": "2027-12-22",
+        "precision": "day",
+        "label": "22 December 2027",
+        "originalText": "JLR loses Dutch copyright case against BYD Ti7, but EU ban stays. A Rotterdam court has rejected Jaguar Land Rover’s copyright claims against BYD over the Ti7, but BYD still cannot sell the Defender-style SUV in the EU because of an earlier ruling in The Hague.  \n\n\n\n The preliminary relief judge at the Rotterdam District Court ruled on 22 December and the judgment was published the next day.  JLR  had sued 10 BYD companies, including BYD Europe and the unit that runs its plant in Szeged, Hungary. It asked for a second EU-wide ban on the Ti7, a correction on BYD Europe’s Instagram and YouTube accounts, and data on the car’s origin, distribution, profits and stock. \n\n\n\n The judge refused all of it, mainly because there was no urgency. The injunction a Hague court granted on 20 November, which  already keeps the Ti7 out of the EU , has almost the same scope, so the judge found JLR’s interests were sufficiently protected for now. No Ti7 has been sold in the EU, and the judge said JLR had not shown that BYD planned to launch it there, or when. \n\n\n\n The ruling does not decide whether the Ti7 infringes copyright in the Defender, whether it is an unlawful imitation, or whether JLR holds the copyright it claims. \n\n\n\n    The Ti7 is sold in China under the Fangchengbao brand.   \n\n\n\n A “completely different face” \n\n\n\n The judge did give a provisional view on BYD Europe’s social media posts, which show only the front of the car, and found they did not infringe copyright. The Defender’s headlights are round with a flattened edge, while the Ti7’s are hori"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "InsideChinaAuto",
+        "url": "https://insidechinaauto.com/2026/12/24/jlr-loses-dutch-copyright-case-against-byd-ti7-but-eu-ban-stays/"
+      },
+      "sources": [
+        {
+          "name": "InsideChinaAuto",
+          "url": "https://insidechinaauto.com/2026/12/24/jlr-loses-dutch-copyright-case-against-byd-ti7-but-eu-ban-stays/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "launch",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "vehicleType": "SUV"
+      },
+      "description": {
+        "en": "JLR loses Dutch copyright case against BYD Ti7, but EU ban stays. A Rotterdam court has rejected Jaguar Land Rover’s copyright claims against BYD over the Ti7, but BYD still cannot sell the Defender-style SUV in the EU because of an earlier ruling in The Hague. The preliminary relief judge at the Rotterdam District Court ruled on 22 December and the judgment was published the next day. JLR had sued 10 BYD companies, including BYD Europe and the unit that runs its plant in Szeged, Hungary.",
+        "de": "BYD Ti7 (SUV), angekündigt für 22 December 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "JLR loses Dutch copyright case against BYD Ti7, but EU ban stays. A Rotterdam court has rejected Jaguar Land Rover’s copyright claims against BYD over the Ti7, but BYD still cannot sell the Defender-style SUV in the EU because of an earlier ruling in The Hague. The preliminary relief judge at the Rotterdam District Court ruled on 22 December and the judgment was published the next day. JLR had sued 10 BYD companies, including BYD Europe and the unit that runs its plant in Szeged, Hungary. It asked for a second EU-wide ban on the Ti7, a correction on BYD Europe’s Instagram and YouTube accounts, and data on the car’s origin, distribution, profits and stock. The judge refused all of it, mainly because there was no urgency.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-2965ce7f34fa",
+      "brand": "Geely",
+      "brandCountry": "China",
+      "model": "E5s",
+      "releaseDate": {
+        "start": "2027-12-22",
+        "end": "2027-12-22",
+        "precision": "day",
+        "label": "22 December 2027",
+        "originalText": "Geely to have more than 1,000 E5s in Canada by year end. Geely Auto Canada says more than 1,000 E5 electric SUVs will be in Canada by the end of the year, after its first shipment of Canadian-spec cars arrived at the Port of Vancouver.  \n\n\n\n  Geely Auto Canada  announced the arrival on 22 December, less than two weeks after naming the E5 as its first model for Canada. The cars will first go to its dealer network and be used for test drives, ahead of sales starting in 2027. Dealer partners and locations will be announced in the new year, and Canadian specifications, pricing and launch timing will be released closer to the start of sales. \n\n\n\n    The first Canadian-spec E5s waiting to be loaded at a port in Shanghai.   \n\n\n\n In November, Geely received Transport Canada Appendix G pre-clearance for its factories and completed Environment and Climate Change Canada certification, the steps needed to import and sell the E5. Geely Auto Canada president and CEO Bryan Wu said the pace of the rollout reflected the company’s ambition and long-term commitment to Canada. \n\n\n\n The E5 will make its Canadian public debut at the Montreal International Auto Show from 15 to 24 January, followed by the Canadian International Auto Show in Toronto from 12 to 21 February. In China, the E5 is 4,615mm long with a 2,750mm wheelbase. \n\n\n\n Import quota \n\n\n\n Canada imposed a  100% tariff on Chinese-made EVs in 2024 , but now lets 49,000 Chinese-built EVs a year in at a 6.1% tariff. The quota year ends on 28 February, and 19,767 places had been used by 18 Decemb"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "InsideChinaAuto",
+        "url": "https://insidechinaauto.com/2026/12/24/geely-to-have-more-than-1000-e5s-in-canada-by-year-end/"
+      },
+      "sources": [
+        {
+          "name": "InsideChinaAuto",
+          "url": "https://insidechinaauto.com/2026/12/24/geely-to-have-more-than-1000-e5s-in-canada-by-year-end/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "CA",
+        "label": "Canada"
+      },
+      "eventPhase": "premiere",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "BEV"
+      },
+      "description": {
+        "en": "Geely to have more than 1,000 E5s in Canada by year end. Geely Auto Canada says more than 1,000 E5 electric SUVs will be in Canada by the end of the year, after its first shipment of Canadian-spec cars arrived at the Port of Vancouver. Geely Auto Canada announced the arrival on 22 December, less than two weeks after naming the E5 as its first model for Canada. The cars will first go to its dealer network and be used for test drives, ahead of sales starting in 2027.",
+        "de": "Geely E5s (SUV, Elektroantrieb (BEV)) – Marktpremiere in Canada, angekündigt für 22 December 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "Geely to have more than 1,000 E5s in Canada by year end. Geely Auto Canada says more than 1,000 E5 electric SUVs will be in Canada by the end of the year, after its first shipment of Canadian-spec cars arrived at the Port of Vancouver. Geely Auto Canada announced the arrival on 22 December, less than two weeks after naming the E5 as its first model for Canada. The cars will first go to its dealer network and be used for test drives, ahead of sales starting in 2027. Dealer partners and locations will be announced in the new year, and Canadian specifications, pricing and launch timing will be released closer to the start of sales. The first Canadian-spec E5s waiting to be loaded at a port in Shanghai.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-e414b33dcd2d",
+      "brand": "Geely",
+      "brandCountry": "China",
+      "model": "Battleship 700",
+      "releaseDate": {
+        "start": "2027-12-23",
+        "end": "2027-12-23",
+        "precision": "day",
+        "label": "23 December 2027",
+        "originalText": "Geely Battleship 700 survives 34-tonne load ahead of Project KO11 European launch. Geely stacked 34 tonnes (74,957 lbs) on a Battleship 700 body shell on Dec 23 ahead of its Brussels show debut as Project KO11. The doors still opened. \n The post  Geely Battleship 700 survives 34-tonne load ahead of Project KO11 European launch  appeared first on  CarNewsChina.com ."
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CarNewsChina",
+        "url": "https://carnewschina.com/2026/12/25/geely-battleship-700-34-tonne-load-project-ko11/"
+      },
+      "sources": [
+        {
+          "name": "CarNewsChina",
+          "url": "https://carnewschina.com/2026/12/25/geely-battleship-700-34-tonne-load-project-ko11/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "EU",
+        "label": "Europe"
+      },
+      "eventPhase": "premiere",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": null,
+      "description": {
+        "en": "Geely Battleship 700 survives 34-tonne load ahead of Project KO11 European launch. Geely stacked 34 tonnes (74,957 lbs) on a Battleship 700 body shell on Dec 23 ahead of its Brussels show debut as Project KO11. The doors still opened.",
+        "de": "Geely Battleship 700 – Marktpremiere in Europe, angekündigt für 23 December 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "Geely Battleship 700 survives 34-tonne load ahead of Project KO11 European launch. Geely stacked 34 tonnes (74,957 lbs) on a Battleship 700 body shell on Dec 23 ahead of its Brussels show debut as Project KO11. The doors still opened.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-9a90da17b695",
+      "brand": "Volkswagen",
+      "brandCountry": "Germany",
+      "model": "ID. Era",
+      "releaseDate": {
+        "start": "2027-12-24",
+        "end": "2027-12-24",
+        "precision": "day",
+        "label": "24 December 2027",
+        "originalText": "Volkswagen ID. Era 9X launched in Vietnam – China-made EREV SUV, 420 km EV range, from RM479k. The  Volkswagen ID. Era 9X  has been launched in Vietnam, its first market outside China. The six-seat range-extender SUV is built by SAIC Volkswagen, and Volkswagen says it’s the first new energy vehicle it developed in China to be exported. \n There’s one version. It costs 2.999 billion dong (about RM479k), or 3.038 billion dong (RM485k) in Mojave Gold or Pure White. The first customers collected their cars at the launch in Ho Chi Minh City on December 24. \n Price \n     \n The 9X costs 309,800 to 359,800 yuan (RM192k to RM224k) in China. Vietnam gets the same battery and motor outputs as the most expensive Chinese version, at more than twice the price. The  Lynk & Co 900 , another six-seat SUV imported from China, costs 3.069 billion dong (RM490k) there. \n The car is covered for three years or 100,000 km in Vietnam. High-voltage parts have an eight-year or 160,000 km warranty. \n Powertrain \n     \n A 160 kW motor drives the front wheels and a 220 kW motor drives the rears, for a total of 380 kW (517 PS) and 660 Nm. The 0-100 km/h run takes 5.6 seconds, and the top speed is 200 km/h. \n The 1.5 litre turbo petrol engine only runs a generator. It makes 105 kW (143 PS) and draws from a 59-litre tank. The CATL battery holds 65.2 kWh, which gives 420 km of electric range in Vietnam’s own test. China rates the car at 406 km on the CLTC cycle, and 1,651 km with a full tank. \n It’s an 800-volt car. Peak DC charging power is 200 kW, so 10-80% takes 16.5 minutes. AC charging is capped at"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Paultan.org",
+        "url": "https://paultan.org/2026/12/26/volkswagen-id-era-9x-launched-in-vietnam/"
+      },
+      "sources": [
+        {
+          "name": "Paultan.org",
+          "url": "https://paultan.org/2026/12/26/volkswagen-id-era-9x-launched-in-vietnam/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "VN",
+        "label": "Vietnam"
+      },
+      "eventPhase": "premiere",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "BEV + REEV + ICE",
+        "seats": 6,
+        "powerPs": 517,
+        "powerKw": 160,
+        "highlights": [
+          "800V architecture"
+        ]
+      },
+      "description": {
+        "en": "Volkswagen ID. Era 9X launched in Vietnam – China-made EREV SUV, 420 km EV range, from RM479k. The Volkswagen ID. Era 9X has been launched in Vietnam, its first market outside China. The six-seat range-extender SUV is built by SAIC Volkswagen, and Volkswagen says it’s the first new energy vehicle it developed in China to be exported. There’s one version. It costs 2.999 billion dong (about RM479k), or 3.038 billion dong (RM485k) in Mojave Gold or Pure White.",
+        "de": "Volkswagen ID. Era (SUV, Elektroantrieb (BEV) + Range-Extender-EV (REEV) + Verbrenner (ICE)) – Marktpremiere in Vietnam, angekündigt für 24 December 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "Volkswagen ID. Era 9X launched in Vietnam – China-made EREV SUV, 420 km EV range, from RM479k. The Volkswagen ID. Era 9X has been launched in Vietnam, its first market outside China. The six-seat range-extender SUV is built by SAIC Volkswagen, and Volkswagen says it’s the first new energy vehicle it developed in China to be exported. There’s one version. It costs 2.999 billion dong (about RM479k), or 3.038 billion dong (RM485k) in Mojave Gold or Pure White. The first customers collected their cars at the launch in Ho Chi Minh City on December 24. Price The 9X costs 309,800 to 359,800 yuan (RM192k to RM224k) in China. Vietnam gets the same battery and motor outputs as the most expensive Chinese version, at more than twice the price. The Lynk & Co 900 , another six-seat SUV imported from China, costs 3.069 billion dong (RM490k) there.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-33828b771cc5",
+      "brand": "Wey",
+      "brandCountry": "China",
+      "model": "二代蓝山",
+      "releaseDate": {
+        "start": "2026-11-10",
+        "end": "2027-11-10",
+        "precision": "tba",
+        "label": "Date TBA",
+        "originalText": "魏牌二代蓝山开启预售，28.98万元起"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "盖世汽车 Gasgoo 新车",
+        "url": "https://auto.gasgoo.com/news/202611/10I70477460C107.shtml"
+      },
+      "sources": [
+        {
+          "name": "盖世汽车 Gasgoo 新车",
+          "url": "https://auto.gasgoo.com/news/202611/10I70477460C107.shtml"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "unknown",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "vehicleType": "SUV",
+        "price": {
+          "amount": 289800,
+          "currency": "CNY"
+        }
+      },
+      "description": {
+        "en": "Wey 二代蓝山 (SUV), announced for Date TBA. No further details are known yet.",
+        "de": "Wey 二代蓝山 (SUV), angekündigt für Date TBA. Weitere Details sind noch nicht bekannt.",
+        "original": "魏牌二代蓝山开启预售，28.98万元起. 盖世汽车讯 11月9日，魏牌二代蓝山正式开启预售，价格28.98万元起。新车定位豪华方盒子新品类，主打设计巅峰、智能巅峰、性能巅峰三大价值，提供五座、六座双布局方案，面向高端家庭用户。 魏牌将二代蓝山定义为智慧豪华方盒子品类的开创者。官方称，新车打破旗舰SUV同质化格局，终结城市精致与户外能力之间的二选一，以全场景无短板的产品力切入高端家庭SUV市场。设计层面，新车采用方正轮廓与原创美学造型，强调一眼自带光芒的视觉效果。 图片来源：魏牌 智能方面，魏牌二代蓝山搭载最新Coffee Pilot 4 V5系统，配备VLA Plus模型，主打车懂人大于人懂车的主动服务体验。硬件上，新车采用高通骁龙8797芯片与英伟达Thor-U双旗舰芯片方案，全车配备28颗高性能传感器，覆盖城市与户外复杂出行场景。 性能层面，魏牌二代蓝山采用\"2468\"动力架构，配备全自研后桥差速锁与全地形模式，支持底盘高度可调、软硬滤振可变。新车搭载双向20°后轮转向与闭式双腔空气悬架，官方称大车也能开出小车的灵活感。动力总成已完成数十万公里实测验证。 安全配置上，魏牌二代蓝山采用热成型一体式双门环结构，高强钢占比80.2%，车顶承压14.06吨。新车配备AEB、AES、RAEB及驾驶员失能辅助功能，电池采用六重装甲结构。魏牌强调，新车不造速成车，安全与可靠的投入不计成本。",
+        "sourceLang": "zh",
+        "method": "template",
+        "attempts": 1
+      }
+    },
+    {
+      "id": "crawl-340507f15cf0",
+      "brand": "XPeng",
+      "brandCountry": "China",
+      "model": "L03",
+      "releaseDate": {
+        "start": "2026-12-15",
+        "end": "2027-12-15",
+        "precision": "tba",
+        "label": "Date TBA",
+        "originalText": "Indonesia XPENG L03 Pre-Launch | Life in Motion"
+      },
+      "imageUrl": "assets/photos/crawl-340507f15cf0.jpg",
+      "imageSource": "XPeng",
+      "imageCreditUrl": null,
+      "imageOriginalUrl": "https://i1.ytimg.com/vi/Lb_CQHJIibU/hqdefault.jpg",
+      "logoUrl": null,
+      "source": {
+        "name": "XPeng (YouTube)",
+        "url": "https://www.youtube.com/watch?v=Lb_CQHJIibU"
+      },
+      "sources": [
+        {
+          "name": "XPeng (YouTube)",
+          "url": "https://www.youtube.com/watch?v=Lb_CQHJIibU"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "ID",
+        "label": "Indonesia"
+      },
+      "eventPhase": "premiere",
+      "confidence": "confirmed",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "vehicleType": "SUV",
+        "highlights": [
+          "AI"
+        ]
+      },
+      "description": {
+        "en": "Indonesia XPENG L03 Pre-Launch | Life in Motion. The XPENG L03 takes the stage in Bali 🌴 Next-Gen AI SUV Coupe, pre-orders now open in Indonesia. And watch the ARIDGE Land Aircraft Carrier take flight live — the future of mobility, in motion. #XPENG #XPENGL03",
+        "de": "XPeng L03 (SUV) – Marktpremiere in Indonesia, angekündigt für Date TBA. Weitere Details sind noch nicht bekannt.",
+        "original": "Indonesia XPENG L03 Pre-Launch | Life in Motion. The XPENG L03 takes the stage in Bali 🌴 Next-Gen AI SUV Coupe, pre-orders now open in Indonesia. And watch the ARIDGE Land Aircraft Carrier take flight live — the future of mobility, in motion. #XPENG #XPENGL03",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-0476afad7a35",
+      "brand": "Hyundai",
+      "brandCountry": "South Korea",
+      "model": "차그룹, 아틀라스와 로보택시가 만나는 모셔널",
+      "releaseDate": {
+        "start": "2026-12-23",
+        "end": "2027-12-23",
+        "precision": "tba",
+        "label": "Date TBA",
+        "originalText": "현대차그룹, 아틀라스와 로보택시가 만나는 모셔널 마케팅 티저 영상 공개"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CarGuy Korea",
+        "url": "https://www.carguy.kr/news/articleView.html?idxno=62612"
+      },
+      "sources": [
+        {
+          "name": "CarGuy Korea",
+          "url": "https://www.carguy.kr/news/articleView.html?idxno=62612"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "premiere",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-26",
+      "details": {
+        "highlights": [
+          "AI"
+        ]
+      },
+      "description": {
+        "en": "Hyundai 차그룹, 아틀라스와 로보택시가 만나는 모셔널, announced for Date TBA. No further details are known yet.",
+        "de": "Hyundai 차그룹, 아틀라스와 로보택시가 만나는 모셔널, angekündigt für Date TBA. Weitere Details sind noch nicht bekannt.",
+        "original": "현대차그룹, 아틀라스와 로보택시가 만나는 모셔널 마케팅 티저 영상 공개. 현대차그룹은 모셔널(Motional)의 아이오닉5 기반 로보택시와 보스턴다이나믹스의 휴머노이드 로봇 '아틀라스(Atlas)'가 등장하는 티저 영상을 공개했다고 23일(수) 밝혔다. (영상 주소 : https://youtu.be/emVYiML7cp8) 현대차그룹, 아틀라스와 로보택시가 만나는 모셔널 마케팅 티저 영상 공개 이번 영상은 \"The Best Robot Knows the Best Robotaxi (최고의 로봇은 최고의 로보택시를 알아본다)\"를 주제로, CES 2027 기간 전개될 모셔널 로보택시 캠페인에 대한 기대감을 높이는 동시에 현대차그룹의 로보틱스 및 자율주행 기술 역량을 알리고자 제작됐다. 특히 지난 CES 2026에 공개됐던 아틀라스가 모셔널 로보택시를 새로운 주인공으로 내세우며, 현대차그룹의 피지컬 AI에 대한 기대감을 이어가고 있다는 점에서도 의미가 있다. 현실 세계에서 서로 다른 영역의 인공지능을 구현하는 아틀라스와 모셔널 로보택시를 하나의 장면에 담아 현대차그룹이 피지컬 AI 생태계를 직관적으로 표현했다. 티저 영상에서 모셔널 로보택시 운전석에는 사람이 아닌 의문의 물체가 앉아 있다. 밖에서 기다리던 아틀라스는 차 안을 꼼꼼히 살펴본 뒤 이 물체에 안전벨트가 채워져 있는지 확인하고 차량 문을 닫는다. 로보택시가 출발하자 아틀라스는 손을 흔들며 배웅한다. 운전자 없이 스스로 주행하는 모셔널 로보택시의 특징을 표현하는 동시에, 주변 환경을 인식하고 정교한 동작을 수행하는 아틀라스의 기술력을 자연스럽게 보여준 것이다. 현재 모셔널은 지난 2일부터 라스베이거스에서 글로벌 모빌리티 플랫폼 기업 우버(Uber)와 함께 무인 로보택시 상용화 서비스를 제공하고 있다.",
+        "sourceLang": "ko",
+        "method": "template",
+        "attempts": 1
       }
     }
   ]
