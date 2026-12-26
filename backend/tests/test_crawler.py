@@ -52,6 +52,11 @@ class TestMerge(unittest.TestCase):
                 "releaseDate": {"start": "2027-06-01"}}]
         merged = crawler.merge(existing, new)
         self.assertEqual([r["id"] for r in merged["releases"]], ["demo-1", "crawl-abc"])
+        self.assertIn("demo entries", merged["note"])
+        # Without demo entries the regenerated note says so (no stale
+        # demo warning after step 4 removed them from the live data).
+        real_only = crawler.merge({"schemaVersion": 1, "releases": []}, new)
+        self.assertIn("Real entries only", real_only["note"])
         # Re-merging the same crawled entry does not duplicate or overwrite.
         self.assertEqual(len(crawler.merge(merged, new)["releases"]), 2)
 
@@ -81,6 +86,9 @@ class TestModelFromTitle(unittest.TestCase):
          "Volkswagen", "", "ID. Buzz"),
         ("MG4 Marktstart im Frühjahr 2027", "MG", "", "MG4"),
         ("Hyundai Ioniq 9 enthüllt: Marktstart 2027", "Hyundai", "", "Ioniq 9"),
+        # Mixed-case code without space; rumour adverb is not model text.
+        ("BYD Ti7 reportedly launches in Australia in February 2027",
+         "BYD", "", "Ti7"),
     ]
 
     def test_headlines(self):
@@ -403,6 +411,639 @@ class TestClassifyRelease(unittest.TestCase):
         self.assertEqual(self.kind("Lawsuit in Australia over design similarities",
                                    "The model was shown last year at a fair."),
                          (None, None))
+
+
+class TestEventPhase(unittest.TestCase):
+    def phase(self, title, summary="", kind=None):
+        return crawler.classify_event_phase(title, summary, kind)
+
+    def test_deliveries_multilingual(self):
+        cases = [
+            # Nuvolari pattern: unveiling recap + deliveries date.
+            ("Audi presents its first supercar",
+             "Audi is unveiling the Nuvolari. Deliveries of the supercar, "
+             "limited to 499 units, will begin in the first half of 2027."),
+            ("First deliveries of the new EV begin in March 2027", ""),
+            ("Customer deliveries start in spring 2027", ""),
+            ("Auslieferung des neuen Modells beginnt im Frühjahr 2027", ""),
+            ("Erste Auslieferungen an Kunden ab September 2027", ""),
+            ("新车将于2027年开始交付", ""),          # ZH deliveries
+            ("신형 전기차 고객 인도 시작", ""),        # KO deliveries
+            ("Les premières livraisons débutent en 2027", ""),  # FR
+            ("Las primeras entregas a clientes en 2027", ""),   # ES
+            ("2027年春に納車開始", ""),               # JA
+        ]
+        for title, summary in cases:
+            with self.subTest(title=title):
+                self.assertEqual(self.phase(title, summary), "deliveries")
+
+    def test_launch_multilingual(self):
+        cases = [
+            "New SUV goes on sale in February 2027",
+            "Market launch in spring 2027",
+            "BYD presses ahead with Australia launch for Ti 7",
+            "Marktstart des neuen Modells im Frühjahr 2027",
+            "Verkaufsstart: ab September 2027 erhältlich",
+            "新车将于2027年正式上市",        # ZH market launch
+            "신형 SUV 2027년 국내 출시",     # KO launch
+            "新型モデル、2027年春に発売",     # JA on sale
+            "Lanzamiento en España en 2027",  # ES
+            "Commercialisation prévue au printemps 2027",  # FR
+        ]
+        for title in cases:
+            with self.subTest(title=title):
+                self.assertEqual(self.phase(title), "launch")
+
+    def test_premiere_multilingual(self):
+        cases = [
+            "GWM unveils stretched Tank 700 GF",
+            "New coupe makes its debut in September 2027",
+            "Neues Modell enthüllt: Weltpremiere im September",
+            "El Porsche 718 ya tiene fecha de presentación",
+            "新车全球首发",                  # ZH world premiere
+            "新型モデルを世界初公開",          # JA world premiere
+            "신형 모델 최초 공개",            # KO first reveal
+        ]
+        for title in cases:
+            with self.subTest(title=title):
+                self.assertEqual(self.phase(title), "premiere")
+
+    def test_release_kind_forces_premiere(self):
+        # A market/world premiere or showcar is a premiere by definition,
+        # even when the text also mentions on-sale/delivery timing.
+        self.assertEqual(self.phase("Zeekr will go on sale in South Korea",
+                                    kind="market_premiere"), "premiere")
+        self.assertEqual(self.phase("Deliveries begin in H1 2027",
+                                    kind="world_premiere"), "premiere")
+        self.assertEqual(self.phase("Concept car debuts at the show",
+                                    kind="showcar"), "premiere")
+
+    def test_latest_milestone_wins_without_kind(self):
+        # Unveiling recap + launch date -> launch; launch recap +
+        # deliveries date -> deliveries.
+        self.assertEqual(
+            self.phase("Unveiled last year, the SUV goes on sale in 2027"),
+            "launch")
+        self.assertEqual(
+            self.phase("After the market launch, first deliveries "
+                       "begin in June 2027"),
+            "deliveries")
+
+    def test_unknown_without_signal(self):
+        # "Launch Series" is a trim name, not a launch; price/wait news
+        # and bare demo date phrases carry no phase.
+        self.assertEqual(
+            self.phase("Tesla Model Y L now costs $64,000",
+                       "Still the only Model Y L you can buy: "
+                       "the Launch Series."),
+            "unknown")
+        self.assertEqual(self.phase("15 January 2027"), "unknown")
+        self.assertEqual(self.phase("New SUV spied testing in winter"),
+                         "unknown")
+
+
+class TestDuplicateMerging(unittest.TestCase):
+    def entry(self, id_, brand="BYD", model="Ti 7", start="2027-02-01",
+              end="2027-02-28", precision="month", kind="market_premiere",
+              market=None, source=None, **extra):
+        entry = {"id": id_, "brand": brand, "brandCountry": "China",
+                 "model": model, "isDemo": False, "releaseKind": kind,
+                 "market": market if market is not None
+                 else {"code": "AU", "label": "Australia"},
+                 "releaseDate": {"start": start, "end": end,
+                                 "precision": precision, "label": "x"},
+                 "source": source or {"name": "Outlet A",
+                                      "url": f"https://example.com/{id_}"},
+                 "details": None}
+        entry.update(extra)
+        return entry
+
+    def test_same_release_merges_and_collects_sources(self):
+        # "Ti 7" == "Ti7" (spacing/punctuation-insensitive), same market,
+        # overlapping period -> ONE entry, both sources, primary kept.
+        a = self.entry("crawl-a", model="Ti 7",
+                       description={"en": "Short.", "de": "Kurz.",
+                                    "method": "template"})
+        b = self.entry("crawl-b", model="Ti7", start="2027-02-15",
+                       end="2027-02-15", precision="day",
+                       source={"name": "Outlet B",
+                               "url": "https://example.com/b"},
+                       description={"en": "Much richer description.",
+                                    "de": "Viel reichhaltiger.",
+                                    "method": "manual"},
+                       details={"seats": 7}, confidence="confirmed",
+                       createdAt="2026-12-20")
+        a["createdAt"] = "2026-12-25"
+        a["confidence"] = "likely"
+        deduped, merged = crawler.dedupe_releases([a, b])
+        self.assertEqual((len(deduped), merged), (1, 1))
+        kept = deduped[0]
+        self.assertEqual(kept["id"], "crawl-a")  # stable primary id
+        self.assertEqual([s["name"] for s in kept["sources"]],
+                         ["Outlet A", "Outlet B"])
+        self.assertEqual(kept["source"]["name"], "Outlet A")  # compat field
+        # Richest fields win: manual description, details, day-precision
+        # date, confirmed confidence, earliest createdAt.
+        self.assertEqual(kept["description"]["method"], "manual")
+        self.assertEqual(kept["details"], {"seats": 7})
+        self.assertEqual(kept["releaseDate"]["precision"], "day")
+        self.assertEqual(kept["confidence"], "confirmed")
+        self.assertEqual(kept["createdAt"], "2026-12-20")
+
+    def test_different_market_is_not_a_duplicate(self):
+        # CRITICAL: BYD Ti7 South Korea vs Australia are two releases.
+        kr = self.entry("crawl-kr", market={"code": "KR", "label": "South Korea"})
+        au = self.entry("crawl-au", model="Ti7")
+        deduped, merged = crawler.dedupe_releases([kr, au])
+        self.assertEqual((len(deduped), merged), (2, 0))
+
+    def test_world_vs_market_premiere_is_not_a_duplicate(self):
+        world = self.entry("crawl-w", kind="world_premiere", market={})
+        world["market"] = None
+        market = self.entry("crawl-m")
+        deduped, merged = crawler.dedupe_releases([world, market])
+        self.assertEqual((len(deduped), merged), (2, 0))
+
+    def test_non_overlapping_period_and_demo_do_not_merge(self):
+        a = self.entry("crawl-a")
+        later = self.entry("crawl-b", start="2028-02-01", end="2028-02-29")
+        demo = self.entry("demo-x")
+        demo["isDemo"] = True
+        deduped, merged = crawler.dedupe_releases([a, later, demo])
+        self.assertEqual((len(deduped), merged), (3, 0))
+
+    def test_rumour_wording_glued_to_model_still_merges(self):
+        a = self.entry("crawl-a", model="Ti7 reportedly")
+        b = self.entry("crawl-b", model="Ti 7")
+        deduped, merged = crawler.dedupe_releases([a, b])
+        self.assertEqual((len(deduped), merged), (1, 1))
+
+    def test_different_event_phase_is_not_a_duplicate(self):
+        # Premiere vs start of deliveries: two events for the same model.
+        premiere = self.entry("crawl-p", kind=None, eventPhase="premiere")
+        premiere["market"] = None
+        deliveries = self.entry("crawl-d", kind=None, eventPhase="deliveries")
+        deliveries["market"] = None
+        deduped, merged = crawler.dedupe_releases([premiere, deliveries])
+        self.assertEqual((len(deduped), merged), (2, 0))
+
+    def test_unknown_phase_merges_and_adopts_known(self):
+        unknown = self.entry("crawl-u", kind=None, eventPhase="unknown")
+        unknown["market"] = None
+        known = self.entry("crawl-k", kind=None, eventPhase="deliveries")
+        known["market"] = None
+        deduped, merged = crawler.dedupe_releases([unknown, known])
+        self.assertEqual((len(deduped), merged), (1, 1))
+        self.assertEqual(deduped[0]["eventPhase"], "deliveries")
+
+    def test_merge_folds_new_duplicate_into_existing(self):
+        existing = {"schemaVersion": 1, "releases": [self.entry("crawl-a")]}
+        new = [self.entry("crawl-b", model="Ti7",
+                          source={"name": "Outlet B",
+                                  "url": "https://example.com/b"})]
+        merged = crawler.merge(existing, new)
+        self.assertEqual(len(merged["releases"]), 1)
+        self.assertEqual(len(merged["releases"][0]["sources"]), 2)
+
+
+class TestConfidence(unittest.TestCase):
+    def test_oem_and_social_are_confirmed(self):
+        self.assertEqual(crawler.classify_confidence(
+            "oem", "World premiere in September 2027"), "confirmed")
+        self.assertEqual(crawler.classify_confidence(
+            "social", "The Reveal — September 2027"), "confirmed")
+        # Official channels speak for the maker even when they hedge.
+        self.assertEqual(crawler.classify_confidence(
+            "oem", "Reportedly coming in 2027"), "confirmed")
+
+    def test_news_with_date_is_likely(self):
+        self.assertEqual(crawler.classify_confidence(
+            "news", "BYD Ti 7 launches in Australia in February 2027"),
+            "likely")
+        # "alleged" (lawsuit wording) is not rumour language.
+        self.assertEqual(crawler.classify_confidence(
+            "news", "Launch despite alleged design similarities"), "likely")
+
+    def test_rumour_language_multilingual(self):
+        for title in ["New SUV reportedly debuts in 2027",
+                      "Rumoured electric coupe said to arrive in 2027",
+                      "Neues SUV angeblich ab 2027, Gerücht hält sich",
+                      "据传新车将于2027年上市", "传闻新车2027年发布",
+                      "신형 SUV 소문, 2027년 출시"]:
+            with self.subTest(title=title):
+                self.assertEqual(
+                    crawler.classify_confidence("news", title), "rumour")
+        # Undated news is speculation-grade.
+        self.assertEqual(crawler.classify_confidence(
+            "news", "New SUV coming", has_date=False), "rumour")
+
+
+class TestRejection(unittest.TestCase):
+    def item(self, title, summary=""):
+        return {"title": title, "summary": summary}
+
+    def test_2026_12_26_junk_examples(self):
+        # The actual false positives removed on 2026-12-26 (blocklist).
+        cases = [
+            ("Alpine F1 A527 livery launch unveiled", "motorsport"),
+            ("Toyota GR Celica Rally1 WRC car unveiled for 2027", "motorsport"),
+            ("1994 Bugatti EB110 SS heads to auction", "auction"),
+            ("Honda SH 350i scooter launches for 2027", "motorcycle"),
+            ("Hyundai Pleos 27 developer conference announced", "conference"),
+            ("BMW used-car price index rises in South Korea", "used-car"),
+            ("중고차 가격 지수, BMW 등 브랜드별 발표", "used-car"),
+        ]
+        for title, reason in cases:
+            with self.subTest(title=title):
+                self.assertEqual(
+                    crawler.rejection_reason(self.item(title)), reason)
+                self.assertFalse(crawler.looks_like_release(self.item(title)))
+
+    def test_rejection_multilingual(self):
+        for title, reason in [
+                ("Formel-1-Auto feiert Premiere", "motorsport"),
+                ("Neues Rallye-Auto vorgestellt", "motorsport"),
+                ("Klassiker wird versteigert: Versteigerung im Januar", "auction"),
+                ("Neuer Roller von Honda vorgestellt", "motorcycle"),
+                ("Honda Motorrad debütiert 2027", "motorcycle"),
+                ("Gebrauchtwagen-Preise steigen weiter", "used-car"),
+                ("Hyundai Keynote zur Software-Plattform", "conference")]:
+            with self.subTest(title=title):
+                self.assertEqual(
+                    crawler.rejection_reason(self.item(title)), reason)
+
+    def test_road_models_are_not_rejected(self):
+        for title, summary in [
+                # Real entry: road SUV + GT3 racer in the same story.
+                ("GWM unveils stretched Tank 700 GF as GT3 racer targets "
+                 "2027 debut", "A V8 GT3 race car follows in July 2027."),
+                # "F150" is a truck, not Formula 1.
+                ("Ford F150 Lightning launch in September 2027", ""),
+                # WRC-inspired road car going on sale.
+                ("Toyota GR Yaris on sale in 2027, WRC-inspired", ""),
+                # Named model premiered at a tech conference.
+                ("Xiaomi SU7 world premiere at tech conference", ""),
+                ("New electric SUV unveiled at conference in 2027", ""),
+                ("Rollercoaster-themed special edition SUV launches", "")]:
+            with self.subTest(title=title):
+                self.assertIsNone(
+                    crawler.rejection_reason(self.item(title, summary)))
+                self.assertTrue(
+                    crawler.looks_like_release(self.item(title, summary)))
+
+
+class TestBrandProminence(unittest.TestCase):
+    SOURCES = [{"brand": "Ferrari", "country": "Italy", "type": "oem"},
+               {"brand": "BYD", "country": "China", "type": "oem"}]
+
+    def test_brand_in_title_or_summary_lead(self):
+        self.assertEqual(crawler.detect_brand_prominent(
+            "BYD Ti 7 launches in 2027", "", self.SOURCES), ("BYD", "China"))
+        self.assertEqual(crawler.detect_brand_prominent(
+            "New SUV launches in 2027", "BYD will sell it from September.",
+            self.SOURCES), ("BYD", "China"))
+
+    def test_brand_only_in_passing_is_rejected(self):
+        # Kode28 pattern: Ferrari only as the designer's former employer,
+        # deep in the summary -> no attribution at all.
+        summary = ("The Kode28 concept debuts in September 2027. " * 8
+                   + "Its designer formerly worked at Ferrari.")
+        self.assertIsNone(crawler.detect_brand_prominent(
+            "Kode28 concept debuts in September 2027", summary, self.SOURCES))
+
+    def test_crawl_skips_passing_brand_mention(self):
+        feed = ("<?xml version=\"1.0\"?><rss version=\"2.0\"><channel>"
+                "<item><title>Kode28 concept debuts in September 2027</title>"
+                "<link>https://example.com/kode</link><description>"
+                + "Design details and dimensions follow here. " * 8
+                + "The designer formerly worked at Ferrari."
+                "</description></item></channel></rss>").encode()
+        news = {"brand": "Some Outlet", "country": "Italy", "type": "news",
+                "enabled": True, "feedUrl": "https://example.com/feed"}
+        original_fetch = crawler.fetch
+        crawler.fetch = lambda url, cache: (feed, {})
+        try:
+            entries, _ = crawler.crawl([news] + self.SOURCES, {}, delay=0,
+                                       translate_fn=lambda t, a, b: "x")
+        finally:
+            crawler.fetch = original_fetch
+        self.assertEqual(entries, [])
+
+
+class TestExtractDetails(unittest.TestCase):
+    """Explicit specs only: real 2026-12-26 entry texts plus DE/ZH and
+    negative cases (years, screens, top speed, fees, tariffs)."""
+
+    def test_real_audi_nuvolari(self):
+        d = crawler.extract_details(
+            "Audi presents its first supercar with a high-performance "
+            "hybrid powertrain. With 1,001 PS and a top speed of more "
+            "than 350 km/h, the Nuvolari is set to become the most "
+            "powerful vehicle. Deliveries of the supercar, limited to "
+            "499 units, will begin in the first half of 2027.")
+        self.assertEqual(d, {"vehicleType": "Supercar", "drivetrain": "HEV",
+                             "powerPs": 1001, "powerKw": 736,
+                             "highlights": ["Limited to 499 units"]})
+
+    def test_real_byd_ti7_korean_variants(self):
+        d = crawler.extract_details(
+            "BYD 준대형 SUV Ti7. Ti7은 순수 전기차와 DM-I PHEV 파워트레인 "
+            "두 가지 모델이 있다.")
+        self.assertEqual(d, {"vehicleType": "SUV",
+                             "drivetrain": "BEV + PHEV"})  # no seats stated
+
+    def test_real_mahindra_beacon(self):
+        d = crawler.extract_details(
+            "Mahindra Beacon 7-Seater EV To Get 5 Screens",
+            "Mahindra's new flagship electric SUV could have five screens "
+            "inside its cabin when it makes its global debut in Udaipur "
+            "on January 11, 2027.")
+        self.assertEqual(d, {"vehicleType": "SUV", "drivetrain": "BEV",
+                             "seats": 7, "highlights": ["5 screens"]})
+
+    def test_real_tesla_price_beats_headline_and_fees(self):
+        d = crawler.extract_details(
+            "Tesla Model Y L now costs $64,000, and you'll wait until "
+            "spring for one. Tesla's six-seat Model Y L now lists at "
+            "$63,990 in the US, $2,000 more than when orders opened. "
+            "Add Tesla's $1,390 destination fee and $250 order fee.")
+        self.assertEqual(d, {"seats": 6, "price": {"amount": 63990,
+                                                   "currency": "USD"}})
+
+    def test_real_porsche_spanish(self):
+        d = crawler.extract_details(
+            "El nuevo 718 Boxster eléctrico se presentará en 2027. "
+            "El descapotable alemán contará con una batería de "
+            "800 voltios.")
+        self.assertEqual(d, {"vehicleType": "Convertible",
+                             "drivetrain": "BEV",
+                             "highlights": ["800V architecture"]})
+
+    def test_nothing_stated_nothing_invented(self):
+        # Rivian Canada (tariff, no price) and Toyota SxS (bare concept
+        # announcement): no type/drivetrain may be inferred.
+        self.assertIsNone(crawler.extract_details(
+            "Rivian says R2 is coming to Canada in mid-2027, still "
+            "without a price. Canada charging a 25% tariff on US-built "
+            "cars."))
+        self.assertIsNone(crawler.extract_details(
+            "SCION BY TOYOTAのコンセプトモデル「SxS Concept」を"
+            "東京オートサロン2027で日本初公開"))
+
+    def test_german_full_spec(self):
+        d = crawler.extract_details(
+            "Siebensitziges Elektro-SUV mit 408 PS, Reichweite von "
+            "530 km, ab 45.000 Euro, Level 3 und LiDAR")
+        self.assertEqual(d, {"vehicleType": "SUV", "drivetrain": "BEV",
+                             "seats": 7, "powerPs": 408, "powerKw": 300,
+                             "rangeKm": 530,
+                             "price": {"amount": 45000, "currency": "EUR"},
+                             "highlights": ["Level 3 autonomy", "LiDAR"]})
+
+    def test_chinese_full_spec(self):
+        d = crawler.extract_details(
+            "纯电SUV上市，续航700公里，售价19.99万元，最大功率390马力，"
+            "7座，激光雷达")
+        self.assertEqual(d["vehicleType"], "SUV")
+        self.assertEqual(d["drivetrain"], "BEV")
+        self.assertEqual(d["seats"], 7)
+        self.assertEqual(d["powerPs"], 390)
+        self.assertEqual(d["rangeKm"], 700)
+        self.assertEqual(d["price"], {"amount": 199900, "currency": "CNY"})
+        self.assertEqual(d["highlights"], ["LiDAR"])
+
+    def test_chinese_reev_phev_and_electric_range(self):
+        self.assertEqual(
+            crawler.extract_details("增程版与插混版同时发布")["drivetrain"],
+            "PHEV + REEV")
+        # 纯电续航 = a PHEV's electric range, not a BEV variant.
+        d = crawler.extract_details("插混SUV，纯电续航200km")
+        self.assertEqual(d["drivetrain"], "PHEV")
+        self.assertEqual(d["rangeKm"], 200)
+
+    def test_kw_conversion_and_charging_excluded(self):
+        d = crawler.extract_details(
+            "150 kW Ladeleistung, Motor leistet 210 kW, Batterie 82 kWh")
+        self.assertEqual((d["powerPs"], d["powerKw"]), (286, 210))
+        d = crawler.extract_details("350-kW DC fast charging, 500 hp, "
+                                    "300 miles of range")
+        self.assertEqual((d["powerPs"], d["powerKw"], d["rangeKm"]),
+                         (507, 373, 483))
+
+    def test_ambiguous_numbers_stay_out(self):
+        d = crawler.extract_details(
+            "2027 model with 5 screens, top speed 350 km/h, 25% tariff, "
+            "$1,390 destination fee, $2,000 more than before")
+        self.assertEqual(d, {"highlights": ["5 screens"]})
+
+    def test_price_formats(self):
+        self.assertEqual(crawler.extract_details("from £29,995")["price"],
+                         {"amount": 29995, "currency": "GBP"})
+        self.assertEqual(crawler.extract_details("priced at $45k")["price"],
+                         {"amount": 45000, "currency": "USD"})
+        self.assertEqual(
+            crawler.extract_details("Preis ab 45.000 €")["price"],
+            {"amount": 45000, "currency": "EUR"})
+
+    def test_no_false_drivetrain(self):
+        self.assertIsNone(crawler.extract_details(
+            "Kia EV4 premiere in 2027"))  # model name is not a spec
+        self.assertIsNone(crawler.extract_details(
+            "electric mirrors and electric windows"))
+        # Plug-in hybrid must not also count as generic HEV.
+        self.assertEqual(
+            crawler.extract_details("plug-in hybrid SUV")["drivetrain"],
+            "PHEV")
+
+    def test_highlights(self):
+        d = crawler.extract_details(
+            "seven-seat MPV, Level 2+ driver assistance, AI cockpit, "
+            "battery swap, all-wheel drive")
+        self.assertEqual(d["seats"], 7)
+        self.assertEqual(d["vehicleType"], "MPV")
+        self.assertEqual(d["highlights"],
+                         ["Level 2+ autonomy", "AI cockpit",
+                          "Battery swap", "All-wheel drive"])
+
+
+class TestPressImages(unittest.TestCase):
+    """Rights gate: OEM press + official YouTube images only; news
+    photos are never hotlinked, article pages never scraped."""
+
+    MEDIA_RSS = b"""<?xml version="1.0"?>
+    <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+    <channel><item><title>World premiere SUV September 2027</title>
+    <link>https://example.com/a</link><description>x</description>
+    <media:content url="https://example.com/press.jpg" medium="image"/>
+    </item></channel></rss>"""
+
+    def test_feed_image_extraction(self):
+        item = crawler.parse_feed(self.MEDIA_RSS)[0]
+        self.assertEqual(item["image"], "https://example.com/press.jpg")
+        thumb = crawler.parse_feed(
+            b"""<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+            <channel><item><title>t</title><link>https://e.com</link>
+            <media:thumbnail url="https://e.com/t.jpg"/></item>
+            </channel></rss>""")[0]
+        self.assertEqual(thumb["image"], "https://e.com/t.jpg")
+        enclosure = crawler.parse_feed(
+            b"""<rss version="2.0"><channel><item><title>t</title>
+            <link>https://e.com</link>
+            <enclosure url="https://e.com/p.png" type="image/png"/>
+            </item></channel></rss>""")[0]
+        self.assertEqual(enclosure["image"], "https://e.com/p.png")
+
+    def test_youtube_feed_thumbnail(self):
+        feed = b"""<feed xmlns="http://www.w3.org/2005/Atom"
+          xmlns:yt="http://www.youtube.com/xml/schemas/2015"
+          xmlns:media="http://search.yahoo.com/mrss/">
+          <entry><title>Premiere</title>
+          <link rel="alternate" href="https://www.youtube.com/watch?v=abc123XYZ_-"/>
+          <yt:videoId>abc123XYZ_-</yt:videoId>
+          <media:group><media:thumbnail
+            url="https://i.ytimg.com/vi/abc123XYZ_-/hqdefault.jpg"/>
+          </media:group></entry></feed>"""
+        item = crawler.parse_feed(feed)[0]
+        self.assertEqual(item["image"],
+                         "https://i.ytimg.com/vi/abc123XYZ_-/hqdefault.jpg")
+
+    def test_rights_gate_by_source_type(self):
+        item = {"link": "https://example.com/a",
+                "image": "https://example.com/press.jpg"}
+        self.assertEqual(crawler.press_image({"type": "oem"}, item),
+                         "https://example.com/press.jpg")
+        self.assertIsNone(crawler.press_image({"type": "news"}, item))
+        # Social counts only as official YouTube.
+        self.assertIsNone(crawler.press_image({"type": "social"}, item))
+        yt = {"link": "https://www.youtube.com/watch?v=abc123XYZ_-",
+              "image": None}
+        self.assertEqual(
+            crawler.press_image({"type": "social"}, yt),
+            "https://i.ytimg.com/vi/abc123XYZ_-/hqdefault.jpg")
+        self.assertIsNone(crawler.press_image({"type": "news"}, yt))
+
+    def test_youtube_thumbnail_from_stored_url(self):
+        for url in ("https://www.youtube.com/watch?v=abc123XYZ_-&t=3",
+                    "https://youtu.be/abc123XYZ_-",
+                    "https://www.youtube.com/shorts/abc123XYZ_-"):
+            self.assertEqual(crawler.youtube_thumbnail(url),
+                             "https://i.ytimg.com/vi/abc123XYZ_-/hqdefault.jpg")
+        self.assertIsNone(crawler.youtube_thumbnail(
+            "https://www.audi.com/en/media-releases/x-18001"))
+
+    def test_merge_backfills_details_and_youtube_image_only(self):
+        existing = {"schemaVersion": 1, "releases": [
+            {"id": "yt-1", "brand": "Audi", "model": "X", "isDemo": False,
+             "releaseDate": {"start": "2027-01-01"}, "details": None,
+             "imageUrl": None,
+             "source": {"name": "Audi (YouTube)",
+                        "url": "https://www.youtube.com/watch?v=abc123XYZ_-"},
+             "description": {"original": "Electric SUV with 300 PS"}},
+            {"id": "news-1", "brand": "BYD", "model": "Y", "isDemo": False,
+             "releaseDate": {"start": "2027-02-01"},
+             "details": {"seats": 5},  # editorial: never overwritten
+             "imageUrl": None,
+             "source": {"name": "Outlet", "url": "https://example.com/y"},
+             "description": {"original": "Seven-seat SUV"}},
+            {"id": "demo-1", "brand": "NIO", "model": "Z", "isDemo": True,
+             "releaseDate": {"start": "2027-03-01"}, "details": None,
+             "imageUrl": None, "source": {"name": "Demo", "url": None},
+             "description": {"original": "Electric SUV"}}]}
+        merged = crawler.merge(existing, [])
+        by_id = {r["id"]: r for r in merged["releases"]}
+        self.assertEqual(by_id["yt-1"]["details"]["powerPs"], 300)
+        self.assertEqual(by_id["yt-1"]["imageUrl"],
+                         "https://i.ytimg.com/vi/abc123XYZ_-/hqdefault.jpg")
+        self.assertEqual(by_id["yt-1"]["imageSource"], "Audi (YouTube)")
+        self.assertEqual(by_id["news-1"]["details"], {"seats": 5})
+        self.assertIsNone(by_id["news-1"]["imageUrl"])  # no scraping
+        self.assertIsNone(by_id["demo-1"]["details"])  # demo untouched
+
+
+class TestCurrentDataQualityGate(unittest.TestCase):
+    """The shipped data must satisfy the gate: real entries only (demo
+    entries were removed on 2026-12-26 and live on as a test fixture),
+    confidence + sources[] on every entry, no duplicates, and every
+    entry still passing rejection + prominent-brand detection."""
+
+    @classmethod
+    def setUpClass(cls):
+        import json as _json
+        root = Path(__file__).resolve().parents[2]
+        cls.data = _json.loads(
+            (root / "data" / "releases.json").read_text(encoding="utf-8"))
+        cls.releases = cls.data["releases"]
+        cls.demo_fixture = _json.loads(
+            (Path(__file__).resolve().parent / "fixtures"
+             / "demo_releases.json").read_text(encoding="utf-8"))["releases"]
+        cls.sources = _json.loads(
+            (root / "backend" / "sources.json").read_text(encoding="utf-8")
+        )["sources"]
+
+    def test_no_demo_entries_in_live_data(self):
+        self.assertTrue(self.releases)
+        self.assertFalse(any(r["isDemo"] for r in self.releases))
+        self.assertIn("Real entries only", self.data["note"])
+
+    def test_demo_fixture_keeps_removed_entries(self):
+        # The 14 removed demo entries: confidence null, phase unknown
+        # (their originals were bare date phrases), never shipped.
+        self.assertEqual(len(self.demo_fixture), 14)
+        for r in self.demo_fixture:
+            self.assertTrue(r["isDemo"])
+            self.assertIsNone(r["confidence"])
+            self.assertEqual(r["eventPhase"], "unknown")
+
+    def test_confidence_and_sources_backfilled(self):
+        for r in self.releases:
+            self.assertIn(r["confidence"],
+                          ("confirmed", "likely", "rumour"))
+            self.assertEqual(r["sources"][0], r["source"])
+            self.assertTrue(r["source"]["url"].startswith("http"))
+
+    def test_event_phase_backfilled(self):
+        for r in self.releases:
+            self.assertIn(r["eventPhase"], crawler.EVENT_PHASES)
+            if r["releaseKind"]:
+                # World/market premiere and showcar are premieres.
+                self.assertEqual(r["eventPhase"], "premiere")
+        nuvolari = next(r for r in self.releases
+                        if r["brand"] == "Audi" and r["model"] == "Nuvolari")
+        self.assertIsNone(nuvolari["releaseKind"])
+        self.assertEqual(nuvolari["eventPhase"], "deliveries")
+
+    def test_details_and_image_source_backfilled(self):
+        for r in self.releases:
+            with self.subTest(entry=f"{r['brand']} {r['model']}"):
+                # Details are exactly what the stored original states.
+                self.assertEqual(
+                    r["details"],
+                    crawler.extract_details(r["description"]["original"]))
+                self.assertIn("imageSource", r)
+                self.assertEqual(r["imageUrl"] is None,
+                                 r["imageSource"] is None)
+                # Description in both UI languages (step: translations).
+                self.assertTrue(r["description"]["en"])
+                self.assertTrue(r["description"]["de"])
+        audi = next(r for r in self.releases if r["brand"] == "Audi")
+        self.assertEqual(audi["details"]["powerPs"], 1001)
+        # OEM article URL alone yields no image (no article scraping).
+        self.assertIsNone(audi["imageUrl"])
+
+    def test_no_duplicates_in_current_data(self):
+        _deduped, merged = crawler.dedupe_releases(self.releases)
+        self.assertEqual(merged, 0)
+
+    def test_real_entries_pass_new_filters(self):
+        for r in self.releases:
+            original = r["description"]["original"]
+            title = original.split(". ")[0]
+            with self.subTest(entry=f"{r['brand']} {r['model']}"):
+                self.assertIsNone(crawler.rejection_reason(
+                    {"title": title, "summary": original}))
+                detected = crawler.detect_brand(title, self.sources)
+                self.assertIsNotNone(detected)
+                self.assertEqual(detected[0], r["brand"])
 
 
 if __name__ == "__main__":

@@ -117,7 +117,12 @@ _KIND_TEXT = {
 _DETAIL_DE = {
     "SUV": "SUV", "Sedan": "Limousine", "Hatchback": "Kompaktwagen",
     "Coupé": "Coupé", "Convertible": "Cabrio", "Estate / Wagon": "Kombi",
-    "Pickup": "Pickup", "Van": "Van", "MPV": "Van",
+    "Pickup": "Pickup", "Van": "Van", "MPV": "Van", "Coupe": "Coupé",
+    "Wagon": "Kombi", "Supercar": "Supersportwagen",
+    "Sports car": "Sportwagen", "Crossover": "Crossover",
+    "BEV": "Elektroantrieb (BEV)", "PHEV": "Plug-in-Hybrid (PHEV)",
+    "HEV": "Hybridantrieb (HEV)", "REEV": "Range-Extender-EV (REEV)",
+    "ICE": "Verbrenner (ICE)", "FCEV": "Brennstoffzelle (FCEV)",
     "Electric (BEV)": "Elektroantrieb (BEV)",
     "Petrol (ICE)": "Benziner (ICE)", "Diesel (ICE)": "Diesel (ICE)",
     "Hybrid (HEV)": "Hybridantrieb (HEV)",
@@ -139,7 +144,9 @@ def template_description(entry: dict, lang: str) -> str:
     drive = details.get("drivetrain")
     if lang == "de":
         vtype = _DETAIL_DE.get(vtype, vtype)
-        drive = _DETAIL_DE.get(drive, drive)
+        if drive:  # codes, possibly combined: "BEV + PHEV"
+            drive = " + ".join(_DETAIL_DE.get(part.strip(), part.strip())
+                                for part in drive.split("+"))
     specs = ", ".join(x for x in (vtype, drive) if x)
     if lang == "de":
         text = f"{brand} {model}"

@@ -5,10 +5,17 @@ European, Japanese, South Korean and American brands, especially Chinese
 manufacturers, and makers from less typical car countries (Vietnam, Turkey,
 India, Iran, Malaysia, UAE, …).
 
-> ⚠️ **Demo data:** the shipped `data/releases.json` contains clearly flagged
-> illustrative entries (`"isDemo": true`) so the UI can be tested end-to-end.
-> Model names, dates and specs in demo entries are **not** verified
-> announcements. Real entries (`isDemo: false`) always carry a source link.
+> **Status (2026-12-26, public beta):** `data/releases.json` contains
+> **14 real entries** — every one `isDemo: false` with a source link,
+> EN/DE description, confidence level and event phase. The former demo
+> entries were removed on 2026-12-26 and survive only as a test fixture
+> (`backend/tests/fixtures/demo_releases.json`). Coverage: **89 verified
+> feeds** enabled (13 OEM press portals, 32 official YouTube channels,
+> 44 multilingual news sources) and **175 OEM brands** in the registry.
+> Features: release-kind badges (world/market premiere, show car),
+> confidence (confirmed/likely/rumour), event phase
+> (premiere/deliveries/…), rule-based spec extraction, press-image
+> pipeline (OEM/YouTube feeds only) and server-side EN/DE translations.
 
 ## Architecture
 
@@ -20,7 +27,7 @@ India, Iran, Malaysia, UAE, …).
 │  backend/crawler.py ──► backend/date_normalizer.py (rule-based, 15 languages, zero tokens)         │
 │            │                     └─► backend/llm_fallback.py (optional, OFF by default,      │
 │            │                          free/local model, cached, unresolvable snippets only)│
-│            ▼  merge (manual/demo preserved, dedupe by hash, backend/blocklist.json applied)  │
+│            ▼  merge (manual entries preserved, dedupe by hash, backend/blocklist.json applied)  │
 │  data/releases.json  ──committed only when changed──►  GitHub repo                          │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
                                      │ static hosting (GitHub Pages)
@@ -41,7 +48,9 @@ crawler or an LLM from the frontend, so cost/abuse stays bounded.
 - **Timeline** — vertical list grouped by release day; header shows date +
   ISO calendar week (vague dates show their full period). Each entry:
   real manufacturer logo, model, image (fallback chain: press/spy photo →
-  brand logo on a dark "radar stage" → initials). Brand + country filters
+  brand logo on a dark "radar stage" → initials). Badges show release
+  kind (🌐 world premiere / market flag / Show), event phase and
+  confidence (confirmed/likely/rumour). Brand + country filters
   (country narrows the
   brand list). Tap an entry for details.
 - **Calendar** — month grid; release days show manufacturer logo/initial
@@ -64,34 +73,59 @@ crawler or an LLM from the frontend, so cost/abuse stays bounded.
   "schemaVersion": 1,
   "generatedAt": "2026-12-24T00:00:00Z",
   "releases": [{
-    "id": "demo-byd-seal-08",            // stable, unique
-    "brand": "BYD",
-    "brandCountry": "China",             // country of origin of the brand
-    "model": "Seal 08 (Demo)",
+    "id": "crawl-1c8a48107cae",          // stable, unique
+    "brand": "Audi",
+    "brandCountry": "Germany",           // country of origin of the brand
+    "model": "Nuvolari",
     "releaseDate": {                     // normalized, see below
       "start": "2027-01-15", "end": "2027-01-15",
       "precision": "day",                // day|month|season|quarter|half|part_of_year|year
       "label": "15 January 2027",        // canonical English label
       "originalText": "15 January 2027"  // as announced (any language)
     },
-    "imageUrl": null,                    // model image (only with usage rights!)
+    "imageUrl": null,                    // press image (OEM/YouTube feeds only, see below)
+    "imageSource": null,                 // attribution for imageUrl (source name)
     "logoUrl": null,                     // brand logo (only with usage rights!)
-    "source": { "name": "BYD press", "url": "https://…" },
-    "isDemo": true,
+    "source": { "name": "Audi", "url": "https://…" },
+    "sources": [ /* all sources that reported it; [0] == source */ ],
+    "isDemo": false,                     // live data is real-only
+    "releaseKind": null,                 // world_premiere|market_premiere|showcar|null
+    "market": null,                      // {code,label} for market premieres
+    "eventPhase": "deliveries",          // premiere|launch|deliveries|unknown
+    "confidence": "confirmed",           // confirmed|likely|rumour
     "description": {                     // translated server-side, see below
       "en": "…", "de": "…",             // concise summary per UI language
       "original": "…",                   // announcement excerpt (source language)
-      "sourceLang": "ko", "method": "manual|mymemory|template|…"
+      "sourceLang": "en", "method": "manual|mymemory|template|…"
     },
-    "details": {                         // or null
-      "vehicleType": "Sedan", "drivetrain": "Electric (BEV)", "seats": 5,
-      "powerPs": 530, "powerKw": 390, "rangeKm": 700,
-      "dimensions": "4,995 × 1,910 × 1,495 mm", "price": "From €45,000",
-      "highlights": ["800V fast charging"]
+    "details": {                         // or null; only stated fields present
+      "vehicleType": "SUV",              // canonical EN (Sedan, Wagon, …)
+      "drivetrain": "BEV + PHEV",        // code(s): BEV|PHEV|HEV|REEV|ICE|FCEV
+      "seats": 7, "powerPs": 530, "powerKw": 390, "rangeKm": 700,
+      "price": { "amount": 45000, "currency": "EUR" },
+      "highlights": ["Level 3 autonomy", "LiDAR"]  // canonical EN, UI localises
     }
   }]
 }
 ```
+
+### Spec extraction & press images
+
+`details` are extracted rule-based (no LLM) from the title/summary —
+**only values the text explicitly states** (vehicle type, drivetrain,
+seats, power PS/kW, range, price, highlights like Level 2/3, LiDAR,
+800V), with EN/DE + common multilingual terms (incl. 纯电/插混/增程,
+马力, 续航, 万元). Nothing is inferred from the model name; ambiguous
+numbers (years, screen counts, top speed, fees, tariffs) never become
+specs. Existing entries are backfilled from their stored original
+announcement; editorial details are never overwritten.
+
+Press images (`imageUrl` + `imageSource` attribution) come **only**
+from OEM press feeds and official YouTube channels (media:content /
+media:thumbnail / image enclosure declared in the feed, or the YouTube
+thumbnail). News outlets' photos are never hotlinked — their rights
+are theirs or their agencies' — and article pages are never scraped
+for images. Without an image, the brand-logo stage is shown.
 
 ### Description translation (EN/DE)
 
@@ -247,10 +281,10 @@ appear in CnEVPost/CarNewsChina headlines):
   Lancia, Maserati, Smart, Bentley, Lotus, Mini, McLaren, Rolls-Royce,
   Koenigsegg, Maruti Suzuki, Aurus, Luxgen. New entries are registry-only
   (`feedUrl: null`, `enabled: false`) — no new feeds were enabled.
-- `assets/brands.json`: 144 entries / 135 logo files (was 68 / 59);
+- `assets/brands.json`: 145 entries / 136 logo files (was 68 / 59);
   128 of the 175 OEM entries have a real logo. Notable brands still on the
   initials fallback because no usable logo file was found on Simple Icons or
-  Wikimedia Commons: Lexus, Dodge, Lotus, Abarth, Pagani, Hongqi, Voyah,
+  Wikimedia Commons: Lexus, Dodge, Lotus, Abarth, Pagani, Hongqi,
   Denza, Roewe, Baojun, Neta, Isuzu, Maybach, Ineos.
 - The remaining ~255 Wikipedia "active" entries are mostly truck/bus-only,
   tuner, kit-car or micro makers; they are not in the registry yet. Adding
@@ -263,8 +297,10 @@ appear in CnEVPost/CarNewsChina headlines):
 - [x] Verify & enable real source feeds (89 enabled: OEM press, OEM YouTube,
       multilingual news — see Sources)
 - [ ] Re-probe 403/unreachable press sites from GitHub Actions; more OEM feeds
-- [ ] Editorial review queue for crawled candidates; details enrichment
-- [ ] Replace demo data with verified releases
+- [x] Quality gate: blocklist, cross-source dedupe, confidence levels
+- [x] Event type + market badges/filter; spec extraction + press images
+- [x] Demo data removed (2026-12-26) — 14 real entries, public beta
+- [ ] Editorial review queue for crawled candidates
 - [ ] Favourites/watchlist + notifications; units; precision/drivetrain filters
 - [ ] Capacitor Android/iOS builds; app-store assets
 - [ ] More UI languages; per-market launch dates & pricing

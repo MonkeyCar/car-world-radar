@@ -16,11 +16,14 @@ const I18N = {
     idea3:"Date precision filter (exact day only vs. including vague dates)",idea4:"Drivetrain filter (BEV, hybrid, REEV, petrol…)",
     calHint:"Tap a highlighted day to jump to its release in the Timeline. Releases without an exact day are listed under the calendar for their period.",
     kindNew:"NEW",kindShow:"SHOW",kindWorld:"World premiere",kindMarket:"Market premiere",kindShowcar:"Show car",periodReleases:"Period releases",
+    phasePremiere:"Premiere",phaseLaunch:"Launch",phaseDeliveries:"Deliveries",
+    filterAll:"All",filterWorld:"🌐 World",filterMarket:"Market",filterShow:"Show",filterDeliveries:"Deliveries",
+    confConfirmed:"Confirmed",confLikely:"Likely",confRumour:"Rumour",sources:"Sources",
     week:"Week",releases:"releases",release:"release",noResults:"No releases match these filters.",
     loadError:"Could not load release data. Please check your connection and reload.",
     noInfo:"No further information known yet.",source:"Source",announcedAs:"Announced as",originalAnnouncement:"Original announcement",
     vehicleType:"Vehicle type",drivetrain:"Drivetrain",seats:"Seats",power:"Power",range:"Range",
-    dimensions:"Dimensions",price:"Price",highlights:"Highlights",demoNote:"Demo entry — illustrative only, not a verified announcement.",
+    dimensions:"Dimensions",price:"Price",highlights:"Highlights",seatUnit:"seats",imageCredit:"Image",demoNote:"Demo entry — illustrative only, not a verified announcement.",
     dataUpdated:"Data generated",entries:"entries"},
   de: {tagline:"Kommende Auto-Releases weltweit",demoData:"Demo-Daten",country:"Land",manufacturer:"Hersteller",
     clear:"Zurücksetzen",allCountries:"Alle Länder",allManufacturers:"Alle Hersteller",timeline:"Timeline",
@@ -33,17 +36,20 @@ const I18N = {
     idea3:"Filter für Datumsgenauigkeit (nur exakter Tag vs. inkl. vager Angaben)",idea4:"Antriebsfilter (BEV, Hybrid, REEV, Verbrenner…)",
     calHint:"Tippe auf einen hervorgehobenen Tag, um zum Release in der Timeline zu springen. Releases ohne exakten Tag stehen unter dem Kalender für ihren Zeitraum.",
     kindNew:"NEU",kindShow:"SHOW",kindWorld:"Weltpremiere",kindMarket:"Marktpremiere",kindShowcar:"Showcar",periodReleases:"Zeitraum-Releases",
+    phasePremiere:"Premiere",phaseLaunch:"Marktstart",phaseDeliveries:"Auslieferung",
+    filterAll:"Alle",filterWorld:"🌐 Welt",filterMarket:"Markt",filterShow:"Show",filterDeliveries:"Auslieferung",
+    confConfirmed:"Bestätigt",confLikely:"Wahrscheinlich",confRumour:"Gerücht",sources:"Quellen",
     week:"KW",releases:"Releases",release:"Release",noResults:"Keine Releases für diese Filter.",
     loadError:"Release-Daten konnten nicht geladen werden. Bitte Verbindung prüfen und neu laden.",
     noInfo:"Noch keine weiteren Informationen bekannt.",source:"Quelle",announcedAs:"Angekündigt als",originalAnnouncement:"Originalmeldung",
     vehicleType:"Fahrzeugtyp",drivetrain:"Antrieb",seats:"Sitze",power:"Leistung",range:"Reichweite",
-    dimensions:"Maße",price:"Preis",highlights:"Highlights",demoNote:"Demo-Eintrag — nur zur Veranschaulichung, keine verifizierte Ankündigung.",
+    dimensions:"Maße",price:"Preis",highlights:"Highlights",seatUnit:"Sitze",imageCredit:"Bild",demoNote:"Demo-Eintrag — nur zur Veranschaulichung, keine verifizierte Ankündigung.",
     dataUpdated:"Daten erstellt",entries:"Einträge"}
 };
 
 const state = {
   releases: [], meta: null, brands: {},
-  country: "", brand: "",
+  country: "", brand: "", kindPhase: "", // "" | world | market | show | deliveries
   lang: localStorage.getItem("cwr-lang") || "en",
   theme: localStorage.getItem("cwr-theme") || "dark",
   calCursor: null, // Date at first of displayed month
@@ -185,7 +191,90 @@ function kindLabel(r) {
   if (r.releaseKind === "showcar") return t("kindShowcar");
   return "";
 }
+/* Event phase (set server-side): which milestone the date refers to.
+   The phase badge shows ONLY when there is no release-kind badge (no
+   double badges), and only for launch/deliveries — a plain premiere
+   without a kind gets no pill, the detail view still names the phase. */
+function phaseLabel(r) {
+  if (r.eventPhase === "premiere") return t("phasePremiere");
+  if (r.eventPhase === "launch") return t("phaseLaunch");
+  if (r.eventPhase === "deliveries") return t("phaseDeliveries");
+  return "";
+}
+function phaseBadge(r) {
+  if (r.releaseKind) return "";
+  if (r.eventPhase === "deliveries")
+    return `<span class="pill phase phase-deliveries" title="${esc(t("phaseDeliveries"))}">🚚 ${esc(t("phaseDeliveries"))}</span>`;
+  if (r.eventPhase === "launch")
+    return `<span class="pill phase phase-launch" title="${esc(t("phaseLaunch"))}">${esc(t("phaseLaunch"))}</span>`;
+  return "";
+}
+/* Confidence badge (set server-side): confirmed = OEM/official channel,
+   likely = news with a concrete date, rumour = rumour language. Subtle
+   for confirmed/likely, yellow for rumour; none for demo/unknown. */
+function confidenceLabel(r) {
+  if (r.confidence === "confirmed") return t("confConfirmed");
+  if (r.confidence === "likely") return t("confLikely");
+  if (r.confidence === "rumour") return t("confRumour");
+  return "";
+}
+function confidenceBadge(r) {
+  const label = confidenceLabel(r);
+  if (!label) return "";
+  return `<span class="pill conf conf-${esc(r.confidence)}">${esc(label)}</span>`;
+}
 
+/* Spec labels: details store canonical EN vehicle types and drivetrain
+   codes ("BEV", "BEV + PHEV"); display localises them. Demo strings
+   ("Electric (BEV)", "Estate / Wagon") map too, anything unknown passes
+   through unchanged. */
+const VEHICLE_DE = {Sedan:"Limousine",Hatchback:"Kompaktwagen",Wagon:"Kombi",
+  "Estate / Wagon":"Kombi",Coupe:"Coupé","Coupé":"Coupé",Convertible:"Cabrio",
+  Supercar:"Supersportwagen","Sports car":"Sportwagen"};
+function vehicleTypeLabel(v) {
+  if (!v) return "";
+  return state.lang === "de" ? (VEHICLE_DE[v] || v) : v;
+}
+const DRIVE_LABEL = {
+  BEV:{en:"Electric (BEV)",de:"Elektroantrieb (BEV)"},
+  PHEV:{en:"Plug-in hybrid (PHEV)",de:"Plug-in-Hybrid (PHEV)"},
+  HEV:{en:"Hybrid (HEV)",de:"Hybridantrieb (HEV)"},
+  REEV:{en:"Range-extended EV (REEV)",de:"Range-Extender-EV (REEV)"},
+  ICE:{en:"Combustion (ICE)",de:"Verbrenner (ICE)"},
+  FCEV:{en:"Fuel cell (FCEV)",de:"Brennstoffzelle (FCEV)"},
+  "Electric (BEV)":{en:"Electric (BEV)",de:"Elektroantrieb (BEV)"},
+  "Petrol (ICE)":{en:"Petrol (ICE)",de:"Benziner (ICE)"},
+  "Range-extended EV (REEV)":{en:"Range-extended EV (REEV)",de:"Range-Extender-EV (REEV)"}};
+function drivetrainLabel(v, short) {
+  if (!v) return "";
+  return v.split("+").map((part) => {
+    const code = part.trim();
+    if (short && DRIVE_LABEL[code] && /^[A-Z]+$/.test(code)) return code;
+    const label = DRIVE_LABEL[code];
+    return label ? label[state.lang] || label.en : code;
+  }).join(" + ");
+}
+const fmtNum = (n) => Number(n).toLocaleString(state.lang === "de" ? "de-DE" : "en-GB");
+function priceLabel(price) {
+  if (!price) return "";
+  if (typeof price === "string") return price; // demo entries
+  if (typeof price.amount !== "number" || !price.currency) return "";
+  try {
+    return new Intl.NumberFormat(state.lang === "de" ? "de-DE" : "en-GB",
+      {style:"currency",currency:price.currency,maximumFractionDigits:0}).format(price.amount);
+  } catch { return `${fmtNum(price.amount)} ${price.currency}`; }
+}
+/* Highlights are stored as canonical EN strings; localise the known
+   shapes, pass anything else (incl. demo text) through. */
+function highlightLabel(h) {
+  if (state.lang !== "de") return h;
+  return h.replace(/^Level ([23]\+?) autonomy$/, "Level $1 Autonomie")
+    .replace(/^(\d+) screens$/, "$1 Bildschirme")
+    .replace(/^Limited to ([\d,]+) units$/, "Limitiert auf $1 Stück")
+    .replace(/^800V architecture$/, "800-V-Architektur")
+    .replace(/^Battery swap$/, "Batteriewechsel")
+    .replace(/^All-wheel drive$/, "Allradantrieb");
+}
 function initials(brand) {
   return brand.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
 }
@@ -248,10 +337,22 @@ function fmtDate(iso) {
   return parseDate(iso).toLocaleDateString(state.lang === "de" ? "de-DE" : "en-GB",
     {weekday: "short", day: "numeric", month: "long", year: "numeric"});
 }
+/* Kind/phase filter chips: world/market/show match releaseKind,
+   deliveries matches eventPhase (its entries have no kind badge). */
+function matchesKindPhase(r) {
+  switch (state.kindPhase) {
+    case "world": return r.releaseKind === "world_premiere";
+    case "market": return r.releaseKind === "market_premiere";
+    case "show": return r.releaseKind === "showcar";
+    case "deliveries": return r.eventPhase === "deliveries";
+    default: return true;
+  }
+}
 function filtered() {
   return state.releases.filter((r) =>
     (!state.country || r.brandCountry === state.country) &&
-    (!state.brand || r.brand === state.brand));
+    (!state.brand || r.brand === state.brand) &&
+    matchesKindPhase(r));
 }
 
 /* ---------- Timeline ---------- */
@@ -279,7 +380,7 @@ function renderTimeline() {
       <span class="card-body">
         ${brandRow(r)}
         <span class="card-model">${esc(r.model)}</span>
-        <span class="card-meta">${kindBadge(r)}${det.vehicleType ? `<span class="pill">${esc(det.vehicleType)}</span>` : ""}${det.drivetrain ? `<span class="pill">${esc(det.drivetrain)}</span>` : ""}${r.isDemo ? `<span class="pill">${esc(t("demoData"))}</span>` : ""}</span>
+        <span class="card-meta">${kindBadge(r)}${phaseBadge(r)}${confidenceBadge(r)}${det.vehicleType ? `<span class="pill">${esc(vehicleTypeLabel(det.vehicleType))}</span>` : ""}${det.drivetrain ? `<span class="pill">${esc(drivetrainLabel(det.drivetrain, true))}</span>` : ""}${det.seats ? `<span class="pill">${esc(det.seats)} ${esc(t("seatUnit"))}</span>` : ""}${det.powerPs ? `<span class="pill">${esc(fmtNum(det.powerPs))} PS</span>` : ""}${r.isDemo ? `<span class="pill">${esc(t("demoData"))}</span>` : ""}</span>
       </span></button>`;
   }
   list.innerHTML = html + "</div>";
@@ -336,7 +437,7 @@ function renderCalendar() {
     periodHost.innerHTML = `<h3 class="cal-period-title">${esc(t("periodReleases"))} · ${esc(monthName)}</h3>` +
       period.map((r) => `<button type="button" class="cal-period-row" data-jump="${esc(r.id)}">
         ${logoBadge(r)}<span class="cal-period-name">${esc(r.brand)} ${esc(r.model)}</span>
-        ${kindBadge(r)}<span class="cal-period-label">${esc(dateLabel(r.releaseDate.label))}</span></button>`).join("");
+        ${kindBadge(r)}${phaseBadge(r)}<span class="cal-period-label">${esc(dateLabel(r.releaseDate.label))}</span></button>`).join("");
     periodHost.hidden = false;
   } else {
     periodHost.innerHTML = "";
@@ -366,19 +467,29 @@ function openDetail(id) {
   const d = r.details;
   const specs = [];
   if (d) {
-    const power = [d.powerPs ? `${d.powerPs} PS` : null, d.powerKw ? `${d.powerKw} kW` : null].filter(Boolean).join(" / ");
-    const rows = [[t("vehicleType"), d.vehicleType], [t("drivetrain"), d.drivetrain],
+    const power = [d.powerPs ? `${fmtNum(d.powerPs)} PS` : null, d.powerKw ? `${fmtNum(d.powerKw)} kW` : null].filter(Boolean).join(" / ");
+    const rows = [[t("vehicleType"), vehicleTypeLabel(d.vehicleType)],
+      [t("drivetrain"), drivetrainLabel(d.drivetrain)],
       [t("seats"), d.seats], [t("power"), power || null],
-      [t("range"), d.rangeKm ? `${d.rangeKm} km` : null],
-      [t("dimensions"), d.dimensions], [t("price"), d.price]];
+      [t("range"), d.rangeKm ? `${fmtNum(d.rangeKm)} km` : null],
+      [t("dimensions"), d.dimensions], [t("price"), priceLabel(d.price)]];
     for (const [k, v] of rows) if (v !== null && v !== undefined && v !== "")
       specs.push(`<div class="spec"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`);
   }
   const highlights = d && Array.isArray(d.highlights) && d.highlights.length
-    ? `<h3>${esc(t("highlights"))}</h3><ul>${d.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : "";
-  const source = r.source && r.source.url
-    ? `<p class="hint">${esc(t("source"))}: <a class="source-link" href="${esc(r.source.url)}" target="_blank" rel="noopener noreferrer">${esc(r.source.name || r.source.url)}</a></p>`
-    : (r.source && r.source.name ? `<p class="hint">${esc(t("source"))}: ${esc(r.source.name)}</p>` : "");
+    ? `<h3>${esc(t("highlights"))}</h3><ul>${d.highlights.map((h) => `<li>${esc(highlightLabel(h))}</li>`).join("")}</ul>` : "";
+  // Merged duplicates collect every reporting outlet in sources[];
+  // list them all, otherwise the single primary source as before.
+  const allSources = Array.isArray(r.sources) && r.sources.length > 1
+    ? r.sources : null;
+  const sourceLink = (s) => s && s.url
+    ? `<a class="source-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name || s.url)}</a>`
+    : esc((s && s.name) || "");
+  const source = allSources
+    ? `<p class="hint">${esc(t("sources"))}: ${allSources.map(sourceLink).join(" · ")}</p>`
+    : (r.source && r.source.url
+      ? `<p class="hint">${esc(t("source"))}: ${sourceLink(r.source)}</p>`
+      : (r.source && r.source.name ? `<p class="hint">${esc(t("source"))}: ${esc(r.source.name)}</p>` : ""));
   // Description in the selected UI language (translated server-side by
   // the crawler; the original announcement stays available collapsed).
   const desc = r.description || {};
@@ -387,21 +498,26 @@ function openDetail(id) {
   const originalToggle = original.length > 80
     ? `<details class="original"><summary>${esc(t("originalAnnouncement"))}${desc.sourceLang ? ` (${esc(desc.sourceLang.toUpperCase())})` : ""}</summary><p>${esc(original)}</p></details>` : "";
   // "Announced as" only for a short date phrase, never the full excerpt.
+  // Phase is always named in the detail view when known: as its badge
+  // (launch/deliveries without a kind), otherwise as plain phase text
+  // next to the kind label — never both, never twice.
+  const pBadge = phaseBadge(r), pLabel = phaseLabel(r);
   const announced = r.releaseDate.originalText
     && r.releaseDate.originalText !== r.releaseDate.label
     && r.releaseDate.originalText.length <= 40
     ? ` <span class="hint">(${esc(t("announcedAs"))}: “${esc(r.releaseDate.originalText)}”)</span>` : "";
   $("detailContent").innerHTML = `
     <div class="detail-hero">${r.imageUrl
-      ? `<img src="${esc(r.imageUrl)}" alt="${esc(r.brand)} ${esc(r.model)}" onerror="imageFallback(this,'${esc(r.id)}')">`
+      ? `<img src="${esc(r.imageUrl)}" alt="${esc(r.brand)} ${esc(r.model)}" onerror="imageFallback(this,'${esc(r.id)}')">` +
+        (r.imageSource ? `<p class="image-credit">${esc(t("imageCredit"))}: ${esc(r.imageSource)}</p>` : "")
       : logoStage(r, true)}</div>
     ${brandRow(r)}
     <h2 id="detailTitle">${esc(r.model)}</h2>
     <p><strong>${esc(dateLabel(r.releaseDate.label))}</strong>${announced}</p>
-    ${r.releaseKind ? `<p class="detail-kind">${kindBadge(r)} <span>${esc(kindLabel(r))}</span></p>` : ""}
+    ${(r.releaseKind || r.confidence || pLabel) ? `<p class="detail-kind">${kindBadge(r)}${pBadge}${r.releaseKind ? `<span>${esc(kindLabel(r))}</span>` : ""}${pLabel && !pBadge ? `<span class="detail-phase">${esc(pLabel)}</span>` : ""}${confidenceBadge(r)}</p>` : ""}
     ${r.isDemo ? `<p class="hint">⚠ ${esc(t("demoNote"))}</p>` : ""}
     ${descText ? `<p class="detail-desc">${esc(descText)}</p>` : ""}
-    ${specs.length ? `<dl class="spec-grid">${specs.join("")}</dl>` : (descText ? "" : `<p>${esc(t("noInfo"))}</p>`)}
+    ${specs.length ? `<dl class="spec-grid">${specs.join("")}</dl>` : ((descText || highlights) ? "" : `<p>${esc(t("noInfo"))}</p>`)}
     ${highlights}${originalToggle}${source}`;
   $("detailOverlay").hidden = false;
   $("detailClose").focus();
@@ -410,12 +526,21 @@ function closeDetail() { $("detailOverlay").hidden = true; }
 
 /* ---------- Filters / tabs / settings ---------- */
 function chipRow(id, type, values, current, allLabel, withFlags) {
-  const active = state.country || state.brand;
+  const active = state.country || state.brand || state.kindPhase;
   const clear = (type === "country" && active)
     ? `<button type="button" class="chip chip-clear" data-filter-clear="1">✕ ${esc(t("clear"))}</button>` : "";
   $(id).innerHTML = clear +
     `<button type="button" class="chip${current ? "" : " active"}" data-filter-type="${type}" data-filter-value="" aria-pressed="${!current}">${esc(allLabel)}</button>` +
     values.map((v) => `<button type="button" class="chip${v === current ? " active" : ""}" data-filter-type="${type}" data-filter-value="${esc(v)}" aria-pressed="${v === current}">${withFlags ? flagFor(v) + " " : ""}${esc(withFlags ? countryLabel(v) : v)}</button>`).join("");
+}
+/* Third compact chip row: release kind / event phase, shared state
+   between Timeline and Calendar (rendered into both views). */
+function kindChipRow(id) {
+  const options = [["", t("filterAll")], ["world", t("filterWorld")],
+    ["market", t("filterMarket")], ["show", t("filterShow")],
+    ["deliveries", t("filterDeliveries")]];
+  $(id).innerHTML = options.map(([value, label]) =>
+    `<button type="button" class="chip${value === state.kindPhase ? " active" : ""}" data-filter-type="kind" data-filter-value="${value}" aria-pressed="${value === state.kindPhase}">${esc(label)}</button>`).join("");
 }
 function fillFilters() {
   const countries = [...new Set(state.releases.map((r) => r.brandCountry))].sort();
@@ -426,6 +551,7 @@ function fillFilters() {
   for (const view of ["Timeline", "Calendar"]) {
     chipRow(`filterCountry${view}`, "country", countries, state.country, t("allCountries"), true);
     chipRow(`filterBrand${view}`, "brand", brands, state.brand, t("allManufacturers"), false);
+    kindChipRow(`filterKind${view}`);
   }
 }
 function applyFilters() { fillFilters(); renderTimeline(); renderCalendar(); }
@@ -450,12 +576,14 @@ async function init() {
   applyTheme(); applyI18n();
   const now = new Date(); state.calCursor = new Date(now.getFullYear(), now.getMonth(), 1);
   document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-  for (const id of ["filterCountryTimeline", "filterBrandTimeline", "filterCountryCalendar", "filterBrandCalendar"])
+  for (const id of ["filterCountryTimeline", "filterBrandTimeline", "filterKindTimeline",
+                    "filterCountryCalendar", "filterBrandCalendar", "filterKindCalendar"])
     $(id).addEventListener("click", (e) => {
       const chip = e.target.closest(".chip");
       if (!chip) return;
-      if (chip.dataset.filterClear) { state.country = ""; state.brand = ""; }
+      if (chip.dataset.filterClear) { state.country = ""; state.brand = ""; state.kindPhase = ""; }
       else if (chip.dataset.filterType === "country") state.country = chip.dataset.filterValue;
+      else if (chip.dataset.filterType === "kind") state.kindPhase = chip.dataset.filterValue;
       else state.brand = chip.dataset.filterValue;
       applyFilters();
     });

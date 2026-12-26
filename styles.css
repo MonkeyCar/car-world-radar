@@ -154,7 +154,29 @@ html[data-theme="light"] .logo-badge.has-logo img{filter:brightness(0)}
 html[data-theme="light"] .pill.kind{color:#fff}
 .pill.kind-show{background:var(--accent-2);border-color:var(--accent-2);color:#1a1402}
 html[data-theme="light"] .pill.kind-show{color:#1a1402}
-.detail-kind{display:flex;align-items:center;gap:8px;font-weight:650}
+.detail-kind{display:flex;align-items:center;gap:8px;font-weight:650;flex-wrap:wrap}
+.detail-kind .pill{margin-right:0}
+/* Event-phase badge (only without a release-kind badge): deliveries in
+   amber, launch in accent, both tinted outlines so NEW stays dominant. */
+.pill.phase{font-weight:800;letter-spacing:.02em}
+.pill.phase-deliveries{color:var(--accent-2);
+  border-color:color-mix(in srgb,var(--accent-2) 60%,transparent);
+  background:color-mix(in srgb,var(--accent-2) 14%,transparent)}
+.pill.phase-launch{color:var(--accent);
+  border-color:color-mix(in srgb,var(--accent) 60%,transparent);
+  background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.detail-phase{color:var(--muted)}
+/* Confidence badge: subtle outline for confirmed/likely, yellow rumour. */
+.pill.conf{color:var(--muted);border-color:color-mix(in srgb,var(--muted) 55%,transparent);
+  background:color-mix(in srgb,var(--muted) 10%,transparent);font-weight:650}
+.pill.conf-confirmed{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,transparent);
+  background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.pill.conf-rumour{background:var(--accent-2);border-color:var(--accent-2);color:#1a1402;font-weight:800}
+/* Property pills wrap onto a second line instead of overflowing the
+   card on narrow phones; each pill stays intact. */
+.card-meta{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.card-meta .pill{margin-right:0}
+.image-credit{margin:0;padding:6px 12px;font-size:.75rem;color:#aebdd2;background:#0b0f18}
 /* Calendar: release days strongly highlighted (full-cell tint). */
 .cal-day.has-release{background:color-mix(in srgb,var(--accent) 20%,var(--surface));
   border:1.5px solid var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent)}
