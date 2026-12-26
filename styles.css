@@ -148,3 +148,27 @@ html[data-theme="light"] .logo-badge.has-logo img{filter:brightness(0)}
 .spec dd{margin:0;font-weight:650}
 .source-link{color:var(--accent)}
 .empty{color:var(--muted);text-align:center;padding:44px 16px}
+
+/* Release-kind badge: filled accent, first in the property row. */
+.pill.kind{background:var(--accent);border-color:var(--accent);color:#06202b;font-weight:800;letter-spacing:.04em}
+html[data-theme="light"] .pill.kind{color:#fff}
+.pill.kind-show{background:var(--accent-2);border-color:var(--accent-2);color:#1a1402}
+html[data-theme="light"] .pill.kind-show{color:#1a1402}
+.detail-kind{display:flex;align-items:center;gap:8px;font-weight:650}
+/* Calendar: release days strongly highlighted (full-cell tint). */
+.cal-day.has-release{background:color-mix(in srgb,var(--accent) 20%,var(--surface));
+  border:1.5px solid var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent)}
+.cal-day.has-release .day-num{color:var(--accent);font-size:.95rem}
+.cal-day.has-release:hover{background:color-mix(in srgb,var(--accent) 30%,var(--surface))}
+.cal-day.today.has-release{border-color:var(--accent-2)}
+.cal-day.today.has-release .day-num{color:var(--accent-2)}
+/* Period releases (no exact day) listed under the calendar. */
+.cal-period{margin-top:16px}
+.cal-period[hidden]{display:none}
+.cal-period-title{font-size:.95rem;margin:0 2px 8px;color:var(--text)}
+.cal-period-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;
+  background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:12px;
+  padding:8px 12px;margin-bottom:6px;font:inherit}
+.cal-period-row:hover,.cal-period-row:focus-visible{border-color:var(--accent);outline:none}
+.cal-period-name{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal-period-label{margin-left:auto;color:var(--accent);font-weight:700;font-size:.85rem;white-space:nowrap}

@@ -345,5 +345,61 @@ class TestBlocklist(unittest.TestCase):
                              {"crawl-a", "crawl-b"})
 
 
+class TestClassifyRelease(unittest.TestCase):
+    def kind(self, title, summary="", country=None):
+        return crawler.classify_release(title, summary, country)
+
+    def test_world_premiere_multilingual(self):
+        self.assertEqual(self.kind("Mahindra Beacon makes its global debut in Udaipur"),
+                         ("world_premiere", None))
+        self.assertEqual(self.kind("Weltpremiere des neuen ID. Golf"),
+                         ("world_premiere", None))
+        self.assertEqual(self.kind("新车将于明年全球首发"), ("world_premiere", None))
+        self.assertEqual(self.kind("世界初公開の新型モデル"), ("world_premiere", None))
+
+    def test_market_premiere_country_and_region(self):
+        self.assertEqual(self.kind("BYD presses ahead with Australia launch for Ti 7"),
+                         ("market_premiere", {"code": "AU", "label": "Australia"}))
+        self.assertEqual(self.kind("Nissan Juke", "antes de su estreno europeo en enero"),
+                         ("market_premiere", {"code": "EU", "label": "Europe"}))
+        self.assertEqual(self.kind("Europa-Start des neuen Modells im Frühjahr"),
+                         ("market_premiere", {"code": "EU", "label": "Europe"}))
+        self.assertEqual(self.kind("Voyah Dream 9 spied in Malaysia ahead of Q1 launch"),
+                         ("market_premiere", {"code": "MY", "label": "Malaysia"}))
+        self.assertEqual(self.kind("Rivian says R2 is coming to Canada in mid-2027"),
+                         ("market_premiere", {"code": "CA", "label": "Canada"}))
+        self.assertEqual(self.kind("ships first SUVs to Middle East ahead of launch"),
+                         ("market_premiere", {"code": "ME", "label": "Middle East"}))
+        self.assertEqual(self.kind("Zeekr 7GT will go on sale first in South Korea"),
+                         ("market_premiere", {"code": "KR", "label": "South Korea"}))
+
+    def test_domestic_launch_uses_source_country(self):
+        self.assertEqual(
+            self.kind("내년 초 국내 출시할 BYD 준대형 SUV Ti7", "", "South Korea"),
+            ("market_premiere", {"code": "KR", "label": "South Korea"}))
+
+    def test_showcar(self):
+        self.assertEqual(self.kind("コンセプトモデル「SxS Concept」を初公開"),
+                         ("showcar", None))
+        self.assertEqual(self.kind("New concept car teased ahead of the show"),
+                         ("showcar", None))
+        self.assertEqual(self.kind("Designstudie feiert Premiere"),
+                         ("showcar", None))
+
+    def test_no_signal_no_badge(self):
+        # Deliveries / presentation date / price news: not a premiere kind.
+        self.assertEqual(self.kind("Audi Nuvolari", "Deliveries will begin in H1 2027"),
+                         (None, None))
+        self.assertEqual(self.kind("Porsche 718 ya tiene fecha de presentación"),
+                         (None, None))
+        # "world's first police vehicle" is not a world premiere.
+        self.assertEqual(self.kind("world's first Rivian R2 police vehicle unveiled"),
+                         (None, None))
+        # Country mentioned far from any launch language.
+        self.assertEqual(self.kind("Lawsuit in Australia over design similarities",
+                                   "The model was shown last year at a fair."),
+                         (None, None))
+
+
 if __name__ == "__main__":
     unittest.main()

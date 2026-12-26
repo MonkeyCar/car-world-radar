@@ -421,6 +421,131 @@ def model_from_title(title: str, brand: str, summary: str = "") -> str:
     return s or t[:40]
 
 
+# --- Release-kind classification (world premiere / market premiere / showcar)
+# Rule-based, multilingual, conservative: no clear signal -> (None, None),
+# the UI then simply shows no kind badge. Market = {code, label} with an
+# ISO country code, or a region code (EU/AS/NA/SA/AF/OC/ME) when only a
+# continent/region is announced ("Europa-Start" -> EU).
+_SHOWCAR_TERMS = [
+    "concept car", "show car", "showcar", "concept model", "concept vehicle",
+    "design study", "designstudie", "studie", "konzeptfahrzeug", "konzeptauto",
+    "コンセプトモデル", "コンセプトカー", "概念车", "콘셉트카", "콘셉트 모델",
+    "voiture concept", "coche concepto", "auto concetto", "carro conceito",
+    "conceptauto", "samochód koncepcyjny", "konsept otomobil", "xe ý tưởng",
+    "mobil konsep", "รถต้นแบบ",
+]
+_WORLD_PREMIERE_TERMS = [
+    "world premiere", "world-premiere", "global debut", "global premiere",
+    "world debut", "weltpremiere", "weltdebüt", "première mondiale",
+    "estreno mundial", "anteprima mondiale", "estreia mundial",
+    "wereldpremière", "światowa premiera", "dünya prömiyeri",
+    "世界首发", "全球首发", "全球首秀", "世界初公開", "세계 최초 공개",
+    "월드 프리미어", "ra mắt toàn cầu", "debut global", "เปิดตัวระดับโลก",
+]
+# (aliases, code, label) — aliases matched case-insensitively.
+_MARKETS = [
+    (["south korea", "korea", "한국", "대한민국"], "KR", "South Korea"),
+    (["australia", "australien"], "AU", "Australia"),
+    (["malaysia"], "MY", "Malaysia"),
+    (["canada", "kanada", "canadian"], "CA", "Canada"),
+    (["middle east", "naher osten", "nahen osten"], "ME", "Middle East"),
+    (["europe", "europa", "european", "europeo", "europea", "europäisch",
+      "europäische", "europäischen", "europäischer"], "EU", "Europe"),
+    (["north america", "nordamerika"], "NA", "North America"),
+    (["south america", "südamerika", "lateinamerika", "latin america"], "SA", "South America"),
+    (["asia", "asien", "asian"], "AS", "Asia"),
+    (["africa", "afrika"], "AF", "Africa"),
+    (["oceania", "ozeanien"], "OC", "Oceania"),
+    (["germany", "deutschland"], "DE", "Germany"),
+    (["china", "中国"], "CN", "China"),
+    (["japan", "日本"], "JP", "Japan"),
+    (["united states", "usa", "u.s.", "amerika"], "US", "United States"),
+    (["united kingdom", "britain", "großbritannien", "england"], "GB", "United Kingdom"),
+    (["france", "frankreich"], "FR", "France"),
+    (["spain", "spanien", "españa"], "ES", "Spain"),
+    (["italy", "italien", "italia"], "IT", "Italy"),
+    (["india", "indien"], "IN", "India"),
+    (["brazil", "brasilien", "brasil"], "BR", "Brazil"),
+    (["thailand"], "TH", "Thailand"),
+    (["vietnam"], "VN", "Vietnam"),
+    (["indonesia", "indonesien"], "ID", "Indonesia"),
+    (["turkey", "türkiye", "türkei"], "TR", "Turkey"),
+    (["netherlands", "niederlande", "nederland"], "NL", "Netherlands"),
+    (["poland", "polen", "polska"], "PL", "Poland"),
+    (["sweden", "schweden"], "SE", "Sweden"),
+    (["czechia", "tschechien", "česko"], "CZ", "Czechia"),
+    (["romania", "rumänien"], "RO", "Romania"),
+    (["russia", "russland"], "RU", "Russia"),
+    (["mexico", "mexiko", "méxico"], "MX", "Mexico"),
+    (["argentina", "argentinien"], "AR", "Argentina"),
+    (["colombia", "kolumbien"], "CO", "Colombia"),
+    (["philippines"], "PH", "Philippines"),
+    (["taiwan"], "TW", "Taiwan"),
+    (["singapore", "singapur"], "SG", "Singapore"),
+    (["new zealand", "neuseeland"], "NZ", "New Zealand"),
+    (["south africa", "südafrika"], "ZA", "South Africa"),
+    (["saudi arabia"], "SA", "Saudi Arabia"),
+    (["united arab emirates", "uae", "dubai"], "AE", "United Arab Emirates"),
+    (["austria", "österreich"], "AT", "Austria"),
+    (["switzerland", "schweiz"], "CH", "Switzerland"),
+    (["belgium", "belgien"], "BE", "Belgium"),
+    (["norway", "norwegen"], "NO", "Norway"),
+    (["denmark", "dänemark"], "DK", "Denmark"),
+    (["finland", "finnland"], "FI", "Finland"),
+    (["portugal"], "PT", "Portugal"),
+    (["greece", "griechenland"], "GR", "Greece"),
+    (["hungary", "ungarn"], "HU", "Hungary"),
+    (["ukraine"], "UA", "Ukraine"),
+]
+# Country name (as in sources.json) -> market, for "domestic launch" (국내 출시).
+_COUNTRY_MARKET = {label: (code, label) for _a, code, label in _MARKETS}
+_LAUNCH_NEAR = [
+    "launch", "debut", "premiere", "estreno", "lanzamiento", "lancement",
+    "lancio", "lançamento", "lancamento", "lancering", "premiera", "lansman",
+    "marktstart", "markteinführung", "europa-start", "start in", "coming to",
+    "arrives in", "arriving in", "on sale", "market", "ships to", "출시",
+    "上市", "発売", "初公開", "ra mắt", "meluncur", "diluncurkan",
+    "peluncuran", "เปิดตัว", "tanıtım", "introductie", "wprowadzenie",
+    "llega a", "chega a", "introduction in",
+]
+
+
+def classify_release(title: str, summary: str = "",
+                     source_country: str | None = None) -> tuple[str | None, dict | None]:
+    """(releaseKind, market) for a feed item; (None, None) when unclear.
+
+    Priority: explicit showcar/concept > world premiere > market premiere.
+    A market needs a launch-ish word near the market name, so a passing
+    country mention ("lawsuit in Australia blocks the launch" far away,
+    brand home country in a dateline) does not invent a market premiere.
+    """
+    text = f"{title}. {summary}"
+    low = text.lower()
+    if _contains_any(low, _SHOWCAR_TERMS):
+        return "showcar", None
+    if _contains_any(low, _WORLD_PREMIERE_TERMS):
+        return "world_premiere", None
+    # "Domestic launch" in a Korean outlet = South Korea market, etc.
+    if "국내" in text and "출시" in text and source_country in _COUNTRY_MARKET:
+        code, label = _COUNTRY_MARKET[source_country]
+        return "market_premiere", {"code": code, "label": label}
+    best = None  # (distance launch<->market, code, label)
+    for aliases, code, label in _MARKETS:
+        for alias in aliases:
+            for m in re.finditer(re.escape(alias), low):
+                if alias[0].isascii() and (
+                        (m.start() > 0 and (low[m.start() - 1].isalnum()))
+                        or (m.end() < len(low) and low[m.end()].isalpha())):
+                    continue  # part of a longer word, not the market name
+                window = low[max(0, m.start() - 70):m.end() + 70]
+                hits = [abs(window.find(t) - 70) for t in _LAUNCH_NEAR if t in window]
+                if hits and (best is None or min(hits) < best[0]):
+                    best = (min(hits), code, label)
+    if best:
+        return "market_premiere", {"code": best[1], "label": best[2]}
+    return None, None
+
+
 def crawl(sources: list[dict], state: dict, delay: float = 2.0) -> tuple[list[dict], dict]:
     """Returns (new release entries, updated state)."""
     seen: set[str] = set(state.get("seenHashes", []))
@@ -477,6 +602,8 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0) -> tuple[list[di
                 # must not steal the entry).
                 brand, brand_country = source["brand"], source["country"]
             fresh += 1
+            release_kind, market = classify_release(
+                item["title"], item["summary"], source.get("country"))
             new_entries.append({
                 "id": f"crawl-{h[:12]}",
                 "brand": brand,
@@ -487,6 +614,8 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0) -> tuple[list[di
                 "logoUrl": None,
                 "source": {"name": label, "url": item["link"]},
                 "isDemo": False,
+                "releaseKind": release_kind,  # world/market premiere, showcar
+                "market": market,  # {code, label} for market premieres
                 "details": None,  # filled in by editors / later enrichment
             })
         print(f"  + {label}: {len(items)} items, {fresh} new release candidate(s)")

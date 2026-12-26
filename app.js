@@ -14,7 +14,8 @@ const I18N = {
     about:"About & data sources",aboutText:"Car World Radar collects upcoming release dates server-side from official OEM press portals and automotive news sources worldwide. This app only displays the collected data — no searching or AI runs on your device. Every real entry links back to its source.",
     ideas:"Planned settings",idea1:"Favourite brands & models with a personal watchlist",idea2:"Units: km / miles, PS / kW / hp",
     idea3:"Date precision filter (exact day only vs. including vague dates)",idea4:"Drivetrain filter (BEV, hybrid, REEV, petrol…)",
-    calHint:"Tap a day with a release to jump to it in the Timeline. Vague dates (month / season / quarter) are shown on the first day of their period.",
+    calHint:"Tap a highlighted day to jump to its release in the Timeline. Releases without an exact day are listed under the calendar for their period.",
+    kindNew:"NEW",kindShow:"SHOW",kindWorld:"World premiere",kindMarket:"Market premiere",kindShowcar:"Show car",periodReleases:"Period releases",
     week:"Week",releases:"releases",release:"release",noResults:"No releases match these filters.",
     loadError:"Could not load release data. Please check your connection and reload.",
     noInfo:"No further information known yet.",source:"Source",announcedAs:"Announced as",
@@ -30,7 +31,8 @@ const I18N = {
     about:"Über & Datenquellen",aboutText:"Car World Radar sammelt kommende Release-Termine serverseitig aus offiziellen OEM-Presseportalen und Auto-News-Quellen weltweit. Diese App zeigt nur die gesammelten Daten an — auf deinem Gerät läuft keine Suche und keine KI. Jeder echte Eintrag verlinkt auf seine Quelle.",
     ideas:"Geplante Einstellungen",idea1:"Lieblingsmarken & -modelle mit persönlicher Watchlist",idea2:"Einheiten: km / Meilen, PS / kW / hp",
     idea3:"Filter für Datumsgenauigkeit (nur exakter Tag vs. inkl. vager Angaben)",idea4:"Antriebsfilter (BEV, Hybrid, REEV, Verbrenner…)",
-    calHint:"Tippe auf einen Tag mit Release, um in der Timeline dorthin zu springen. Vage Angaben (Monat / Saison / Quartal) erscheinen am ersten Tag ihres Zeitraums.",
+    calHint:"Tippe auf einen hervorgehobenen Tag, um zum Release in der Timeline zu springen. Releases ohne exakten Tag stehen unter dem Kalender für ihren Zeitraum.",
+    kindNew:"NEU",kindShow:"SHOW",kindWorld:"Weltpremiere",kindMarket:"Marktpremiere",kindShowcar:"Showcar",periodReleases:"Zeitraum-Releases",
     week:"KW",releases:"Releases",release:"Release",noResults:"Keine Releases für diese Filter.",
     loadError:"Release-Daten konnten nicht geladen werden. Bitte Verbindung prüfen und neu laden.",
     noInfo:"Noch keine weiteren Informationen bekannt.",source:"Quelle",announcedAs:"Angekündigt als",
@@ -81,6 +83,35 @@ function brandRow(r) {
   return `<span class="card-brand">${logoBadge(r)}` +
     `<span class="flag" title="${esc(r.brandCountry)}" aria-label="${esc(r.brandCountry)}">${flagFor(r.brandCountry)}</span>` +
     `<span class="brand-name">${esc(r.brand)}</span></span>`;
+}
+
+/* Release-kind badge: world premiere (globe+NEW), market premiere
+   (NEW+flag, or NEW+region code like EU), showcar (SHOW). No badge when
+   the kind is unknown — never forced. */
+const REGION_CODES = new Set(["EU","AS","NA","SA","AF","OC","ME"]);
+function flagForCode(code) {
+  if (!code || REGION_CODES.has(code) || code.length !== 2) return null;
+  return String.fromCodePoint(...[...code.toUpperCase()].map((c) => 0x1F1E6 + c.charCodeAt(0) - 65));
+}
+function kindBadge(r) {
+  if (r.releaseKind === "world_premiere")
+    return `<span class="pill kind kind-world" title="${esc(t("kindWorld"))}">🌐 ${esc(t("kindNew"))}</span>`;
+  if (r.releaseKind === "market_premiere") {
+    const code = r.market && r.market.code;
+    const flag = flagForCode(code);
+    const label = r.market && r.market.label ? `${t("kindMarket")}: ${r.market.label}` : t("kindMarket");
+    return `<span class="pill kind kind-market" title="${esc(label)}">${esc(t("kindNew"))} ${flag || esc(code || "")}</span>`;
+  }
+  if (r.releaseKind === "showcar")
+    return `<span class="pill kind kind-show" title="${esc(t("kindShowcar"))}">${esc(t("kindShow"))}</span>`;
+  return "";
+}
+function kindLabel(r) {
+  if (r.releaseKind === "world_premiere") return t("kindWorld");
+  if (r.releaseKind === "market_premiere")
+    return r.market && r.market.label ? `${t("kindMarket")}: ${r.market.label}` : t("kindMarket");
+  if (r.releaseKind === "showcar") return t("kindShowcar");
+  return "";
 }
 
 function initials(brand) {
@@ -176,7 +207,7 @@ function renderTimeline() {
       <span class="card-body">
         ${brandRow(r)}
         <span class="card-model">${esc(r.model)}</span>
-        <span class="card-meta">${det.vehicleType ? `<span class="pill">${esc(det.vehicleType)}</span>` : ""}${det.drivetrain ? `<span class="pill">${esc(det.drivetrain)}</span>` : ""}${r.isDemo ? `<span class="pill">${esc(t("demoData"))}</span>` : ""}</span>
+        <span class="card-meta">${kindBadge(r)}${det.vehicleType ? `<span class="pill">${esc(det.vehicleType)}</span>` : ""}${det.drivetrain ? `<span class="pill">${esc(det.drivetrain)}</span>` : ""}${r.isDemo ? `<span class="pill">${esc(t("demoData"))}</span>` : ""}</span>
       </span></button>`;
   }
   list.innerHTML = html + "</div>";
@@ -191,12 +222,24 @@ function renderCalendar() {
   $("calTitle").textContent = cursor.toLocaleDateString(state.lang === "de" ? "de-DE" : "en-GB", {month: "long", year: "numeric"});
   const weekdays = state.lang === "de" ? ["Mo","Di","Mi","Do","Fr","Sa","So"] : ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
   $("calWeekdays").innerHTML = weekdays.map((d) => `<div>${d}</div>`).join("");
+  // Only day-precision entries sit in calendar cells. Vague periods
+  // (month/quarter/half/season...) would fake-pile onto the 1st, so they
+  // are listed under the calendar for every month they overlap.
   const byDay = new Map();
+  const period = [];
+  const monthStart = `${year}-${String(month + 1).padStart(2, "0")}-01`;
+  const monthEndDate = new Date(year, month + 1, 0);
+  const monthEnd = `${year}-${String(month + 1).padStart(2, "0")}-${String(monthEndDate.getDate()).padStart(2, "0")}`;
   for (const r of filtered()) {
-    const key = r.releaseDate.start;
-    if (!byDay.has(key)) byDay.set(key, []);
-    byDay.get(key).push(r);
+    if (r.releaseDate.precision === "day") {
+      const key = r.releaseDate.start;
+      if (!byDay.has(key)) byDay.set(key, []);
+      byDay.get(key).push(r);
+    } else if (r.releaseDate.start <= monthEnd && r.releaseDate.end >= monthStart) {
+      period.push(r);
+    }
   }
+  period.sort((a, b) => a.releaseDate.start.localeCompare(b.releaseDate.start) || a.brand.localeCompare(b.brand));
   const first = new Date(year, month, 1);
   const lead = (first.getDay() + 6) % 7; // Monday-first
   const start = new Date(year, month, 1 - lead);
@@ -215,7 +258,19 @@ function renderCalendar() {
       <span class="day-num">${d.getDate()}</span><div class="cal-logos">${logos}</div></div>`;
   }
   $("calGrid").innerHTML = html;
-  $("calGrid").querySelectorAll("[data-jump]").forEach((el) => {
+  const periodHost = $("calPeriod");
+  if (period.length) {
+    const monthName = cursor.toLocaleDateString(state.lang === "de" ? "de-DE" : "en-GB", {month: "long", year: "numeric"});
+    periodHost.innerHTML = `<h3 class="cal-period-title">${esc(t("periodReleases"))} · ${esc(monthName)}</h3>` +
+      period.map((r) => `<button type="button" class="cal-period-row" data-jump="${esc(r.id)}">
+        ${logoBadge(r)}<span class="cal-period-name">${esc(r.brand)} ${esc(r.model)}</span>
+        ${kindBadge(r)}<span class="cal-period-label">${esc(r.releaseDate.label)}</span></button>`).join("");
+    periodHost.hidden = false;
+  } else {
+    periodHost.innerHTML = "";
+    periodHost.hidden = true;
+  }
+  document.querySelectorAll("#calGrid [data-jump], #calPeriod [data-jump]").forEach((el) => {
     const jump = () => jumpToRelease(el.dataset.jump);
     el.addEventListener("click", jump);
     el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jump(); } });
@@ -261,6 +316,7 @@ function openDetail(id) {
     <p><strong>${esc(r.releaseDate.label)}</strong>
       ${r.releaseDate.originalText && r.releaseDate.originalText !== r.releaseDate.label
         ? `<span class="hint">(${esc(t("announcedAs"))}: “${esc(r.releaseDate.originalText)}”)</span>` : ""}</p>
+    ${r.releaseKind ? `<p class="detail-kind">${kindBadge(r)} <span>${esc(kindLabel(r))}</span></p>` : ""}
     ${r.isDemo ? `<p class="hint">⚠ ${esc(t("demoNote"))}</p>` : ""}
     ${specs.length ? `<dl class="spec-grid">${specs.join("")}</dl>` : `<p>${esc(t("noInfo"))}</p>`}
     ${highlights}${source}`;

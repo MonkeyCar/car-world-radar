@@ -22,7 +22,9 @@
         "url": "https://www.audi.com/en/media-releases/audi-presents-its-first-supercar-with-a-high-performance-hybrid-powertrain-18001"
       },
       "isDemo": false,
-      "details": null
+      "details": null,
+      "releaseKind": null,
+      "market": null
     },
     {
       "id": "crawl-ba8a7c3c6b7f",
@@ -43,7 +45,12 @@
         "url": "https://www.carguy.kr/news/articleView.html?idxno=62566"
       },
       "isDemo": false,
-      "details": null
+      "details": null,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "KR",
+        "label": "South Korea"
+      }
     },
     {
       "id": "crawl-78dfcaa375e9",
@@ -64,7 +71,12 @@
         "url": "https://cnevpost.com/2026/12/21/first-freelander-8-ships-middle-east-jan-2027-launch/?ref=rss"
       },
       "isDemo": false,
-      "details": null
+      "details": null,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "ME",
+        "label": "Middle East"
+      }
     },
     {
       "id": "crawl-eb73ae61803a",
@@ -85,7 +97,12 @@
         "url": "https://www.somoselectricos.com/coches-electricos/nuevo-nissan-juke-electrico-enciende-luces-traseras-deja-descubierto-diseno-mas-atrevido/20261223175557066376.html"
       },
       "isDemo": false,
-      "details": null
+      "details": null,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "EU",
+        "label": "Europe"
+      }
     },
     {
       "id": "crawl-572e64ab50c9",
@@ -106,7 +123,9 @@
         "url": "https://electrek.co/2026/12/22/rivian-r2-police-suv-hedfleet-r2pd/"
       },
       "isDemo": false,
-      "details": null
+      "details": null,
+      "releaseKind": null,
+      "market": null
     },
     {
       "id": "crawl-cb0f99d4d1d1",
@@ -127,7 +146,12 @@
         "url": "https://paultan.org/2026/12/24/voyah-dream-9-spied-malaysia-nkve/"
       },
       "isDemo": false,
-      "details": null
+      "details": null,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "MY",
+        "label": "Malaysia"
+      }
     },
     {
       "id": "crawl-e841c3519547",
@@ -148,7 +172,12 @@
         "url": "https://cnevpost.com/2026/12/22/zeekr-2027-south-korea-product-plan/?ref=rss"
       },
       "isDemo": false,
-      "details": null
+      "details": null,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "KR",
+        "label": "South Korea"
+      }
     },
     {
       "id": "crawl-495e36f5573b",
@@ -169,7 +198,9 @@
         "url": "https://gaadiwaadi.com/mahindra-beacon-7-seater-ev-could-have-5-screens-will-be-loaded-with-tech/"
       },
       "isDemo": false,
-      "details": null
+      "details": null,
+      "releaseKind": "world_premiere",
+      "market": null
     },
     {
       "brand": "BYD",
@@ -203,7 +234,9 @@
       "source": {
         "name": "Demo entry",
         "url": null
-      }
+      },
+      "releaseKind": null,
+      "market": null
     },
     {
       "id": "crawl-2da857140ceb",
@@ -224,7 +257,9 @@
         "url": "https://car.watch.impress.co.jp/docs/news/2167767.html"
       },
       "isDemo": false,
-      "details": null
+      "details": null,
+      "releaseKind": "showcar",
+      "market": null
     },
     {
       "brand": "VinFast",
@@ -255,7 +290,9 @@
       "source": {
         "name": "Demo entry",
         "url": null
-      }
+      },
+      "releaseKind": null,
+      "market": null
     },
     {
       "id": "crawl-a39f9bf1a31d",
@@ -276,7 +313,12 @@
         "url": "https://cnevpost.com/2026/12/20/byd-presses-ahead-feb-2027-australia-launch-ti-7-jlr-lawsuit/?ref=rss"
       },
       "isDemo": false,
-      "details": null
+      "details": null,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "AU",
+        "label": "Australia"
+      }
     },
     {
       "brand": "Volkswagen",
@@ -309,7 +351,9 @@
       "source": {
         "name": "Demo entry",
         "url": null
-      }
+      },
+      "releaseKind": null,
+      "market": null
     },
     {
       "id": "crawl-73c390c4bc5d",
@@ -330,7 +374,9 @@
         "url": "https://www.somoselectricos.com/coches-electricos/porsche-718-boxster-electrico-tiene-fecha-presentacion-curiosa-sorpresa-donde-antes-estaban-escapes/20261225124538066408.html"
       },
       "isDemo": false,
-      "details": null
+      "details": null,
+      "releaseKind": null,
+      "market": null
     },
     {
       "brand": "Togg",
@@ -351,7 +397,9 @@
       "source": {
         "name": "Demo entry",
         "url": null
-      }
+      },
+      "releaseKind": null,
+      "market": null
     },
     {
       "brand": "Toyota",
@@ -384,7 +432,9 @@
       "source": {
         "name": "Demo entry",
         "url": null
-      }
+      },
+      "releaseKind": null,
+      "market": null
     },
     {
       "id": "crawl-360379fb6f71",
@@ -405,7 +455,12 @@
         "url": "https://electrek.co/2026/12/18/rivian-r2-canada-mid-2027-price-tariff/"
       },
       "isDemo": false,
-      "details": null
+      "details": null,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "CA",
+        "label": "Canada"
+      }
     },
     {
       "id": "crawl-01a6520abce3",
@@ -426,7 +481,9 @@
         "url": "https://electrek.co/2026/12/14/tesla-model-y-l-price-64000-wait-spring-2027/"
       },
       "isDemo": false,
-      "details": null
+      "details": null,
+      "releaseKind": null,
+      "market": null
     },
     {
       "brand": "Hyundai",
@@ -459,7 +516,9 @@
       "source": {
         "name": "Demo entry",
         "url": null
-      }
+      },
+      "releaseKind": null,
+      "market": null
     },
     {
       "id": "crawl-c460e657fb58",
@@ -480,7 +539,9 @@
         "url": "https://carnewschina.com/2026/12/24/gwm-tank-700-gf-unveiled-six-seat-gt3-2027/"
       },
       "isDemo": false,
-      "details": null
+      "details": null,
+      "releaseKind": null,
+      "market": null
     },
     {
       "brand": "Rivian",
@@ -511,7 +572,9 @@
       "source": {
         "name": "Demo entry",
         "url": null
-      }
+      },
+      "releaseKind": null,
+      "market": null
     },
     {
       "brand": "XPeng",
@@ -545,7 +608,9 @@
       "source": {
         "name": "Demo entry",
         "url": null
-      }
+      },
+      "releaseKind": null,
+      "market": null
     },
     {
       "brand": "Tata Motors",
@@ -566,7 +631,9 @@
       "source": {
         "name": "Demo entry",
         "url": null
-      }
+      },
+      "releaseKind": null,
+      "market": null
     },
     {
       "brand": "BMW",
@@ -599,7 +666,9 @@
       "source": {
         "name": "Demo entry",
         "url": null
-      }
+      },
+      "releaseKind": null,
+      "market": null
     },
     {
       "brand": "NIO",
@@ -633,7 +702,9 @@
       "source": {
         "name": "Demo entry",
         "url": null
-      }
+      },
+      "releaseKind": null,
+      "market": null
     },
     {
       "brand": "Renault",
@@ -654,7 +725,9 @@
       "source": {
         "name": "Demo entry",
         "url": null
-      }
+      },
+      "releaseKind": null,
+      "market": null
     },
     {
       "brand": "Volvo",
@@ -687,7 +760,9 @@
       "source": {
         "name": "Demo entry",
         "url": null
-      }
+      },
+      "releaseKind": null,
+      "market": null
     },
     {
       "brand": "Kia",
@@ -718,7 +793,9 @@
       "source": {
         "name": "Demo entry",
         "url": null
-      }
+      },
+      "releaseKind": null,
+      "market": null
     }
   ]
 }
