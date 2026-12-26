@@ -1157,6 +1157,11 @@ class TestClassifyVariant(unittest.TestCase):
                          ("derivative", "body_variant"))
         self.assertEqual(self.variant("S-Klasse als gepanzerte Version"),
                          ("derivative", "special_vehicle"))
+        # Alpina = performance derivative of a BMW model by definition,
+        # even when marketed as a standalone brand (B7/XB7, Timo 2026-12-26).
+        self.assertEqual(
+            self.variant("BMW ALPINA B7 sedan will make its debut in 2027"),
+            ("derivative", "performance"))
 
     def test_new_model_and_unknown(self):
         self.assertEqual(self.variant("All-new Zeekr 9X unveiled"),

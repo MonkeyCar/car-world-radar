@@ -15,8 +15,8 @@ body{margin:0;background:var(--bg);color:var(--text);padding-bottom:calc(var(--t
 .brand-lockup{display:flex;gap:12px;align-items:center}
 .brand-lockup h1{font-size:1.25rem;margin:0;letter-spacing:.02em}
 .brand-lockup p{margin:2px 0 0;color:var(--muted);font-size:.85rem}
-.radar-dot{width:16px;height:16px;border-radius:50%;background:var(--accent);flex:none;
-  box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 25%,transparent),0 0 18px var(--accent)}
+.app-logo{width:44px;height:44px;border-radius:11px;flex:none;display:block;
+  box-shadow:0 0 0 1px var(--border),0 4px 16px color-mix(in srgb,var(--accent) 35%,transparent)}
 .demo-badge{background:var(--accent-2);color:#1a1402;font-weight:700;font-size:.72rem;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
 main{max-width:880px;margin:0 auto;padding:16px 16px 32px}
 .filters{background:var(--surface);border:1px solid var(--border);

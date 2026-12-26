@@ -1769,6 +1769,11 @@ def classify_variant(title: str, summary: str = "",
             return "derivative", dtype
     if _PERFORMANCE_BADGE_RE.search(text):
         return "derivative", "performance"
+    # Alpina models are performance derivatives of BMW models by
+    # definition (B7 <- 7 Series, XB7 <- X7), even when BMW markets the
+    # brand as standalone (Timo 2026-12-26).
+    if re.search(r"\balpina\b", low):
+        return "derivative", "performance"
     # "Model Y L"-style suffix: trailing standalone L + long/six-seat
     # wording in the text (the L alone could be a trim letter).
     if re.search(r"\sL$", (model or "").strip()) and _contains_any(low, [

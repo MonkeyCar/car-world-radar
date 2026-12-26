@@ -34,7 +34,8 @@
   "Alpina": {
    "logo": "assets/logos/alpina.svg",
    "accent": "#004b8d",
-   "mono": false
+   "mono": false,
+   "plate": true
   },
   "Alpine": {
    "logo": "assets/logos/alpine.svg",

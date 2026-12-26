@@ -147,16 +147,16 @@
    "market": null,
    "eventPhase": "premiere",
    "confidence": "confirmed",
-   "variantKind": "new_model",
-   "derivativeType": null,
+   "variantKind": "derivative",
+   "derivativeType": "performance",
    "createdAt": "2026-12-26",
    "details": {
     "vehicleType": "Sedan",
     "drivetrain": "ICE"
    },
    "description": {
-    "en": "The Alpina B7 sedan debuts in 2027 as the first model of BMW's new Alpina era; the XB7 SUV follows after.",
-    "de": "Die Alpina B7 Limousine debütiert 2027 als erstes Modell der neuen BMW-Alpina-Ära; der XB7 SUV folgt danach.",
+    "en": "The Alpina B7 sedan, Alpina's performance derivative of the BMW 7 Series, debuts in 2027 as the first model of BMW's new Alpina era; the XB7 SUV follows after.",
+    "de": "Die Alpina B7 Limousine, Alpinas Performance-Derivat des BMW 7er, debütiert 2027 als erstes Modell der neuen BMW-Alpina-Ära; der XB7 SUV folgt danach.",
     "original": "BMW ALPINA CONFIRMS MODEL PORTFOLIO FOR 2027: BMW ALPINA B7 AND BMW ALPINA XB7.. The first production model launched by the exclusive BMW Group brand will be the BMW ALPINA B7 sedan, which will make its debut in 2027. The BMW ALPINA XB7 will follow soon after. These iconic model names establish a clear link to the brand’s heritage. The custom testing programmes that the BMW ALPINA B7 and BMW ALPINA XB7 are currently undergoing are designed to maintain the brand’s unique character. This includes the hallmark combination of exceptional high-speed performance and outstanding comfort – with a clear focus on long-distance journeys. The BMW ALPINA B7 – still clothed in camouflage wrap – recently demonstrated its capabilities on the high-speed test track in Nardò, Italy. The model designations that have been announced conform to the traditional ALPINA naming convention.",
     "sourceLang": "en",
     "method": "manual"
@@ -2339,16 +2339,16 @@
    "market": null,
    "eventPhase": "premiere",
    "confidence": "confirmed",
-   "variantKind": "new_model",
-   "derivativeType": null,
+   "variantKind": "derivative",
+   "derivativeType": "performance",
    "createdAt": "2026-12-26",
    "details": {
     "vehicleType": "SUV",
     "drivetrain": "ICE"
    },
    "description": {
-    "en": "The Alpina XB7 SUV follows the B7 sedan in 2027; exact debut date not yet announced.",
-    "de": "Der Alpina XB7 SUV folgt 2027 auf die B7 Limousine; ein genaues Debütdatum steht noch aus.",
+    "en": "The Alpina XB7 SUV, Alpina's performance derivative of the BMW X7, follows the B7 sedan in 2027; exact debut date not yet announced.",
+    "de": "Der Alpina XB7 SUV, Alpinas Performance-Derivat des BMW X7, folgt 2027 auf die B7 Limousine; ein genaues Debütdatum steht noch aus.",
     "original": "Alpina XB7 announced for Date TBA.",
     "sourceLang": "en",
     "method": "manual"
