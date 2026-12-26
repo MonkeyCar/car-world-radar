@@ -8,7 +8,7 @@ const I18N = {
   en: {tagline:"Upcoming car releases worldwide",demoData:"Demo data",country:"Country",manufacturer:"Manufacturer",
     clear:"Clear",allCountries:"All countries",allManufacturers:"All manufacturers",timeline:"Timeline",
     calendar:"Calendar",settings:"Settings",today:"Today",language:"Language",languageHint:"UI language. Descriptions are translated server-side into English and German.",
-    appearance:"Appearance",dark:"Dark",light:"Light",region:"Home market / region",worldwide:"Worldwide",
+    appearance:"Appearance",dark:"Dark",light:"Light",region:"Home market / region",worldwide:"Worldwide",europe:"Europe",china:"China",northAmerica:"North America",asiaOther:"Asia (other)",
     regionHint:"Placeholder for now — later this can prioritise launches in your market and local pricing.",
     notifications:"Release notifications",notificationsHint:"Coming later: reminders for favourite brands/models (needs the native app or web push).",
     about:"About & data sources",aboutText:"Car World Radar collects upcoming release dates server-side from official OEM press portals and automotive news sources worldwide. This app only displays the collected data — no searching or AI runs on your device. Every real entry links back to its source.",
@@ -25,7 +25,7 @@ const I18N = {
   de: {tagline:"Kommende Auto-Releases weltweit",demoData:"Demo-Daten",country:"Land",manufacturer:"Hersteller",
     clear:"Zurücksetzen",allCountries:"Alle Länder",allManufacturers:"Alle Hersteller",timeline:"Timeline",
     calendar:"Kalender",settings:"Einstellungen",today:"Heute",language:"Sprache",languageHint:"Sprache der Oberfläche. Beschreibungen werden serverseitig auf Englisch und Deutsch übersetzt.",
-    appearance:"Erscheinungsbild",dark:"Dunkel",light:"Hell",region:"Heimatmarkt / Region",worldwide:"Weltweit",
+    appearance:"Erscheinungsbild",dark:"Dunkel",light:"Hell",region:"Heimatmarkt / Region",worldwide:"Weltweit",europe:"Europa",china:"China",northAmerica:"Nordamerika",asiaOther:"Asien (sonstige)",
     regionHint:"Noch ein Platzhalter — später können damit Launches in deinem Markt und lokale Preise priorisiert werden.",
     notifications:"Release-Benachrichtigungen",notificationsHint:"Kommt später: Erinnerungen für Lieblingsmarken/-modelle (braucht die native App oder Web-Push).",
     about:"Über & Datenquellen",aboutText:"Car World Radar sammelt kommende Release-Termine serverseitig aus offiziellen OEM-Presseportalen und Auto-News-Quellen weltweit. Diese App zeigt nur die gesammelten Daten an — auf deinem Gerät läuft keine Suche und keine KI. Jeder echte Eintrag verlinkt auf seine Quelle.",
@@ -78,10 +78,79 @@ const FLAGS = {"Germany":"🇩🇪","China":"🇨🇳","CN":"🇨🇳","United S
   "North Macedonia":"🇲🇰","Bosnia and Herzegovina":"🇧🇦","Albania":"🇦🇱",
   "Moldova":"🇲🇩","International":"🌐"};
 const flagFor = (country) => FLAGS[country] || "🌐";
+/* German display names for countries/regions appearing in data/registry.
+   Filter values stay the original English names; only display translates. */
+const COUNTRY_DE = {"Germany":"Deutschland","China":"China","CN":"China",
+  "United States":"Vereinigte Staaten","USA":"USA","Japan":"Japan",
+  "South Korea":"Südkorea","Korea":"Südkorea","France":"Frankreich","FR":"Frankreich",
+  "Italy":"Italien","United Kingdom":"Vereinigtes Königreich","UK":"Vereinigtes Königreich",
+  "Sweden":"Schweden","Spain":"Spanien","Czechia":"Tschechien","Czech Republic":"Tschechien",
+  "Romania":"Rumänien","India":"Indien","Vietnam":"Vietnam","Turkey":"Türkei","Türkiye":"Türkei",
+  "Malaysia":"Malaysia","Thailand":"Thailand","Indonesia":"Indonesien","Brazil":"Brasilien",
+  "Russia":"Russland","Netherlands":"Niederlande","NL":"Niederlande","Poland":"Polen",
+  "Austria":"Österreich","Belarus":"Belarus","Australia":"Australien","Argentina":"Argentinien",
+  "Colombia":"Kolumbien","Croatia":"Kroatien","Denmark":"Dänemark","Greece":"Griechenland",
+  "GR":"Griechenland","Iran":"Iran","Taiwan":"Taiwan","United Arab Emirates":"Vereinigte Arabische Emirate",
+  "UAE":"Vereinigte Arabische Emirate","Canada":"Kanada","Mexico":"Mexiko","Ukraine":"Ukraine",
+  "Switzerland":"Schweiz","Belgium":"Belgien","Finland":"Finnland","Norway":"Norwegen",
+  "Portugal":"Portugal","Hungary":"Ungarn","Slovakia":"Slowakei","Slovenia":"Slowenien",
+  "Serbia":"Serbien","Bulgaria":"Bulgarien","Lithuania":"Litauen","Latvia":"Lettland",
+  "Estonia":"Estland","Ireland":"Irland","Iceland":"Island","Philippines":"Philippinen",
+  "Singapore":"Singapur","Pakistan":"Pakistan","Bangladesh":"Bangladesch",
+  "Sri Lanka":"Sri Lanka","Nepal":"Nepal","Egypt":"Ägypten","Morocco":"Marokko",
+  "Algeria":"Algerien","Tunisia":"Tunesien","Nigeria":"Nigeria","Kenya":"Kenia",
+  "South Africa":"Südafrika","Chile":"Chile","Peru":"Peru","Uruguay":"Uruguay",
+  "Paraguay":"Paraguay","Ecuador":"Ecuador","Venezuela":"Venezuela",
+  "Kazakhstan":"Kasachstan","Uzbekistan":"Usbekistan","Azerbaijan":"Aserbaidschan",
+  "Georgia":"Georgien","Armenia":"Armenien","Israel":"Israel","Saudi Arabia":"Saudi-Arabien",
+  "Qatar":"Katar","Kuwait":"Kuwait","Oman":"Oman","Jordan":"Jordanien","Lebanon":"Libanon",
+  "Iraq":"Irak","Mongolia":"Mongolei","Myanmar":"Myanmar","Cambodia":"Kambodscha",
+  "Laos":"Laos","Brunei":"Brunei","New Zealand":"Neuseeland","Luxembourg":"Luxemburg",
+  "Malta":"Malta","Cyprus":"Zypern","Montenegro":"Montenegro",
+  "North Macedonia":"Nordmazedonien","Bosnia and Herzegovina":"Bosnien und Herzegowina",
+  "Albania":"Albanien","Moldova":"Moldau","International":"International",
+  "Europe":"Europa","Asia":"Asien","North America":"Nordamerika",
+  "South America":"Südamerika","Africa":"Afrika","Oceania":"Ozeanien",
+  "Middle East":"Naher Osten"};
+const REGION_DE = {EU:"Europa",AS:"Asien",NA:"Nordamerika",SA:"Südamerika",
+  AF:"Afrika",OC:"Ozeanien",ME:"Naher Osten"};
+const REGION_EN = {EU:"Europe",AS:"Asia",NA:"North America",SA:"South America",
+  AF:"Africa",OC:"Oceania",ME:"Middle East"};
+function countryLabel(name) {
+  if (!name) return "";
+  return state.lang === "de" ? (COUNTRY_DE[name] || name) : name;
+}
+function marketLabel(market) {
+  if (!market) return "";
+  const code = market.code || "";
+  if (REGION_EN[code]) return state.lang === "de" ? REGION_DE[code] : (market.label || REGION_EN[code]);
+  if (market.label) return countryLabel(market.label);
+  if (code.length === 2) {
+    try { return new Intl.DisplayNames([state.lang === "de" ? "de" : "en"], {type:"region"}).of(code.toUpperCase()) || code; }
+    catch { return code; }
+  }
+  return code;
+}
+/* Date period labels are stored in English ("Early 2027", "11 January 2027");
+   translate for display in German UI. H1/H2/Q1.. and bare years stay. */
+const MONTH_DE = {January:"Januar",February:"Februar",March:"März",April:"April",
+  May:"Mai",June:"Juni",July:"Juli",August:"August",September:"September",
+  October:"Oktober",November:"November",December:"Dezember"};
+const PERIOD_DE = {Early:"Anfang",Mid:"Mitte",Late:"Ende",Spring:"Frühjahr",
+  Summer:"Sommer",Autumn:"Herbst",Fall:"Herbst",Winter:"Winter"};
+function dateLabel(label) {
+  if (!label || state.lang !== "de") return label || "";
+  const exact = label.match(/^(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})$/);
+  if (exact) return `${exact[1]}. ${MONTH_DE[exact[2]]} ${exact[3]}`;
+  return label.replace(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/g,
+      (m) => MONTH_DE[m])
+    .replace(/^(Early|Mid|Late|Spring|Summer|Autumn|Fall|Winter)\b/,
+      (m) => PERIOD_DE[m]);
+}
 /* Card header row: white logo + flag on the left, brand name right-aligned. */
 function brandRow(r) {
   return `<span class="card-brand">${logoBadge(r)}` +
-    `<span class="flag" title="${esc(r.brandCountry)}" aria-label="${esc(r.brandCountry)}">${flagFor(r.brandCountry)}</span>` +
+    `<span class="flag" title="${esc(countryLabel(r.brandCountry))}" aria-label="${esc(countryLabel(r.brandCountry))}">${flagFor(r.brandCountry)}</span>` +
     `<span class="brand-name">${esc(r.brand)}</span></span>`;
 }
 
@@ -99,7 +168,8 @@ function kindBadge(r) {
   if (r.releaseKind === "market_premiere") {
     const code = r.market && r.market.code;
     const flag = flagForCode(code);
-    const label = r.market && r.market.label ? `${t("kindMarket")}: ${r.market.label}` : t("kindMarket");
+    const ml = marketLabel(r.market);
+    const label = ml ? `${t("kindMarket")}: ${ml}` : t("kindMarket");
     return `<span class="pill kind kind-market" title="${esc(label)}">${esc(t("kindNew"))} ${flag || esc(code || "")}</span>`;
   }
   if (r.releaseKind === "showcar")
@@ -108,8 +178,10 @@ function kindBadge(r) {
 }
 function kindLabel(r) {
   if (r.releaseKind === "world_premiere") return t("kindWorld");
-  if (r.releaseKind === "market_premiere")
-    return r.market && r.market.label ? `${t("kindMarket")}: ${r.market.label}` : t("kindMarket");
+  if (r.releaseKind === "market_premiere") {
+    const ml = marketLabel(r.market);
+    return ml ? `${t("kindMarket")}: ${ml}` : t("kindMarket");
+  }
   if (r.releaseKind === "showcar") return t("kindShowcar");
   return "";
 }
@@ -197,7 +269,7 @@ function renderTimeline() {
       if (lastKey !== null) html += "</div>";
       const d = parseDate(key);
       const vague = r.releaseDate.precision !== "day";
-      html += `<div class="day-group"><div class="day-header"><h2>${esc(vague ? r.releaseDate.label : fmtDate(key))}</h2>` +
+      html += `<div class="day-group"><div class="day-header"><h2>${esc(vague ? dateLabel(r.releaseDate.label) : fmtDate(key))}</h2>` +
         `<span class="cw">${esc(t("week"))} ${isoWeek(d)}</span></div>`;
       lastKey = key;
     }
@@ -264,7 +336,7 @@ function renderCalendar() {
     periodHost.innerHTML = `<h3 class="cal-period-title">${esc(t("periodReleases"))} · ${esc(monthName)}</h3>` +
       period.map((r) => `<button type="button" class="cal-period-row" data-jump="${esc(r.id)}">
         ${logoBadge(r)}<span class="cal-period-name">${esc(r.brand)} ${esc(r.model)}</span>
-        ${kindBadge(r)}<span class="cal-period-label">${esc(r.releaseDate.label)}</span></button>`).join("");
+        ${kindBadge(r)}<span class="cal-period-label">${esc(dateLabel(r.releaseDate.label))}</span></button>`).join("");
     periodHost.hidden = false;
   } else {
     periodHost.innerHTML = "";
@@ -325,7 +397,7 @@ function openDetail(id) {
       : logoStage(r, true)}</div>
     ${brandRow(r)}
     <h2 id="detailTitle">${esc(r.model)}</h2>
-    <p><strong>${esc(r.releaseDate.label)}</strong>${announced}</p>
+    <p><strong>${esc(dateLabel(r.releaseDate.label))}</strong>${announced}</p>
     ${r.releaseKind ? `<p class="detail-kind">${kindBadge(r)} <span>${esc(kindLabel(r))}</span></p>` : ""}
     ${r.isDemo ? `<p class="hint">⚠ ${esc(t("demoNote"))}</p>` : ""}
     ${descText ? `<p class="detail-desc">${esc(descText)}</p>` : ""}
@@ -343,7 +415,7 @@ function chipRow(id, type, values, current, allLabel, withFlags) {
     ? `<button type="button" class="chip chip-clear" data-filter-clear="1">✕ ${esc(t("clear"))}</button>` : "";
   $(id).innerHTML = clear +
     `<button type="button" class="chip${current ? "" : " active"}" data-filter-type="${type}" data-filter-value="" aria-pressed="${!current}">${esc(allLabel)}</button>` +
-    values.map((v) => `<button type="button" class="chip${v === current ? " active" : ""}" data-filter-type="${type}" data-filter-value="${esc(v)}" aria-pressed="${v === current}">${withFlags ? flagFor(v) + " " : ""}${esc(v)}</button>`).join("");
+    values.map((v) => `<button type="button" class="chip${v === current ? " active" : ""}" data-filter-type="${type}" data-filter-value="${esc(v)}" aria-pressed="${v === current}">${withFlags ? flagFor(v) + " " : ""}${esc(withFlags ? countryLabel(v) : v)}</button>`).join("");
 }
 function fillFilters() {
   const countries = [...new Set(state.releases.map((r) => r.brandCountry))].sort();
