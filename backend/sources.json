@@ -528,8 +528,10 @@
       "country": "International",
       "type": "news",
       "homepageUrl": "https://insideevs.com",
-      "feedUrl": null,
-      "enabled": false
+      "feedUrl": "https://insideevs.com/rss/news/all/",
+      "enabled": true,
+      "verifiedAt": "2026-12-26",
+      "language": "en"
     },
     {
       "brand": "Aiways",
@@ -2183,6 +2185,182 @@
       "feedUrl": "https://rss.mydrivers.com/rss.aspx?Tid=1",
       "enabled": true,
       "language": "zh"
+    },
+    {
+      "brand": "盖世汽车 Gasgoo 新车",
+      "name": "盖世汽车 Gasgoo 新车",
+      "country": "China",
+      "type": "news",
+      "homepageUrl": "https://auto.gasgoo.com",
+      "feedUrl": "https://auto.gasgoo.com/Rss/ClassRss.aspx?ClassId=107",
+      "enabled": true,
+      "verifiedAt": "2026-12-26",
+      "language": "zh"
+    },
+    {
+      "brand": "盖世汽车 Gasgoo 新能源",
+      "name": "盖世汽车 Gasgoo 新能源",
+      "country": "China",
+      "type": "news",
+      "homepageUrl": "https://auto.gasgoo.com",
+      "feedUrl": "https://auto.gasgoo.com/Rss/ClassRss.aspx?ClassId=501",
+      "enabled": true,
+      "verifiedAt": "2026-12-26",
+      "language": "zh"
+    },
+    {
+      "brand": "盖世汽车 Gasgoo 车企",
+      "name": "盖世汽车 Gasgoo 车企",
+      "country": "China",
+      "type": "news",
+      "homepageUrl": "https://auto.gasgoo.com",
+      "feedUrl": "https://auto.gasgoo.com/Rss/ClassRss.aspx?ClassId=109",
+      "enabled": true,
+      "verifiedAt": "2026-12-26",
+      "language": "zh"
+    },
+    {
+      "brand": "InsideChinaAuto",
+      "name": "InsideChinaAuto",
+      "country": "China",
+      "type": "news",
+      "homepageUrl": "https://insidechinaauto.com",
+      "feedUrl": "https://insidechinaauto.com/feed/",
+      "enabled": true,
+      "verifiedAt": "2026-12-26",
+      "language": "en"
+    },
+    {
+      "brand": "Automotive World",
+      "name": "Automotive World",
+      "country": "International",
+      "type": "news",
+      "homepageUrl": "https://www.automotiveworld.com",
+      "feedUrl": "https://www.automotiveworld.com/feed/",
+      "enabled": true,
+      "verifiedAt": "2026-12-26",
+      "language": "en"
+    },
+    {
+      "brand": "RushLane",
+      "name": "RushLane",
+      "country": "India",
+      "type": "news",
+      "homepageUrl": "https://www.rushlane.com",
+      "feedUrl": "https://www.rushlane.com/feed",
+      "enabled": true,
+      "verifiedAt": "2026-12-26",
+      "language": "en"
+    },
+    {
+      "brand": "MotorBeam",
+      "name": "MotorBeam",
+      "country": "India",
+      "type": "news",
+      "homepageUrl": "https://www.motorbeam.com",
+      "feedUrl": "https://www.motorbeam.com/feed/",
+      "enabled": true,
+      "verifiedAt": "2026-12-26",
+      "language": "en"
+    },
+    {
+      "brand": "AutoX",
+      "name": "AutoX",
+      "country": "India",
+      "type": "news",
+      "homepageUrl": "https://www.autox.com",
+      "feedUrl": "https://www.autox.com/feed/",
+      "enabled": true,
+      "verifiedAt": "2026-12-26",
+      "language": "en"
+    },
+    {
+      "brand": "DetikOto",
+      "name": "DetikOto",
+      "country": "Indonesia",
+      "type": "news",
+      "homepageUrl": "https://oto.detik.com",
+      "feedUrl": "https://oto.detik.com/rss",
+      "enabled": true,
+      "verifiedAt": "2026-12-26",
+      "language": "id"
+    },
+    {
+      "brand": "CarGuide.ph",
+      "name": "CarGuide.ph",
+      "country": "Philippines",
+      "type": "news",
+      "homepageUrl": "https://www.carguide.ph",
+      "feedUrl": "https://www.carguide.ph/feeds/posts/default",
+      "enabled": true,
+      "verifiedAt": "2026-12-26",
+      "language": "en"
+    },
+    {
+      "brand": "くるまのニュース Kuruma News",
+      "name": "くるまのニュース Kuruma News",
+      "country": "Japan",
+      "type": "news",
+      "homepageUrl": "https://kuruma-news.jp",
+      "feedUrl": "https://kuruma-news.jp/feed",
+      "enabled": true,
+      "verifiedAt": "2026-12-26",
+      "language": "ja"
+    },
+    {
+      "brand": "오토트리뷴 AutoTribune",
+      "name": "오토트리뷴 AutoTribune",
+      "country": "South Korea",
+      "type": "news",
+      "homepageUrl": "https://www.autotribune.co.kr",
+      "feedUrl": "https://www.autotribune.co.kr/rss/allArticle.xml",
+      "enabled": true,
+      "verifiedAt": "2026-12-26",
+      "language": "ko"
+    },
+    {
+      "brand": "오토데일리 AutoDaily",
+      "name": "오토데일리 AutoDaily",
+      "country": "South Korea",
+      "type": "news",
+      "homepageUrl": "https://www.autodaily.co.kr",
+      "feedUrl": "https://www.autodaily.co.kr/rss/allArticle.xml",
+      "enabled": true,
+      "verifiedAt": "2026-12-26",
+      "language": "ko"
+    },
+    {
+      "brand": "CleanTechnica",
+      "name": "CleanTechnica",
+      "country": "United States",
+      "type": "news",
+      "homepageUrl": "https://cleantechnica.com",
+      "feedUrl": "https://cleantechnica.com/feed/",
+      "enabled": true,
+      "verifiedAt": "2026-12-26",
+      "language": "en"
+    },
+    {
+      "brand": "Autos Segredos",
+      "name": "Autos Segredos",
+      "country": "Brazil",
+      "type": "news",
+      "homepageUrl": "https://www.autossegredos.com.br",
+      "feedUrl": "https://www.autossegredos.com.br/feed/",
+      "enabled": true,
+      "verifiedAt": "2026-12-26",
+      "language": "pt"
+    },
+    {
+      "brand": "16 Válvulas",
+      "name": "16 Válvulas",
+      "country": "Argentina",
+      "type": "news",
+      "homepageUrl": "https://www.16valvulas.com.ar",
+      "feedUrl": "https://www.16valvulas.com.ar/feed",
+      "enabled": true,
+      "verifiedAt": "2026-12-26",
+      "language": "es"
     }
   ]
 }

@@ -87,6 +87,27 @@ KEYWORDS = [
     "rilis",
     # Thai
     "เปิดตัว", "วางจำหน่าย", "เปิดให้จอง",
+    # Czech / Slovak
+    "premiér", "představení", "uvedení na trh", "uvedení",
+    # Greek
+    "πρεμιέρα", "παρουσίαση", "λανσάρισμα", "κυκλοφορία",
+    # Romanian
+    "premieră", "lansare", "prezentare", "debut",
+    # Russian
+    "премьера", "дебют", "представили", "представит", "представление",
+    "выходит", "выйдет", "готовится к премьере", "старт продаж",
+    "поступит в продажу", "начало продаж",
+    # Swedish
+    "premiär", "världspremiär", "lansering", "lanseras", "avtäckning",
+    "kommer nästa år", "säljstart",
+    # FR/IT/ES "2027 novelties" roundups (Motor1 format)
+    "nouveautés", "nouveautes", "novità", "novita", "novedades",
+    "à venir", "in arrivo", "en camino",
+    # ZH pre-launch / upcoming phrasing
+    "即将上市", "即将发布", "即将亮相", "开启预售", "预售开启", "新车发布",
+    "新车上市", "将于", "官图发布", "实车曝光", "谍照",
+    # JA/KO upcoming phrasing
+    "発売予定", "登場予定", "출시 예정", "공개 예정", "사전 공개",
 ]
 TAG_RE = re.compile(r"<[^>]+>")
 
@@ -161,35 +182,98 @@ def youtube_thumbnail(url: str | None) -> str | None:
 # News article pages are never fetched for images.
 
 class _OgImageParser(HTMLParser):
-    """Collect og:image / twitter:image meta contents in document order."""
+    """Collect press-image candidates from a page: og:image/twitter:image
+    meta (with declared dimensions) and large <img> press photos.
+
+    Motif quality (Timo 2026-12-26): the car should be clearly
+    recognisable, so candidates are scored — large landscape images win,
+    logos/icons/sprites and tiny thumbnails lose. og:image is normally
+    the press hero shot, but some pages declare a small/logo og:image
+    while the article body carries the real press photo in an <img>."""
 
     def __init__(self):
         super().__init__()
-        self.candidates: list[tuple[int, str]] = []
+        # (score, order, url); higher score wins, earlier order breaks ties
+        self.candidates: list[tuple[float, int, str]] = []
+        self._order = 0
+        self._pending_og: dict | None = None
+
+    def _add(self, url: str, base_score: float,
+             width: int | None = None, height: int | None = None):
+        if not url or url.startswith("data:"):
+            return
+        name = url.lower()
+        if any(w in name for w in ("logo", "icon", "sprite", "favicon",
+                                   "avatar", "placeholder", "tracking")):
+            return  # never a press photo of the car
+        score = base_score
+        if width:
+            score += min(width, 2400) / 100.0  # bigger is better, capped
+            if width < 400:
+                score -= 30  # thumbnail, car not recognisable
+        if width and height:
+            if width >= height * 1.2:
+                score += 10  # landscape hero motif
+            elif height > width * 1.2:
+                score -= 10  # portrait crop
+        self._order += 1
+        self.candidates.append((score, -self._order, url))
 
     def handle_starttag(self, tag, attrs):
-        if tag != "meta":
-            return
         a = {k.lower(): (v or "") for k, v in attrs}
-        key = (a.get("property") or a.get("name") or "").lower()
-        content = a.get("content", "").strip()
-        if not content:
+        if tag == "meta":
+            key = (a.get("property") or a.get("name") or "").lower()
+            content = a.get("content", "").strip()
+            if key in ("og:image", "og:image:url", "og:image:secure_url"):
+                if self._pending_og:
+                    self._flush_og()
+                self._pending_og = {"url": content, "width": None,
+                                    "height": None}
+            elif key in ("og:image:width", "og:image:height") \
+                    and self._pending_og is not None:
+                if content.isdigit():
+                    self._pending_og[key.rsplit(":", 1)[-1]] = int(content)
+            elif key in ("twitter:image", "twitter:image:src") and content:
+                self._add(content, 80)
             return
-        rank = {"og:image": 0, "og:image:url": 1,
-                "og:image:secure_url": 1, "twitter:image": 2,
-                "twitter:image:src": 2}.get(key)
-        if rank is not None:
-            self.candidates.append((rank, content))
+        if tag == "img":
+            # Largest srcset candidate wins; width attr is the fallback.
+            src, width = a.get("src", "").strip(), None
+            for part in (a.get("srcset") or "").split(","):
+                bits = part.strip().split()
+                if len(bits) == 2 and bits[1].endswith("w") \
+                        and bits[1][:-1].isdigit():
+                    if width is None or int(bits[1][:-1]) > width:
+                        src, width = bits[0], int(bits[1][:-1])
+            if width is None and (a.get("width") or "").isdigit():
+                width = int(a["width"])
+            height = int(a["height"]) if (a.get("height") or "").isdigit() \
+                else None
+            # Body press photos only when plausibly large; unknown size
+            # scores below any og:image so the hero shot stays preferred.
+            if src and (width is None or width >= 600):
+                self._add(src, 60 if width else 40, width, height)
+
+    def _flush_og(self):
+        og, self._pending_og = self._pending_og, None
+        if og and og["url"]:
+            self._add(og["url"], 100, og["width"], og["height"])
+
+    def close(self):
+        super().close()
+        if self._pending_og:
+            self._flush_og()
 
 
 def extract_og_image(html_text: str, base_url: str) -> str | None:
-    """First og:image (else twitter:image) of a page, resolved absolute."""
+    """Best press image of a page (see _OgImageParser scoring), absolute."""
     parser = _OgImageParser()
     try:
         parser.feed(html_text or "")
+        parser.close()
     except Exception:
         return None
-    for _rank, content in sorted(parser.candidates):
+    for _score, _order, content in sorted(parser.candidates, reverse=True):
         url = _valid_image_url(urllib.parse.urljoin(base_url, content))
         if url:
             return url
@@ -242,7 +326,7 @@ def fetch_og_image(source: dict, item: dict, timeout: float = 15.0) -> str | Non
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             if "html" not in (resp.headers.get("Content-Type") or "html"):
                 return None
-            body = resp.read(512_000)  # head/meta only; cap the download
+            body = resp.read(1_500_000)  # head + article images; cap the download
             final_url = resp.geturl()
     except Exception:
         return None
@@ -266,6 +350,103 @@ def press_image(source: dict, item: dict) -> str | None:
     return None
 
 
+# --- Press-photo localisation (resize server-side) ---------------------------
+# Remote press images can be huge (BYD Tai 7 hero: 3840px) and hotlink
+# reliability varies, so the crawler downloads each official press image
+# ONCE, resizes it to max 1200px wide JPEG q80 and stores it in the repo
+# at assets/photos/<entry-id>.jpg; imageUrl then points at the local file
+# and imageOriginalUrl keeps the remote original for attribution/audit.
+# Pillow is the only non-stdlib dependency and strictly optional: without
+# it (or on any download/decode failure) the remote URL stays as-is.
+# The GitHub Actions workflow installs Pillow and commits assets/photos
+# (see docs/crawl.yml.proposed — workflow files are added by Timo, the
+# Muse GitHub App cannot write .github/workflows).
+PHOTO_MAX_WIDTH = 1200
+PHOTO_JPEG_QUALITY = 80
+PHOTO_MAX_DOWNLOAD = 20_000_000
+
+
+def resize_photo_bytes(data: bytes, max_width: int = PHOTO_MAX_WIDTH,
+                       quality: int = PHOTO_JPEG_QUALITY) -> bytes | None:
+    """Resize image bytes to <=max_width JPEG; None if Pillow is missing
+    or the bytes do not decode as an image. Never upscales."""
+    try:
+        import io
+        from PIL import Image, ImageOps
+    except Exception:
+        return None
+    try:
+        with Image.open(io.BytesIO(data)) as img:
+            img = ImageOps.exif_transpose(img)
+            if img.width > max_width:
+                height = round(img.height * max_width / img.width)
+                img = img.resize((max_width, height), Image.LANCZOS)
+            if img.mode not in ("RGB", "L"):
+                background = Image.new("RGB", img.size, (16, 20, 28))
+                if img.mode in ("RGBA", "LA", "P"):
+                    img = img.convert("RGBA")
+                    background.paste(img, mask=img.split()[-1])
+                    img = background
+                else:
+                    img = img.convert("RGB")
+            out = io.BytesIO()
+            img.save(out, "JPEG", quality=quality, optimize=True,
+                     progressive=True)
+            return out.getvalue()
+    except Exception:
+        return None
+
+
+def _download_image(url: str, timeout: float = 30.0) -> bytes | None:
+    req = urllib.request.Request(url, headers={
+        "User-Agent": USER_AGENT,
+        "Accept": "image/avif,image/webp,image/jpeg,image/png,*/*;q=0.8",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            if not (resp.headers.get("Content-Type") or "").startswith("image/"):
+                return None
+            data = resp.read(PHOTO_MAX_DOWNLOAD + 1)
+    except Exception:
+        return None
+    return data if 0 < len(data) <= PHOTO_MAX_DOWNLOAD else None
+
+
+def localize_images(releases: list[dict], photos_dir: Path,
+                    download_fn=_download_image,
+                    resize_fn=resize_photo_bytes) -> int:
+    """Localise remote press images into assets/photos/<id>.jpg.
+
+    Idempotent: entries already pointing at a local file are skipped, an
+    existing local file is adopted without re-downloading, failures keep
+    the remote URL (retried next run). Returns how many entries changed.
+    Two entries sharing one remote image each get their own file copy
+    (named by entry id, so blocklist/removal stays per-entry)."""
+    changed = 0
+    for entry in releases:
+        url = entry.get("imageUrl") or ""
+        if not url.startswith(("http://", "https://")):
+            continue  # no image, or already local
+        safe_id = re.sub(r"[^A-Za-z0-9._-]", "-", entry.get("id") or "")
+        if not safe_id:
+            continue
+        target = photos_dir / f"{safe_id}.jpg"
+        if not (target.exists() and target.stat().st_size > 0):
+            data = download_fn(url)
+            resized = resize_fn(data) if data else None
+            if not resized:
+                continue  # keep remote URL; retry next run
+            try:
+                photos_dir.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(resized)
+            except OSError:
+                continue
+        entry["imageOriginalUrl"] = entry.get("imageOriginalUrl") or url
+        entry["imageUrl"] = f"assets/photos/{safe_id}.jpg"
+        changed += 1
+    return changed
+
+
 def parse_feed(xml_bytes: bytes) -> list[dict]:
     """Parse RSS 2.0 or Atom into [{title, link, summary, published, image}]."""
     root = ET.fromstring(xml_bytes)
@@ -276,6 +457,22 @@ def parse_feed(xml_bytes: bytes) -> list[dict]:
             if child.tag.rsplit("}", 1)[-1] == name:
                 return child.text or ""
         return ""
+    def summary_of(node):
+        """Longest summary-ish text in the item. YouTube Atom puts the
+        video description in media:description (nested in media:group),
+        WordPress in content:encoded, some OEM feeds only in content —
+        reading just <description>/<summary> left 29% of items with an
+        empty summary and no date to find (diagnosis 2026-12-26)."""
+        best = ""
+        for child in node.iter():
+            if child is node:
+                continue
+            if child.tag.rsplit("}", 1)[-1] in ("description", "summary",
+                                                "content", "encoded"):
+                text = strip_html("".join(child.itertext()))
+                if len(text) > len(best):
+                    best = text
+        return best[:1500]
     # RSS 2.0 (<item>) and RSS 1.0/RDF (namespaced <item>, e.g. Car Watch JP)
     for node in root.iter():
         if node.tag.rsplit("}", 1)[-1] != "item":
@@ -283,7 +480,7 @@ def parse_feed(xml_bytes: bytes) -> list[dict]:
         items.append({
             "title": strip_html(local(node, "title")),
             "link": local(node, "link").strip(),
-            "summary": strip_html(local(node, "description")),
+            "summary": summary_of(node),
             "published": local(node, "pubDate").strip() or local(node, "date").strip(),
             "image": _feed_image(node),
         })
@@ -295,8 +492,7 @@ def parse_feed(xml_bytes: bytes) -> list[dict]:
         items.append({
             "title": strip_html(node.findtext("atom:title", "", ns)),
             "link": link.strip(),
-            "summary": strip_html(node.findtext("atom:summary", "", ns)
-                                  or node.findtext("atom:content", "", ns)),
+            "summary": summary_of(node),
             "published": (node.findtext("atom:published", "", ns)
                           or node.findtext("atom:updated", "", ns)).strip(),
             "image": _feed_image(node),
@@ -356,6 +552,13 @@ STRONG_KEYWORDS = [
     "ra mắt", "giới thiệu", "mở bán", "trình làng",
     "meluncur", "diluncurkan", "peluncuran", "diperkenalkan",
     "เปิดตัว", "วางจำหน่าย",
+    # CS/EL/RO/RU/SV strong release language
+    "premiér", "uvedení na trh", "πρεμιέρα", "λανσάρισμα",
+    "premieră", "lansare", "премьера", "дебют", "старт продаж",
+    "поступит в продажу", "premiär", "världspremiär", "lansering",
+    "lanseras", "säljstart", "nouveautés", "novità", "novedades",
+    "即将上市", "即将发布", "即将亮相", "开启预售", "官图发布",
+    "発売予定", "登場予定", "출시 예정", "공개 예정",
 ]
 # Title words that make a story price/waiting-time news rather than a release.
 PRICE_MARKERS = ["now costs", "costs $", "costs €", "price", "prices",
@@ -418,7 +621,7 @@ _AUCTION_TITLE_TERMS = [
 _MOTORCYCLE_TITLE_TERMS = [
     "motorcycle", "motorbike", "scooter", "motorrad", "motorroller",
     "kleinkraftrad", "motocicleta", "motocyclette", "motocicletta",
-    "motorfiets", "motocykl", "motosiklet", "オートバイ", "오토바이",
+    "motorfiets", "motocykl", "motosiklet", "オートバイ", "スクーター", "오토바이",
     "스쿠터", "摩托车", "踏板车", "xe máy", "sepeda motor",
     "รถจักรยานยนต์", "สกู๊ตเตอร์",
 ]
@@ -482,8 +685,9 @@ def rejection_reason(item: dict) -> str | None:
     if _contains_any(title, _AUCTION_TITLE_TERMS):
         return "auction"
     if _contains_any(title, _MOTORCYCLE_TITLE_TERMS) \
-            or _contains_code(title, _MOTORCYCLE_TITLE_CODES):
-        return "motorcycle"
+            or _contains_code(title, _MOTORCYCLE_TITLE_CODES) \
+            or _contains_any(summary[:250], _MOTORCYCLE_TITLE_TERMS):
+        return "motorcycle"  # scooter often only named in summary lead
     if _contains_any(title, _USED_CAR_TITLE_TERMS):
         return "used-car"
     # Conference: strong phrases may sit in the summary lead; a generic
@@ -527,9 +731,34 @@ def looks_like_release(item: dict) -> bool:
     # OEM press feeds mix these in; they are never vehicle releases.
     if any(w in title for w in (
             "appointment", "appoints", "leadership", "regional director",
-            "christmas", "golf", "handmade", "paper cutting", "art exhibition",
+            "christmas", "golf tournament", "golf club", "handmade", "paper cutting", "art exhibition",
             "sponsorship", "partnership with", "financial results",
-            "sales figures", "deliveries in", "record sales")):
+            "sales figures", "deliveries in", "record sales",
+            # 2026-12-26 funnel: sales/finance/legal/personnel stories
+            # with a future date are not releases.
+            "price hike", "prices to rise", "to get costlier", "price increase",
+            "financing plan", "financing plans", "bond issue", "green abn",
+            "legal battle", "lawsuit", "court ruling", "design boss",
+            "crash test", "production to end", "production ends",
+            "end of production", "charging station", "charging stations",
+            "flash chargers", "strategic cooperation", "战略合作",
+            "销量", "交付数据", "融资租赁", "债券", "涨价", "价格上调",
+            "판매 실적", "판매량", "생산 종료", "生産終了",
+            "software update", "over-the-air update", "humanoid robot",
+            "robotaxi collaboration", "휴먼 로봇", "로보택시 협업",
+            "to exhibit at", "exhibit at tokyo", "出展概要", "出展する",
+            "custom car proposal", "カスタム車を提案",
+            "top 10 car launches", "top 10 launches",
+            "car of the year", "올해의 차", "수상", "销量榜", "销量第一",
+            "交付数据", "交付量", "交付破万", "announces pricing",
+            "available to order now", "safety test", "安全公开实测",
+            "cable theft", "ダンパー", "安全标准", "闪充站", "换电站",
+            "financiamento", "carro de corrida", "concours d'elegance",
+            "concours d’élégance", "festival of speed", "sells two plants",
+            "underrated", "過小評価", "乗車定員", "in practice",
+            "behind the scenes", "how ford took over", "drifting",
+            "로봇", "ロボット", "个月卖", "同场验证", "安全验证",
+            "验证 “安全", "corridas gt", "carro oficial da")):
         return False
     title_strong = _contains_any(title, STRONG_KEYWORDS)
     if _contains_price_marker(title) and not title_strong:
@@ -551,6 +780,52 @@ BRAND_ALIASES = {
     "great wall motors": "Great Wall", "saic motor": "SAIC", "mg motor": "MG",
     "lynk&co": "Lynk & Co", "lynk and co": "Lynk & Co",
     "chang'an": "Changan", "gac aion": "Aion",
+    # Chinese native names (zh feeds: 比亚迪/奇瑞/特斯拉 never matched
+    # the Latin registry names — 0/120 brand detections on 2026-12-26)
+    "比亚迪": "BYD", "奇瑞": "Chery", "吉利": "Geely", "长安": "Changan",
+    "长城": "Great Wall", "哈弗": "Haval", "坦克": "Tank", "蔚来": "NIO",
+    "小鹏": "XPeng", "理想": "Li Auto", "小米": "Xiaomi Auto",
+    "特斯拉": "Tesla", "大众": "Volkswagen", "宝马": "BMW", "奔驰": "Mercedes-Benz",
+    "奥迪": "Audi", "保时捷": "Porsche", "丰田": "Toyota", "本田": "Honda",
+    "日产": "Nissan", "现代": "Hyundai", "起亚": "Kia", "极氪": "Zeekr",
+    "领克": "Lynk & Co", "红旗": "Hongqi", "东风": "Dongfeng", "岚图": "Voyah",
+    "腾势": "Denza", "方程豹": "Fangchengbao", "仰望": "Yangwang",
+    "问界": "AITO", "智界": "Luxeed", "享界": "Stelato", "尊界": "Maextro",
+    "零跑": "Leapmotor", "哪吒": "Neta", "阿维塔": "Avatr", "深蓝": "Deepal",
+    "启源": "Changan Nevo", "星途": "Exeed", "捷途": "Jetour", "广汽": "GAC",
+    "埃安": "Aion", "上汽": "SAIC", "名爵": "MG", "荣威": "Roewe",
+    "五菱": "Wuling", "宝骏": "Baojun", "智己": "IM Motors", "大通": "Maxus",
+    "北汽": "BAIC", "极狐": "Arcfox", "一汽": "FAW", "奔腾": "Bestune",
+    "江淮": "JAC", "赛力斯": "Seres", "乐道": "Onvo", "萤火虫": "Firefly",
+    "路特斯": "Lotus", "沃尔沃": "Volvo", "捷豹": "Jaguar", "路虎": "Land Rover",
+    "雷克萨斯": "Lexus", "英菲尼迪": "Infiniti", "讴歌": "Acura",
+    "马自达": "Mazda", "三菱": "Mitsubishi", "斯巴鲁": "Subaru",
+    "铃木": "Suzuki", "五十铃": "Isuzu", "福特": "Ford", "雪佛兰": "Chevrolet",
+    "别克": "Buick", "凯迪拉克": "Cadillac", "吉普": "Jeep", "标致": "Peugeot",
+    "雪铁龙": "Citroën", "雷诺": "Renault", "菲亚特": "Fiat",
+    "阿尔法罗密欧": "Alfa Romeo", "玛莎拉蒂": "Maserati", "法拉利": "Ferrari",
+    "兰博基尼": "Lamborghini", "宾利": "Bentley", "劳斯莱斯": "Rolls-Royce",
+    "阿斯顿马丁": "Aston Martin", "迈凯伦": "McLaren", "布加迪": "Bugatti",
+    "斯柯达": "Skoda", "西雅特": "SEAT", "达契亚": "Dacia",
+    "欧拉": "Ora", "魏牌": "Wey", "智跑": "Kia",
+    # Japanese katakana/kanji brand names
+    "トヨタ": "Toyota", "ホンダ": "Honda", "ニッサン": "Nissan",
+    "日産": "Nissan", "マツダ": "Mazda", "スバル": "Subaru",
+    "スズキ": "Suzuki", "三菱": "Mitsubishi", "ダイハツ": "Daihatsu",
+    "いすゞ": "Isuzu", "レクサス": "Lexus", "インフィニティ": "Infiniti",
+    "アキュラ": "Acura", "ランボルギーニ": "Lamborghini",
+    "フェラーリ": "Ferrari", "ポルシェ": "Porsche", "メルセデス": "Mercedes-Benz",
+    "アウディ": "Audi", "フォルクスワーゲン": "Volkswagen",
+    "ヒュンダイ": "Hyundai", "キア": "Kia", "テスラ": "Tesla",
+    "ビーワイディー": "BYD", "ジーカー": "Zeekr",
+    # Korean brand names
+    "현대": "Hyundai", "기아": "Kia", "제네시스": "Genesis",
+    "테슬라": "Tesla", "비야디": "BYD", "지커": "Zeekr",
+    "토요타": "Toyota", "혼다": "Honda", "닛산": "Nissan",
+    "폭스바겐": "Volkswagen", "아우디": "Audi", "포르쉐": "Porsche",
+    "메르세데스": "Mercedes-Benz", "벤츠": "Mercedes-Benz",
+    "볼보": "Volvo", "르노": "Renault", "푸조": "Peugeot",
+    "샤오펑": "XPeng", "니오": "NIO", "샤오미": "Xiaomi Auto",
 }
 # Brand names that are also ordinary words: only count them when written
 # like a brand (not lowercase) and followed by a model-ish token, so
@@ -619,6 +894,9 @@ def detect_brand_prominent(title: str, summary: str,
 # Words that are never part of a model name (headline verbs, descriptors).
 _NON_MODEL_WORDS = {
     "the", "a", "an", "new", "first", "next", "all-new", "all", "electric",
+    "rmb", "rs", "top", "go", "on", "event", "january", "february",
+    "march", "april", "may", "june", "july", "august", "september",
+    "october", "november", "december", "ces", "year", "years",
     "stretched", "six-seat", "seven-seat", "five-seat", "joint", "brand",
     "suv", "suvs", "sedan", "hatchback", "coupe", "convertible", "wagon",
     "pickup", "truck", "van", "racer", "police", "concept", "production",
@@ -646,6 +924,10 @@ _MODEL_PATTERNS = [
     (re.compile(r"\b[A-Z]{1,3}\d{1,3}[A-Za-z]{0,2}\b|\b\d[A-Z]{1,3}\b"), 80),
     # Mixed-case codes without space: "Ti7", "Seal08", "Ioniq9"
     (re.compile(r"\b[A-Z][a-z]{1,10}\d{1,4}[A-Za-z]{0,2}\b"), 85),
+    # Codes glued to CJK text: 极氪001, 红旗EHS4, 东风日产NX7, AIVA ME7
+    (re.compile(r"(?<![A-Za-z0-9])[A-Z]{1,4}\d{1,4}[A-Za-z]{0,2}(?![A-Za-z0-9])"), 84),
+    (re.compile(r"(?<=[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af])\d{3,4}(?![\d年月日])"), 70),
+    (re.compile(r"(?<![\dA-Za-z,])(?:0\d\d|[1-9]\d\d)(?![\dA-Za-z])"), 82),
 ]
 _MONTH_WORDS = {"january", "february", "march", "april", "may", "june",
                 "july", "august", "september", "october", "november",
@@ -667,6 +949,9 @@ def _model_candidates(text: str) -> list[tuple[int, int, str]]:
                 continue  # "September2027" is a date, not a model
             if re.fullmatch(r"(?:19|20)\d\d", cand):
                 continue  # a year, not a model
+            if re.match(r"\s*(?:%|CV\b|cv\b|PS\b|hp\b|kW\b|km\b|万元|万辆|台\b)",
+                        text[m.end():m.end() + 8]):
+                continue  # "100% hybrid", "476 CV" are specs, not models
             if re.fullmatch(r"V\d{1,2}|\dL|\d\.\dL", cand) \
                     or (m.start() > 0 and text[m.start() - 1] == "."):
                 continue  # engine spec ("3.0L V6"), not a model
@@ -717,8 +1002,13 @@ def model_from_title(title: str, brand: str, summary: str = "") -> str:
                              r"premiere of|enthüllt|stellt)\s+(?:the\s+|den\s+|die\s+|das\s+)?",
                              t, re.IGNORECASE):
             after = [c for c in candidates if m.end() - 1 <= c[1] <= m.end() + 60]
-            if after:  # best-scoring nearby candidate (descriptors may precede it)
-                return max(after, key=lambda c: (c[0], -c[1]))[2][:40]
+            if after:
+                # Earliest strong candidate after the verb: descriptors
+                # may precede it, but a later code usually belongs to a
+                # subordinate clause ("launch for 2027 001, following
+                # Nio's ET5T" -> 001, not ET5T).
+                strong = [c for c in after if c[0] >= 80] or after
+                return min(strong, key=lambda c: c[1])[2][:40]
         return max(candidates, key=lambda c: (c[0], -c[1]))[2][:40]
 
     # Fallback: strip brand/alias + leading verbs, cut the clause, cap it.
@@ -730,6 +1020,22 @@ def model_from_title(title: str, brand: str, summary: str = "") -> str:
                r"presses ahead with|enthüllt|stellt vor|präsentiert)\s+",
                "", s, flags=re.IGNORECASE)
     s = _CLAUSE_CUT.sub("", s).strip(" ,:–-")
+    # CJK headline fallback: quoted model name wins (『GRセリカ』,
+    # 「レヴエルト SV」); otherwise strip native brand alias and cut at
+    # the first clause particle/punctuation instead of dumping the
+    # whole headline as the model name.
+    quoted = re.search(r"[『「]([^』」]{2,24})[』」]", t)
+    if quoted and re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", t):
+        return quoted.group(1).strip()[:40]
+    if re.search(r"[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]", s):
+        for alias, canon in BRAND_ALIASES.items():
+            if canon == brand and s.startswith(alias):
+                s = s[len(alias):].lstrip(" :：・")
+                break
+        s = re.split(r"[、。・:：|｜]|正式|开启|将于|亮相|上市|发布|発売|登場|출시|공개",
+                     s)[0].strip()
+        if len(s) > 24:
+            s = s[:24]
     s = re.sub(r"^(?:the|a|an|der|die|das|den)\s+", "", s, flags=re.I)
     if len(s) > 40:  # shorten at a word boundary
         s = s[:40].rsplit(" ", 1)[0].strip(" ,:–-")
@@ -1015,6 +1321,122 @@ def classify_confidence(source_type: str | None, title: str,
     if _contains_any(f"{title}. {summary}".lower(), _RUMOUR_TERMS):
         return "rumour"
     return "likely" if has_date else "rumour"
+
+
+# --- Variant kind (new model vs derivative of an existing model) -------------
+# Timo 2026-12-26: special derivatives of already-released cars (police
+# version, "L" long-wheelbase, performance/sport versions, special
+# editions, facelifts, body variants) must be marked as derivatives, not
+# presented like brand-new models. Conservative: a derivative type needs
+# an explicit variant signal in the text (or an unambiguous model suffix
+# like "Model Y L" with long/six-seat wording); "new_model" needs explicit
+# all-new/new-model wording. Everything else stays (None, None).
+_DERIVATIVE_TERMS = [
+    ("police", [
+        "police vehicle", "police version", "police suv", "police car",
+        "patrol vehicle", "patrol car", "polizeifahrzeug", "polizeiversion",
+        "polizeiauto", "streifenwagen", "警车", "警察版", "パトカー",
+        "경찰차", "vehículo policial", "version police", "versione polizia",
+        "viatura policial", "politievoertuig", "radiowóz", "polis aracı",
+        "xe cảnh sát", "mobil polisi", "รถตำรวจ",
+    ]),
+    ("special_vehicle", [
+        "armored version", "armoured version", "armored vehicle",
+        "armoured vehicle", "gepanzerte version", "sonderfahrzeug",
+        "taxi version", "taxiversion", "camper version", "campervan version",
+        "camping version", "ambulance version", "rettungswagen-version",
+        "fire brigade vehicle", "feuerwehrfahrzeug", "防弹版", "出租车版",
+        "救护车版", "방탄", "택시 버전",
+    ]),
+    ("long_wheelbase", [
+        "long-wheelbase", "long wheelbase", "langversion", "verlängerte version",
+        "langer radstand", "加长版", "加长型", "长轴距", "ロングホイールベース",
+        "롱휠베이스", "versión larga", "version longue", "versione lunga",
+        "versão longa", "verlengde versie", "wersja przedłużona",
+        "uzun dingil", "bản trục cơ sở dài", "versi sumbu roda panjang",
+    ]),
+    ("facelift", [
+        "facelift", "face-lift", "modellpflege", "model refresh",
+        "mid-cycle refresh", "mid-life update", "改款", "中期改款",
+        "マイナーチェンジ", "페이스리프트", "restyling", "rediseño",
+        "restylage", "reestilização", "opfrisbeurt", "lifting modelu",
+        "makyaj", "nâng cấp giữa vòng đời",
+    ]),
+    ("special_edition", [
+        "special edition", "limited edition", "sondermodell", "sonderedition",
+        "limitierte edition", "limitiertes sondermodell", "jubiläumsmodell",
+        "anniversary edition", "特别版", "限量版", "記念モデル", "特別仕様車",
+        "스페셜 에디션", "한정판", "edición especial", "édition spéciale",
+        "edizione speciale", "edição especial", "speciale editie",
+        "edycja specjalna", "özel seri", "bản đặc biệt", "edisi khusus",
+        "รุ่นพิเศษ",
+    ]),
+    ("performance", [
+        "performance version", "performance line", "performance model",
+        "high-performance version", "sport version", "sports version",
+        "sportversion", "leistungsversion", "performance-version",
+        "性能版", "高性能版", "スポーツバージョン", "고성능 버전",
+        "versión deportiva", "version sportive", "versione sportiva",
+        "versão esportiva", "sportversie", "wersja sportowa",
+        "performans versiyonu", "bản thể thao", "versi performa",
+    ]),
+    ("body_variant", [
+        "wagon version", "estate version", "kombi-version", "kombiversion",
+        "convertible version", "cabriolet version", "cabrio-version",
+        "roadster version", "shooting brake version", "hatchback version",
+        "coupe version", "coupé version", "敞篷版", "旅行版", "轿跑版",
+        "ワゴン版", "オープン版", "왜건 버전", "컨버터블 버전",
+        "versión familiar", "versión descapotable", "version break",
+        "version cabriolet", "versione wagon", "versione cabrio",
+        "versão perua", "versão conversível", "stationwagenversie",
+        "wersja kombi", "wersja kabriolet",
+    ]),
+]
+# Performance sub-brand badges: only a derivative signal when the text
+# frames it as a version/line of an existing model (a model simply named
+# "GT" or a standalone AMG model is not marked).
+_PERFORMANCE_BADGE_RE = re.compile(
+    r"\b(?:AMG|RS|GTI|GT|Nismo|Type R|M Performance)\b[^.]{0,60}"
+    r"\b(?:version|variant|line|derivative|ableger)\b"
+    r"|\b(?:version|variant|derivative|ableger)\b[^.]{0,60}"
+    r"\b(?:AMG|RS|GTI|GT|Nismo|Type R|M Performance)\b",
+    re.IGNORECASE)
+_NEW_MODEL_TERMS = [
+    "all-new model", "brand-new model", "completely new model",
+    "entirely new model", "new model series", "new nameplate",
+    "komplett neues modell", "völlig neues modell", "neue modellreihe",
+    "全新车型", "全新车系", "新型車", "신형 모델", "완전히 새로운 모델",
+    "modelo completamente nuevo", "nouveau modèle", "modello tutto nuovo",
+    "modelo totalmente novo", "volledig nieuw model", "zupełnie nowy model",
+    "tamamen yeni model", "mẫu xe hoàn toàn mới", "model yang benar-benar baru",
+]
+# "all-new <Model>" in a title is a new generation/model claim; keep it
+# title-only so summary boilerplate ("all-new interior") does not count.
+_NEW_MODEL_TITLE_RE = re.compile(
+    r"\ball[- ]new\s+[A-Z0-9]", re.IGNORECASE)
+
+
+def classify_variant(title: str, summary: str = "",
+                     model: str = "") -> tuple[str | None, str | None]:
+    """(variantKind, derivativeType): "derivative"+type, "new_model"+None,
+    or (None, None) when the text does not say. See section comment."""
+    text = f"{title}. {summary}"
+    low = text.lower()
+    for dtype, terms in _DERIVATIVE_TERMS:
+        if _contains_any(low, terms):
+            return "derivative", dtype
+    if _PERFORMANCE_BADGE_RE.search(text):
+        return "derivative", "performance"
+    # "Model Y L"-style suffix: trailing standalone L + long/six-seat
+    # wording in the text (the L alone could be a trim letter).
+    if re.search(r"\sL$", (model or "").strip()) and _contains_any(low, [
+            "long", "six-seat", "six seat", "6-seat", "6 seat",
+            "sechs sitze", "sechs-sitz", "加长", "六座"]):
+        return "derivative", "long_wheelbase"
+    if _contains_any(low, _NEW_MODEL_TERMS) \
+            or _NEW_MODEL_TITLE_RE.search(title):
+        return "new_model", None
+    return None, None
 
 
 # --- Spec extraction (details) ----------------------------------------------
@@ -1335,13 +1757,139 @@ def extract_details(title: str, summary: str = "") -> dict | None:
     return details or None
 
 
+# --- Announced-but-undated entries (precision "tba") -------------------------
+# Diagnosis 2026-12-26: the explicit-future-date gate was the single
+# biggest loss (93 release-like brand items with no parseable date vs 14
+# passing). Many real announcements are pre-sales/teasers/official-image
+# reveals whose date sits in the article body or is not announced yet.
+# Such items become "announced, date TBA" entries when they are clearly
+# future-facing and recent; past-tense launch-day news ("launched today")
+# stays out — this is an upcoming-releases radar. TBA entries sort after
+# dated ones in the UI and never appear in calendar cells/period lists.
+_TBA_FUTURE_TERMS = [
+    "pre-sale", "presale", "pre-order", "preorder", "pre-orders open",
+    "orders open", "order books open", "ahead of launch", "ahead of its launch",
+    "ahead of the launch", "before launch", "before its launch",
+    "official images", "teaser", "teased", "teases", "coming soon",
+    "will launch", "will debut", "to debut", "set to launch",
+    "set to debut", "expected to launch", "expected to debut",
+    "launch expected", "debut expected", "spied ahead", "spotted ahead",
+    "camouflaged", "prototype spotted", "first look",
+    "vorverkauf", "vorbestell", "teaser", "erlkönig", "vor dem marktstart",
+    "prévente", "preventa", "prevendita", "pré-venda", "voorverkoop",
+    "przedsprzedaż", "ön satış", "đặt trước", "pemesanan awal",
+    "预售", "开启预售", "即将上市", "即将发布", "即将亮相", "官图",
+    "实车曝光", "谍照", "预告", "先行",
+    "発売予定", "登場予定", "先行公開", "ティーザー",
+    "출시 예정", "공개 예정", "사전계약", "사전예약", "티저",
+    "sắp ra mắt", "segera meluncur", "เร็วๆ นี้",
+    "готовится к премьере", "скоро появится", "kommer snart",
+    "připravuje se", "în curând", "σύντομα",
+]
+_TBA_PAST_TERMS = [
+    "launched today", "launched yesterday", "has launched", "have launched",
+    "now on sale", "goes on sale today", "unveiled today", "debuted today",
+    "officially launched", "正式上市", "今日上市", "오늘 출시", "正式发布",
+    "本日発売", "heute vorgestellt", "jetzt erhältlich", "ab sofort erhältlich",
+    "上市20天", "售空", "已上市", "正式开启交付", "已经上市",
+    "lanzamiento oficial", "así vivimos la llegada",
+]
+TBA_MAX_AGE_DAYS = 60
+
+
+def parse_published(raw: str | None):
+    """Feed pubDate (RFC 822 / ISO 8601) -> date, or None."""
+    if not raw:
+        return None
+    raw = raw.strip()
+    try:
+        return datetime.fromisoformat(
+            raw.replace("Z", "+00:00")).date()
+    except ValueError:
+        pass
+    try:
+        from email.utils import parsedate_to_datetime
+        parsed = parsedate_to_datetime(raw)
+        return parsed.date() if parsed else None
+    except Exception:
+        return None
+
+
+def tba_release_date(item: dict, today=None) -> dict | None:
+    """Synthetic TBA period for an announced-but-undated release, or None
+    when the item is not clearly future-facing/recent enough.
+
+    start/end span the next year from publication so period-overlap logic
+    keeps working, but precision "tba" tells the UI to sort it after
+    dated entries and keep it out of the calendar."""
+    text = f"{item['title']}. {item.get('summary', '')}"
+    low = text.lower()
+    if _contains_any(low, _TBA_PAST_TERMS):
+        return None
+    if not _contains_any(low, _TBA_FUTURE_TERMS):
+        return None
+    today = today or datetime.now(timezone.utc).date()
+    published = parse_published(item.get("published"))
+    if published is None or (today - published).days > TBA_MAX_AGE_DAYS \
+            or published > today:
+        return None  # archive items must not flood the TBA section
+    end = published.replace(year=published.year + 1)
+    return {"start": published.isoformat(), "end": end.isoformat(),
+            "precision": "tba", "label": "Date TBA",
+            "originalText": item["title"][:80]}
+
+
+def fetch_article_date(item: dict, reference=None,
+                       timeout: float = 15.0,
+                       terms: tuple[str, ...] = ()) -> dict | None:
+    """One polite fetch of a candidate's article page to find the release
+    date the truncated feed summary omitted (CnEVPost summaries are
+    ~176 chars). Only the date is extracted; article text is never
+    stored or republished. Failures return None."""
+    url = item.get("link") or ""
+    if not url.startswith(("http://", "https://")):
+        return None
+    req = urllib.request.Request(url, headers={
+        "User-Agent": USER_AGENT,
+        "Accept": "text/html,application/xhtml+xml",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            if "html" not in (resp.headers.get("Content-Type") or "html"):
+                return None
+            body = resp.read(800_000)
+    except Exception:
+        return None
+    text = strip_html(body.decode("utf-8", "replace"))
+    # Search around launch-ish keywords first (article pages are full of
+    # unrelated dates: article date, related-story dates, copyright).
+    for m in re.finditer(r"launch|debut|premiere|on sale|deliveries|"
+                         r"上市|发布|首发|交付|출시|発売|登場|marktstart|"
+                         r"lanzamiento|lancement|lancio|lançamento",
+                         text, re.IGNORECASE):
+        window = text[max(0, m.start() - 200):m.end() + 200]
+        if terms and not any(t.lower() in window.lower() for t in terms):
+            continue  # unrelated date elsewhere on the page
+        found = normalize_date(window, reference)
+        if found and found["precision"] != "year":
+            ref = reference or datetime.now(timezone.utc).date()
+            start = found["start"]
+            horizon = ref.replace(year=ref.year + 1)
+            horizon = horizon.replace(month=max(1, horizon.month - 1))
+            if ref.isoformat() <= start <= horizon.isoformat():
+                return found
+    return None
+
+
 def crawl(sources: list[dict], state: dict, delay: float = 2.0,
           translate_fn=translate.translate_text,
-          og_image_fn=fetch_og_image) -> tuple[list[dict], dict]:
+          og_image_fn=fetch_og_image,
+          article_date_fn=fetch_article_date) -> tuple[list[dict], dict]:
     """Returns (new release entries, updated state)."""
     seen: set[str] = set(state.get("seenHashes", []))
     feed_cache: dict = state.get("feeds", {})
     new_entries = []
+    article_fetches = 0  # budget for article-body date rescue (below)
     enabled = [s for s in sources if s.get("enabled") and s.get("feedUrl")]
     print(f"{len(enabled)} enabled source(s) with verified feeds "
           f"({len(sources)} registered in total).")
@@ -1375,11 +1923,9 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
             if not looks_like_release(item):
                 continue
             snippet = f"{item['title']}. {item['summary']}"
-            release_date = normalize_date(snippet) or llm_fallback.normalize_with_llm(snippet)
-            if not release_date:
-                continue  # no date stated -> not a release entry (yet)
-            if release_date["end"] < datetime.now(timezone.utc).strftime("%Y-%m-%d"):
-                continue  # app shows upcoming releases only
+            published = parse_published(item.get("published"))
+            release_date = normalize_date(snippet, published) \
+                or llm_fallback.normalize_with_llm(snippet)
             if source.get("type") == "news":
                 # Brand must be prominent (title / summary lead); a brand
                 # mentioned only in passing must not claim the entry.
@@ -1394,6 +1940,26 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
                 # never via detect_brand (a rival mentioned in the text
                 # must not steal the entry).
                 brand, brand_country = source["brand"], source["country"]
+            if not release_date and article_date_fn is not None \
+                    and article_fetches < 40:
+                # Truncated summaries often omit the date that the
+                # article body states; one polite fetch per candidate.
+                article_fetches += 1
+                release_date = article_date_fn(item, published, terms=(brand,))
+            if not release_date:
+                # Announced but undated (pre-sale/teaser/official
+                # images): keep as "date TBA" instead of dropping the
+                # model entirely — the biggest funnel loss found in
+                # the 2026-12-26 diagnosis.
+                release_date = tba_release_date(item)
+            if not release_date:
+                continue  # no date and not a clear future announcement
+            today = datetime.now(timezone.utc).date()
+            if release_date["end"] < today.isoformat():
+                continue  # app shows upcoming releases only
+            if release_date["precision"] == "year" \
+                    and int(release_date["start"][:4]) <= today.year:
+                continue  # "launched in 2026" is not an upcoming release
             fresh += 1
             release_kind, market = classify_release(
                 item["title"], item["summary"], source.get("country"))
@@ -1407,11 +1973,14 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
                 image_url = og_image_fn(source, item)
                 if image_url:
                     image_credit_url = item["link"]
+            model = model_from_title(item["title"], brand, item["summary"])
+            variant_kind, derivative_type = classify_variant(
+                item["title"], item["summary"], model)
             entry = {
                 "id": f"crawl-{h[:12]}",
                 "brand": brand,
                 "brandCountry": brand_country,
-                "model": model_from_title(item["title"], brand, item["summary"]),
+                "model": model,
                 "releaseDate": release_date,
                 # Press image only from OEM press / official YouTube
                 # feeds (press_image); news photos are never hotlinked.
@@ -1421,6 +1990,9 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
                 # Official press page the photo came from (attribution
                 # link in the detail view); None for feed-declared images.
                 "imageCreditUrl": image_credit_url,
+                # Remote original once the photo is localised/resized
+                # into assets/photos/ (localize_images); None until then.
+                "imageOriginalUrl": None,
                 "logoUrl": None,
                 "source": {"name": label, "url": item["link"]},
                 # All sources reporting this release; duplicate merging
@@ -1434,6 +2006,10 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
                 "confidence": classify_confidence(
                     source.get("type"), item["title"], item["summary"],
                     has_date=bool(release_date)),
+                # New model vs derivative of an existing model
+                # (police/L/performance/facelift/...), see classify_variant.
+                "variantKind": variant_kind,
+                "derivativeType": derivative_type,
                 "createdAt": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
                 # Explicit specs stated in title/summary only.
                 "details": extract_details(item["title"], item["summary"]),
@@ -1511,18 +2087,21 @@ def is_duplicate(a: dict, b: dict) -> bool:
     if not model_a or model_a != _normalize_model(b.get("brand", ""),
                                                   b.get("model", "")):
         return False
-    if a.get("releaseKind") != b.get("releaseKind"):
+    period_a, period_b = _period(a), _period(b)
+    if not period_a or not period_b:
         return False
+    kind_a, kind_b = a.get("releaseKind"), b.get("releaseKind")
+    if kind_a and kind_b and kind_a != kind_b:
+        return False  # unknown kind never blocks (same model+period)
     # A premiere and the later start of deliveries are different events;
     # "unknown"/missing phase does not distinguish, so it never blocks.
     phase_a, phase_b = a.get("eventPhase"), b.get("eventPhase")
     if phase_a not in (None, "unknown") and phase_b not in (None, "unknown") \
             and phase_a != phase_b:
         return False
-    if (a.get("market") or {}).get("code") != (b.get("market") or {}).get("code"):
-        return False
-    period_a, period_b = _period(a), _period(b)
-    if not period_a or not period_b:
+    market_a = (a.get("market") or {}).get("code")
+    market_b = (b.get("market") or {}).get("code")
+    if market_a and market_b and market_a != market_b:
         return False
     return period_a[0] <= period_b[1] and period_b[0] <= period_a[1]
 
@@ -1571,7 +2150,7 @@ def _merge_pair(primary: dict, other: dict) -> dict:
     if _CONFIDENCE_RANK.get(other.get("confidence"), 0) \
             > _CONFIDENCE_RANK.get(primary.get("confidence"), 0):
         primary["confidence"] = other.get("confidence")
-    for field in ("logoUrl", "brandCountry", "market"):
+    for field in ("logoUrl", "brandCountry", "market", "releaseKind"):
         if not primary.get(field) and other.get(field):
             primary[field] = copy.deepcopy(other[field])
     # Image and its attribution always travel together.
@@ -1579,10 +2158,16 @@ def _merge_pair(primary: dict, other: dict) -> dict:
         primary["imageUrl"] = other["imageUrl"]
         primary["imageSource"] = other.get("imageSource")
         primary["imageCreditUrl"] = other.get("imageCreditUrl")
+        primary["imageOriginalUrl"] = other.get("imageOriginalUrl")
     # A known phase beats "unknown"/missing on the primary.
     if primary.get("eventPhase") in (None, "unknown") \
             and other.get("eventPhase") not in (None, "unknown"):
         primary["eventPhase"] = other["eventPhase"]
+    # A classified variant beats an unclassified primary; the pair
+    # (variantKind, derivativeType) always travels together.
+    if not primary.get("variantKind") and other.get("variantKind"):
+        primary["variantKind"] = other["variantKind"]
+        primary["derivativeType"] = other.get("derivativeType")
     created = [e["createdAt"] for e in (primary, other) if e.get("createdAt")]
     if created:
         primary["createdAt"] = min(created)
@@ -1631,6 +2216,16 @@ def merge(existing: dict, new_entries: list[dict],
                     rebuilt["eventPhase"] = phase
             rebuilt.setdefault("eventPhase", phase)
             by_id[entry_id] = rebuilt
+    # Backfill variantKind/derivativeType on entries that predate the
+    # fields, from the stored original announcement + model name.
+    # Editorial values already present are never overwritten.
+    for entry in by_id.values():
+        if "variantKind" not in entry:
+            original = (entry.get("description") or {}).get("original", "")
+            kind, dtype = classify_variant(original, "",
+                                           entry.get("model", ""))
+            entry["variantKind"] = kind
+            entry["derivativeType"] = dtype
     # Backfill explicit specs (details) on real entries that predate
     # extraction, from their stored original announcement. Editorial /
     # demo details are never overwritten; entries whose text states no
@@ -1650,18 +2245,24 @@ def merge(existing: dict, new_entries: list[dict],
             if thumb:
                 entry["imageUrl"] = thumb
                 entry["imageSource"] = (entry.get("source") or {}).get("name")
-        if "imageSource" not in entry or "imageCreditUrl" not in entry:
-            # keep key order: imageUrl, imageSource, imageCreditUrl
+        if any(k not in entry for k in
+               ("imageSource", "imageCreditUrl", "imageOriginalUrl")):
+            # keep key order: imageUrl, imageSource, imageCreditUrl,
+            # imageOriginalUrl
             rebuilt = {}
             for key, value in entry.items():
-                if key in ("imageSource", "imageCreditUrl"):
+                if key in ("imageSource", "imageCreditUrl",
+                           "imageOriginalUrl"):
                     continue
                 rebuilt[key] = value
                 if key == "imageUrl":
                     rebuilt["imageSource"] = entry.get("imageSource")
                     rebuilt["imageCreditUrl"] = entry.get("imageCreditUrl")
+                    rebuilt["imageOriginalUrl"] = entry.get(
+                        "imageOriginalUrl")
             rebuilt.setdefault("imageSource", None)
             rebuilt.setdefault("imageCreditUrl", None)
+            rebuilt.setdefault("imageOriginalUrl", None)
             entry.clear()
             entry.update(rebuilt)
     deduped, merged_count = dedupe_releases(list(by_id.values()))
@@ -1669,8 +2270,9 @@ def merge(existing: dict, new_entries: list[dict],
         print(f"Duplicate merging: {merged_count} entr"
               f"{'y' if merged_count == 1 else 'ies'} merged into existing "
               "releases (sources collected).")
-    releases = sorted(deduped,
-                        key=lambda r: (r["releaseDate"]["start"], r["brand"], r["model"]))
+    releases = sorted(deduped, key=lambda r: (
+        r["releaseDate"].get("precision") == "tba",  # TBA entries last
+        r["releaseDate"]["start"], r["brand"], r["model"]))
     # Regenerate the file note so it can never go stale (e.g. still claim
     # demo data after the demo entries were removed on 2026-12-26; they
     # live on only as backend/tests/fixtures/demo_releases.json).
@@ -1695,6 +2297,8 @@ def main() -> int:
     ap.add_argument("--output", default=str(root / "data" / "releases.json"))
     ap.add_argument("--state", default=str(root / "backend" / ".cache" / "state.json"))
     ap.add_argument("--blocklist", default=str(root / "backend" / "blocklist.json"))
+    ap.add_argument("--photos", default=str(root / "assets" / "photos"),
+                    help="directory for localised/resized press photos")
     ap.add_argument("--dry-run", action="store_true", help="fetch/parse but write nothing")
     args = ap.parse_args()
 
@@ -1702,8 +2306,10 @@ def main() -> int:
     state_path = Path(args.state)
     state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
     translate_fn = (lambda *a: None) if args.dry_run else translate.translate_text
-    new_entries, state = crawl(sources, state, translate_fn=translate_fn,
-                               og_image_fn=None if args.dry_run else fetch_og_image)
+    new_entries, state = crawl(
+        sources, state, translate_fn=translate_fn,
+        og_image_fn=None if args.dry_run else fetch_og_image,
+        article_date_fn=None if args.dry_run else fetch_article_date)
 
     output_path = Path(args.output)
     existing = json.loads(output_path.read_text(encoding="utf-8")) if output_path.exists() \
@@ -1715,6 +2321,11 @@ def main() -> int:
         calls = translate.enrich_descriptions(merged["releases"], sources)
         if calls:
             print(f"Description translation calls this run: {calls}")
+        # Localise/resize official press photos into assets/photos/
+        # (remote URL kept as imageOriginalUrl; failures keep remote).
+        localised = localize_images(merged["releases"], Path(args.photos))
+        if localised:
+            print(f"Press photos localised/resized: {localised}")
     changed = merged["releases"] != existing.get("releases")
     print(f"{len(new_entries)} new entr{'y' if len(new_entries) == 1 else 'ies'}; "
           f"total {len(merged['releases'])}; changed={changed}")

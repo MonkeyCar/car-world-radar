@@ -43,6 +43,8 @@
       "market": null,
       "eventPhase": "deliveries",
       "confidence": "confirmed",
+      "variantKind": "new_model",
+      "derivativeType": null,
       "description": {
         "en": "Audi presents its first supercar, the Nuvolari, with a high-performance hybrid powertrain. With 1,001 PS and a top speed of more than 350 km/h, it is set to become the most powerful and fastest production vehicle in Audi's history. Deliveries of the supercar, limited to 499 units, will begin in the first half of 2027.",
         "de": "Audi präsentiert mit dem Nuvolari seinen ersten Supersportwagen mit Hochleistungs-Hybridantrieb. Mit 1.001 PS und über 350 km/h Höchstgeschwindigkeit soll er das stärkste und schnellste Serienfahrzeug der Audi-Geschichte werden. Die Auslieferung des auf 499 Stück limitierten Supersportwagens beginnt im ersten Halbjahr 2027.",
@@ -89,6 +91,8 @@
       },
       "eventPhase": "premiere",
       "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
       "description": {
         "en": "BYD will launch the mid-size Ti 7 SUV (Fangchengbao Tai 7 in China) in South Korea in early 2027. BYD Korea completed emissions and noise certification last November and is preparing final certification for sales early next year. The Ti 7 comes as a pure EV and as a DM-i plug-in hybrid; the EV is expected first in the first half of 2027, with the PHEV to follow. A design-imitation lawsuit over the Land Rover Defender in Europe may also affect Korea.",
         "de": "BYD bringt den mittelgroßen SUV Ti 7 (in China Fangchengbao Tai 7) Anfang 2027 in Südkorea auf den Markt. BYD Korea hat die Emissions- und Geräuschzertifizierung vergangenen November abgeschlossen und bereitet die letzte Zertifizierung für den Verkaufsstart vor. Den Ti 7 gibt es als Elektroauto und als DM-i-Plug-in-Hybrid; zuerst soll in der ersten Jahreshälfte 2027 die Elektroversion kommen, der PHEV später.",
@@ -134,6 +138,8 @@
       },
       "eventPhase": "premiere",
       "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
       "description": {
         "en": "The Chery–JLR joint brand has shipped the first Freelander 8 SUVs to the Middle East ahead of the January 2027 launch. The first batch set sail from Guangzhou, making the Middle East the brand's first stop in its overseas expansion.",
         "de": "Die Gemeinschaftsmarke von Chery und JLR hat die ersten Freelander 8 vor dem Marktstart im Januar 2027 in den Nahen Osten verschifft. Die erste Charge legte in Guangzhou ab – der Nahe Osten ist damit die erste Station der Auslandsexpansion der Marke.",
@@ -180,6 +186,8 @@
       },
       "eventPhase": "premiere",
       "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
       "description": {
         "en": "The new electric Nissan Juke shows its rear lights and its boldest design yet. Nissan is revealing the rear light signature of its future urban SUV ahead of its European premiere in January 2027 and its market arrival during spring.",
         "de": "Der neue elektrische Nissan Juke zeigt seine Rückleuchten und sein bisher mutigstes Design. Nissan enthüllt die Heck-Lichtsignatur seines künftigen Stadt-SUV vor der Europapremiere im Januar 2027 und dem Marktstart im Frühjahr.",
@@ -222,6 +230,8 @@
       "market": null,
       "eventPhase": "premiere",
       "confidence": "likely",
+      "variantKind": "derivative",
+      "derivativeType": "police",
       "description": {
         "en": "The Rivian R2 is getting a police version: upfitter HedFleet in Irvine, California, has unveiled the R2PD Adventure Patrol, billed as the world's first Rivian R2 police vehicle. Validation is complete and the first customer, a US police department, is planned for the first quarter of 2027. There is no price yet.",
         "de": "Der Rivian R2 bekommt eine Polizeiversion: Der Ausrüster HedFleet aus Irvine, Kalifornien, hat den R2PD Adventure Patrol vorgestellt, das erste Rivian-R2-Polizeifahrzeug der Welt. Die Validierung ist abgeschlossen, der erste Kunde – eine US-Polizeibehörde – ist für das erste Quartal 2027 geplant. Einen Preis gibt es noch nicht.",
@@ -267,6 +277,8 @@
       },
       "eventPhase": "premiere",
       "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
       "description": {
         "en": "A camouflaged Voyah Dream 9 MPV has been spied in Malaysia on the NKVE highway ahead of its Q1 2027 launch there.",
         "de": "Ein getarnter Voyah Dream 9 wurde in Malaysia auf der NKVE-Autobahn gesichtet – vor dem dortigen Marktstart im ersten Quartal 2027.",
@@ -312,6 +324,8 @@
       },
       "eventPhase": "premiere",
       "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
       "description": {
         "en": "Zeekr has unveiled its 2027 South Korea product plan with three new models. The Zeekr 7GT will go on sale first in South Korea in early 2027, followed by the flagship Zeekr 9X and 8X SUVs.",
         "de": "Zeekr hat seinen Produktplan 2027 für Südkorea mit drei neuen Modellen vorgestellt. Der Zeekr 7GT kommt Anfang 2027 zuerst in Südkorea in den Verkauf, gefolgt von den Flaggschiff-SUVs Zeekr 9X und 8X.",
@@ -359,6 +373,8 @@
       "market": null,
       "eventPhase": "premiere",
       "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
       "description": {
         "en": "Mahindra's new flagship electric SUV, the seven-seat Beacon, could have five screens inside its cabin — three dashboard displays plus two monitors for its camera-based exterior digital mirror system — when it makes its global debut in Udaipur on 11 January 2027.",
         "de": "Mahindras neues elektrisches Flaggschiff-SUV, der siebensitzige Beacon, könnte fünf Bildschirme im Innenraum haben – drei Displays im Armaturenbrett plus zwei Monitore für das kamerabasierte digitale Außenspiegel-System –, wenn er am 11. Januar 2027 in Udaipur seine Weltpremiere feiert.",
@@ -399,6 +415,8 @@
       "market": null,
       "eventPhase": "premiere",
       "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
       "description": {
         "en": "Toyota's Land Cruiser BASE will exhibit the SCION BY TOYOTA concept model 'SxS Concept' at Tokyo Auto Salon 2027, where it will be shown in Japan for the first time. The show runs 15–17 January 2027 at Makuhari Messe.",
         "de": "Toyotas Land Cruiser BASE stellt das Konzeptmodell „SxS Concept“ von SCION BY TOYOTA auf dem Tokyo Auto Salon 2027 aus, wo es erstmals in Japan gezeigt wird. Die Messe läuft vom 15. bis 17. Januar 2027 in der Makuhari Messe.",
@@ -442,6 +460,8 @@
       },
       "eventPhase": "premiere",
       "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
       "description": {
         "en": "BYD is pressing ahead with the mid-February 2027 Australia launch of the Ti 7, despite a lawsuit by JLR seeking to block the model's launch over alleged design similarities to the Land Rover Defender.",
         "de": "BYD hält am Australien-Start des Ti 7 Mitte Februar 2027 fest, trotz einer Klage von JLR, die den Marktstart des Modells wegen angeblicher Design-Ähnlichkeiten zum Land Rover Defender blockieren will.",
@@ -462,7 +482,7 @@
         "label": "23 February 2027",
         "originalText": "El Porsche 718 Boxster eléctrico ya tiene fecha de presentación y una curiosa sorpresa donde antes estaban los escapes. Porsche ha confirmado que el nuevo 718 Boxster eléctrico se presentará el 23 de febrero de 2027. El descapotable alemán heredará tecnología del 911, contará con una batería de 800 voltios y esconderá su toma de carga en el lugar donde tradicionalmente se encontraban las salidas de escape."
       },
-      "imageUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?id=341752&w=700&h=467&crop=0&public=1&cs=861512272aedc397",
+      "imageUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?id=341550&w=1200&h=675&crop=0&public=1&cs=a7fe204a7336df13",
       "imageSource": "Porsche",
       "imageCreditUrl": "https://newsroom.porsche.com/en/2026/products/porsche-all-electric-718-boxster-development-43799.html",
       "logoUrl": null,
@@ -488,6 +508,8 @@
       "market": null,
       "eventPhase": "premiere",
       "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
       "description": {
         "en": "The electric Porsche 718 Boxster now has a presentation date: Porsche has confirmed it will be presented on 23 February 2027. The German convertible will inherit technology from the 911, feature an 800-volt battery and hide its charging port where the exhaust pipes used to be.",
         "de": "Der elektrische Porsche 718 Boxster hat jetzt einen Präsentationstermin: Porsche hat bestätigt, dass er am 23. Februar 2027 vorgestellt wird. Das deutsche Cabrio erbt Technik vom 911, bekommt eine 800-Volt-Batterie und versteckt den Ladeanschluss dort, wo früher die Auspuffrohre waren.",
@@ -531,6 +553,8 @@
       },
       "eventPhase": "premiere",
       "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
       "description": {
         "en": "Rivian says the R2 is coming to Canada in mid-2027, still without a price. Chief Software Officer Wassym Bensaid shared the timing on X; with Canada charging a 25% tariff on US-built cars, the price is the number that matters most.",
         "de": "Rivian bringt den R2 Mitte 2027 nach Kanada, noch ohne Preis. Chief Software Officer Wassym Bensaid teilte den Termin auf X mit; da Kanada 25 % Zoll auf in den USA gebaute Autos erhebt, ist der Preis die entscheidende Zahl.",
@@ -577,6 +601,8 @@
       "market": null,
       "eventPhase": "unknown",
       "confidence": "likely",
+      "variantKind": "derivative",
+      "derivativeType": "long_wheelbase",
       "description": {
         "en": "Tesla's six-seat Model Y L now lists at $63,990 in the US, $2,000 more than when orders opened in July. Ordered today, Tesla's configurator says it will arrive sometime between March and May 2027; with destination and order fees the total comes to $65,630 before tax. The only version available is the 'Launch Series'.",
         "de": "Teslas sechssitziges Model Y L kostet in den USA jetzt 63.990 US-Dollar, 2.000 Dollar mehr als zum Bestellstart im Juli. Wer heute bestellt, bekommt es laut Tesla-Konfigurator zwischen März und Mai 2027; mit Überführungs- und Bestellgebühren sind es 65.630 Dollar vor Steuern. Verfügbar ist nur die „Launch Series“.",
@@ -619,6 +645,8 @@
       "market": null,
       "eventPhase": "premiere",
       "confidence": "likely",
+      "variantKind": "derivative",
+      "derivativeType": "performance",
       "description": {
         "en": "Great Wall Motor has unveiled the stretched six-seat Tank 700 GF with a 3.0-litre V6, opening blind orders for the first model in its new GF performance line. Chairman Wei Jianjun also confirmed a June or July 2027 debut for its V8 GT3 race car.",
         "de": "Great Wall Motor hat den verlängerten sechssitzigen Tank 700 GF mit 3,0-Liter-V6 vorgestellt und Blindbestellungen für das erste Modell seiner neuen GF-Performance-Linie eröffnet. Chairman Wei Jianjun bestätigte außerdem ein Debüt seines V8-GT3-Rennwagens im Juni oder Juli 2027.",

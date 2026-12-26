@@ -318,12 +318,17 @@ def _asian_date(s: str, original: str) -> dict | None:
     return None
 
 
-def normalize_date(text: str) -> dict | None:
-    """Parse a date phrase (or a snippet containing one). None if unresolved."""
+def normalize_date(text: str, reference: date | None = None) -> dict | None:
+    """Parse a date phrase (or a snippet containing one). None if unresolved.
+
+    `reference` (default: today) anchors relative phrases: "next year",
+    month-without-year ("January 8" -> next such date), "end of December".
+    The crawler passes the item's publication date when known."""
     if not text:
         return None
     original = text.strip()
     s = " " + original.lower() + " "
+    ref = reference or date.today()
 
     # ISO date: 2027-09-15
     m = re.search(rf"\b{_YEAR}-(\d{{2}})-(\d{{2}})\b", s)
@@ -495,6 +500,83 @@ def normalize_date(text: str) -> dict | None:
         y, mo = int(m.group(1)), MONTHS[m.group(2)]
         start, end = _month_range(y, mo)
         return _result(start, end, "month", f"{MONTH_NAMES_EN[mo]} {y}", original)
+
+    # Beginning/end of a year: "beginning of 2027", "end of 2027"
+    # (Anfang/Ende already handled above; EN beginning was missing).
+    m = re.search(rf"\b(beginning|start|end|close) of\s+{_YEAR}\b", s)
+    if m:
+        y = int(m.group(2))
+        if m.group(1) in ("beginning", "start"):
+            return _period(y, 1, 3, "part_of_year", f"Early {y}", original)
+        return _period(y, 10, 12, "part_of_year", f"Late {y}", original)
+
+    # Month + day without year ("launch set for January 8", "6 de janeiro"):
+    # infer the next such date on/after the reference (publication) date.
+    m = re.search(rf"\b{_MONTH_RE}\s+(\d{{1,2}})(?:st|nd|rd|th)?\b(?!\s*,?\s*20\d\d)", s) or \
+        re.search(rf"\b(\d{{1,2}})\.?\s+(?:de\s+)?{_MONTH_RE}\b(?!\s+(?:de\s+)?20\d\d)", s)
+    if m:
+        if m.lastindex == 2 and m.group(1) in MONTHS:
+            mo, d = MONTHS[m.group(1)], int(m.group(2))
+        else:
+            d, mo = int(m.group(1)), MONTHS[m.group(2)]
+        for y in (ref.year, ref.year + 1):
+            try:
+                dt = date(y, mo, d)
+            except ValueError:
+                break
+            if dt >= ref:
+                return _result(dt, dt, "day",
+                               f"{d} {MONTH_NAMES_EN[mo]} {y}", original)
+
+    # End/beginning of a named month without year ("end of December").
+    m = re.search(rf"\b(end|beginning|start|late|early)\s+of\s+{_MONTH_RE}\b", s)
+    if m:
+        mo = MONTHS[m.group(2)]
+        y = ref.year if mo >= ref.month else ref.year + 1
+        start, end = _month_range(y, mo)
+        if m.group(1) in ("end", "late"):
+            start = date(y, mo, 21)
+            label = f"Late {MONTH_NAMES_EN[mo]} {y}"
+        else:
+            end = date(y, mo, 10)
+            label = f"Early {MONTH_NAMES_EN[mo]} {y}"
+        return _result(start, end, "part_of_year", label, original)
+
+    # Relative year: "next year", "nächstes Jahr", 明年, 내년, 来年,
+    # "el próximo año", "l'année prochaine", "il prossimo anno",
+    # "no próximo ano", "volgend jaar", "w przyszłym roku",
+    # "gelecek yıl", "năm sau", "tahun depan", "ปีหน้า".
+    if re.search(r"\bnext year\b|nächstes jahr|naechstes jahr|"
+                 r"el próximo año|el proximo año|l'année prochaine|"
+                 r"il prossimo anno|no próximo ano|no proximo ano|"
+                 r"volgend jaar|w przyszłym roku|gelecek yıl|"
+                 r"năm sau|tahun depan|ปีหน้า|明年|내년|来年|明年|明年", s):
+        y = ref.year + 1
+        return _result(date(y, 1, 1), date(y, 12, 31), "year", str(y),
+                       original)
+    # "this year" only with a launch-ish context nearby (else it is
+    # usually a sales/fiscal statement, not a release date).
+    if re.search(r"\bthis year\b|今年|올해|今年", s) and re.search(
+            r"launch|debut|premiere|on sale|上市|发布|출시|発売|登場", s):
+        y = ref.year
+        return _result(date(y, 1, 1), date(y, 12, 31), "year", str(y),
+                       original)
+
+    # Bare year in launch context inside a snippet: "ahead of 2027 launch",
+    # "2027年上市", "2027년 출시", "launches in 2027", "coming in 2027".
+    # "2027 model year" deliberately does not match (not a release date).
+    m = re.search(rf"\b{_YEAR}\s*(?:launch|debut|premiere|上市|发布|首发|"
+                  rf"출시|発売|登場|tanıtım|lansman)\b", s) or \
+        re.search(rf"\b(?:launch(?:es|ing)?|debut(?:s|ing)?|premiere|"
+                  rf"coming|arrives?|arriving|on sale|goes on sale|"
+                  rf"scheduled for|set for|planned for|due in)\s+"
+                  rf"(?:in\s+)?{_YEAR}\b", s) or \
+        re.search(rf"\b{_YEAR}年\s*(?:上市|发布|首发|亮相|交付)", s) or \
+        re.search(rf"\b{_YEAR}년\s*(?:출시|공개|발표)", s)
+    if m:
+        y = int(m.group(1))
+        return _result(date(y, 1, 1), date(y, 12, 31), "year", str(y),
+                       original)
 
     # Bare year (only when it is essentially the whole phrase, to avoid
     # matching model years inside long snippets): "2028", "in 2028", "ab 2028"

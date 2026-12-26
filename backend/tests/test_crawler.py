@@ -1100,6 +1100,208 @@ class TestCurrentDataQualityGate(unittest.TestCase):
                 self.assertIsNotNone(detected)
                 self.assertEqual(detected[0], r["brand"])
 
+class TestClassifyVariant(unittest.TestCase):
+    def variant(self, title, summary="", model=""):
+        return crawler.classify_variant(title, summary, model)
+
+    def test_police_derivative(self):
+        self.assertEqual(
+            self.variant("Rivian R2 becomes a police SUV",
+                         "the world's first Rivian R2 police vehicle", "R2"),
+            ("derivative", "police"))
+        self.assertEqual(
+            self.variant("VW ID.4 als Polizeifahrzeug vorgestellt"),
+            ("derivative", "police"))
+
+    def test_long_wheelbase(self):
+        self.assertEqual(
+            self.variant("Tesla Model Y L", "six-seat Model Y L", "Model Y L"),
+            ("derivative", "long_wheelbase"))
+        self.assertEqual(
+            self.variant("全新宝马5系加长版上市"),
+            ("derivative", "long_wheelbase"))
+        # Bare L suffix without long/seat wording is not enough.
+        self.assertEqual(self.variant("Some Car L launched", "", "Car L"),
+                         (None, None))
+
+    def test_performance_facelift_special_body(self):
+        self.assertEqual(
+            self.variant("Tank 700 GF", "first model in its new GF "
+                         "performance line", "Tank 700 GF"),
+            ("derivative", "performance"))
+        self.assertEqual(self.variant("Golf facelift debuts in 2027"),
+                         ("derivative", "facelift"))
+        self.assertEqual(self.variant("MX-5 special edition announced"),
+                         ("derivative", "special_edition"))
+        self.assertEqual(self.variant("Octavia wagon version revealed"),
+                         ("derivative", "body_variant"))
+        self.assertEqual(self.variant("S-Klasse als gepanzerte Version"),
+                         ("derivative", "special_vehicle"))
+
+    def test_new_model_and_unknown(self):
+        self.assertEqual(self.variant("All-new Zeekr 9X unveiled"),
+                         ("new_model", None))
+        self.assertEqual(self.variant("全新车型小鹏G7正式发布"),
+                         ("new_model", None))
+        # No variant signal -> unmarked, never forced.
+        self.assertEqual(self.variant("BYD Ti 7 launches in Korea"),
+                         (None, None))
+        # GT as a plain model name is not a performance derivative.
+        self.assertEqual(self.variant("New GT coupe debuts", "", "GT"),
+                         (None, None))
+
+
+class TestPhotoLocalisation(unittest.TestCase):
+    def test_resize_photo_bytes(self):
+        try:
+            import io
+            from PIL import Image
+        except Exception:
+            self.skipTest("Pillow not installed")
+        buf = io.BytesIO()
+        Image.new("RGB", (2400, 1200), (200, 30, 30)).save(buf, "PNG")
+        out = crawler.resize_photo_bytes(buf.getvalue())
+        self.assertIsNotNone(out)
+        img = Image.open(io.BytesIO(out))
+        self.assertEqual(img.size, (1200, 600))
+        self.assertEqual(img.format, "JPEG")
+        # Never upscales; undecodable bytes -> None (remote fallback).
+        small = io.BytesIO()
+        Image.new("RGB", (600, 400)).save(small, "JPEG")
+        self.assertEqual(
+            Image.open(io.BytesIO(
+                crawler.resize_photo_bytes(small.getvalue()))).size,
+            (600, 400))
+        self.assertIsNone(crawler.resize_photo_bytes(b"not an image"))
+
+    def test_localize_images_idempotent_and_fallback(self):
+        import tempfile
+        releases = [
+            {"id": "crawl-abc", "imageUrl": "https://oem.example/big.jpg"},
+            {"id": "crawl-def", "imageUrl": "https://oem.example/bad.jpg"},
+            {"id": "crawl-ghi", "imageUrl": "assets/photos/crawl-ghi.jpg"},
+            {"id": "crawl-jkl", "imageUrl": None},
+        ]
+        downloads = []
+        def fake_download(url):
+            downloads.append(url)
+            return b"bytes" if "big" in url else None
+        with tempfile.TemporaryDirectory() as tmp:
+            photos = Path(tmp) / "photos"
+            changed = crawler.localize_images(
+                releases, photos, download_fn=fake_download,
+                resize_fn=lambda data: b"jpeg-bytes")
+            self.assertEqual(changed, 1)
+            self.assertEqual(releases[0]["imageUrl"],
+                             "assets/photos/crawl-abc.jpg")
+            self.assertEqual(releases[0]["imageOriginalUrl"],
+                             "https://oem.example/big.jpg")
+            self.assertTrue((photos / "crawl-abc.jpg").exists())
+            # Failure keeps remote URL; already-local untouched.
+            self.assertEqual(releases[1]["imageUrl"],
+                             "https://oem.example/bad.jpg")
+            # Second run: local file adopted, no re-download of abc.
+            releases[0]["imageUrl"] = "https://oem.example/big.jpg"
+            downloads.clear()
+            self.assertEqual(crawler.localize_images(
+                releases, photos, download_fn=fake_download,
+                resize_fn=lambda data: b"x"), 1)
+            self.assertNotIn("https://oem.example/big.jpg", downloads)
+
+    def test_og_image_prefers_large_landscape_over_small_logo(self):
+        page = """<html><head>
+          <meta property="og:image" content="https://oem.example/logo.png">
+          <meta property="og:image:width" content="200">
+          <meta property="og:image:height" content="200">
+          </head><body>
+          <img src="https://oem.example/press-hero.jpg"
+               srcset="https://oem.example/press-hero-800.jpg 800w,
+                       https://oem.example/press-hero-1920.jpg 1920w"
+               width="1920" height="1080">
+          </body></html>"""
+        self.assertEqual(
+            crawler.extract_og_image(page, "https://oem.example/press"),
+            "https://oem.example/press-hero-1920.jpg")
+        # A proper large og:image still wins over body images.
+        page2 = page.replace("logo.png", "hero.jpg").replace(
+            'content="200"', 'content="1600"', 1)
+        self.assertEqual(
+            crawler.extract_og_image(page2, "https://oem.example/press"),
+            "https://oem.example/hero.jpg")
+
+class TestFunnelFixes(unittest.TestCase):
+    """2026-12-26 diagnosis: YouTube summaries, native-script brands,
+    missing languages, VW Golf collision, TBA entries."""
+
+    def test_youtube_media_description_is_summary(self):
+        feed = b"""<?xml version="1.0"?>
+        <feed xmlns="http://www.w3.org/2005/Atom"
+              xmlns:media="http://search.yahoo.com/mrss/"
+              xmlns:yt="http://www.youtube.com/xml/schemas/2015">
+          <entry><title>Audi A2 e-tron reveal</title>
+            <link rel="alternate" href="https://www.youtube.com/watch?v=abc123XYZ_-"/>
+            <published>2026-12-20T10:00:00+00:00</published>
+            <yt:videoId>abc123XYZ_-</yt:videoId>
+            <media:group><media:description>World premiere in March 2027.
+            </media:description></media:group></entry></feed>"""
+        items = crawler.parse_feed(feed)
+        self.assertIn("March 2027", items[0]["summary"])
+
+    def test_native_script_brand_aliases(self):
+        sources = [{"brand": b, "country": c, "type": "oem"}
+                   for b, c in [("BYD", "China"), ("Toyota", "Japan"),
+                                ("Hyundai", "South Korea"),
+                                ("Lamborghini", "Italy")]]
+        self.assertEqual(crawler.detect_brand("比亚迪钛7即将上市", sources)[0], "BYD")
+        self.assertEqual(
+            crawler.detect_brand("新型トヨタ『GRセリカ』世界初公開", sources)[0],
+            "Toyota")
+        self.assertEqual(
+            crawler.detect_brand("현대 신형 투싼 출시 예정", sources)[0],
+            "Hyundai")
+        self.assertEqual(
+            crawler.detect_brand("ランボルギーニ新モデル発表", sources)[0],
+            "Lamborghini")
+
+    def test_missing_language_keywords(self):
+        for title in ("Стильный хэтчбек Chery QQ5 готовится к премьере",
+                      "Volvo bekräftar nya elbilen EX50 – kommer nästa år",
+                      "Škoda Epiq má premiéru v roce 2027",
+                      "Bentley Torcal: toutes les nouveautés à venir"):
+            self.assertTrue(crawler.looks_like_release(
+                {"title": title, "summary": ""}), title)
+
+    def test_vw_golf_is_not_corporate_noise(self):
+        self.assertTrue(crawler.looks_like_release(
+            {"title": "World premiere of the new Golf GTI in 2027",
+             "summary": ""}))
+        self.assertFalse(crawler.looks_like_release(
+            {"title": "Audi golf tournament sponsorship announced",
+             "summary": ""}))
+
+    def test_tba_release_date_rules(self):
+        from datetime import date, timedelta
+        today = date(2026, 12, 26)
+        recent = (today - timedelta(days=3)).isoformat() + "T10:00:00+00:00"
+        item = {"title": "Chery QQ5 EV revealed in official images",
+                "summary": "Ahead of launch in China.",
+                "published": recent}
+        result = crawler.tba_release_date(item, today)
+        self.assertEqual(result["precision"], "tba")
+        self.assertEqual(result["label"], "Date TBA")
+        # Past-tense launch-day news and archive items stay out.
+        item["title"] = "Chery QQ5 EV officially launched today"
+        item["summary"] = "Pre-sale prices announced."
+        self.assertIsNone(crawler.tba_release_date(item, today))
+        item["title"] = "Chery QQ5 EV teaser"
+        item["published"] = "2025-01-01T10:00:00+00:00"
+        self.assertIsNone(crawler.tba_release_date(item, today))
+        # No future signal -> no TBA entry.
+        item["published"] = recent
+        item["title"] = "Chery QQ5 EV details"
+        item["summary"] = "Some specifications."
+        self.assertIsNone(crawler.tba_release_date(item, today))
+
 
 if __name__ == "__main__":
     unittest.main()

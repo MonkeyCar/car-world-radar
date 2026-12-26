@@ -15,10 +15,12 @@ const I18N = {
     ideas:"Planned settings",idea1:"Favourite brands & models with a personal watchlist",idea2:"Units: km / miles, PS / kW / hp",
     idea3:"Date precision filter (exact day only vs. including vague dates)",idea4:"Drivetrain filter (BEV, hybrid, REEV, petrol…)",
     calHint:"Tap a highlighted day to jump to its release in the Timeline. Releases without an exact day are listed under the calendar for their period.",
-    kindNew:"NEW",kindShow:"SHOW",kindWorld:"World premiere",kindMarket:"Market premiere",kindShowcar:"Show car",periodReleases:"Period releases",
+    kindNew:"NEW",kindShow:"SHOW",kindWorld:"World premiere",kindMarket:"Market premiere",kindShowcar:"Show car",periodReleases:"Period releases",dateTba:"Date TBA",announcedTba:"Announced · date TBA",
     phasePremiere:"Premiere",phaseLaunch:"Launch",phaseDeliveries:"Deliveries",
     filterAll:"All",filterWorld:"🌐 World",filterMarket:"Market",filterShow:"Show",filterDeliveries:"Delivery",
     confConfirmed:"Confirmed",confLikely:"Likely",confRumour:"Rumour",sources:"Sources",
+    variantDerivative:"↳ Derivative",variantNewModel:"New model",derivativeOf:"Derivative",
+    deriv_police:"Police version",deriv_long_wheelbase:"Long-wheelbase version",deriv_performance:"Performance version",deriv_special_edition:"Special edition",deriv_facelift:"Facelift",deriv_body_variant:"Body variant",deriv_special_vehicle:"Special vehicle",
     week:"Week",releases:"releases",release:"release",noResults:"No releases match these filters.",
     loadError:"Could not load release data. Please check your connection and reload.",
     noInfo:"No further information known yet.",source:"Source",announcedAs:"Announced as",originalAnnouncement:"Original announcement",
@@ -35,10 +37,12 @@ const I18N = {
     ideas:"Geplante Einstellungen",idea1:"Lieblingsmarken & -modelle mit persönlicher Watchlist",idea2:"Einheiten: km / Meilen, PS / kW / hp",
     idea3:"Filter für Datumsgenauigkeit (nur exakter Tag vs. inkl. vager Angaben)",idea4:"Antriebsfilter (BEV, Hybrid, REEV, Verbrenner…)",
     calHint:"Tippe auf einen hervorgehobenen Tag, um zum Release in der Timeline zu springen. Releases ohne exakten Tag stehen unter dem Kalender für ihren Zeitraum.",
-    kindNew:"NEU",kindShow:"SHOW",kindWorld:"Weltpremiere",kindMarket:"Marktpremiere",kindShowcar:"Showcar",periodReleases:"Zeitraum-Releases",
+    kindNew:"NEU",kindShow:"SHOW",kindWorld:"Weltpremiere",kindMarket:"Marktpremiere",kindShowcar:"Showcar",periodReleases:"Zeitraum-Releases",dateTba:"Termin offen",announcedTba:"Angekündigt · Termin offen",
     phasePremiere:"Premiere",phaseLaunch:"Marktstart",phaseDeliveries:"Auslieferung",
     filterAll:"Alle",filterWorld:"🌐 Welt",filterMarket:"Markt",filterShow:"Show",filterDeliveries:"Lieferung",
     confConfirmed:"Bestätigt",confLikely:"Wahrscheinlich",confRumour:"Gerücht",sources:"Quellen",
+    variantDerivative:"↳ Derivat",variantNewModel:"Neues Modell",derivativeOf:"Derivat",
+    deriv_police:"Polizeiversion",deriv_long_wheelbase:"Langversion",deriv_performance:"Performance-Version",deriv_special_edition:"Sondermodell",deriv_facelift:"Facelift",deriv_body_variant:"Karosserievariante",deriv_special_vehicle:"Sonderfahrzeug",
     week:"KW",releases:"Releases",release:"Release",noResults:"Keine Releases für diese Filter.",
     loadError:"Release-Daten konnten nicht geladen werden. Bitte Verbindung prüfen und neu laden.",
     noInfo:"Noch keine weiteren Informationen bekannt.",source:"Quelle",announcedAs:"Angekündigt als",originalAnnouncement:"Originalmeldung",
@@ -145,6 +149,7 @@ const MONTH_DE = {January:"Januar",February:"Februar",March:"März",April:"April
 const PERIOD_DE = {Early:"Anfang",Mid:"Mitte",Late:"Ende",Spring:"Frühjahr",
   Summer:"Sommer",Autumn:"Herbst",Fall:"Herbst",Winter:"Winter"};
 function dateLabel(label) {
+  if (label === "Date TBA") return t("dateTba");
   if (!label || state.lang !== "de") return label || "";
   const exact = label.match(/^(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})$/);
   if (exact) return `${exact[1]}. ${MONTH_DE[exact[2]]} ${exact[3]}`;
@@ -222,6 +227,31 @@ function confidenceBadge(r) {
   const label = confidenceLabel(r);
   if (!label) return "";
   return `<span class="pill conf conf-${esc(r.confidence)}">${esc(label)}</span>`;
+}
+/* Variant badge (set server-side): derivative of an existing model
+   (police / L / performance / facelift / ...) vs explicitly new model.
+   Distinct dashed-outline pill so it never reads as a premiere badge;
+   the detail view names the derivative type. */
+function derivativeTypeLabel(r) {
+  return r.derivativeType ? t("deriv_" + r.derivativeType) : "";
+}
+function variantBadge(r) {
+  if (r.variantKind === "derivative") {
+    const type = derivativeTypeLabel(r);
+    const title = type ? `${t("derivativeOf")}: ${type}` : t("variantDerivative");
+    return `<span class="pill variant variant-derivative" title="${esc(title)}">${esc(t("variantDerivative"))}</span>`;
+  }
+  if (r.variantKind === "new_model")
+    return `<span class="pill variant variant-new" title="${esc(t("variantNewModel"))}">${esc(t("variantNewModel"))}</span>`;
+  return "";
+}
+function variantLabel(r) {
+  if (r.variantKind === "derivative") {
+    const type = derivativeTypeLabel(r);
+    return type ? `${t("derivativeOf")}: ${type}` : t("variantDerivative");
+  }
+  if (r.variantKind === "new_model") return t("variantNewModel");
+  return "";
 }
 
 /* Spec labels: details store canonical EN vehicle types and drivetrain
@@ -359,19 +389,21 @@ function filtered() {
 function renderTimeline() {
   const list = $("timelineList");
   const items = filtered().slice().sort((a, b) =>
+    (a.releaseDate.precision === "tba") - (b.releaseDate.precision === "tba") ||
     a.releaseDate.start.localeCompare(b.releaseDate.start) || a.brand.localeCompare(b.brand));
   $("timelineStatus").textContent = items.length
     ? `${items.length} ${items.length === 1 ? t("release") : t("releases")}` : "";
   if (!items.length) { list.innerHTML = `<p class="empty">${esc(t("noResults"))}</p>`; return; }
   let html = "", lastKey = null;
   for (const r of items) {
-    const key = r.releaseDate.start;
+    const isTba = r.releaseDate.precision === "tba";
+    const key = isTba ? "tba" : r.releaseDate.start;
     if (key !== lastKey) {
       if (lastKey !== null) html += "</div>";
-      const d = parseDate(key);
+      const d = parseDate(r.releaseDate.start);
       const vague = r.releaseDate.precision !== "day";
-      html += `<div class="day-group"><div class="day-header"><h2>${esc(vague ? dateLabel(r.releaseDate.label) : fmtDate(key))}</h2>` +
-        `<span class="cw">${esc(t("week"))} ${isoWeek(d)}</span></div>`;
+      html += `<div class="day-group"><div class="day-header"><h2>${esc(isTba ? t("announcedTba") : vague ? dateLabel(r.releaseDate.label) : fmtDate(key))}</h2>` +
+        (isTba ? "" : `<span class="cw">${esc(t("week"))} ${isoWeek(d)}</span>`) + `</div>`;
       lastKey = key;
     }
     const det = r.details || {};
@@ -380,7 +412,7 @@ function renderTimeline() {
       <span class="card-body">
         ${brandRow(r)}
         <span class="card-model">${esc(r.model)}</span>
-        <span class="card-meta">${kindBadge(r)}${phaseBadge(r)}${confidenceBadge(r)}${det.vehicleType ? `<span class="pill">${esc(vehicleTypeLabel(det.vehicleType))}</span>` : ""}${det.drivetrain ? `<span class="pill">${esc(drivetrainLabel(det.drivetrain, true))}</span>` : ""}${det.seats ? `<span class="pill">${esc(det.seats)} ${esc(t("seatUnit"))}</span>` : ""}${det.powerPs ? `<span class="pill">${esc(fmtNum(det.powerPs))} PS</span>` : ""}${r.isDemo ? `<span class="pill">${esc(t("demoData"))}</span>` : ""}</span>
+        <span class="card-meta">${kindBadge(r)}${phaseBadge(r)}${variantBadge(r)}${confidenceBadge(r)}${det.vehicleType ? `<span class="pill">${esc(vehicleTypeLabel(det.vehicleType))}</span>` : ""}${det.drivetrain ? `<span class="pill">${esc(drivetrainLabel(det.drivetrain, true))}</span>` : ""}${det.seats ? `<span class="pill">${esc(det.seats)} ${esc(t("seatUnit"))}</span>` : ""}${det.powerPs ? `<span class="pill">${esc(fmtNum(det.powerPs))} PS</span>` : ""}${r.isDemo ? `<span class="pill">${esc(t("demoData"))}</span>` : ""}</span>
       </span></button>`;
   }
   list.innerHTML = html + "</div>";
@@ -408,7 +440,8 @@ function renderCalendar() {
       const key = r.releaseDate.start;
       if (!byDay.has(key)) byDay.set(key, []);
       byDay.get(key).push(r);
-    } else if (r.releaseDate.start <= monthEnd && r.releaseDate.end >= monthStart) {
+    } else if (r.releaseDate.precision !== "tba" &&
+               r.releaseDate.start <= monthEnd && r.releaseDate.end >= monthStart) {
       period.push(r);
     }
   }
@@ -437,7 +470,7 @@ function renderCalendar() {
     periodHost.innerHTML = `<h3 class="cal-period-title">${esc(t("periodReleases"))} · ${esc(monthName)}</h3>` +
       period.map((r) => `<button type="button" class="cal-period-row" data-jump="${esc(r.id)}">
         ${logoBadge(r)}<span class="cal-period-name">${esc(r.brand)} ${esc(r.model)}</span>
-        ${kindBadge(r)}${phaseBadge(r)}<span class="cal-period-label">${esc(dateLabel(r.releaseDate.label))}</span></button>`).join("");
+        ${kindBadge(r)}${phaseBadge(r)}${variantBadge(r)}<span class="cal-period-label">${esc(dateLabel(r.releaseDate.label))}</span></button>`).join("");
     periodHost.hidden = false;
   } else {
     periodHost.innerHTML = "";
@@ -516,7 +549,7 @@ function openDetail(id) {
     ${brandRow(r)}
     <h2 id="detailTitle">${esc(r.model)}</h2>
     <p><strong>${esc(dateLabel(r.releaseDate.label))}</strong>${announced}</p>
-    ${(r.releaseKind || r.confidence || pLabel) ? `<p class="detail-kind">${kindBadge(r)}${pBadge}${r.releaseKind ? `<span>${esc(kindLabel(r))}</span>` : ""}${pLabel && !pBadge ? `<span class="detail-phase">${esc(pLabel)}</span>` : ""}${confidenceBadge(r)}</p>` : ""}
+    ${(r.releaseKind || r.confidence || pLabel || r.variantKind) ? `<p class="detail-kind">${kindBadge(r)}${pBadge}${r.releaseKind ? `<span>${esc(kindLabel(r))}</span>` : ""}${pLabel && !pBadge ? `<span class="detail-phase">${esc(pLabel)}</span>` : ""}${variantBadge(r)}${r.variantKind ? `<span>${esc(variantLabel(r))}</span>` : ""}${confidenceBadge(r)}</p>` : ""}
     ${r.isDemo ? `<p class="hint">⚠ ${esc(t("demoNote"))}</p>` : ""}
     ${descText ? `<p class="detail-desc">${esc(descText)}</p>` : ""}
     ${specs.length ? `<dl class="spec-grid">${specs.join("")}</dl>` : ((descText || highlights) ? "" : `<p>${esc(t("noInfo"))}</p>`)}

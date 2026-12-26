@@ -9,13 +9,16 @@ India, Iran, Malaysia, UAE, …).
 > **14 real entries** — every one `isDemo: false` with a source link,
 > EN/DE description, confidence level and event phase. The former demo
 > entries were removed on 2026-12-26 and survive only as a test fixture
-> (`backend/tests/fixtures/demo_releases.json`). Coverage: **89 verified
+> (`backend/tests/fixtures/demo_releases.json`). > Coverage: **106 verified
 > feeds** enabled (13 OEM press portals, 32 official YouTube channels,
-> 44 multilingual news sources) and **175 OEM brands** in the registry.
+> 61 multilingual news sources incl. Gasgoo 盖世汽车 zh) and **175 OEM
+> brands** in the registry.
 > Features: release-kind badges (world/market premiere, show car),
 > confidence (confirmed/likely/rumour), event phase
-> (premiere/deliveries/…), rule-based spec extraction, press-image
-> pipeline (OEM/YouTube feeds only) and server-side EN/DE translations.
+> (premiere/deliveries/…), derivative marking (police/L/performance/
+> facelift/…), announced-but-undated ("date TBA") entries, rule-based
+> spec extraction, press-image pipeline (OEM/YouTube only, resized
+> server-side to max 1200px) and server-side EN/DE translations.
 
 ## Architecture
 
@@ -79,13 +82,14 @@ crawler or an LLM from the frontend, so cost/abuse stays bounded.
     "model": "Nuvolari",
     "releaseDate": {                     // normalized, see below
       "start": "2027-01-15", "end": "2027-01-15",
-      "precision": "day",                // day|month|season|quarter|half|part_of_year|year
+      "precision": "day",                // day|month|season|quarter|half|part_of_year|year|tba
       "label": "15 January 2027",        // canonical English label
       "originalText": "15 January 2027"  // as announced (any language)
     },
-    "imageUrl": "https://…",             // official OEM press photo (see below)
+    "imageUrl": "assets/photos/crawl-….jpg", // localised+resized press photo
     "imageSource": "Audi",               // attribution for imageUrl (brand)
     "imageCreditUrl": "https://…",       // official press page the photo came from
+    "imageOriginalUrl": "https://…",     // remote original before resizing
     "logoUrl": null,                     // brand logo (only with usage rights!)
     "source": { "name": "Audi", "url": "https://…" },
     "sources": [ /* all sources that reported it; [0] == source */ ],
@@ -94,6 +98,10 @@ crawler or an LLM from the frontend, so cost/abuse stays bounded.
     "market": null,                      // {code,label} for market premieres
     "eventPhase": "deliveries",          // premiere|launch|deliveries|unknown
     "confidence": "confirmed",           // confirmed|likely|rumour
+    "variantKind": "new_model",          // new_model|derivative|null
+    "derivativeType": null,              // police|long_wheelbase|performance|
+                                         // special_edition|facelift|
+                                         // body_variant|special_vehicle|null
     "description": {                     // translated server-side, see below
       "en": "…", "de": "…",             // concise summary per UI language
       "original": "…",                   // announcement excerpt (source language)
@@ -137,6 +145,18 @@ a photo when an official OEM press/product page for the model exists
 brand-logo stage is shown. Photos remain © their manufacturers, shown
 editorially with attribution; takedown requests are honoured promptly
 (remove `imageUrl`/`imageSource`/`imageCreditUrl` for the entry).
+Motif quality: candidates are scored (large landscape press photos win,
+logos/icons/tiny thumbnails lose), so the car is recognisable in the card.
+**Resizing/localisation:** the crawler downloads each official press
+image once, resizes it to max 1200px wide JPEG q80 (Pillow; optional —
+without it the remote URL stays) and stores `assets/photos/<entry-id>.jpg`;
+`imageUrl` then points at the local file and `imageOriginalUrl` keeps the
+remote original. Existing remote images are localised on the next crawl
+enrichment pass. The workflow must install Pillow and commit
+`assets/photos` — prepared as `docs/crawl.yml.proposed` for Timo to copy
+into `.github/workflows/crawl.yml` (the Muse GitHub App cannot write
+workflow files). Until then images stay remote-hotlinked, which works
+but can be large (BYD Tai 7 hero: 3840px/411 KB → 1200px/90 KB resized).
 
 ### Description translation (EN/DE)
 
@@ -191,9 +211,9 @@ No build step, no dependencies: plain HTML/CSS/JS + Python 3 stdlib.
    `CWR_LLM_API_KEY` (hosted free tier only). Leave unset to stay 100 %
    rule-based.
 
-## Sources: global radar (verified 2026-12-25)
+## Sources: global radar (verified 2026-12-25, expanded 2026-12-26)
 
-`backend/sources.json` holds 257 registered sources; **89 feeds are enabled**
+`backend/sources.json` holds 273 registered sources; **106 feeds are enabled**
 — every one fetched and verified (HTTP 200, parses as RSS/Atom, recent
 items) before enabling. Feed URLs are never guessed. Coverage:
 
@@ -201,12 +221,17 @@ items) before enabling. Feed URLs are never guessed. Coverage:
 | --- | ---: | --- |
 | OEM press portals (`oem`) | 13 | BMW Group, Volkswagen, Audi, Toyota, Honda, Nissan, Hyundai, Rivian, Subaru, Skoda, Rolls-Royce, Smart, Daihatsu (Polestar/Genesis feeds return HTML to automated clients, disabled) |
 | Official social (`social`) | 32 | Official OEM **YouTube** channels via YouTube RSS (VW, BMW, Mercedes-Benz, Audi, Porsche, Toyota, Hyundai, Kia, Ford, Tesla, BYD, NIO, XPeng, Geely, Chery, VinFast, Tata, Renault, Volvo, Nissan, Honda, Peugeot, Stellantis, MG, Xiaomi, Rivian, Lucid, Skoda, Dacia, Mahindra, Proton, Togg) |
-| News (`news`) | 44 | CarNewsChina, CnEVPost, Electrek + 41 more across languages/regions |
+| News (`news`) | 61 | CarNewsChina, CnEVPost, Electrek, Gasgoo 盖世汽车 (zh new-cars/NEV/OEM), InsideChinaAuto, InsideEVs, CleanTechnica, RushLane/MotorBeam/AutoX (IN), DetikOto (ID), CarGuide.ph (PH), Kuruma News (JP), AutoTribune/AutoDaily (KR) + more across languages/regions |
 
-Enabled-feed languages: en 48, es 6, ja 4, tr 4, de 3, it 3, ko 3, fr/nl/pl/pt/zh/vi 2 each,
-cs/el/ro/ru/sv/th 1 each. Keyword filter and date parser cover
-EN/DE/ES/FR/IT/PT/NL/PL/TR/JA/KO/ZH/VI/ID/TH (e.g. "septiembre de 2027",
-"été 2027", 2027年9月, 2027년 9월).
+Enabled-feed languages: en 56, es 7, ja 5, ko 5, zh 5, tr 4, de 3, it 3,
+pt 3, fr/nl/vi 2 each, cs/el/id/ro/ru/sv/th 1 each. Keyword filter and
+date parser cover EN/DE/ES/FR/IT/PT/NL/PL/TR/JA/KO/ZH/VI/ID/TH plus
+CS/EL/RO/RU/SV release terms; brand detection includes native-script
+aliases (比亚迪=BYD, トヨタ=Toyota, 현대=Hyundai, …). Dates also resolve
+relative/bare-year phrasing ("January 8", "2027 launch", "next year",
+明年上市) against the item's publication date, and announced-but-undated
+future releases (pre-sale/teaser/official images) are kept as
+precision `"tba"` entries instead of being dropped.
 
 Honest gaps:
 - Many OEMs offer **no public RSS** on their press portals (Mercedes-Benz,
@@ -224,9 +249,15 @@ Honest gaps:
   their ToS, so they are deliberately not crawled. Official YouTube RSS is
   the social channel we can do cleanly. Most videos state no release date
   and are filtered out; premieres/debuts with a date get through.
-- No auto-specific Chinese news RSS was verified (Gasgoo/Autohome/D1EV have
-  no discoverable feed); zh coverage is general-tech feeds (IT之家, 快科技)
-  behind the relevance filter, plus CnEVPost/CarNewsChina in English.
+- Chinese coverage: **Gasgoo 盖世汽车** publishes official category RSS
+  (新车/新能源/车企, enabled 2026-12-26) — the main Chinese-model firehose.
+  Autohome/Dongchedi/Yiche/D1EV/PCauto/Xcar/Cheshi/Ifeng/Sina/NetEase/Sohu/
+  Xchuxing have no usable official feed (checked 2026-12-26); 36kr's feed
+  exists but is not well-formed XML. WeChat/Bilibili/Weibo/Xiaohongshu have
+  no clean official feed route (public RSSHub instances are blocked/
+  unreliable and ToS-risky) and are deliberately not scraped.
+- Middle East has no verified auto-specific feed yet (ArabGT/YallaMotor/
+  Drive Arabia bot-blocked from the research network; retest from Actions).
 
 To add a source: find its official RSS/Atom feed, check `robots.txt`/ToS,
 fetch it to verify it parses with recent items, then add the entry
@@ -305,7 +336,7 @@ appear in CnEVPost/CarNewsChina headlines):
 
 ## Roadmap
 
-- [x] Verify & enable real source feeds (89 enabled: OEM press, OEM YouTube,
+- [x] Verify & enable real source feeds (106 enabled: OEM press, OEM YouTube,
       multilingual news — see Sources)
 - [ ] Re-probe 403/unreachable press sites from GitHub Actions; more OEM feeds
 - [x] Quality gate: blocklist, cross-source dedupe, confidence levels

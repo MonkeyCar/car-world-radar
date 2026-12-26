@@ -208,3 +208,7 @@ html[data-theme="light"] .pill.kind-show{color:#1a1402}
 .original{margin:14px 0;border:1px solid var(--border,rgba(148,163,184,.25));border-radius:12px;padding:10px 14px}
 .original summary{cursor:pointer;color:var(--muted);font-size:.9rem;font-weight:600}
 .original p{color:var(--muted);font-size:.9rem;line-height:1.55;margin:8px 0 2px}
+/* Variant badge: dashed outline, distinct from filled kind badges. */
+.pill.variant{border-style:dashed;font-weight:700}
+.pill.variant-derivative{color:var(--accent-2);border-color:color-mix(in srgb,var(--accent-2) 65%,transparent);background:color-mix(in srgb,var(--accent-2) 10%,transparent)}
+.pill.variant-new{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}

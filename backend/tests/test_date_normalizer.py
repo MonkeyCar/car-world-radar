@@ -184,6 +184,42 @@ class TestUnresolvable(unittest.TestCase):
                       "at the motor show", "Q5 is a model name, not a quarter"):
             self.assertIsNone(normalize_date(text), text)
 
+class TestRelativeAndBareYear(unittest.TestCase):
+    """Funnel diagnosis 2026-12-26: real announcements dropped because
+    the snippet said "January 8" / "2027 launch" / "next year" instead
+    of a fully specified date."""
+    REF = __import__("datetime").date(2026, 12, 26)
+
+    def check(self, text, start, end, precision):
+        result = normalize_date(text, self.REF)
+        self.assertIsNotNone(result, text)
+        self.assertEqual((result["start"], result["end"],
+                          result["precision"]), (start, end, precision), text)
+
+    def test_month_day_without_year_infers_next(self):
+        self.check("launch set for January 8", "2027-01-08", "2027-01-08", "day")
+        self.check("estreia mundial em 6 de janeiro",
+                   "2027-01-06", "2027-01-06", "day")
+        self.check("to launch on December 29", "2026-12-29", "2026-12-29", "day")
+
+    def test_beginning_end_of_year_and_month(self):
+        self.check("will arrive in the beginning of 2027",
+                   "2027-01-01", "2027-03-31", "part_of_year")
+        self.check("end of December", "2026-12-21", "2026-12-31",
+                   "part_of_year")
+
+    def test_next_year_multilingual(self):
+        for text in ("to go 100% hybrid next year", "明年上市", "내년 출시",
+                     "kommt nächstes Jahr", "llega el próximo año"):
+            self.check(text, "2027-01-01", "2027-12-31", "year")
+
+    def test_bare_year_in_launch_context(self):
+        for text in ("ahead of 2027 launch", "2027年上市", "2027년 출시",
+                     "launches in 2027", "Geely E5 ahead of 2027 debut"):
+            self.check(text, "2027-01-01", "2027-12-31", "year")
+        # Model year is not a release date.
+        self.assertIsNone(normalize_date("2027 model year", self.REF))
+
 
 if __name__ == "__main__":
     unittest.main()
