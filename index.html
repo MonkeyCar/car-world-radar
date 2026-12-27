@@ -26,10 +26,20 @@
 <main>
   <!-- TIMELINE -->
   <section id="view-timeline" class="view" aria-label="Timeline">
-    <div class="filters" role="search">
-      <div class="chip-row" id="filterCountryTimeline" role="group" aria-label="Country"></div>
-      <div class="chip-row" id="filterBrandTimeline" role="group" aria-label="Manufacturer"></div>
-      <div class="chip-row chip-row-kind" id="filterKindTimeline" role="group" aria-label="Release kind"></div>
+    <div class="filter-bar">
+      <button type="button" class="filter-toggle" id="filterToggleTimeline" aria-expanded="false" aria-controls="filtersTimeline">
+        <svg class="filter-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span data-i18n="filters">Filters</span>
+        <span class="filter-badge" id="filterBadgeTimeline" hidden></span>
+        <span class="filter-chevron" aria-hidden="true">▾</span>
+      </button>
+    </div>
+    <div class="filters" id="filtersTimeline" role="search" aria-hidden="true">
+      <div class="filters-inner">
+        <div class="chip-row" id="filterCountryTimeline" role="group" aria-label="Country"></div>
+        <div class="chip-row" id="filterBrandTimeline" role="group" aria-label="Manufacturer"></div>
+        <div class="chip-row chip-row-kind" id="filterKindTimeline" role="group" aria-label="Release kind"></div>
+      </div>
     </div>
     <p id="timelineStatus" class="status" role="status"></p>
     <div id="timelineList"></div>
@@ -37,10 +47,20 @@
 
   <!-- CALENDAR -->
   <section id="view-calendar" class="view" hidden aria-label="Calendar">
-    <div class="filters" role="search">
-      <div class="chip-row" id="filterCountryCalendar" role="group" aria-label="Country"></div>
-      <div class="chip-row" id="filterBrandCalendar" role="group" aria-label="Manufacturer"></div>
-      <div class="chip-row chip-row-kind" id="filterKindCalendar" role="group" aria-label="Release kind"></div>
+    <div class="filter-bar">
+      <button type="button" class="filter-toggle" id="filterToggleCalendar" aria-expanded="false" aria-controls="filtersCalendar">
+        <svg class="filter-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span data-i18n="filters">Filters</span>
+        <span class="filter-badge" id="filterBadgeCalendar" hidden></span>
+        <span class="filter-chevron" aria-hidden="true">▾</span>
+      </button>
+    </div>
+    <div class="filters" id="filtersCalendar" role="search" aria-hidden="true">
+      <div class="filters-inner">
+        <div class="chip-row" id="filterCountryCalendar" role="group" aria-label="Country"></div>
+        <div class="chip-row" id="filterBrandCalendar" role="group" aria-label="Manufacturer"></div>
+        <div class="chip-row chip-row-kind" id="filterKindCalendar" role="group" aria-label="Release kind"></div>
+      </div>
     </div>
     <div class="cal-nav">
       <button type="button" id="calPrev" aria-label="Previous month">‹</button>

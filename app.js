@@ -17,7 +17,7 @@ const I18N = {
     calHint:"Tap a highlighted day to jump to its release in the Timeline. Releases without an exact day are listed under the calendar for their period.",
     kindNew:"NEW",kindShow:"SHOW",kindWorld:"World premiere",kindMarket:"Market premiere",kindShowcar:"Show car",periodReleases:"Period releases",dateTba:"Date TBA",announcedTba:"Announced · date TBA",
     phasePremiere:"Premiere",phaseLaunch:"Launch",phaseDeliveries:"Deliveries",
-    filterAll:"All",filterWorld:"🌐 World",filterMarket:"Market",filterShow:"Show",filterDeliveries:"Delivery",
+    filters:"Filters",filterAll:"All types",filterWorld:"🌐 World",filterMarket:"Market",filterShow:"Show",filterDeliveries:"Delivery",
     confConfirmed:"Confirmed",confLikely:"Likely",confRumour:"Rumour",sources:"Sources",
     variantDerivative:"↳ Derivative",variantNewModel:"New model",derivativeOf:"Derivative",
     deriv_police:"Police version",deriv_long_wheelbase:"Long-wheelbase version",deriv_performance:"Performance version",deriv_special_edition:"Special edition",deriv_facelift:"Facelift",deriv_body_variant:"Body variant",deriv_special_vehicle:"Special vehicle",
@@ -39,7 +39,7 @@ const I18N = {
     calHint:"Tippe auf einen hervorgehobenen Tag, um zum Release in der Timeline zu springen. Releases ohne exakten Tag stehen unter dem Kalender für ihren Zeitraum.",
     kindNew:"NEU",kindShow:"SHOW",kindWorld:"Weltpremiere",kindMarket:"Marktpremiere",kindShowcar:"Showcar",periodReleases:"Zeitraum-Releases",dateTba:"Termin offen",announcedTba:"Angekündigt · Termin offen",
     phasePremiere:"Premiere",phaseLaunch:"Marktstart",phaseDeliveries:"Auslieferung",
-    filterAll:"Alle",filterWorld:"🌐 Welt",filterMarket:"Markt",filterShow:"Show",filterDeliveries:"Lieferung",
+    filters:"Filter",filterAll:"Alle Typen",filterWorld:"🌐 Welt",filterMarket:"Markt",filterShow:"Show",filterDeliveries:"Lieferung",
     confConfirmed:"Bestätigt",confLikely:"Wahrscheinlich",confRumour:"Gerücht",sources:"Quellen",
     variantDerivative:"↳ Derivat",variantNewModel:"Neues Modell",derivativeOf:"Derivat",
     deriv_police:"Polizeiversion",deriv_long_wheelbase:"Langversion",deriv_performance:"Performance-Version",deriv_special_edition:"Sondermodell",deriv_facelift:"Facelift",deriv_body_variant:"Karosserievariante",deriv_special_vehicle:"Sonderfahrzeug",
@@ -57,6 +57,7 @@ const state = {
   lang: localStorage.getItem("cwr-lang") || "en",
   theme: localStorage.getItem("cwr-theme") || "dark",
   calCursor: null, // Date at first of displayed month
+  filtersOpen: false, // collapsed by default; remembered while switching tabs
 };
 const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k;
 const $ = (id) => document.getElementById(id);
@@ -577,6 +578,23 @@ function kindChipRow(id) {
   $(id).innerHTML = options.map(([value, label]) =>
     `<button type="button" class="chip${value === state.kindPhase ? " active" : ""}" data-filter-type="kind" data-filter-value="${value}" aria-pressed="${value === state.kindPhase}">${esc(label)}</button>`).join("");
 }
+/* Filters hidden behind a toggle button (rarely used, list gets the
+   space). One shared open state for Timeline + Calendar; the badge on
+   the button counts active (non-"All") selections so a hidden filter
+   is never a surprise. */
+function updateFilterToggle() {
+  const count = [state.country, state.brand, state.kindPhase].filter(Boolean).length;
+  for (const view of ["Timeline", "Calendar"]) {
+    const btn = $(`filterToggle${view}`), panel = $(`filters${view}`), badge = $(`filterBadge${view}`);
+    if (!btn || !panel) continue;
+    btn.setAttribute("aria-expanded", String(state.filtersOpen));
+    btn.classList.toggle("has-active", count > 0);
+    panel.classList.toggle("open", state.filtersOpen);
+    panel.setAttribute("aria-hidden", String(!state.filtersOpen));
+    panel.inert = !state.filtersOpen;
+    if (badge) { badge.textContent = String(count); badge.hidden = count === 0; }
+  }
+}
 function fillFilters() {
   const countries = [...new Set(state.releases.map((r) => r.brandCountry))].sort();
   const brands = [...new Set(state.releases
@@ -589,7 +607,7 @@ function fillFilters() {
     kindChipRow(`filterKind${view}`);
   }
 }
-function applyFilters() { fillFilters(); renderTimeline(); renderCalendar(); }
+function applyFilters() { fillFilters(); updateFilterToggle(); renderTimeline(); renderCalendar(); }
 function switchTab(name) {
   document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
   for (const view of ["timeline", "calendar", "settings"])
@@ -611,6 +629,11 @@ async function init() {
   applyTheme(); applyI18n();
   const now = new Date(); state.calCursor = new Date(now.getFullYear(), now.getMonth(), 1);
   document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+  for (const view of ["Timeline", "Calendar"])
+    $(`filterToggle${view}`).addEventListener("click", () => {
+      state.filtersOpen = !state.filtersOpen; updateFilterToggle();
+    });
+  updateFilterToggle();
   for (const id of ["filterCountryTimeline", "filterBrandTimeline", "filterKindTimeline",
                     "filterCountryCalendar", "filterBrandCalendar", "filterKindCalendar"])
     $(id).addEventListener("click", (e) => {
