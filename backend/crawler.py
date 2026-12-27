@@ -799,7 +799,7 @@ BRAND_ALIASES = {
     "vw": "Volkswagen", "mercedes": "Mercedes-Benz", "citroen": "Citroën",
     "xpeng": "XPeng", "nio": "NIO", "skoda": "Skoda", "cupra": "Cupra",
     "xiaomi": "Xiaomi", "xiaomi auto": "Xiaomi", "denza": "Denza",
-    "ora": "ORA", "freelander": "Freelander", "aiva": "AIVA", "emta": "EMTA", "emt": "EMTA", "gwm": "Great Wall",
+    "ora": "ORA", "alpina": "BMW Alpina", "freelander": "Freelander", "aiva": "AIVA", "emta": "EMTA", "emt": "EMTA", "gwm": "Great Wall",
     "great wall motors": "Great Wall", "saic motor": "SAIC", "mg motor": "MG",
     "lynk&co": "Lynk & Co", "lynk and co": "Lynk & Co",
     "chang'an": "Changan", "gac aion": "Aion",
@@ -862,7 +862,10 @@ _GENERIC_BRAND_WORDS = {"smart", "mini", "tank", "ora", "alpine", "karma",
 # detection/attribution time keeps new entries consistent with cleaned
 # data without editing sources.json.
 _BRAND_DISPLAY = {"xiaomi auto": "Xiaomi", "xiaomi": "Xiaomi",
-                  "ora": "ORA", "denza": "Denza"}
+                  "ora": "ORA", "denza": "Denza",
+                  # Alpina is BMW Alpina since 1 Jan 2026 (official BMW
+                  # Group luxury sub-brand, Timo 2026-12-27).
+                  "alpina": "BMW Alpina", "bmw alpina": "BMW Alpina"}
 
 
 def normalize_brand_name(brand: str | None) -> str:
@@ -876,12 +879,12 @@ def normalize_brand_name(brand: str | None) -> str:
 # Tank/Freelander keep their existing attribution (Great Wall/Chery) when
 # the parent leads, and dedupe canonicalises them either way.
 _SUB_BRAND_PARENTS = {"Denza": "BYD", "ORA": "Great Wall",
-                      "Alpina": "BMW", "Freelander": "Chery",
+                      "BMW Alpina": "BMW", "Freelander": "Chery",
                       "Tank": "Great Wall"}
 _SUB_BRAND_PATTERNS = {
     "Denza": re.compile(r"\bDenza\s+(?=[A-Z0-9])|腾势\s*(?=[A-Za-z0-9])"),
     "ORA": re.compile(r"(?<![A-Za-z0-9])ORA\s+(?=\d)|欧拉\s*(?=[A-Za-z0-9])"),
-    "Alpina": re.compile(r"\bALPINA\s+(?=[A-Z0-9])", re.IGNORECASE),
+    "BMW Alpina": re.compile(r"\bALPINA\s+(?=[A-Z0-9])", re.IGNORECASE),
     "Freelander": re.compile(r"\bFreelander\s+(?=\d)|神行者\s*(?=\d)"),
     "Tank": re.compile(r"\bTank\s+(?=\d)"),
 }
@@ -918,6 +921,53 @@ def _sub_brand_override(text: str, brand: str, brand_end: int,
     return None
 
 
+# Brand classification (assets/brands.json brandType, Timo 2026-12-27):
+# official performance sub-brands and independent tuners are named brands
+# of their own, even though they have no OEM feed in sources.json. A
+# headline naming one ("Brabus 800 based on the Mercedes-AMG G63",
+# "Mercedes-AMG GT debuts") is that brand's entry, not the base OEM's.
+# Patterns are deliberately explicit: "AMG Line" trim or a bare "M3"
+# model name does NOT rebrand a Mercedes/BMW entry.
+_SPECIAL_BRANDS = [
+    # (pattern, brand, country, brandType)
+    (r"\bBrabus\s+(?=[A-Z0-9])", "Brabus", "Germany", "independent_tuner"),
+    (r"\bMansory\s+(?=[A-Z0-9])", "Mansory", "Germany", "independent_tuner"),
+    (r"\bAbt\s+(?:Sportsline\s+)?(?=[A-Z0-9])", "Abt Sportsline", "Germany", "independent_tuner"),
+    (r"\bTechArt\s+(?=[A-Z0-9])", "TechArt", "Germany", "independent_tuner"),
+    (r"\bNovitec\s+(?=[A-Z0-9])", "Novitec", "Germany", "independent_tuner"),
+    (r"\bHamann\s+(?=[A-Z0-9])", "Hamann", "Germany", "independent_tuner"),
+    (r"\bAC\s+Schnitzer\s+(?=[A-Z0-9])", "AC Schnitzer", "Germany", "independent_tuner"),
+    (r"\bGemballa\s+(?=[A-Z0-9])", "Gemballa", "Germany", "independent_tuner"),
+    (r"\bSinger\s+(?=[A-Z0-9])", "Singer", "United States", "independent_tuner"),
+    (r"\bGunther\s+Werks\s+(?=[A-Z0-9])", "Gunther Werks", "United States", "independent_tuner"),
+    (r"\bMercedes-AMG\s+(?=[A-Z0-9])", "Mercedes-AMG", "Germany", "performance_subbrand"),
+    (r"\bBMW\s+M\s+(?=[A-Z0-9])", "BMW M", "Germany", "performance_subbrand"),
+    (r"\bAudi\s+Sport\s+(?=[A-Z0-9])", "Audi Sport", "Germany", "performance_subbrand"),
+    (r"\bHyundai\s+N\s+(?=[A-Z0-9])", "Hyundai N", "South Korea", "performance_subbrand"),
+    (r"\b(?:Toyota\s+)?Gazoo\s+Racing\s+(?=[A-Z0-9])", "Toyota Gazoo Racing", "Japan", "performance_subbrand"),
+    (r"\bFord\s+Performance\s+(?=[A-Z0-9])", "Ford Performance", "United States", "performance_subbrand"),
+    (r"\bAbarth\s+(?=[A-Z0-9])", "Abarth", "Italy", "performance_subbrand"),
+    (r"\bNismo\s+(?=[A-Z0-9])", "Nismo", "Japan", "performance_subbrand"),
+]
+_SPECIAL_BRAND_RES = [(re.compile(pat), brand, country, btype)
+                      for pat, brand, country, btype in _SPECIAL_BRANDS]
+TUNER_BRANDS = {brand for _, brand, _, t in _SPECIAL_BRANDS
+                if t == "independent_tuner"}
+PERFORMANCE_BRANDS = {brand for _, brand, _, t in _SPECIAL_BRANDS
+                      if t == "performance_subbrand"}
+
+
+def _special_brand(text: str) -> tuple[str, str] | None:
+    """(brand, country) when `text` names a tuner / performance
+    sub-brand model; earliest mention wins."""
+    best = None
+    for regex, brand, country, _ in _SPECIAL_BRAND_RES:
+        m = regex.search(text)
+        if m and (best is None or m.start() < best[0]):
+            best = (m.start(), brand, country)
+    return (best[1], best[2]) if best else None
+
+
 def detect_brand(text: str, sources: list[dict]) -> tuple[str, str] | None:
     """Find a known OEM brand in a news headline/summary.
 
@@ -928,6 +978,9 @@ def detect_brand(text: str, sources: list[dict]) -> tuple[str, str] | None:
     display names (Xiaomi, not Xiaomi Auto; ORA, not Ora), and a named
     sub-brand model overrides its parent (BYD's Denza Z -> Denza).
     """
+    special = _special_brand(text)
+    if special:
+        return special
     best = None  # (position, -len(alias), brand, country, end)
     for source in sources:
         # OEM press feeds and official social channels (e.g. YouTube) both
@@ -1795,6 +1848,11 @@ def classify_variant(title: str, summary: str = "",
     # definition (B7 <- 7 Series, XB7 <- X7), even when BMW markets the
     # brand as standalone (Timo 2026-12-26).
     if re.search(r"\balpina\b", low):
+        return "derivative", "performance"
+    # Independent tuner / official performance sub-brand cars are
+    # performance derivatives of a base OEM model by definition, never
+    # a new model of the OEM (Brabus 800, TechArt GTstreet, ...).
+    if _special_brand(text):
         return "derivative", "performance"
     # "Model Y L"-style suffix: trailing standalone L + long/six-seat
     # wording in the text (the L alone could be a trim letter).

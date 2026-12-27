@@ -1702,3 +1702,69 @@ class TestModelGate(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestBrandClassification(unittest.TestCase):
+    """Official sub-brand vs performance sub-brand vs independent tuner
+    (Timo 2026-12-27: Alpina is BMW Alpina since 1 Jan 2026)."""
+    SOURCES = TestBrandNormalization.SOURCES + [
+        {"brand": "Mercedes-Benz", "country": "Germany", "type": "oem"},
+        {"brand": "Porsche", "country": "Germany", "type": "oem"},
+        {"brand": "BMW Alpina", "country": "Germany", "type": "oem"},
+    ]
+
+    def test_alpina_normalises_to_bmw_alpina(self):
+        self.assertEqual(crawler.normalize_brand_name("Alpina"), "BMW Alpina")
+        self.assertEqual(crawler.normalize_brand_name("BMW ALPINA"),
+                         "BMW Alpina")
+        self.assertEqual(crawler.detect_brand(
+            "BMW ALPINA B7 sedan debuts in 2027", self.SOURCES),
+            ("BMW Alpina", "Germany"))
+        self.assertEqual(crawler.detect_brand(
+            "New Alpina XB7 announced for 2027", self.SOURCES),
+            ("BMW Alpina", "Germany"))
+
+    def test_tuner_is_its_own_brand_not_the_oem(self):
+        self.assertEqual(crawler.detect_brand(
+            "Brabus 800 based on the Mercedes-AMG G63 debuts in 2027",
+            self.SOURCES), ("Brabus", "Germany"))
+        self.assertEqual(crawler.detect_brand(
+            "TechArt GTstreet RS based on Porsche 911 Turbo S revealed",
+            self.SOURCES), ("TechArt", "Germany"))
+        # Tuner cars are performance derivatives, never a new OEM model.
+        self.assertEqual(crawler.classify_variant(
+            "All-new Brabus 800 unveiled"), ("derivative", "performance"))
+
+    def test_performance_subbrand_explicit_only(self):
+        self.assertEqual(crawler.detect_brand(
+            "Mercedes-AMG GT 63 premiere in 2027", self.SOURCES),
+            ("Mercedes-AMG", "Germany"))
+        # "AMG Line" trim does not rebrand a Mercedes entry.
+        self.assertEqual(crawler.detect_brand(
+            "Mercedes GLE with AMG Line trim debuts in 2027", self.SOURCES),
+            ("Mercedes-Benz", "Germany"))
+        # Bare M model name stays BMW.
+        self.assertEqual(crawler.detect_brand(
+            "BMW M3 Electric world premiere in 2027", self.SOURCES),
+            ("BMW", "Germany"))
+
+    def test_brands_registry_classification(self):
+        import json as _json
+        from pathlib import Path as _Path
+        brands = _json.loads((_Path(__file__).resolve().parents[2]
+                              / "assets" / "brands.json")
+                             .read_text(encoding="utf-8"))["brands"]
+        valid = {"manufacturer", "official_subbrand",
+                 "performance_subbrand", "independent_tuner"}
+        for name, info in brands.items():
+            self.assertIn(info.get("brandType"), valid, name)
+            self.assertIn("parentBrand", info, name)
+            self.assertTrue(info["note"]["en"] and info["note"]["de"], name)
+        self.assertEqual(brands["BMW Alpina"]["brandType"],
+                         "official_subbrand")
+        self.assertEqual(brands["BMW Alpina"]["parentBrand"], "BMW")
+        self.assertEqual(brands["Mercedes-AMG"]["brandType"],
+                         "performance_subbrand")
+        self.assertEqual(brands["Brabus"]["brandType"], "independent_tuner")
+        self.assertEqual(brands["RUF"]["brandType"], "manufacturer")
+        self.assertNotIn("Alpina", brands)

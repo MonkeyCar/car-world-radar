@@ -20,6 +20,9 @@ const I18N = {
     filters:"Filters",recentAdded:"New releases added in the last 7 days:",filterAll:"All types",filterWorld:"🌐 World",filterMarket:"Market",filterShow:"Show",filterDeliveries:"Delivery",
     confConfirmed:"Confirmed",confLikely:"Likely",confRumour:"Rumour",sources:"Sources",
     variantDerivative:"↳ Derivative",variantNewModel:"New model",derivativeOf:"Derivative",
+    brandOfficialSub:"Official sub-brand of {parent}",brandPerformanceSub:"Performance sub-brand of {parent}",
+    brandTuner:"Independent tuner — not part of {parent}",brandTunerNoParent:"Independent tuner — not part of an OEM",
+    brandTunerShort:"Independent tuner",
     deriv_police:"Police version",deriv_long_wheelbase:"Long-wheelbase version",deriv_performance:"Performance version",deriv_special_edition:"Special edition",deriv_facelift:"Facelift",deriv_body_variant:"Body variant",deriv_special_vehicle:"Special vehicle",
     week:"Week",releases:"releases",release:"release",noResults:"No releases match these filters.",
     loadError:"Could not load release data. Please check your connection and reload.",
@@ -42,6 +45,9 @@ const I18N = {
     filters:"Filter",recentAdded:"Neue Releases der letzten 7 Tage:",filterAll:"Alle Typen",filterWorld:"🌐 Welt",filterMarket:"Markt",filterShow:"Show",filterDeliveries:"Lieferung",
     confConfirmed:"Bestätigt",confLikely:"Wahrscheinlich",confRumour:"Gerücht",sources:"Quellen",
     variantDerivative:"↳ Derivat",variantNewModel:"Neues Modell",derivativeOf:"Derivat",
+    brandOfficialSub:"Offizielle Untermarke von {parent}",brandPerformanceSub:"Performance-Untermarke von {parent}",
+    brandTuner:"Unabhängiger Tuner — gehört nicht zu {parent}",brandTunerNoParent:"Unabhängiger Tuner — gehört zu keinem OEM",
+    brandTunerShort:"Unabhängiger Tuner",
     deriv_police:"Polizeiversion",deriv_long_wheelbase:"Langversion",deriv_performance:"Performance-Version",deriv_special_edition:"Sondermodell",deriv_facelift:"Facelift",deriv_body_variant:"Karosserievariante",deriv_special_vehicle:"Sonderfahrzeug",
     week:"KW",releases:"Releases",release:"Release",noResults:"Keine Releases für diese Filter.",
     loadError:"Release-Daten konnten nicht geladen werden. Bitte Verbindung prüfen und neu laden.",
@@ -160,10 +166,38 @@ function dateLabel(label) {
       (m) => PERIOD_DE[m]);
 }
 /* Card header row: white logo + flag on the left, brand name right-aligned. */
+/* Brand classification (assets/brands.json): manufacturer vs official
+   (performance) sub-brand vs independent tuner (Timo 2026-12-27, after
+   Alpina became BMW Alpina). Cards stay clean: a tiny "↳ Parent" /
+   "Tuner" marker under the brand name; the detail view spells it out. */
+function brandClass(r) {
+  const reg = state.brands[r.brand] || {};
+  return {type: reg.brandType || "manufacturer", parent: reg.parentBrand || null,
+          note: reg.note || null};
+}
+function brandClassLabel(r) {
+  const {type, parent} = brandClass(r);
+  if (type === "official_subbrand" && parent)
+    return t("brandOfficialSub").replace("{parent}", parent);
+  if (type === "performance_subbrand" && parent)
+    return t("brandPerformanceSub").replace("{parent}", parent);
+  if (type === "independent_tuner")
+    return parent ? t("brandTuner").replace("{parent}", parent)
+                  : t("brandTunerNoParent");
+  return "";
+}
+function brandMarker(r) {
+  const {type, parent} = brandClass(r);
+  const label = brandClassLabel(r);
+  if (!label) return "";
+  const short = type === "independent_tuner" ? t("brandTunerShort")
+    : `↳ ${parent}`;
+  return `<span class="brand-marker brand-marker-${esc(type)}" title="${esc(label)}">${esc(short)}</span>`;
+}
 function brandRow(r) {
   return `<span class="card-brand">${logoBadge(r)}` +
     `<span class="flag" title="${esc(countryLabel(r.brandCountry))}" aria-label="${esc(countryLabel(r.brandCountry))}">${flagFor(r.brandCountry)}</span>` +
-    `<span class="brand-name">${esc(r.brand)}</span></span>`;
+    `<span class="brand-name-wrap"><span class="brand-name">${esc(r.brand)}</span>${brandMarker(r)}</span></span>`;
 }
 
 /* Release-kind badge: world premiere (globe+NEW), market premiere
@@ -548,6 +582,7 @@ function openDetail(id) {
           : esc(r.imageSource)}</p>` : "")
       : logoStage(r, true)}</div>
     ${brandRow(r)}
+    ${brandClassLabel(r) ? `<p class="brand-class brand-class-${esc(brandClass(r).type)}">${esc(brandClassLabel(r))}${brandClass(r).note && brandClass(r).note[state.lang] && brandClass(r).note[state.lang] !== brandClassLabel(r) ? ` <span class="hint">${esc(brandClass(r).note[state.lang])}</span>` : ""}</p>` : ""}
     <h2 id="detailTitle">${esc(r.model)}</h2>
     <p><strong>${esc(dateLabel(r.releaseDate.label))}</strong>${announced}</p>
     ${(r.releaseKind || r.confidence || pLabel || r.variantKind) ? `<p class="detail-kind">${kindBadge(r)}${pBadge}${r.releaseKind ? `<span>${esc(kindLabel(r))}</span>` : ""}${pLabel && !pBadge ? `<span class="detail-phase">${esc(pLabel)}</span>` : ""}${variantBadge(r)}${r.variantKind ? `<span>${esc(variantLabel(r))}</span>` : ""}${confidenceBadge(r)}</p>` : ""}

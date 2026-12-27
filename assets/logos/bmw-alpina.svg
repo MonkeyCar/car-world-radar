@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="BMW Alpina">
+  <!-- Redrawn simplification of the Feb 2026 BMW Alpina emblem (BMW Group
+       Newsroom): monochrome linework roundel, arched ALPINA wordmark,
+       throttle-body (left) and crankshaft (right) motifs, no shield.
+       No free vector of the new emblem exists; rendered as a black
+       silhouette so the UI mono filter shows it white on dark cards. -->
+  <defs>
+    <path id="arc" d="M 16,50 A 34,34 0 0 1 84,50" fill="none"/>
+  </defs>
+  <g fill="none" stroke="#000" stroke-width="3">
+    <circle cx="50" cy="50" r="47"/>
+    <circle cx="50" cy="50" r="29"/>
+    <line x1="50" y1="21" x2="50" y2="79" stroke-width="2.4"/>
+    <!-- throttle body: vertical bars, left half -->
+    <path d="M34 36v28M40 33v34M46 32v36" stroke-width="3.2"/>
+    <!-- crankshaft: horizontal bars, right half -->
+    <path d="M54 38h18M54 46h22M54 54h22M54 62h18" stroke-width="3.2"/>
+  </g>
+  <text font-family="Arial, Helvetica, sans-serif" font-size="11.5"
+        font-weight="700" letter-spacing="3.5" fill="#000">
+    <textPath href="#arc" startOffset="50%" text-anchor="middle">ALPINA</textPath>
+  </text>
+  <circle cx="50" cy="88" r="2.2" fill="#000"/>
+</svg>

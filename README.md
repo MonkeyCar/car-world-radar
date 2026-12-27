@@ -292,7 +292,7 @@ brands/models plug into the Settings placeholder via Capacitor plugins.
   (simpleicons.org, CC0 icon set) and Wikimedia Commons logo files (mostly
   public-domain textlogo/emblem files). To add a logo for a new brand: drop
   the SVG/PNG into `assets/logos/`, add an entry to `assets/brands.json`
-  (`logo`, brand `accent` colour). Logos render on a light plate over the
+  (`logo`, brand `accent` colour, plus the classification below). Logos render on a light plate over the
   dark radar stage with `object-fit: contain`, so any aspect ratio fits
   without cropping. Unknown brands fall back to
   initials; a per-entry `logoUrl` in the data overrides the registry, and a
@@ -352,3 +352,19 @@ appear in CnEVPost/CarNewsChina headlines):
 ## License
 
 TBD by the repo owner.
+
+## Brand classification (2026-12-27)
+
+Every `assets/brands.json` entry carries `brandType`
+(`manufacturer` | `official_subbrand` | `performance_subbrand` |
+`independent_tuner`), `parentBrand` (for tuners: the base OEM they tune,
+not an owner) and a short `note` in EN/DE. The card shows a tiny
+"↳ Parent" / "Independent tuner" marker under the brand name; the detail
+view spells the classification out. Alpina is **BMW Alpina** since
+1 Jan 2026 — official BMW Group luxury sub-brand below Rolls-Royce, no
+longer an independent tuner; its logo is a redrawn simplification of the
+Feb 2026 linework emblem (no free vector exists). The crawler attributes
+explicit tuner/performance-sub-brand headlines (Brabus, TechArt,
+Mercedes-AMG, …) to that brand and marks them performance derivatives,
+never new OEM models; "AMG Line" trim and bare M model names do not
+rebrand a Mercedes/BMW entry.
