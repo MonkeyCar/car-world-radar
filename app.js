@@ -350,7 +350,7 @@ function brandInfo(r) {
   const reg = state.brands[r.brand] || {};
   return {
     logo: r.logoUrl || reg.logo || null,
-    accent: reg.accent || "#22d3ee",
+    accent: reg.accent || "#b79cff",
     mono: r.logoUrl ? false : !!reg.mono, // mono logos are dark artwork -> shown white
     plate: r.logoUrl ? false : !!reg.plate, // dark colour logos get a light plate
   };
@@ -420,6 +420,27 @@ function filtered() {
     matchesKindPhase(r));
 }
 
+
+/* Mini calendar-page tile for timeline group headers (V2): exact days
+   show month strip + day number; vague periods show year strip + the
+   period code (Q1, H1, JAN, 2027...); TBA shows a question mark. */
+function calTile(r, d, isTba, vague) {
+  const loc = state.lang === "de" ? "de-DE" : "en-GB";
+  if (isTba) return `<span class="cal-tile period" aria-hidden="true"><span class="cal-tile-top">TBA</span><span class="cal-tile-num">?</span></span>`;
+  if (!vague) {
+    const mon = d.toLocaleDateString(loc, {month: "short"}).replace(".", "");
+    return `<span class="cal-tile" aria-hidden="true"><span class="cal-tile-top">${esc(mon)}</span><span class="cal-tile-num">${d.getDate()}</span></span>`;
+  }
+  const p = r.releaseDate.precision;
+  let code;
+  if (p === "month") code = d.toLocaleDateString(loc, {month: "short"}).replace(".", "").toUpperCase();
+  else if (p === "quarter") code = "Q" + (Math.floor(d.getMonth() / 3) + 1);
+  else if (p === "half") code = "H" + (d.getMonth() < 6 ? 1 : 2);
+  else if (p === "year") code = String(d.getFullYear());
+  else code = (dateLabel(r.releaseDate.label).split(/[\s·]/)[0] || "").slice(0, 4).toUpperCase();
+  return `<span class="cal-tile period" aria-hidden="true"><span class="cal-tile-top">${d.getFullYear()}</span><span class="cal-tile-num">${esc(code)}</span></span>`;
+}
+
 /* ---------- Timeline ---------- */
 function renderTimeline() {
   const list = $("timelineList");
@@ -437,7 +458,7 @@ function renderTimeline() {
       if (lastKey !== null) html += "</div>";
       const d = parseDate(r.releaseDate.start);
       const vague = r.releaseDate.precision !== "day";
-      html += `<div class="day-group"><div class="day-header"><h2>${esc(isTba ? t("announcedTba") : vague ? dateLabel(r.releaseDate.label) : fmtDate(key))}</h2>` +
+      html += `<div class="day-group"><div class="day-header">${calTile(r, d, isTba, vague)}<h2>${esc(isTba ? t("announcedTba") : vague ? dateLabel(r.releaseDate.label) : fmtDate(key))}</h2>` +
         (isTba ? "" : `<span class="cw">${esc(t("week"))} ${isoWeek(d)}</span>`) + `</div>`;
       lastKey = key;
     }
@@ -675,7 +696,7 @@ function applyI18n() {
 }
 function applyTheme() {
   document.documentElement.dataset.theme = state.theme;
-  document.querySelector('meta[name="theme-color"]').content = state.theme === "dark" ? "#0b0f18" : "#f4f6fa";
+  document.querySelector('meta[name="theme-color"]').content = state.theme === "dark" ? "#17171c" : "#e9e9ee";
 }
 
 async function init() {
