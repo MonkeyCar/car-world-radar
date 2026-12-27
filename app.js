@@ -17,7 +17,7 @@ const I18N = {
     calHint:"Tap a highlighted day to jump to its release in the Timeline. Releases without an exact day are listed under the calendar for their period.",
     kindNew:"NEW",kindShow:"Concept car",kindWorld:"World premiere",kindMarket:"Market premiere",kindShowcar:"Concept car — not buyable directly",periodReleases:"Period releases",dateTba:"Date TBA",announcedTba:"Announced · date TBA",
     phasePremiere:"Premiere",phaseLaunch:"Launch",phaseDeliveries:"Deliveries",eventPremiere:"Premiere",
-    filters:"Filters",recentAdded:"New releases added in the last 7 days:",filterAll:"All types",filterWorld:"World",filterMarket:"Market",filterShow:"Concept cars",filterDeliveries:"Delivery",
+    filters:"Filters",recentAdded:"New in the last 7 days:",recentAddedFull:"New releases added in the last 7 days",filterAll:"All types",filterWorld:"World",filterMarket:"Market",filterShow:"Concept cars",filterDeliveries:"Delivery",
     confConfirmed:"Confirmed",confLikely:"Likely",confRumour:"Rumour",sources:"Sources",
     variantDerivative:"↳ Derivative",variantNewModel:"New model",derivativeOf:"Derivative",
     brandOfficialSub:"Official sub-brand of {parent}",brandPerformanceSub:"Performance sub-brand of {parent}",
@@ -42,7 +42,7 @@ const I18N = {
     calHint:"Tippe auf einen hervorgehobenen Tag, um zum Release in der Timeline zu springen. Releases ohne exakten Tag stehen unter dem Kalender für ihren Zeitraum.",
     kindNew:"NEU",kindShow:"Konzeptauto",kindWorld:"Weltpremiere",kindMarket:"Marktpremiere",kindShowcar:"Konzeptauto — nicht direkt käuflich",periodReleases:"Zeitraum-Releases",dateTba:"Termin offen",announcedTba:"Angekündigt · Termin offen",
     phasePremiere:"Premiere",phaseLaunch:"Marktstart",phaseDeliveries:"Auslieferung",eventPremiere:"Premiere",
-    filters:"Filter",recentAdded:"Neue Releases der letzten 7 Tage:",filterAll:"Alle Typen",filterWorld:"Welt",filterMarket:"Markt",filterShow:"Konzeptautos",filterDeliveries:"Lieferung",
+    filters:"Filter",recentAdded:"Neu der letzten 7 Tage:",recentAddedFull:"Neue Releases der letzten 7 Tage",filterAll:"Alle Typen",filterWorld:"Welt",filterMarket:"Markt",filterShow:"Konzeptautos",filterDeliveries:"Lieferung",
     confConfirmed:"Bestätigt",confLikely:"Wahrscheinlich",confRumour:"Gerücht",sources:"Quellen",
     variantDerivative:"↳ Derivat",variantNewModel:"Neues Modell",derivativeOf:"Derivat",
     brandOfficialSub:"Offizielle Untermarke von {parent}",brandPerformanceSub:"Performance-Untermarke von {parent}",
@@ -779,7 +779,7 @@ function updateRecentCount() {
     if (el) el.textContent = fmtNum(n);
     const btn = el && el.closest(".recent-count");
     if (btn) { btn.classList.toggle("active", state.recentOnly);
-               btn.setAttribute("aria-pressed", String(state.recentOnly)); }
+               btn.setAttribute("aria-pressed", String(state.recentOnly)); btn.setAttribute("aria-label", `${t("recentAddedFull")}: ${fmtNum(n)}`); }
   }
 }
 function fillFilters() {
