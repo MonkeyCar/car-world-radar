@@ -144,9 +144,11 @@
       "brand": "Opel",
       "country": "Germany",
       "type": "oem",
-      "homepageUrl": "https://www.media.stellantis.com",
-      "feedUrl": null,
-      "enabled": false
+      "homepageUrl": "https://www.media.stellantis.com/em-en/opel",
+      "feedUrl": "https://www.media.stellantis.com/em-en/opel/rss",
+      "enabled": true,
+      "name": "Opel Media",
+      "language": "en"
     },
     {
       "brand": "Toyota",
@@ -254,9 +256,11 @@
       "brand": "General Motors",
       "country": "United States",
       "type": "oem",
-      "homepageUrl": "https://www.gm.com",
-      "feedUrl": null,
-      "enabled": false
+      "homepageUrl": "https://news.gm.com/",
+      "feedUrl": "https://media.gm.com/content/media/us/en/gm/home/jcr:content/righttabsocialmedia/rss.newsrss.html",
+      "enabled": true,
+      "name": "GM Newsroom",
+      "language": "en"
     },
     {
       "brand": "Rivian",
@@ -377,9 +381,11 @@
       "brand": "Aston Martin",
       "country": "United Kingdom",
       "type": "oem",
-      "homepageUrl": "https://www.astonmartin.com",
-      "feedUrl": null,
-      "enabled": false
+      "homepageUrl": "https://media.astonmartin.com/",
+      "feedUrl": "https://media.astonmartin.com/section/press-releases/feed/?lang=eng",
+      "enabled": true,
+      "name": "Aston Martin Media",
+      "language": "en"
     },
     {
       "brand": "VinFast",
@@ -509,9 +515,11 @@
       "brand": "Autocar",
       "country": "United Kingdom",
       "type": "news",
-      "homepageUrl": "https://www.autocar.co.uk",
-      "feedUrl": null,
-      "enabled": false
+      "homepageUrl": "https://www.autocar.co.uk/car-news",
+      "feedUrl": "https://www.autocar.co.uk/rss",
+      "enabled": true,
+      "name": "Autocar",
+      "language": "en"
     },
     {
       "brand": "Electrek",
@@ -1066,17 +1074,21 @@
       "brand": "Cadillac",
       "country": "United States",
       "type": "oem",
-      "homepageUrl": "https://www.cadillac.com",
-      "feedUrl": null,
-      "enabled": false
+      "homepageUrl": "https://news.cadillac.com/newsroom.html",
+      "feedUrl": "https://pressroom.cadillac.com/media/us/en/cadillac/home/jcr:content/righttabsocialmedia/rss.newsrss.html",
+      "enabled": true,
+      "name": "Cadillac Pressroom",
+      "language": "en"
     },
     {
       "brand": "Chevrolet",
       "country": "United States",
       "type": "oem",
-      "homepageUrl": "https://www.chevrolet.com",
-      "feedUrl": null,
-      "enabled": false
+      "homepageUrl": "https://news.chevrolet.com/newsroom.html",
+      "feedUrl": "https://pressroom.chevrolet.com/media/us/en/chevrolet/home/jcr:content/righttabsocialmedia/rss.newsrss.html",
+      "enabled": true,
+      "name": "Chevrolet Pressroom",
+      "language": "en"
     },
     {
       "brand": "Chrysler",
@@ -1098,9 +1110,11 @@
       "brand": "GMC",
       "country": "United States",
       "type": "oem",
-      "homepageUrl": "https://www.gmc.com",
-      "feedUrl": null,
-      "enabled": false
+      "homepageUrl": "https://news.gmc.com/newsroom.html",
+      "feedUrl": "https://pressroom.gmc.com/media/us/en/gmc/home/jcr:content/righttabsocialmedia/rss.newsrss.html",
+      "enabled": true,
+      "name": "GMC Pressroom",
+      "language": "en"
     },
     {
       "brand": "Lincoln",
@@ -1170,9 +1184,11 @@
       "brand": "Abarth",
       "country": "Italy",
       "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
+      "homepageUrl": "https://www.media.stellantis.com/em-en/abarth",
+      "feedUrl": "https://www.media.stellantis.com/em-en/abarth/rss",
+      "enabled": true,
+      "name": "Abarth Media",
+      "language": "en"
     },
     {
       "brand": "Alpine",
@@ -1202,17 +1218,21 @@
       "brand": "Lancia",
       "country": "Italy",
       "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
+      "homepageUrl": "https://www.media.stellantis.com/em-en/lancia",
+      "feedUrl": "https://www.media.stellantis.com/em-en/lancia/rss",
+      "enabled": true,
+      "name": "Lancia Media",
+      "language": "en"
     },
     {
       "brand": "Maserati",
       "country": "Italy",
       "type": "oem",
-      "homepageUrl": "https://www.maserati.com",
-      "feedUrl": null,
-      "enabled": false
+      "homepageUrl": "https://www.media.stellantis.com/em-en/maserati",
+      "feedUrl": "https://www.media.stellantis.com/em-en/maserati/rss",
+      "enabled": true,
+      "name": "Maserati Media",
+      "language": "en"
     },
     {
       "brand": "Pagani",
@@ -1267,9 +1287,11 @@
       "brand": "Morgan",
       "country": "United Kingdom",
       "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
+      "homepageUrl": "https://morgan-motor.com/news/",
+      "feedUrl": "https://morgan-motor.com/feed/",
+      "enabled": true,
+      "name": "Morgan Motor Company",
+      "language": "en"
     },
     {
       "brand": "Rolls-Royce",
@@ -1284,9 +1306,11 @@
       "brand": "Vauxhall",
       "country": "United Kingdom",
       "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
+      "homepageUrl": "https://www.media.stellantis.com/uk-en/vauxhall",
+      "feedUrl": "https://www.media.stellantis.com/uk-en/vauxhall/rss",
+      "enabled": true,
+      "name": "Vauxhall Media",
+      "language": "en"
     },
     {
       "brand": "Koenigsegg",
@@ -1574,7 +1598,7 @@
       "country": "United States",
       "type": "social",
       "homepageUrl": "https://www.youtube.com/@ford",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC87j_-SIjbzUqlY8tuKlZyQ",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKA96UxTdgFBwGZMGZ-135w",
       "enabled": true,
       "language": "en"
     },
@@ -1710,10 +1734,10 @@
     },
     {
       "brand": "Stellantis",
-      "name": "Stellantis (YouTube)",
-      "country": "NL",
+      "name": "Stellantis North America (YouTube)",
+      "country": "United States",
       "type": "social",
-      "homepageUrl": "https://www.youtube.com/@stellantis_official",
+      "homepageUrl": "https://www.youtube.com/@StellantisNA",
       "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsxsyssioAZGzMHGeFxM7lw",
       "enabled": true,
       "language": "en"
@@ -2377,6 +2401,456 @@
       "homepageUrl": "https://www.emtacar.com",
       "feedUrl": null,
       "enabled": false
+    },
+    {
+      "brand": "Peugeot",
+      "name": "Peugeot Media",
+      "country": "France",
+      "type": "oem",
+      "homepageUrl": "https://www.media.stellantis.com/em-en/peugeot",
+      "feedUrl": "https://www.media.stellantis.com/em-en/peugeot/rss",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Citroën",
+      "name": "Citroën Media",
+      "country": "France",
+      "type": "oem",
+      "homepageUrl": "https://www.media.stellantis.com/fr-fr/citroen",
+      "feedUrl": "https://www.media.stellantis.com/fr-fr/citroen/rss",
+      "enabled": true,
+      "language": "fr"
+    },
+    {
+      "brand": "Fiat",
+      "name": "Fiat Media",
+      "country": "Italy",
+      "type": "oem",
+      "homepageUrl": "https://www.media.stellantis.com/em-en/fiat",
+      "feedUrl": "https://www.media.stellantis.com/em-en/fiat/rss",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Alfa Romeo",
+      "name": "Alfa Romeo Media",
+      "country": "Italy",
+      "type": "oem",
+      "homepageUrl": "https://www.media.stellantis.com/em-en/alfa-romeo",
+      "feedUrl": "https://www.media.stellantis.com/em-en/alfa-romeo/rss",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "DS Automobiles",
+      "name": "DS Media",
+      "country": "France",
+      "type": "oem",
+      "homepageUrl": "https://www.media.stellantis.com/em-en/ds",
+      "feedUrl": "https://www.media.stellantis.com/em-en/ds/rss",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Jeep",
+      "name": "Jeep Media (Europe)",
+      "country": "United States",
+      "type": "oem",
+      "homepageUrl": "https://www.media.stellantis.com/em-en/jeep",
+      "feedUrl": "https://www.media.stellantis.com/em-en/jeep/rss",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Stellantis",
+      "name": "Stellantis North America Media",
+      "country": "United States",
+      "type": "oem",
+      "homepageUrl": "https://media.stellantisnorthamerica.com/",
+      "feedUrl": "https://media.stellantisnorthamerica.com/rss.do",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Land Rover",
+      "name": "JLR Media (Land Rover)",
+      "country": "United Kingdom",
+      "type": "oem",
+      "homepageUrl": "https://media.jlr.com/landrover/",
+      "feedUrl": "https://media.jlr.com/corporate/en/feed/news/landrover",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Jaguar",
+      "name": "JLR Media (Jaguar)",
+      "country": "United Kingdom",
+      "type": "oem",
+      "homepageUrl": "https://media.jlr.com/jaguar/",
+      "feedUrl": "https://media.jlr.com/corporate/en/feed/news/jaguar",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Auto Express",
+      "name": "Auto Express",
+      "country": "United Kingdom",
+      "type": "news",
+      "homepageUrl": "https://www.autoexpress.co.uk/car-news",
+      "feedUrl": "https://www.autoexpress.co.uk/car-news/feed",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Car and Driver",
+      "name": "Car and Driver",
+      "country": "United States",
+      "type": "news",
+      "homepageUrl": "https://www.caranddriver.com/news",
+      "feedUrl": "https://www.caranddriver.com/rss/news.xml",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "MotorTrend",
+      "name": "MotorTrend",
+      "country": "United States",
+      "type": "news",
+      "homepageUrl": "https://www.motortrend.com/",
+      "feedUrl": "https://www.motortrend.com/rss/all.xml",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Autoblog",
+      "name": "Autoblog",
+      "country": "United States",
+      "type": "news",
+      "homepageUrl": "https://www.autoblog.com/",
+      "feedUrl": "https://www.autoblog.com/.rss/feed/3d70fbb5-ef5e-44f3-a547-e60939496e82.xml",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "The Drive",
+      "name": "The Drive",
+      "country": "United States",
+      "type": "news",
+      "homepageUrl": "https://www.thedrive.com/",
+      "feedUrl": "https://www.thedrive.com/category/news/feed",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Jalopnik",
+      "name": "Jalopnik",
+      "country": "United States",
+      "type": "news",
+      "homepageUrl": "https://jalopnik.com/",
+      "feedUrl": "https://jalopnik.com/feed",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Citroën",
+      "name": "Citroën France (YouTube)",
+      "country": "France",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@CitroenFrance",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLf9Uuyli2HDBv2Jrsm_d-Q",
+      "enabled": true,
+      "language": "fr"
+    },
+    {
+      "brand": "Opel",
+      "name": "Opel (YouTube)",
+      "country": "Germany",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@Opel",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSr5PuKiJ5Zi00zfsiT-7jA",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Fiat",
+      "name": "Fiat (YouTube)",
+      "country": "Italy",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@Fiat",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_nBvBIV0K6P5C3tA27Hwrg",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Alfa Romeo",
+      "name": "Alfa Romeo (YouTube)",
+      "country": "Italy",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@AlfaRomeo",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZ0KUEiciMan-aG7e1mr4uA",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Maserati",
+      "name": "Maserati (YouTube)",
+      "country": "Italy",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@Maserati",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrragB5FbqfGKWyXoD-UAEg",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "DS Automobiles",
+      "name": "DS Automobiles (YouTube)",
+      "country": "France",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/channel/UC0zQWkc80-Eu_K4iCV52xvw",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0zQWkc80-Eu_K4iCV52xvw",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Lancia",
+      "name": "Lancia (YouTube)",
+      "country": "Italy",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@Lancia",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCliErx9UUryiCq1rr45gyQg",
+      "enabled": true,
+      "language": "it"
+    },
+    {
+      "brand": "Jeep",
+      "name": "Jeep (YouTube)",
+      "country": "United States",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@jeep",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMWLdSdAyDcCy_OVzONKm0w",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Ram",
+      "name": "Ram Trucks (YouTube)",
+      "country": "United States",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@RamTrucks",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNfZNOb3jq-iWdL0d9OMf9Q",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Dodge",
+      "name": "Dodge (YouTube)",
+      "country": "United States",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@dodge",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6NMqrESrKioKr9axv_YM7w",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Chrysler",
+      "name": "Chrysler (YouTube)",
+      "country": "United States",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@chrysler",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCTrYqPWfAOku2Wkdxer4DRQ",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Vauxhall",
+      "name": "Vauxhall (YouTube)",
+      "country": "United Kingdom",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@Vauxhall",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCvmTykFfCkGnJ2HKWYqw5fw",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Abarth",
+      "name": "Abarth (YouTube)",
+      "country": "Italy",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@Abarth",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC4EqmFhQgB8T-amTwrlI3HA",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Jaguar",
+      "name": "Jaguar (YouTube)",
+      "country": "United Kingdom",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@Jaguar",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCU3MVTYYP82UKA9I_WDpRGw",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Land Rover",
+      "name": "Range Rover (YouTube)",
+      "country": "United Kingdom",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@RangeRover",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZANLEnWKjMbuIkCtDUOqlA",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Land Rover",
+      "name": "Defender (YouTube)",
+      "country": "United Kingdom",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@Defender",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSX22m92Fb8T8UqyFbUw3hQ",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Aston Martin",
+      "name": "Aston Martin (YouTube)",
+      "country": "United Kingdom",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@AstonMartin",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCYi_2iWdjuktf9GzwCMIjtw",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Bentley",
+      "name": "Bentley Motors (YouTube)",
+      "country": "United Kingdom",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@BentleyMotors",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0KPOSoAX5aOjtIGGoA0UFg",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Mini",
+      "name": "MINI (YouTube)",
+      "country": "United Kingdom",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@MINI",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCuCQXqQLAQuTObCGlTYDE3w",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "McLaren",
+      "name": "McLaren Automotive (YouTube)",
+      "country": "United Kingdom",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@McLarenAutomotiveTV",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiWQ5eQPkw2BX2L4jeHKEVQ",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Lotus",
+      "name": "Lotus Cars (YouTube)",
+      "country": "United Kingdom",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@grouplotus",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9MkdpqU8D6xT1Z9A7dBlKg",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Morgan",
+      "name": "Morgan Motor Company (YouTube)",
+      "country": "United Kingdom",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@MorganMotorCompany",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCQ3miVWSbZpbrbKrV1JSjGg",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Ineos",
+      "name": "INEOS Grenadier (YouTube)",
+      "country": "United Kingdom",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@INEOSGrenadier",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCkUPNBqPbOYuanFuh1RDfLw",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Rolls-Royce",
+      "name": "Rolls-Royce Motor Cars (YouTube)",
+      "country": "United Kingdom",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@RollsRoyceCars",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXXYoChpS5hLeZrTaI2I2Mw",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Chevrolet",
+      "name": "Chevrolet (YouTube)",
+      "country": "United States",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@chevrolet",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSVpCNZzOeMekuMiFze3fnQ",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Cadillac",
+      "name": "Cadillac (YouTube)",
+      "country": "United States",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@cadillac",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMMTsbfETvrSwwcvB7VE-iw",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "GMC",
+      "name": "GMC (YouTube)",
+      "country": "United States",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@gmc",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCVcZB2_5HBDVtw8B9c4tIHw",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Buick",
+      "name": "Buick (YouTube)",
+      "country": "United States",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@buick",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZmCWjcFeojrg_s3bN2Ek4w",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "Lincoln",
+      "name": "Lincoln (YouTube)",
+      "country": "United States",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@lincoln",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZ_rMh5GlBHjjw3vLh1Xqvg",
+      "enabled": true,
+      "language": "en"
+    },
+    {
+      "brand": "General Motors",
+      "name": "General Motors (YouTube)",
+      "country": "United States",
+      "type": "social",
+      "homepageUrl": "https://www.youtube.com/@GeneralMotors",
+      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxN-Csvy_9sveql5HJviDjA",
+      "enabled": true,
+      "language": "en"
     }
   ]
 }

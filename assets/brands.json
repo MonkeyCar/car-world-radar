@@ -93,11 +93,11 @@
       "logo": "assets/logos/alfaromeo.svg",
       "accent": "#c8102e",
       "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
+      "brandType": "official_subbrand",
+      "parentBrand": "Stellantis",
       "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
+        "en": "Official sub-brand of Stellantis.",
+        "de": "Offizielle Untermarke von Stellantis."
       }
     },
     "Alpine": {
@@ -258,11 +258,11 @@
       "logo": "assets/logos/buick.svg",
       "accent": "#8a1538",
       "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
+      "brandType": "official_subbrand",
+      "parentBrand": "General Motors",
       "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
+        "en": "Official sub-brand of General Motors.",
+        "de": "Offizielle Untermarke von General Motors."
       }
     },
     "BYD": {
@@ -280,11 +280,11 @@
       "logo": "assets/logos/cadillac.svg",
       "accent": "#111111",
       "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
+      "brandType": "official_subbrand",
+      "parentBrand": "General Motors",
       "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
+        "en": "Official sub-brand of General Motors.",
+        "de": "Offizielle Untermarke von General Motors."
       }
     },
     "Caterham": {
@@ -324,22 +324,22 @@
       "logo": "assets/logos/chevrolet.svg",
       "accent": "#d4a017",
       "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
+      "brandType": "official_subbrand",
+      "parentBrand": "General Motors",
       "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
+        "en": "Official sub-brand of General Motors.",
+        "de": "Offizielle Untermarke von General Motors."
       }
     },
     "Chrysler": {
       "logo": "assets/logos/chrysler.svg",
       "accent": "#001e50",
       "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
+      "brandType": "official_subbrand",
+      "parentBrand": "Stellantis",
       "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
+        "en": "Official sub-brand of Stellantis.",
+        "de": "Offizielle Untermarke von Stellantis."
       }
     },
     "Citroen": {
@@ -357,11 +357,11 @@
       "logo": "assets/logos/citroen.svg",
       "accent": "#da291c",
       "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
+      "brandType": "official_subbrand",
+      "parentBrand": "Stellantis",
       "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
+        "en": "Official sub-brand of Stellantis.",
+        "de": "Offizielle Untermarke von Stellantis."
       }
     },
     "Cupra": {
@@ -534,11 +534,11 @@
       "logo": "assets/logos/fiat.svg",
       "accent": "#c8102e",
       "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
+      "brandType": "official_subbrand",
+      "parentBrand": "Stellantis",
       "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
+        "en": "Official sub-brand of Stellantis.",
+        "de": "Offizielle Untermarke von Stellantis."
       }
     },
     "Firefly": {
@@ -644,11 +644,11 @@
       "logo": "assets/logos/gmc.svg",
       "accent": "#c8102e",
       "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
+      "brandType": "official_subbrand",
+      "parentBrand": "General Motors",
       "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
+        "en": "Official sub-brand of General Motors.",
+        "de": "Offizielle Untermarke von General Motors."
       }
     },
     "Great Wall": {
@@ -854,11 +854,11 @@
       "logo": "assets/logos/jeep.svg",
       "accent": "#7a8b4f",
       "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
+      "brandType": "official_subbrand",
+      "parentBrand": "Stellantis",
       "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
+        "en": "Official sub-brand of Stellantis.",
+        "de": "Offizielle Untermarke von Stellantis."
       }
     },
     "Jetour": {
@@ -964,11 +964,11 @@
       "logo": "assets/logos/lancia.svg",
       "accent": "#001e50",
       "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
+      "brandType": "official_subbrand",
+      "parentBrand": "Stellantis",
       "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
+        "en": "Official sub-brand of Stellantis.",
+        "de": "Offizielle Untermarke von Stellantis."
       }
     },
     "Land Rover": {
@@ -1030,11 +1030,11 @@
       "logo": "assets/logos/lincoln.svg",
       "accent": "#111111",
       "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
+      "brandType": "official_subbrand",
+      "parentBrand": "Ford",
       "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
+        "en": "Official sub-brand of Ford.",
+        "de": "Offizielle Untermarke von Ford."
       }
     },
     "Livan": {
@@ -1118,11 +1118,11 @@
       "logo": "assets/logos/maserati.svg",
       "accent": "#001e50",
       "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
+      "brandType": "official_subbrand",
+      "parentBrand": "Stellantis",
       "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
+        "en": "Official sub-brand of Stellantis.",
+        "de": "Offizielle Untermarke von Stellantis."
       }
     },
     "Maxus": {
@@ -1339,11 +1339,11 @@
       "logo": "assets/logos/opel.svg",
       "accent": "#f7d117",
       "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
+      "brandType": "official_subbrand",
+      "parentBrand": "Stellantis",
       "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
+        "en": "Official sub-brand of Stellantis.",
+        "de": "Offizielle Untermarke von Stellantis."
       }
     },
     "Ora": {
@@ -1383,11 +1383,11 @@
       "logo": "assets/logos/peugeot.svg",
       "accent": "#2e9be6",
       "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
+      "brandType": "official_subbrand",
+      "parentBrand": "Stellantis",
       "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
+        "en": "Official sub-brand of Stellantis.",
+        "de": "Offizielle Untermarke von Stellantis."
       }
     },
     "Polestar": {
@@ -1427,11 +1427,11 @@
       "logo": "assets/logos/ram.svg",
       "accent": "#111111",
       "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
+      "brandType": "official_subbrand",
+      "parentBrand": "Stellantis",
       "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
+        "en": "Official sub-brand of Stellantis.",
+        "de": "Offizielle Untermarke von Stellantis."
       }
     },
     "Renault": {
@@ -1746,11 +1746,11 @@
       "logo": "assets/logos/vauxhall.svg",
       "accent": "#e4002b",
       "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
+      "brandType": "official_subbrand",
+      "parentBrand": "Stellantis",
       "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
+        "en": "Official sub-brand of Stellantis.",
+        "de": "Offizielle Untermarke von Stellantis."
       }
     },
     "VinFast": {
@@ -1916,6 +1916,61 @@
       "note": {
         "en": "Independent manufacturer.",
         "de": "Eigenständiger Hersteller."
+      }
+    },
+    "Dodge": {
+      "logo": null,
+      "accent": "#c8102e",
+      "mono": false,
+      "brandType": "official_subbrand",
+      "parentBrand": "Stellantis",
+      "note": {
+        "en": "Official sub-brand of Stellantis.",
+        "de": "Offizielle Untermarke von Stellantis."
+      }
+    },
+    "Lotus": {
+      "logo": null,
+      "accent": "#005a2b",
+      "mono": false,
+      "brandType": "manufacturer",
+      "parentBrand": null,
+      "note": {
+        "en": "Independent manufacturer (Geely majority).",
+        "de": "Eigenständiger Hersteller (Geely-Mehrheit)."
+      }
+    },
+    "Ineos": {
+      "logo": null,
+      "accent": "#111111",
+      "mono": false,
+      "brandType": "manufacturer",
+      "parentBrand": null,
+      "note": {
+        "en": "Independent manufacturer.",
+        "de": "Eigenständiger Hersteller."
+      }
+    },
+    "DS Automobiles": {
+      "logo": null,
+      "accent": "#8a94a6",
+      "mono": false,
+      "brandType": "official_subbrand",
+      "parentBrand": "Stellantis",
+      "note": {
+        "en": "Official sub-brand of Stellantis.",
+        "de": "Offizielle Untermarke von Stellantis."
+      }
+    },
+    "Stellantis": {
+      "logo": null,
+      "accent": "#8a94a6",
+      "mono": false,
+      "brandType": "manufacturer",
+      "parentBrand": null,
+      "note": {
+        "en": "Manufacturer group.",
+        "de": "Herstellergruppe."
       }
     }
   }

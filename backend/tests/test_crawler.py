@@ -1768,3 +1768,36 @@ class TestBrandClassification(unittest.TestCase):
         self.assertEqual(brands["Brabus"]["brandType"], "independent_tuner")
         self.assertEqual(brands["RUF"]["brandType"], "manufacturer")
         self.assertNotIn("Alpina", brands)
+
+
+class TestCoverageGaps20261227(unittest.TestCase):
+    """Stellantis/UK/US gaps: multi-brand attribution, feed parse, TBA."""
+
+    def test_parse_feed_leading_space(self):
+        xml = b' <?xml version="1.0"?><rss><channel><item><title>X</title><link>https://example.com/x</link></item></channel></rss>'
+        self.assertEqual(crawler.parse_feed(xml)[0]["title"], "X")
+
+    def test_multi_brand_override(self):
+        import json, pathlib
+        sources = json.loads((pathlib.Path(__file__).resolve().parents[2] / "backend" / "sources.json").read_text(encoding="utf-8"))["sources"]
+        self.assertEqual(
+            crawler._sub_brand_override(
+                "WORLD PREMIERE OF THE NEW MINI COUNTRYMAN", "BMW", 0, sources),
+            ("Mini", "United Kingdom"))
+        self.assertEqual(
+            crawler._sub_brand_override(
+                "Jeep® Brand Launches the Recon", "Stellantis", 0, sources)[0],
+            "Jeep")
+        self.assertEqual(
+            crawler._sub_brand_override(
+                "Cadillac reveals the 2027 Escalade-V", "General Motors", 0,
+                sources)[0], "Cadillac")
+
+    def test_official_reveal_tba(self):
+        from datetime import date, timedelta
+        today = date(2026, 12, 27)
+        item = {"title": "McLaren announces new series supercar coming in 2027",
+                "summary": "", "published": (today - timedelta(days=2)).isoformat()}
+        self.assertIsNotNone(crawler.tba_release_date(item, today, official=True))
+        self.assertIsNone(crawler.tba_release_date(item, today, official=False))
+        self.assertTrue(crawler.looks_like_release(item))

@@ -9,9 +9,9 @@ India, Iran, Malaysia, UAE, …).
 > **14 real entries** — every one `isDemo: false` with a source link,
 > EN/DE description, confidence level and event phase. The former demo
 > entries were removed on 2026-12-26 and survive only as a test fixture
-> (`backend/tests/fixtures/demo_releases.json`). > Coverage: **106 verified
-> feeds** enabled (13 OEM press portals, 32 official YouTube channels,
-> 61 multilingual news sources incl. Gasgoo 盖世汽车 zh) and **175 OEM
+> (`backend/tests/fixtures/demo_releases.json`). > Coverage: **163 verified
+> feeds** enabled (33 OEM press portals, 62 official YouTube channels,
+> 68 multilingual news sources incl. Gasgoo 盖世汽车 zh) and **179 OEM
 > brands** in the registry.
 > Features: release-kind badges (world/market premiere, show car),
 > confidence (confirmed/likely/rumour), event phase
@@ -213,17 +213,17 @@ No build step, no dependencies: plain HTML/CSS/JS + Python 3 stdlib.
    `CWR_LLM_API_KEY` (hosted free tier only). Leave unset to stay 100 %
    rule-based.
 
-## Sources: global radar (verified 2026-12-25, expanded 2026-12-26)
+## Sources: global radar (verified 2026-12-25, expanded 2026-12-26/27)
 
-`backend/sources.json` holds 273 registered sources; **106 feeds are enabled**
+`backend/sources.json` holds 320 registered sources; **163 feeds are enabled**
 — every one fetched and verified (HTTP 200, parses as RSS/Atom, recent
 items) before enabling. Feed URLs are never guessed. Coverage:
 
 | Tier | Enabled | What |
 | --- | ---: | --- |
-| OEM press portals (`oem`) | 13 | BMW Group, Volkswagen, Audi, Toyota, Honda, Nissan, Hyundai, Rivian, Subaru, Skoda, Rolls-Royce, Smart, Daihatsu (Polestar/Genesis feeds return HTML to automated clients, disabled) |
-| Official social (`social`) | 32 | Official OEM **YouTube** channels via YouTube RSS (VW, BMW, Mercedes-Benz, Audi, Porsche, Toyota, Hyundai, Kia, Ford, Tesla, BYD, NIO, XPeng, Geely, Chery, VinFast, Tata, Renault, Volvo, Nissan, Honda, Peugeot, Stellantis, MG, Xiaomi, Rivian, Lucid, Skoda, Dacia, Mahindra, Proton, Togg) |
-| News (`news`) | 61 | CarNewsChina, CnEVPost, Electrek, Gasgoo 盖世汽车 (zh new-cars/NEV/OEM), InsideChinaAuto, InsideEVs, CleanTechnica, RushLane/MotorBeam/AutoX (IN), DetikOto (ID), CarGuide.ph (PH), Kuruma News (JP), AutoTribune/AutoDaily (KR) + more across languages/regions |
+| OEM press portals (`oem`) | 33 | BMW Group, Volkswagen, Audi, Toyota, Honda, Nissan, Hyundai, Rivian, Subaru, Skoda, Rolls-Royce, Smart, Daihatsu, Stellantis brands (Peugeot/Citroën/Opel/Fiat/Alfa/Maserati/DS/Lancia/Jeep/Vauxhall/Abarth + Stellantis NA), GM brands (Chevrolet/Cadillac/GMC + GM), Aston Martin, Morgan, JLR (feeds currently empty upstream) |
+| Official social (`social`) | 62 | Official OEM **YouTube** channels via YouTube RSS (VW, BMW, Mercedes-Benz, Audi, Porsche, Toyota, Hyundai, Kia, Ford, Tesla, BYD, NIO, XPeng, Geely, Chery, VinFast, Tata, Renault, Volvo, Nissan, Honda, Peugeot, Stellantis, MG, Xiaomi, Rivian, Lucid, Skoda, Dacia, Mahindra, Proton, Togg) |
+| News (`news`) | 68 | CarNewsChina, CnEVPost, Electrek, Gasgoo 盖世汽车 (zh new-cars/NEV/OEM), InsideChinaAuto, InsideEVs, CleanTechnica, RushLane/MotorBeam/AutoX (IN), DetikOto (ID), CarGuide.ph (PH), Kuruma News (JP), AutoTribune/AutoDaily (KR) + more across languages/regions |
 
 Enabled-feed languages: en 56, es 7, ja 5, ko 5, zh 5, tr 4, de 3, it 3,
 pt 3, fr/nl/vi 2 each, cs/el/id/ro/ru/sv/th 1 each. Keyword filter and
@@ -237,15 +237,16 @@ precision `"tba"` entries instead of being dropped.
 
 Honest gaps:
 - Many OEMs offer **no public RSS** on their press portals (Mercedes-Benz,
-  Porsche, GM, Ferrari, Lamborghini, Lucid and essentially all Chinese OEMs
+  Porsche, Ferrari, Lamborghini, Lucid, Bentley, Lotus and essentially all Chinese OEMs
   checked: BYD, NIO, XPeng, Geely, GWM, SAIC/MG, Dongfeng, GAC, Changan,
   Chery, Li Auto — plus VinFast, Tata, Mahindra, Togg, Proton). Those brands
   are covered via their YouTube channels and the news feeds instead.
-- Some press sites block automated clients (403: Stellantis media, Ford,
-  Volvo, Leapmotor, Hongqi, Lada) or were unreachable from the research
-  network (Kia, Renault, Mazda, Lexus EU, Aston Martin, Bentley, and a
-  number of EU news sites like auto-motor-und-sport, L'Argus, Quattroruote).
-  Worth one re-probe from the GitHub Actions runner before writing them off.
+- Some press sites block automated clients (403: Ford media, Volvo,
+  Leapmotor, Hongqi, Lada; McLaren press only serves browser UAs) or were
+  unreachable from the research network (Kia, Renault, Mazda, Lexus EU,
+  Cars.com, Edmunds, L'Argus, Auto Plus; Quattroruote/Top Gear/CAR have no
+  RSS). Worth one re-probe from the GitHub Actions runner. Note: Stellantis
+  media 403s browser UAs but serves the crawler UA (2026-12-27).
 - **Social policy:** X, Instagram, Weibo, Xiaohongshu and Douyin have no
   free official feed/API suitable for this; scraping them would violate
   their ToS, so they are deliberately not crawled. Official YouTube RSS is

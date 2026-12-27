@@ -118,9 +118,12 @@ select{background:var(--surface-2);color:var(--text);border:1px solid var(--bord
 @media(max-width:560px){.thumb{flex-basis:118px}}
 .card-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .card-brand{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.78rem;font-weight:650;text-transform:uppercase;letter-spacing:.05em;margin:0}
-.card-brand .flag{font-size:1.05rem;line-height:1;flex:none}
+/* Flag sits right of the brand name (not beside the logo) and stays
+   no taller than the .78rem brand text. */
+.card-brand .flag{font-size:.72rem;line-height:1;flex:none}
 .card-brand .brand-name-wrap{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:1px;min-width:0}
-.card-brand .brand-name{text-align:right;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.card-brand .brand-name-row{display:flex;align-items:center;gap:5px;max-width:100%;min-width:0}
+.card-brand .brand-name{text-align:right;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-width:0}
 .brand-marker{font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:none;color:var(--muted);white-space:nowrap;line-height:1.2}
 .brand-marker-independent_tuner{color:var(--accent-2)}
 .brand-class{margin:6px 0 0;font-size:.85rem;font-weight:650;color:var(--accent)}

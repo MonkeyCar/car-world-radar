@@ -47,7 +47,8 @@ KEYWORDS = [
     # English (incl. YouTube premiere-video titles)
     "premiere", "world premiere", "global debut", "debut", "launch",
     "launches", "launching", "release date", "unveil", "unveiling",
-    "revealed", "reveal", "the reveal", "first look", "coming soon",
+    "revealed", "reveal", "reveals", "the reveal", "first look", "coming soon",
+    "coming in", "announces new",
     "on sale", "market launch", "production start", "deliveries begin",
     # German
     "weltpremiere", "marktstart", "markteinführung", "enthüllt",
@@ -449,7 +450,7 @@ def localize_images(releases: list[dict], photos_dir: Path,
 
 def parse_feed(xml_bytes: bytes) -> list[dict]:
     """Parse RSS 2.0 or Atom into [{title, link, summary, published, image}]."""
-    root = ET.fromstring(xml_bytes)
+    root = ET.fromstring(xml_bytes.lstrip())  # Aston Martin feed has leading space
     items = []
     ns = {"atom": "http://www.w3.org/2005/Atom"}
     def local(node, name):
@@ -755,6 +756,7 @@ def looks_like_release(item: dict) -> bool:
             "appointment", "appoints", "leadership", "regional director",
             "christmas", "golf tournament", "golf club", "handmade", "paper cutting", "art exhibition",
             "sponsorship", "partnership with", "financial results",
+            "strategic plan", "product renewal", "global growth",
             "sales figures", "deliveries in", "record sales",
             # 2026-12-26 funnel: sales/finance/legal/personnel stories
             # with a future date are not releases.
@@ -799,7 +801,8 @@ BRAND_ALIASES = {
     "vw": "Volkswagen", "mercedes": "Mercedes-Benz", "citroen": "Citroën",
     "xpeng": "XPeng", "nio": "NIO", "skoda": "Skoda", "cupra": "Cupra",
     "xiaomi": "Xiaomi", "xiaomi auto": "Xiaomi", "denza": "Denza",
-    "ora": "ORA", "alpina": "BMW Alpina", "freelander": "Freelander", "aiva": "AIVA", "emta": "EMTA", "emt": "EMTA", "gwm": "Great Wall",
+    "ora": "ORA", "chevy": "Chevrolet", "range rover": "Land Rover",
+    "alpina": "BMW Alpina", "freelander": "Freelander", "aiva": "AIVA", "emta": "EMTA", "emt": "EMTA", "gwm": "Great Wall",
     "great wall motors": "Great Wall", "saic motor": "SAIC", "mg motor": "MG",
     "lynk&co": "Lynk & Co", "lynk and co": "Lynk & Co",
     "chang'an": "Changan", "gac aion": "Aion",
@@ -880,13 +883,44 @@ def normalize_brand_name(brand: str | None) -> str:
 # the parent leads, and dedupe canonicalises them either way.
 _SUB_BRAND_PARENTS = {"Denza": "BYD", "ORA": "Great Wall",
                       "BMW Alpina": "BMW", "Freelander": "Chery",
-                      "Tank": "Great Wall"}
+                      "Tank": "Great Wall", "Mini": "BMW",
+                      "Jeep": "Stellantis", "Ram": "Stellantis",
+                      "Dodge": "Stellantis", "Chrysler": "Stellantis",
+                      "Peugeot": "Stellantis", "Citroën": "Stellantis",
+                      "Opel": "Stellantis", "Fiat": "Stellantis",
+                      "Alfa Romeo": "Stellantis", "Maserati": "Stellantis",
+                      "Lancia": "Stellantis", "Vauxhall": "Stellantis",
+                      "DS Automobiles": "Stellantis",
+                      "Chevrolet": "General Motors",
+                      "Cadillac": "General Motors", "GMC": "General Motors",
+                      "Buick": "General Motors", "Lincoln": "Ford"}
 _SUB_BRAND_PATTERNS = {
     "Denza": re.compile(r"\bDenza\s+(?=[A-Z0-9])|腾势\s*(?=[A-Za-z0-9])"),
     "ORA": re.compile(r"(?<![A-Za-z0-9])ORA\s+(?=\d)|欧拉\s*(?=[A-Za-z0-9])"),
     "BMW Alpina": re.compile(r"\bALPINA\s+(?=[A-Z0-9])", re.IGNORECASE),
     "Freelander": re.compile(r"\bFreelander\s+(?=\d)|神行者\s*(?=\d)"),
     "Tank": re.compile(r"\bTank\s+(?=\d)"),
+    # Multi-brand parent feeds (BMW Group, Stellantis NA, GM): the child
+    # brand named with a model is the entry's brand (2026-12-27 gaps).
+    "Mini": re.compile(r"\bMINI\s+(?=[A-Z0-9])"),
+    "Jeep": re.compile(r"\bJeep®?\s+(?:Brand\s+)?(?=[A-Z0-9])"),
+    "Ram": re.compile(r"\bRam\s+(?=[A-Z0-9])"),
+    "Dodge": re.compile(r"\bDodge\s+(?=[A-Z0-9])"),
+    "Chrysler": re.compile(r"\bChrysler\s+(?=[A-Z0-9])"),
+    "Peugeot": re.compile(r"\bPeugeot\s+(?=[A-Z0-9])"),
+    "Citroën": re.compile(r"\bCitroën\s+(?=[A-Z0-9])"),
+    "Opel": re.compile(r"\bOpel\s+(?=[A-Z0-9])"),
+    "Fiat": re.compile(r"\bFiat\s+(?=[A-Za-z0-9])"),
+    "Alfa Romeo": re.compile(r"\bAlfa Romeo\s+(?=[A-Za-z0-9])"),
+    "Maserati": re.compile(r"\bMaserati\s+(?=[A-Za-z0-9])"),
+    "Lancia": re.compile(r"\bLancia\s+(?=[A-Za-z0-9])"),
+    "Vauxhall": re.compile(r"\bVauxhall\s+(?=[A-Za-z0-9])"),
+    "DS Automobiles": re.compile(r"\bDS\s+(?=\d)"),
+    "Chevrolet": re.compile(r"\bChevrolet\s+(?=[A-Za-z0-9])"),
+    "Cadillac": re.compile(r"\bCadillac\s+(?=[A-Za-z0-9])"),
+    "GMC": re.compile(r"\bGMC\s+(?=[A-Za-z0-9])"),
+    "Buick": re.compile(r"\bBuick\s+(?=[A-Za-z0-9])"),
+    "Lincoln": re.compile(r"\bLincoln\s+(?=[A-Za-z0-9])"),
 }
 
 
@@ -1243,6 +1277,9 @@ def _clean_model(model: str, brand: str = "") -> str:
             if stripped != s and stripped:
                 s = stripped
                 break
+    s = re.split(r"\s+and\s+", s, flags=re.IGNORECASE)[0]  # "Silverado and GMC"
+    if s.lower() in {"racing", "strategic", "bespoke strategic"}:
+        return ""
     s = re.sub(r"\s+(?:electric\s+)?(?:suv|suvs)$", "", s,
                flags=re.IGNORECASE)
     s = re.sub(r"^([A-Z]+\d+)s$", r"\1", s)  # plural code: E5s -> E5
@@ -2243,7 +2280,11 @@ def parse_published(raw: str | None):
         return None
 
 
-def tba_release_date(item: dict, today=None) -> dict | None:
+_TBA_OFFICIAL_TERMS = ["reveals", "unveils", "debuts", "introduces",
+                       "announces new", "coming in", "world premiere of"]
+
+
+def tba_release_date(item: dict, today=None, official: bool = False) -> dict | None:
     """Synthetic TBA period for an announced-but-undated release, or None
     when the item is not clearly future-facing/recent enough.
 
@@ -2254,7 +2295,8 @@ def tba_release_date(item: dict, today=None) -> dict | None:
     low = text.lower()
     if _contains_any(low, _TBA_PAST_TERMS):
         return None
-    if not _contains_any(low, _TBA_FUTURE_TERMS):
+    if not _contains_any(low, _TBA_FUTURE_TERMS) and not (
+            official and _contains_any(low, _TBA_OFFICIAL_TERMS)):
         return None
     today = today or datetime.now(timezone.utc).date()
     published = parse_published(item.get("published"))
@@ -2410,7 +2452,7 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
                 # images): keep as "date TBA" instead of dropping the
                 # model entirely — the biggest funnel loss found in
                 # the 2026-12-26 diagnosis.
-                release_date = tba_release_date(item)
+                release_date = tba_release_date(item, official=source.get("type") in ("oem", "social"))
             if not release_date:
                 continue  # no date and not a clear future announcement
             today = datetime.now(timezone.utc).date()
