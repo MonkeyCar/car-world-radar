@@ -1,0 +1,332 @@
+{
+  "note": "Auto-show calendar used by the crawler as a date anchor: a premiere announced only as 'at Auto Shanghai' gets the show's start date. dateStatus: confirmed = organizer-published dates, expected = usual slot / listing only (anchor still applies, label says so in originalText), month = only the month is known (anchor is month-precision), unannounced/none = no 2027 edition dates (never anchored). Checked 2026-12-27.",
+  "shows": [
+    {
+      "aliases": [
+        "CES 2027",
+        "Consumer Electronics Show"
+      ],
+      "city": "Las Vegas",
+      "country": "United States",
+      "dateStatus": "confirmed",
+      "end": "2027-01-09",
+      "id": "ces-2027",
+      "name": "CES",
+      "start": "2027-01-06"
+    },
+    {
+      "aliases": [
+        "Brussels Motor Show",
+        "Salon de Bruxelles",
+        "Autosalon Brussel",
+        "Brussels auto show"
+      ],
+      "city": "Brussels",
+      "country": "Belgium",
+      "dateStatus": "confirmed",
+      "end": "2027-01-17",
+      "id": "brussels-2027",
+      "name": "Brussels Motor Show",
+      "start": "2027-01-08"
+    },
+    {
+      "aliases": [
+        "Tokyo Auto Salon",
+        "東京オートサロン",
+        "东京改装车展",
+        "东京汽车沙龙"
+      ],
+      "city": "Chiba",
+      "country": "Japan",
+      "dateStatus": "confirmed",
+      "end": "2027-01-17",
+      "id": "tokyo-auto-salon-2027",
+      "name": "Tokyo Auto Salon",
+      "start": "2027-01-15"
+    },
+    {
+      "aliases": [
+        "Detroit Auto Show",
+        "North American International Auto Show",
+        "NAIAS"
+      ],
+      "city": "Detroit",
+      "country": "United States",
+      "dateStatus": "confirmed",
+      "end": "2027-01-24",
+      "id": "detroit-2027",
+      "name": "Detroit Auto Show",
+      "start": "2027-01-16"
+    },
+    {
+      "aliases": [
+        "Bharat Mobility",
+        "Auto Expo India",
+        "Auto Expo"
+      ],
+      "city": "New Delhi",
+      "country": "India",
+      "dateStatus": "confirmed",
+      "end": "2027-02-09",
+      "id": "bharat-mobility-2027",
+      "name": "Bharat Mobility Global Expo",
+      "start": "2027-02-04"
+    },
+    {
+      "aliases": [
+        "Chicago Auto Show"
+      ],
+      "city": "Chicago",
+      "country": "United States",
+      "dateStatus": "confirmed",
+      "end": "2027-02-21",
+      "id": "chicago-2027",
+      "name": "Chicago Auto Show",
+      "start": "2027-02-13"
+    },
+    {
+      "aliases": [
+        "Bangkok International Motor Show",
+        "Bangkok Motor Show",
+        "งานมอเตอร์โชว์"
+      ],
+      "city": "Bangkok",
+      "country": "Thailand",
+      "dateStatus": "expected",
+      "end": "2027-04-04",
+      "id": "bangkok-2027",
+      "name": "Bangkok International Motor Show",
+      "start": "2027-03-22"
+    },
+    {
+      "aliases": [
+        "New York International Auto Show",
+        "New York Auto Show",
+        "NYIAS"
+      ],
+      "city": "New York",
+      "country": "United States",
+      "dateStatus": "confirmed",
+      "end": "2027-04-04",
+      "id": "new-york-2027",
+      "name": "New York International Auto Show",
+      "start": "2027-03-26"
+    },
+    {
+      "aliases": [
+        "Beijing Auto Show",
+        "Auto China",
+        "北京车展",
+        "北京国际汽车展览会"
+      ],
+      "city": "Beijing",
+      "country": "China",
+      "dateStatus": "confirmed",
+      "end": "2027-04-05",
+      "id": "beijing-2027",
+      "name": "Beijing Auto Show",
+      "start": "2027-03-27"
+    },
+    {
+      "aliases": [
+        "Seoul Mobility Show",
+        "서울모빌리티쇼",
+        "서울 모빌리티쇼"
+      ],
+      "city": "Seoul",
+      "country": "South Korea",
+      "dateStatus": "expected",
+      "end": "2027-04-11",
+      "id": "seoul-2027",
+      "name": "Seoul Mobility Show",
+      "start": "2027-04-01"
+    },
+    {
+      "aliases": [
+        "Auto Shanghai",
+        "Shanghai Auto Show",
+        "上海车展",
+        "上海国际汽车工业展览会"
+      ],
+      "city": "Shanghai",
+      "country": "China",
+      "dateStatus": "confirmed",
+      "end": "2027-05-02",
+      "id": "shanghai-2027",
+      "name": "Auto Shanghai",
+      "start": "2027-04-23"
+    },
+    {
+      "aliases": [
+        "Chongqing Auto Show",
+        "Auto Chongqing",
+        "重庆车展",
+        "重庆国际汽车展览会"
+      ],
+      "city": "Chongqing",
+      "country": "China",
+      "dateStatus": "expected",
+      "end": "2027-06-27",
+      "id": "chongqing-2027",
+      "name": "Chongqing Auto Show",
+      "start": "2027-06-19"
+    },
+    {
+      "aliases": [
+        "Goodwood Festival of Speed",
+        "Festival of Speed"
+      ],
+      "city": "Chichester",
+      "country": "United Kingdom",
+      "dateStatus": "confirmed",
+      "end": "2027-07-18",
+      "id": "goodwood-fos-2027",
+      "name": "Goodwood Festival of Speed",
+      "start": "2027-07-15"
+    },
+    {
+      "aliases": [
+        "Pebble Beach Concours",
+        "Monterey Car Week"
+      ],
+      "city": "Pebble Beach",
+      "country": "United States",
+      "dateStatus": "confirmed",
+      "end": "2027-08-15",
+      "id": "pebble-beach-2027",
+      "name": "Pebble Beach Concours d'Elegance",
+      "start": "2027-08-15"
+    },
+    {
+      "aliases": [
+        "Chengdu Motor Show",
+        "Chengdu Auto Show",
+        "成都车展",
+        "成都国际汽车展览会"
+      ],
+      "city": "Chengdu",
+      "country": "China",
+      "dateStatus": "month",
+      "end": "2027-08-31",
+      "id": "chengdu-2027",
+      "name": "Chengdu Motor Show",
+      "note": "2027 dates not announced yet; usually late August (2026: 21-30 Aug). Month-precision anchor only.",
+      "start": "2027-08-01"
+    },
+    {
+      "aliases": [
+        "IAA Mobility",
+        "IAA München",
+        "IAA Munich",
+        "Internationale Automobil-Ausstellung"
+      ],
+      "city": "Munich",
+      "country": "Germany",
+      "dateStatus": "confirmed",
+      "end": "2027-09-12",
+      "id": "iaa-munich-2027",
+      "name": "IAA Mobility",
+      "start": "2027-09-07"
+    },
+    {
+      "aliases": [
+        "Japan Mobility Show",
+        "ジャパンモビリティショー",
+        "日本移动出行展"
+      ],
+      "city": "Tokyo",
+      "country": "Japan",
+      "dateStatus": "confirmed",
+      "end": "2027-11-07",
+      "id": "japan-mobility-2027",
+      "name": "Japan Mobility Show",
+      "start": "2027-10-28"
+    },
+    {
+      "aliases": [
+        "SEMA Show",
+        "SEMA"
+      ],
+      "city": "Las Vegas",
+      "country": "United States",
+      "dateStatus": "confirmed",
+      "end": "2027-11-05",
+      "id": "sema-2027",
+      "name": "SEMA Show",
+      "start": "2027-11-02"
+    },
+    {
+      "aliases": [
+        "Guangzhou Auto Show",
+        "Auto Guangzhou",
+        "广州车展",
+        "广州国际汽车展览会"
+      ],
+      "city": "Guangzhou",
+      "country": "China",
+      "dateStatus": "confirmed",
+      "end": "2027-11-28",
+      "id": "guangzhou-2027",
+      "name": "Guangzhou Auto Show",
+      "start": "2027-11-19"
+    },
+    {
+      "aliases": [
+        "Essen Motor Show"
+      ],
+      "city": "Essen",
+      "country": "Germany",
+      "dateStatus": "month",
+      "end": "2027-11-30",
+      "id": "essen-2027",
+      "name": "Essen Motor Show",
+      "note": "2027 dates not published yet; usually late Nov/early Dec. Month-precision anchor only.",
+      "start": "2027-11-01"
+    },
+    {
+      "aliases": [
+        "Los Angeles Auto Show",
+        "LA Auto Show"
+      ],
+      "city": "Los Angeles",
+      "country": "United States",
+      "dateStatus": "unannounced",
+      "end": null,
+      "id": "los-angeles-2027",
+      "name": "Los Angeles Auto Show",
+      "note": "No 2027 date announced as of 2026-12-27; never used as a date anchor.",
+      "start": null
+    },
+    {
+      "aliases": [
+        "Paris Motor Show",
+        "Mondial de l'Automobile",
+        "Mondial de Paris"
+      ],
+      "city": "Paris",
+      "country": "France",
+      "dateStatus": "none",
+      "end": null,
+      "id": "paris-2027",
+      "name": "Paris Motor Show",
+      "note": "No 2027 edition (Mondial runs in even years); never used as a date anchor.",
+      "start": null
+    },
+    {
+      "aliases": [
+        "Geneva International Motor Show",
+        "Geneva Motor Show",
+        "Salon de Genève",
+        "GIMS"
+      ],
+      "city": "Geneva",
+      "country": "Switzerland",
+      "dateStatus": "none",
+      "end": null,
+      "id": "geneva-2027",
+      "name": "Geneva International Motor Show",
+      "note": "No Swiss 2027 edition (brand continues as GIMS Qatar, dates unannounced); never used as a date anchor.",
+      "start": null
+    }
+  ]
+}

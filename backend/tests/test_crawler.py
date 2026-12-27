@@ -1801,3 +1801,111 @@ class TestCoverageGaps20261227(unittest.TestCase):
         self.assertIsNotNone(crawler.tba_release_date(item, today, official=True))
         self.assertIsNone(crawler.tba_release_date(item, today, official=False))
         self.assertTrue(crawler.looks_like_release(item))
+
+
+class TestShowCalendar(unittest.TestCase):
+    """Auto-show date anchor (backend/shows.json, Timo 2026-12-27)."""
+
+    def item(self, title, summary=""):
+        return {"title": title, "summary": summary,
+                "link": "https://example.com/x"}
+
+    def test_alias_matching_multilingual(self):
+        self.assertEqual(crawler.detect_show(
+            "比亚迪海豹08将于上海车展全球首发")["name"], "Auto Shanghai")
+        self.assertEqual(crawler.detect_show(
+            "新型EVを東京オートサロンで初公開")["name"], "Tokyo Auto Salon")
+        self.assertEqual(crawler.detect_show(
+            "기아, 서울모빌리티쇼에서 공개")["name"], "Seoul Mobility Show")
+        self.assertEqual(crawler.detect_show(
+            "World premiere at the IAA Mobility in Munich")["name"],
+            "IAA Mobility")
+        self.assertEqual(crawler.detect_show(
+            "首发亮相重庆车展")["name"], "Chongqing Auto Show")
+
+    def test_other_edition_year_not_matched(self):
+        # A premiere at Guangzhou 2026 must not anchor to the 2027 show.
+        self.assertIsNone(crawler.detect_show("此前已于2026广州车展完成首发亮相"))
+        self.assertIsNone(crawler.detect_show(
+            "Shown at Tokyo Auto Salon 2026"))
+        self.assertIsNotNone(crawler.detect_show(
+            "Tokyo Auto Salon 2027 premiere"))
+
+    def test_date_anchor(self):
+        show = crawler.show_premiere("BYD Seal 08 to debut at Auto Shanghai")
+        anchored = crawler.resolve_show_date(None, show)
+        self.assertEqual(anchored["start"], "2027-04-23")
+        self.assertEqual(anchored["precision"], "day")
+        self.assertIn("Auto Shanghai", anchored["originalText"])
+        # Vague period is sharpened to the show start.
+        vague = {"start": "2027-04-01", "end": "2027-06-30",
+                 "precision": "quarter", "label": "Q2 2027"}
+        self.assertEqual(
+            crawler.resolve_show_date(vague, show)["start"], "2027-04-23")
+
+    def test_explicit_date_wins(self):
+        show = crawler.show_premiere("Debut at Auto Shanghai on 25 April 2027")
+        explicit = {"start": "2027-04-25", "end": "2027-04-25",
+                    "precision": "day", "label": "25 April 2027"}
+        self.assertEqual(crawler.resolve_show_date(explicit, show), explicit)
+        month = {"start": "2027-04-01", "end": "2027-04-30",
+                 "precision": "month", "label": "April 2027"}
+        self.assertEqual(crawler.resolve_show_date(month, show), month)
+
+    def test_month_only_and_no_edition_shows(self):
+        chengdu = crawler.show_premiere("成都车展首发")
+        anchored = crawler.show_release_date(chengdu)
+        self.assertEqual(anchored["precision"], "month")
+        self.assertEqual(anchored["label"], "August 2027")
+        paris = crawler.show_premiere("Premiere at the Paris Motor Show")
+        self.assertIsNotNone(paris)  # recognised, but no 2027 edition
+        self.assertIsNone(crawler.show_release_date(paris))
+
+    def test_show_mention_without_premiere_no_anchor(self):
+        self.assertIsNone(crawler.show_premiere(
+            "Sales figures published after Auto Shanghai"))
+
+    def test_roundup_with_model_passes_listicle_rejected(self):
+        roundup = self.item(
+            "Upcoming cars at Auto Shanghai 2027: BYD Seal 08 world premiere")
+        self.assertTrue(crawler.looks_like_release(roundup))
+        generic = self.item("Upcoming cars in India: what to expect?")
+        self.assertFalse(crawler.looks_like_release(generic))
+        self.assertEqual(crawler.rejection_reason(generic), "listicle")
+
+    def test_merge_backfills_event_aligned_only(self):
+        def entry(model, start, precision, en):
+            return {"id": model, "brand": "Toyota", "model": model,
+                    "isDemo": False, "eventPhase": "premiere",
+                    "releaseDate": {"start": start, "end": start,
+                                    "precision": precision,
+                                    "label": start},
+                    "description": {"en": en, "de": "", "original": "",
+                                    "method": "manual"}}
+        existing = {"schemaVersion": 1, "releases": [
+            entry("SxS Concept", "2027-01-15", "day",
+                  "Shown at Tokyo Auto Salon 2027 for the first time."),
+            entry("Spring Launch", "2027-03-01", "season",
+                  "On sale in spring, after its Tokyo Auto Salon premiere."),
+            entry("Guangzhou Delivery", "2027-01-01", "month",
+                  "Premiered at the 2026 Guangzhou Auto Show; "
+                  "deliveries in January 2027."),
+        ]}
+        merged = crawler.merge(existing, [])
+        by_model = {r["model"]: r for r in merged["releases"]}
+        self.assertEqual(by_model["SxS Concept"]["eventName"],
+                         "Tokyo Auto Salon")
+        self.assertEqual(by_model["SxS Concept"]["eventCity"], "Chiba")
+        self.assertIsNone(by_model["Spring Launch"]["eventName"])
+        self.assertIsNone(by_model["Guangzhou Delivery"]["eventName"])
+
+    def test_editorial_lock_still_fills_event(self):
+        primary = {"id": "a", "brand": "BMW", "model": "M3 Electric",
+                   "eventName": None, "eventCity": None,
+                   "description": {"en": "curated", "method": "manual"}}
+        other = {"id": "b", "brand": "BMW", "model": "M3",
+                 "eventName": "CES", "eventCity": "Las Vegas",
+                 "description": {"en": "fresh", "method": "translated"}}
+        crawler._merge_pair(primary, other)
+        self.assertEqual(primary["eventName"], "CES")
+        self.assertEqual(primary["model"], "M3 Electric")  # lock holds

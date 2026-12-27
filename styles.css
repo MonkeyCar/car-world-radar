@@ -200,6 +200,7 @@ html[data-theme="light"] .logo-badge.has-logo.plate img{filter:none}
 .pill.kind{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:800;letter-spacing:.04em}
 .pill.kind-show{background:var(--accent-2);border-color:var(--accent-2);color:#1a1402}
 html[data-theme="light"] .pill.kind-show{color:#1a1402}
+.detail-event{margin:2px 0 0;font-weight:650;color:var(--accent)}
 .detail-kind{display:flex;align-items:center;gap:8px;font-weight:650;flex-wrap:wrap}
 .detail-kind .pill{margin-right:0}
 /* Event-phase badge (only without a release-kind badge): deliveries in

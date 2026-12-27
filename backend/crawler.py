@@ -710,8 +710,12 @@ def rejection_reason(item: dict) -> str | None:
         return "infrastructure"
     if _contains_any(title, _SUPPLIER_TECH_TERMS):
         return "supplier-tech"
+    # Show premiere roundups naming a brand+model are release news, not
+    # listicle junk ("Auto Shanghai 2027: BYD Seal 08 world premiere");
+    # generic upcoming-cars lists without a model stay rejected.
     if _contains_any(title, _LISTICLE_TITLE_TERMS) \
-            and not _model_candidates(item["title"]):
+            and not _model_candidates(item["title"]) \
+            and not show_premiere(item["title"]):
         return "listicle"
     # Conference: strong phrases may sit in the summary lead; a generic
     # "conference" only counts in the title with no model named there.
@@ -724,6 +728,11 @@ def rejection_reason(item: dict) -> str | None:
             and _contains_any(title, ["world premiere", "premiere", "unveil",
                                       "on sale", "market launch",
                                       "weltpremiere", "enthüllt"]):
+        vehicle_signal = True
+    # A premiere at a known auto show (CES included) is a vehicle
+    # release, not a tech-conference item.
+    if not vehicle_signal and show_premiere(
+            f"{item['title']}. {item.get('summary', '')}"):
         vehicle_signal = True
     if not vehicle_signal:
         if _contains_any(f"{title}. {summary[:300]}",
@@ -789,8 +798,14 @@ def looks_like_release(item: dict) -> bool:
         return False
     if title_strong or _contains_any(title, KEYWORDS):
         return True
+    # Show premiere named in the title is release language even when the
+    # phrasing misses the keyword lists ("BYD Seal 08 at 上海车展首发"
+    # already hits 首发; "Concept X for Auto Shanghai" does not).
+    if show_premiere(item["title"]) and _model_candidates(item["title"]):
+        return True
     if _contains_any(summary, STRONG_KEYWORDS) \
-            and normalize_date(item.get("summary", "")):
+            and (normalize_date(item.get("summary", ""))
+                 or show_premiere(item.get("summary", ""))):
         return True
     return False
 
@@ -2283,6 +2298,117 @@ def parse_published(raw: str | None):
 _TBA_OFFICIAL_TERMS = ["reveals", "unveils", "debuts", "introduces",
                        "announces new", "coming in", "world premiere of"]
 
+# --- Auto-show calendar as date anchor (Timo, 2026-12-27) -------------------
+# Many premieres are announced only as "debuts at Auto Shanghai" with no
+# date in the feed text. backend/shows.json holds the 2027 show calendar
+# (multilingual aliases); a show mention + premiere language anchors the
+# release date to the show start instead of dropping to TBA. An explicit
+# day/month date in the text always wins; the show is still recorded as
+# eventName/eventCity for the detail view.
+_SHOWS_CACHE: list[dict] | None = None
+_SHOW_PREMIERE_TERMS = [
+    "premiere", "debut", "unveil", "reveal", "showcase", "present",
+    "introduc", "shown at", "show at", "exhibit", "world premiere",
+    "weltpremiere", "enthüllt", "vorgestellt", "präsentiert",
+    "首发", "亮相", "发布", "全球首发", "初公開", "世界初公開", "公開",
+    "デビュー", "発表", "공개", "데뷔", "선보",
+    "estreno", "presentación", "première", "présentation", "dévoile",
+    "anteprima", "presentazione", "estreia", "apresentação",
+    "onthulling", "premiera", "tanıtım", "ra mắt", "giới thiệu",
+    "เปิดตัว", "premiér", "πρεμιέρα", "premieră", "премьера", "premiär",
+]
+
+
+def load_shows(path: Path | None = None) -> list[dict]:
+    global _SHOWS_CACHE
+    if _SHOWS_CACHE is None or path is not None:
+        p = path or Path(__file__).parent / "shows.json"
+        try:
+            _SHOWS_CACHE = json.loads(p.read_text(encoding="utf-8"))["shows"]
+        except Exception:
+            _SHOWS_CACHE = []
+    return _SHOWS_CACHE
+
+
+def _alias_match(text_low: str, alias: str):
+    """Match position of a show alias, or None. Latin aliases need word
+    boundaries (bare "SEMA" must not hit inside another word); CJK/Thai/
+    Hangul aliases match as substrings. A different year glued to the
+    alias ("2026广州车展", "Tokyo Auto Salon 2026") means a past/other
+    edition — not the 2027 show in the registry."""
+    alias_low = alias.lower()
+    if alias_low[0].isascii() or ord(alias_low[0]) < 0x250:
+        pattern = r"(?<!\w)" + re.escape(alias_low) + r"(?!\w)"
+    else:
+        pattern = re.escape(alias_low)
+    for m in re.finditer(pattern, text_low):
+        around = text_low[max(0, m.start() - 6):m.end() + 6]
+        years = re.findall(r"20\d\d", around)
+        if years and "2027" not in years:
+            continue  # another edition's year, e.g. 2026广州车展
+        return m.start()
+    return None
+
+
+def detect_show(text: str) -> dict | None:
+    """The registry show mentioned in text (longest alias wins), or None.
+    Shows without a 2027 edition (Paris/Geneva/LA) are returned too —
+    callers must check dateStatus before anchoring a date to them."""
+    low = (text or "").lower()
+    best = None  # (alias length, -position, show)
+    for show in load_shows():
+        for alias in show.get("aliases", []):
+            pos = _alias_match(low, alias)
+            if pos is not None:
+                cand = (len(alias), -pos, show)
+                if best is None or cand[:2] > best[:2]:
+                    best = cand
+    return best[2] if best else None
+
+
+def show_premiere(text: str) -> dict | None:
+    """Show mentioned together with premiere/debut language, or None.
+    A passing show mention ("after its Tokyo Auto Salon premiere" in a
+    launch story still counts — the caller decides via date alignment
+    for backfills; at crawl time the explicit date wins anyway)."""
+    show = detect_show(text)
+    if show and _contains_any((text or "").lower(), _SHOW_PREMIERE_TERMS):
+        return show
+    return None
+
+
+def show_release_date(show: dict) -> dict | None:
+    """Anchor date for a show premiere: start day (precision day), or
+    month precision when only the month is known. Unannounced/no-edition
+    shows never anchor."""
+    if not show or not show.get("start") \
+            or show.get("dateStatus") in ("unannounced", "none"):
+        return None
+    from datetime import date as _date
+    start = _date.fromisoformat(show["start"])
+    if show.get("dateStatus") == "month":
+        label = start.strftime("%B %Y")
+        return {"start": show["start"], "end": show["end"],
+                "precision": "month", "label": label,
+                "originalText": f"Premiere at {show['name']} ({show['city']}), "
+                                "exact dates not announced yet"}
+    label = f"{start.day} {start.strftime('%B %Y')}"
+    note = " (show dates expected)" \
+        if show.get("dateStatus") == "expected" else ""
+    return {"start": show["start"], "end": show["start"],
+            "precision": "day", "label": label,
+            "originalText": f"Premiere at {show['name']} ({show['city']}){note}"}
+
+
+def resolve_show_date(explicit: dict | None, show: dict | None) -> dict | None:
+    """Explicit day/month date in the text wins over the show anchor;
+    a vague period (quarter/half/year/TBA) or no date at all is
+    sharpened to the show start."""
+    anchor = show_release_date(show) if show else None
+    if explicit and explicit.get("precision") in ("day", "month"):
+        return explicit
+    return anchor or explicit
+
 
 def tba_release_date(item: dict, today=None, official: bool = False) -> dict | None:
     """Synthetic TBA period for an announced-but-undated release, or None
@@ -2420,6 +2546,12 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
                 normalize_date(snippet, published)
                 or llm_fallback.normalize_with_llm(snippet),
                 snippet, published)
+            # Auto-show date anchor: "debuts at Auto Shanghai" without a
+            # stated date gets the show start; an explicit day/month in
+            # the text wins, the show is recorded either way.
+            show = show_premiere(snippet)
+            if show:
+                release_date = resolve_show_date(release_date, show)
             if source.get("type") == "news":
                 # Brand must be prominent (title / summary lead); a brand
                 # mentioned only in passing must not claim the entry.
@@ -2521,6 +2653,10 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
                 "market": market,  # {code, label} for market premieres
                 "eventPhase": classify_event_phase(
                     item["title"], item["summary"], release_kind),
+                # Auto show the premiere is tied to (backend/shows.json),
+                # shown in the detail view; None when not show-bound.
+                "eventName": show["name"] if show else None,
+                "eventCity": show["city"] if show else None,
                 "confidence": confidence,
                 # New model vs derivative of an existing model
                 # (police/L/performance/facelift/...), see classify_variant.
@@ -2720,6 +2856,12 @@ def _merge_pair(primary: dict, other: dict) -> dict:
     created = [e["createdAt"] for e in (primary, other) if e.get("createdAt")]
     if created:
         primary["createdAt"] = min(created)
+    # Show attribution may be filled in even under the editorial lock
+    # (like sources/photo it adds information, never overwrites curated
+    # model/date/details).
+    if not primary.get("eventName") and other.get("eventName"):
+        primary["eventName"] = other["eventName"]
+        primary["eventCity"] = other.get("eventCity")
     if (primary.get("description") or {}).get("method") == "manual":
         if not primary.get("imageUrl") and other.get("imageUrl"):
             for f in ("imageUrl", "imageSource", "imageCreditUrl",
@@ -2849,6 +2991,50 @@ def merge(existing: dict, new_entries: list[dict],
                     rebuilt["eventPhase"] = phase
             rebuilt.setdefault("eventPhase", phase)
             by_id[entry_id] = rebuilt
+    # Backfill eventName/eventCity (auto show) on entries that predate
+    # the fields, from the stored announcement. Only when the entry's
+    # release date actually aligns with the show (start-10d .. end, or
+    # same month for month-precision entries): a spring launch "after
+    # its Tokyo Auto Salon premiere" and a Jan-2027 delivery whose
+    # premiere was at Guangzhou 2026 must not be labelled with the
+    # 2027 show. Dates themselves are never changed here (editorial).
+    for entry in by_id.values():
+        if "eventName" in entry:
+            continue
+        desc = entry.get("description") or {}
+        text = f"{desc.get('en', '')}. {desc.get('original', '')}"
+        show = show_premiere(text)
+        entry["eventName"] = None
+        entry["eventCity"] = None
+        if not show or not show.get("start"):
+            continue
+        from datetime import date as _date, timedelta as _td
+        try:
+            rel_start = _date.fromisoformat(entry["releaseDate"]["start"])
+            show_start = _date.fromisoformat(show["start"])
+            show_end = _date.fromisoformat(show["end"])
+        except (KeyError, ValueError):
+            continue
+        aligned = show_start - _td(days=10) <= rel_start <= show_end \
+            or (entry["releaseDate"].get("precision") == "month"
+                and rel_start.year == show_start.year
+                and rel_start.month == show_start.month)
+        if aligned:
+            entry["eventName"] = show["name"]
+            entry["eventCity"] = show["city"]
+        # Keep key order stable: eventName/eventCity after eventPhase.
+        rebuilt = {}
+        for key, value in entry.items():
+            if key in ("eventName", "eventCity"):
+                continue
+            rebuilt[key] = value
+            if key == "eventPhase":
+                rebuilt["eventName"] = entry["eventName"]
+                rebuilt["eventCity"] = entry["eventCity"]
+        rebuilt.setdefault("eventName", entry["eventName"])
+        rebuilt.setdefault("eventCity", entry["eventCity"])
+        entry.clear()
+        entry.update(rebuilt)
     # Backfill createdAt (date added) where missing; new crawl entries
     # always carry it, so this only stamps new manual entries.
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")

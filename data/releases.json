@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T08:54:06Z",
+  "generatedAt": "2026-12-27T14:13:26Z",
   "note": "Real entries only: every entry has isDemo=false and a source link. Demo entries were removed on 2026-12-26 and are kept only as a test fixture (backend/tests/fixtures/demo_releases.json).",
   "releases": [
     {
@@ -59,7 +59,9 @@
         "original": "BYD's Denza Z to launch on December 29 after setting Nürburgring EV lap record. The electric supercar began pre-sales in China in July, with pre-sales prices for its 3 variants ranging from 680,000 yuan ($101,370) to 1,180,000 yuan.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-713c536060df",
@@ -113,54 +115,9 @@
         "original": "赛豆科技AIVA ME7开启预订，预售价25万至35万元. 盖世汽车获悉 12月21日，在“AIVA生命进化日”技术发布会上，赛豆科技旗下AI汽车品牌AIVA首款量产车型ME7正式开启预订，预售价格区间为25万元至35万元，提供不同配置版本供用户选择。 图片来源：AIVA汽车 AIVA ME7定位具身智能SUV/纯电轿跑SUV，基于赛力斯魔方技术平台开发，车长4999毫米，轴距3050毫米。动力电池全系标配宁德时代产品，CLTC续航超过800公里。智舱层面，ME7首搭豆包座舱助手双擎版，火山引擎提供豆包大模型与智能座舱技术服务。 赛豆科技前身为赛力斯旗下蓝电科技，经重组后独立运营，赛力斯以股东身份在整车制造、供应链与质量体系上提供支持，宁德时代亦为股东方之一。预订用户支付2000元意向金可享2万元专属权益，含8000元尾款抵扣与1.2万元选装基金。渠道方面，12月底首批展车将抵达全国17座城市，2027年1月扩展至46城。",
         "sourceLang": "zh",
         "method": "manual"
-      }
-    },
-    {
-      "id": "crawl-9833a245902c",
-      "brand": "BMW Alpina",
-      "brandCountry": "Germany",
-      "model": "B7",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-12-31",
-        "precision": "year",
-        "label": "2027",
-        "originalText": "BMW ALPINA CONFIRMS MODEL PORTFOLIO FOR 2027: BMW ALPINA B7 AND BMW ALPINA XB7.. The first production model launched by the exclusive BMW Group brand will be the BMW ALPINA B7 sedan, which will make its debut in 2027. The BMW ALPINA XB7 will follow soon after. These iconic model names establish a clear link to the brand’s heritage.    The custom testing programmes that the BMW ALPINA B7 and BMW ALPINA XB7 are currently undergoing are designed to maintain the brand’s unique character. This includes the hallmark combination of exceptional high-speed performance and outstanding comfort – with a clear focus on long-distance journeys. The BMW ALPINA B7 – still clothed in camouflage wrap – recently demonstrated its capabilities on the high-speed test track in Nardò, Italy.    The model designations that have been announced conform to the traditional ALPINA naming convention. As far back as 1978, ALPINA models started with a “B”. From the late 1990s onwards, this letter was used to identify vehicles with petrol engines – the “B” deriving from German    Benzin   . In the early 2000s, the following digit was used to define the model series. The “7” corresponds to the luxury class, while SUV model names are prefixed with an “X”. The resulting model designations are clear and concise.    By continuing the long-standing tradition of independent model naming, the BMW Group emphasises its commitment to BMW ALPINA as an exclusive manufacturer of sophisticated, standalone automobiles.    The BMW ALPINA B7 will be launched in 2027, followed later that year by the BMW ALPI"
       },
-      "imageUrl": "https://content.presspage.com/uploads/3228/b7a71673-9c27-4dbd-99f5-0ef9362d092a/500_DI26_000552031.jpg?10000",
-      "imageSource": "BMW",
-      "imageCreditUrl": "https://newsroom.bmwgroup.com/global/bmw-alpina-confirms-model-portfolio-for-2027-bmw-alpina-b7-and-bmw-alpina-xb7/",
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "BMW",
-        "url": "https://newsroom.bmwgroup.com/global/bmw-alpina-confirms-model-portfolio-for-2027-bmw-alpina-b7-and-bmw-alpina-xb7/"
-      },
-      "sources": [
-        {
-          "name": "BMW",
-          "url": "https://newsroom.bmwgroup.com/global/bmw-alpina-confirms-model-portfolio-for-2027-bmw-alpina-b7-and-bmw-alpina-xb7/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "world_premiere",
-      "market": null,
-      "eventPhase": "premiere",
-      "confidence": "confirmed",
-      "variantKind": "derivative",
-      "derivativeType": "performance",
-      "createdAt": "2026-12-26",
-      "details": {
-        "vehicleType": "Sedan",
-        "drivetrain": "ICE"
-      },
-      "description": {
-        "en": "The BMW Alpina B7 sedan, BMW Alpina's performance derivative of the BMW 7 Series, debuts in 2027 as the first model of BMW's new Alpina era; the XB7 SUV follows after.",
-        "de": "Die BMW Alpina B7 Limousine, BMW Alpinas Performance-Derivat des BMW 7er, debütiert 2027 als erstes Modell der neuen BMW-Alpina-Ära; der XB7 SUV folgt danach.",
-        "original": "BMW ALPINA CONFIRMS MODEL PORTFOLIO FOR 2027: BMW ALPINA B7 AND BMW ALPINA XB7.. The first production model launched by the exclusive BMW Group brand will be the BMW ALPINA B7 sedan, which will make its debut in 2027. The BMW ALPINA XB7 will follow soon after. These iconic model names establish a clear link to the brand’s heritage. The custom testing programmes that the BMW ALPINA B7 and BMW ALPINA XB7 are currently undergoing are designed to maintain the brand’s unique character. This includes the hallmark combination of exceptional high-speed performance and outstanding comfort – with a clear focus on long-distance journeys. The BMW ALPINA B7 – still clothed in camouflage wrap – recently demonstrated its capabilities on the high-speed test track in Nardò, Italy. The model designations that have been announced conform to the traditional ALPINA naming convention.",
-        "sourceLang": "en",
-        "method": "manual"
-      }
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-1c8a48107cae",
@@ -212,7 +169,9 @@
         "original": "Audi presents its first supercar with a high-performance hybrid powertrain. With the Nuvolari, Audi is unveiling its first supercar with a high-performance hybrid powertrain — further accelerating technological progress. With 1,001 PS and a top speed of more than 350 km/h, the Nuvolari is set to become the most powerful vehicle and the fastest production vehicle in the history of the four rings. Deliveries of the supercar, limited to 499 units, will begin in the first half of 2027.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-051e0715e991",
@@ -248,6 +207,8 @@
         "label": "China"
       },
       "eventPhase": "deliveries",
+      "eventName": null,
+      "eventCity": null,
       "confidence": "likely",
       "variantKind": "derivative",
       "derivativeType": "special_edition",
@@ -321,7 +282,58 @@
         "original": "新宝马i3广州车展上市：24.99万元起，全系标配Momenta辅助驾驶. 11月27日，盖世汽车获悉，在2026广州车展上，新世代BMW i3正式上市，共推出30L、40L、50L三款车型，全国统一售价分别为24.99万元、27.99万元和31.99万元。其中，40L版本将于2027年1月率先开启交付，其余两款车型计划于明年4月交付。 图片来源：宝马 作为宝马新世代平台的重要国产车型，新世代i3全系标配第六代BMW eDrive电驱技术、800V高压平台、驾控超级大脑及近40项高价值配置，三款车型CLTC续航分别为708km、802km和1028km。 电池方面，入门版30L搭载宝马与宁德时代联合开发的磷酸铁锂电池，采用麒麟电池技术；40L和50L则分别搭载86.9kWh和113.4kWh大圆柱电池，10%至80%直流快充均约需21分钟。 图片来源：宝马 智能化方面，宝马与Momenta联合开发的新一代智能驾驶辅助系统实现全系标配，基于Momenta R7强化学习与世界模型技术架构，覆盖城区、高速及开放道路等场景。视平线全景显示、宝马新世代操作系统X、华为HiCar等也纳入全系标配。 图片来源：宝马 值得关注的是，新世代i3采用全国统一价模式，消费者在全国宝马经销店享受统一售价。继今年成都车展推出新世代iX3之后，宝马新世代平台第二款国产车型正式落地。 随着两款核心产品相继入市，宝马将在中国市场以全新的电动化平台、本土辅助驾驶方案及定价模式，参与主流豪华新能源市场竞争。",
         "sourceLang": "zh",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
+    },
+    {
+      "id": "crawl-9833a245902c",
+      "brand": "BMW Alpina",
+      "brandCountry": "Germany",
+      "model": "B7",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "precision": "year",
+        "label": "2027",
+        "originalText": "BMW ALPINA CONFIRMS MODEL PORTFOLIO FOR 2027: BMW ALPINA B7 AND BMW ALPINA XB7.. The first production model launched by the exclusive BMW Group brand will be the BMW ALPINA B7 sedan, which will make its debut in 2027. The BMW ALPINA XB7 will follow soon after. These iconic model names establish a clear link to the brand’s heritage.    The custom testing programmes that the BMW ALPINA B7 and BMW ALPINA XB7 are currently undergoing are designed to maintain the brand’s unique character. This includes the hallmark combination of exceptional high-speed performance and outstanding comfort – with a clear focus on long-distance journeys. The BMW ALPINA B7 – still clothed in camouflage wrap – recently demonstrated its capabilities on the high-speed test track in Nardò, Italy.    The model designations that have been announced conform to the traditional ALPINA naming convention. As far back as 1978, ALPINA models started with a “B”. From the late 1990s onwards, this letter was used to identify vehicles with petrol engines – the “B” deriving from German    Benzin   . In the early 2000s, the following digit was used to define the model series. The “7” corresponds to the luxury class, while SUV model names are prefixed with an “X”. The resulting model designations are clear and concise.    By continuing the long-standing tradition of independent model naming, the BMW Group emphasises its commitment to BMW ALPINA as an exclusive manufacturer of sophisticated, standalone automobiles.    The BMW ALPINA B7 will be launched in 2027, followed later that year by the BMW ALPI"
+      },
+      "imageUrl": "https://content.presspage.com/uploads/3228/b7a71673-9c27-4dbd-99f5-0ef9362d092a/500_DI26_000552031.jpg?10000",
+      "imageSource": "BMW",
+      "imageCreditUrl": "https://newsroom.bmwgroup.com/global/bmw-alpina-confirms-model-portfolio-for-2027-bmw-alpina-b7-and-bmw-alpina-xb7/",
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "BMW",
+        "url": "https://newsroom.bmwgroup.com/global/bmw-alpina-confirms-model-portfolio-for-2027-bmw-alpina-b7-and-bmw-alpina-xb7/"
+      },
+      "sources": [
+        {
+          "name": "BMW",
+          "url": "https://newsroom.bmwgroup.com/global/bmw-alpina-confirms-model-portfolio-for-2027-bmw-alpina-b7-and-bmw-alpina-xb7/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "world_premiere",
+      "market": null,
+      "eventPhase": "premiere",
+      "confidence": "confirmed",
+      "variantKind": "derivative",
+      "derivativeType": "performance",
+      "createdAt": "2026-12-26",
+      "details": {
+        "vehicleType": "Sedan",
+        "drivetrain": "ICE"
+      },
+      "description": {
+        "en": "The BMW Alpina B7 sedan, BMW Alpina's performance derivative of the BMW 7 Series, debuts in 2027 as the first model of BMW's new Alpina era; the XB7 SUV follows after.",
+        "de": "Die BMW Alpina B7 Limousine, BMW Alpinas Performance-Derivat des BMW 7er, debütiert 2027 als erstes Modell der neuen BMW-Alpina-Ära; der XB7 SUV folgt danach.",
+        "original": "BMW ALPINA CONFIRMS MODEL PORTFOLIO FOR 2027: BMW ALPINA B7 AND BMW ALPINA XB7.. The first production model launched by the exclusive BMW Group brand will be the BMW ALPINA B7 sedan, which will make its debut in 2027. The BMW ALPINA XB7 will follow soon after. These iconic model names establish a clear link to the brand’s heritage. The custom testing programmes that the BMW ALPINA B7 and BMW ALPINA XB7 are currently undergoing are designed to maintain the brand’s unique character. This includes the hallmark combination of exceptional high-speed performance and outstanding comfort – with a clear focus on long-distance journeys. The BMW ALPINA B7 – still clothed in camouflage wrap – recently demonstrated its capabilities on the high-speed test track in Nardò, Italy. The model designations that have been announced conform to the traditional ALPINA naming convention.",
+        "sourceLang": "en",
+        "method": "manual"
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-4023c31c2d65",
@@ -371,7 +383,9 @@
         "original": "比亚迪海洋网首款旗舰MPV海鲸全球首秀，预计明年一季度上市. 盖世汽车讯 11月27日，在2026广州车展上，比亚迪海洋网正式发布第五大IP，旗下首款旗舰MPV——海鲸迎来全球首发亮相。作为海洋网独立9系产品，海鲸承担着补齐MPV品类、完善高端旗舰矩阵、拓展家庭全场景出行布局的战略使命。 官方表示，新车将锚定30万级家用MPV市场，预计于明年第一季度正式上市。与此同时，海洋网成立五年来累计销量已突破800万辆。 图片来源：比亚迪 从产品定位来看，海鲸基于比亚迪专为下一代MPV独立打造的全新专属平台开发，在空间布局、底盘设计和整车结构上均采用全新设计。官方称，该车既能在家庭多人出行时提供宽敞舒适的空间，也能在单人驾驶时保持灵活好开的体验，兼顾家庭旗舰MPV的舒适性与日常驾驶的便利性。 设计方面，海鲸采用海洋美学2.0设计理念，以海鲸为灵感，将舒展气质融入整车姿态。前脸配备星雨贯穿式大灯，寒冰之眼日行灯采用近9000个切割面；侧面以前低后高的流动腰线营造俯冲姿态，独特D柱造型进一步强化利落感；车尾采用深海回响尾灯，与前灯形成呼应。新车提供琉璃紫、鲸辉蓝等多款外观配色，满足家庭用户多样化审美需求。 空间是海鲸的核心卖点之一。车身长宽高分别为5270mm、1996mm、1815mm，轴距达3130mm。官方表示，海鲸以“全排舒适平权”为原则，让每排都有好空间、每个座位都有好体验；座椅布局灵活多变，可适配自行车、婴儿车、露营装备等大件物品装载需求。后备箱在全家七口出行时，每位乘员至少可携带一个行李箱，实现“座位不用让，行李不用减”。 图片来源：比亚迪 动力与补能方面，海鲸提供纯电、插混两种动力选择。其中，纯电版CLTC续航超900km，插混版纯电续航超400km；双动力版本均支持闪充。官方称其可实现“5分钟充好、9分钟充饱、零下30度只多3分钟”的高效补能体验。智能化方面，海鲸搭载比亚迪最新智能驾驶辅助黑科技，旨在将科技转化为可感知的安心与从容。 随着海鲸的到来，海洋网高端化布局补齐关键一环，新车能否在30万级家用MPV市场打开新局面，值得关注。更多产品信息，盖世汽车将持续跟进。",
         "sourceLang": "zh",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-ba8a7c3c6b7f",
@@ -425,7 +439,9 @@
         "sourceLang": "ko",
         "method": "manual"
       },
-      "createdAt": "2026-12-26"
+      "createdAt": "2026-12-26",
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-78dfcaa375e9",
@@ -478,7 +494,9 @@
         "original": "Chery-JLR joint brand ships first Freelander 8 SUVs to Middle East ahead of January 2027 launch. The first batch of Freelander 8 SUVs has set sail from Guangzhou, making the Middle East the brand's first stop in its overseas expansion.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-9689449222b1",
@@ -536,7 +554,9 @@
         "original": "Geely's first Canadian-spec E5 electric SUVs arrive at Port of Vancouver ahead of 2027 launch. The Geely E5 is Geely's first model for the Canadian market, with more than 1,000 units expected to arrive in Canada by year-end.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-b3a6b5ab5c73",
@@ -586,7 +606,9 @@
         "original": "All-New Honda CR-V to Go 100% Hybrid Next Year; America’s Best-Selling SUV to Debut New Platform, Powertrain and Design. Honda today announced that the next-generation, 2028 Honda CR-V will arrive next year, powered exclusively by an all-new two-motor Honda Hybrid system.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-0a40dc0faaec",
@@ -641,7 +663,9 @@
         "sourceLang": "es",
         "method": "manual",
         "attempts": 2
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-d6ff53bfbd78",
@@ -677,6 +701,8 @@
         "label": "Europe"
       },
       "eventPhase": "launch",
+      "eventName": "Brussels Motor Show",
+      "eventCity": "Brussels",
       "confidence": "likely",
       "variantKind": "new_model",
       "derivativeType": null,
@@ -740,7 +766,9 @@
         "original": "El nuevo Nissan Juke eléctrico enciende sus luces traseras y deja al descubierto su diseño más atrevido. El nuevo Nissan Juke eléctrico vuelve a sorprender con su peculiar diseño. Nissan muestra la firma lumínica trasera de su futuro SUV urbano antes de su estreno europeo en enero de 2027 y su llegada al mercado durante la primavera.",
         "sourceLang": "es",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-5a67ce2c2c04",
@@ -795,7 +823,9 @@
         "original": "Proton X30 AMA02 test video – water wading, heavy rain and rough roads; Jan 2027 launch. After testing in China, the Proton AMA02 has been filmed going through water, a shower booth and rough roads at home. Proton posted the 69-second film on Instagram today ahead of the A-segment SUV’s January launch . The film is called Engineered to Endure and is labelled Episode 1. An earlier seven-minute video showed high-altitude and heat testing in Xinjiang. The AMA02 is expected to be called the X30, a name Proton filed as a trademark on December 3. VIDEO: Proton AMA02 – Engineered to Endure, Episode 1 View this post on Instagram A post shared by PROTON (@protoncars) Water wading test In the wading test, a prototype drives through a pool and pushes a wave ahead of it. The water covers the grille and reaches the front edge of the bonnet.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-572e64ab50c9",
@@ -841,7 +871,9 @@
         "original": "Rivian R2 becomes a police SUV, with first US department lined up. The Rivian R2 is getting a badge. HedFleet, a police vehicle upfitter in Irvine, California, has unveiled the R2PD Adventure Patrol, which it calls the “world’s first Rivian R2 police vehicle.” The company says validation is done on its lead build, and it plans to name the first customer, a US police department, in the first quarter of 2027. There’s no price yet",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-135dfe993617",
@@ -888,7 +920,9 @@
         "original": "Suzuki Fronx Terbaru Kepergok Dites Lagi, Kini Wujudnya Lebih Jelas. Suzuki Fronx terbaru tertangkap uji jalan di India. Dikenal sebagai varian CNG, model ini akan meluncur awal 2027 dengan desain dan fitur baru.",
         "sourceLang": "id",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-931f7198bdf1",
@@ -946,7 +980,9 @@
         "original": "A Volkswagen bestseller goes electric: world premiere of the new ID. Tiguan. Volkswagen presents the new ID. Tiguan, one of the brand’s most important electric models for the years ahead. The new all-round SUV in the high-volume mid-size class succeeds the ID.4 and ID.5 models. The ID. Tiguan’s hallmark feature is its completely redesigned exterior, which gives it the appearance of a vehicle from the next class up. And this impression continues seamlessly into the strikingly high-quality interior: the materials used have resulted in a huge leap forwards in terms of quality, complemented by the newly developed, intuitive cockpit landscape. For the first time, the new SUV will be available with a co-driver display . The electrically powered ID. Tiguan will be launched as early as the beginning of 2027 – in parallel to the current Tiguan with petrol, diesel and hybrid drives.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-b299c029ab29",
@@ -996,7 +1032,9 @@
         "original": "World premiere of the all-new electric ID.3 GTI: most powerful model in five decades of GTI history. In the 50th year of GTI history, Volkswagen is presenting the first photos and facts about the new ID.3 GTI1 in a world premiere. It is the most powerful of all GTI models ever built in series production. The electric drive motor of the ID.3 GTI delivers exactly 240 kW (326 PS) to the rear axle. Especially impressive is the maximum torque of 545 Nm. This means that the electric GTI offers a superior punch in every life situation. This is complemented by the high efficiency of the drive system and ranges of up to 601 km. Also characteristic of a true GTI are the flexible space and unrestricted suitability for everyday use of this compact athlete. Pre-sales of the ID.3 GTI will start at the beginning of 2027. Read on Consumption data: ID.3 GTI - Near-production concept vehicle.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-cb0f99d4d1d1",
@@ -1045,7 +1083,9 @@
         "original": "Voyah Dream 9 spied in Malaysia – camouflaged MPV seen on NKVE ahead of Q1 2027 launch. A camouflaged MPV spotted on the NKVE looks like the Voyah Dream 9, which is due here in the first quarter of 2027. Threads user padisawah posted a photo and a short video of it",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-e9d283e51cbf",
@@ -1107,7 +1147,9 @@
         "original": "Updated Zeekr 009 Guanghui launched from RMB 799,000 with 900V and a projection-screen partition. Zeekr has launched the updated 009 Guanghui four-seat luxury MPV from RMB 799,000 (approx. US$117,500), with a 900-volt platform and a privacy partition with a built-in projection screen. Zeekr , the premium electric brand of Geely Auto , launched the 009 Guanghui in Shanghai on 17 December. It costs RMB 799,000, or RMB 899,000 (approx. US$132,200) for the Collector’s Edition, and deliveries start in January. Zeekr and 009 Guanghui owners can get up to RMB 120,000 off. The Guanghui is the four-seat flagship version of the 009 MPV, with two executive seats in the rear. The update adds what Zeekr calls the industry’s first retractable central privacy partition, which holds a 40-inch projection screen and a 35.6-inch Mini-LED display.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-e841c3519547",
@@ -1157,7 +1199,9 @@
         "original": "Zeekr unveils 2027 South Korea product plan with 3 new models. The Zeekr 7GT will go on sale first in South Korea in early 2027, followed by the flagship Zeekr 9X and Zeekr 8X SUVs.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-8982a112b506",
@@ -1193,6 +1237,8 @@
         "label": "United States"
       },
       "eventPhase": "premiere",
+      "eventName": "CES",
+      "eventCity": "Las Vegas",
       "confidence": "likely",
       "variantKind": null,
       "derivativeType": null,
@@ -1244,6 +1290,8 @@
         "label": "Europe"
       },
       "eventPhase": "premiere",
+      "eventName": "Brussels Motor Show",
+      "eventCity": "Brussels",
       "confidence": "likely",
       "variantKind": "derivative",
       "derivativeType": "special_edition",
@@ -1292,6 +1340,8 @@
       "releaseKind": "world_premiere",
       "market": null,
       "eventPhase": "premiere",
+      "eventName": "CES",
+      "eventCity": "Las Vegas",
       "confidence": "confirmed",
       "variantKind": "new_model",
       "derivativeType": null,
@@ -1356,7 +1406,9 @@
         "original": "Mercedes-Benz GLE and GLS Facelifts to Launch in India on January 7, 2027. Mercedes-Benz India is preparing to kick off 2027 with the launch of the updated GLE and GLS SUVs on January 7. The German luxury carmaker has also confirmed that another product will be introduced in India, although it has not revealed whether this will be a new vehicle or a service offering. The event will also serve as a platform for the company to outline its strategic roadmap and business priorities for the Indian market in 2027. Also Read: Mercedes-Benz India Cuts Prices by Up to Rs 65 Lakh on Imported Models After India-EU FTA Mercedes-Benz GLE and GLS: Exterior Updates The fourth-generation Mercedes-Benz GLE will receive around 3,000 new or revised components.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "manual-mercedes-gls-facelift-in-2027",
@@ -1405,7 +1457,9 @@
         "original": "Mercedes-Benz GLS Facelift announced for 7 January 2027.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-d27f40c1e473",
@@ -1464,7 +1518,9 @@
         "original": "Zeekr starts pre-sales of refreshed 001, with launch and deliveries set for January 8. The 2027 Zeekr 001 comes standard with a 900-volt high-voltage architecture and a 95-kWh battery, capable of charging from 10% to 80% in as little as 5.5 minutes.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-495e36f5573b",
@@ -1522,7 +1578,9 @@
         "original": "Mahindra Beacon 7-Seater EV To Get 5 Screens, Will Be Loaded With Tech. GaadiWaadi - The Mahindra Beacon is expected to have three dashboard displays and two monitors for its camera-based exterior digital mirror system Mahindra’s new flagship electric SUV could have five screens inside its cabin when it makes its global debut in Udaipur on January 11, 2027. Images from a recent spy video of the Beacon reveal a",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-35ca5dbaeb0c",
@@ -1558,6 +1616,8 @@
         "label": "Japan"
       },
       "eventPhase": "premiere",
+      "eventName": "Tokyo Auto Salon",
+      "eventCity": "Chiba",
       "confidence": "likely",
       "variantKind": "new_model",
       "derivativeType": null,
@@ -1607,6 +1667,8 @@
         "label": "Japan"
       },
       "eventPhase": "premiere",
+      "eventName": "Tokyo Auto Salon",
+      "eventCity": "Chiba",
       "confidence": "likely",
       "variantKind": "derivative",
       "derivativeType": "special_edition",
@@ -1655,6 +1717,8 @@
         "label": "Japan"
       },
       "eventPhase": "premiere",
+      "eventName": "Tokyo Auto Salon",
+      "eventCity": "Chiba",
       "confidence": "likely",
       "variantKind": null,
       "derivativeType": null,
@@ -1715,7 +1779,9 @@
         "original": "红旗EHS4澳大利亚开启预售，明年1月交付. 12月18日，盖世汽车获悉，红旗EHS4在澳大利亚布里斯班开启预售。当地媒体披露，新车将于2027年1月18日正式交付，成为红旗在澳大利亚首款进入实际销售阶段的车型。 图片来源：一汽红旗 目前率先公布价格的是高配T2版本，各州落地价存在差异，其中北领地为5.1888万澳元，昆士兰州为5.2888万澳元，西澳州最高达到5.9888万澳元。预订用户支付1万澳元订金，可获得5000澳元优惠；入门版T1价格尚未公布。 值得注意的是，EHS4也是一汽与零跑合作落地的重要车型。该车基于零跑LEAP 3.5架构开发，与零跑B10共享技术基础，澳大利亚版本采用67.8kWh磷酸铁锂电池，WLTP续航约470km。 红旗在澳大利亚由Greentech Smart EV负责进口及销售，首批计划布局5家经销店，并逐步扩展至15家。当地负责人还提出，EHS4月销量目标至少1000辆，红旗计划到2030年在澳大利亚实现年销量3万辆。",
         "sourceLang": "zh",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-340507f15cf0",
@@ -1767,7 +1833,9 @@
         "original": "Indonesia XPENG L03 Pre-Launch | Life in Motion. The XPENG L03 takes the stage in Bali 🌴 Next-Gen AI SUV Coupe, pre-orders now open in Indonesia. And watch the ARIDGE Land Aircraft Carrier take flight live — the future of mobility, in motion. #XPENG #XPENGL03",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-a39f9bf1a31d",
@@ -1814,7 +1882,9 @@
         "original": "BYD presses ahead with mid-February 2027 Australia launch for Ti 7 despite JLR lawsuit. JLR filed a lawsuit in Australia seeking to block the model's launch over alleged design similarities to the Land Rover Defender.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-73c390c4bc5d",
@@ -1864,7 +1934,9 @@
         "original": "El Porsche 718 Boxster eléctrico ya tiene fecha de presentación y una curiosa sorpresa donde antes estaban los escapes. Porsche ha confirmado que el nuevo 718 Boxster eléctrico se presentará el 23 de febrero de 2027. El descapotable alemán heredará tecnología del 911, contará con una batería de 800 voltios y esconderá su toma de carga en el lugar donde tradicionalmente se encontraban las salidas de escape.",
         "sourceLang": "es",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-ea8adfa665f1",
@@ -1900,6 +1972,8 @@
         "label": "Japan"
       },
       "eventPhase": "launch",
+      "eventName": null,
+      "eventCity": null,
       "confidence": "likely",
       "variantKind": "new_model",
       "derivativeType": null,
@@ -1983,7 +2057,9 @@
         "original": "Nio jumps 7% in early Hong Kong trading after new ET5T launch draws optimism. Pre-orders for the all-new ET5T hit a record high for the Nio brand over the same post-launch period, with Deutsche Bank projecting annual sales of 80,000 units.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-d67063fac128",
@@ -2030,7 +2106,9 @@
         "original": "The GT spirit lives on: Nissan unveils the new Skyline. Nissan Motor Co., Ltd. today unveiled the new Nissan Skyline, introducing a new generation of one of Japan's most celebrated grand touring sports sedans and reaffirming its commitment to creating cars that inspire driving passion.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-01a6520abce3",
@@ -2083,7 +2161,9 @@
         "original": "Tesla Model Y L now costs $64,000, and you’ll wait until spring for one. Tesla’s six-seat Model Y L now lists at $63,990 in the US, $2,000 more than when orders opened in July. If you order one today, Tesla’s configurator says it will show up sometime between March and May 2027. Add Tesla’s $1,390 destination fee and $250 order fee and you’re at $65,630 before tax. And it’s still the only Model Y L you can buy: the “Launch Series.”",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-0099f57c2301",
@@ -2130,7 +2210,9 @@
         "original": "Mahindra Scorpio Lifestyler | Reveal Event 2026. The world is big. Meet the Scorpio Lifestyler - built for a bigger world. The Scorpio Lifestyler evolved from the Global Pik Up concept first shown in Cape Town in 2023, and now heads to India by April 2027. Built on Mahindra’s next-generation body-on-frame architecture, it arrives in three lifestyle expressions: Reef, Trail, and Valley.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-feca52799911",
@@ -2186,7 +2268,9 @@
         "original": "官宣：新款小米 SU7 Ultra 预计 2027 年第二季度发布. IT之家 12 月 26 日消息，小米汽车「Ultra Club 年度之夜」今日在上海国际赛车场启幕。 据博主 @苏黎世贝勒爷 分享，小米汽车副总裁李肖爽今晚宣布， 小米 SU7 Ultra 2027 年预计第二季度发布 。 据IT之家此前报道， 新款小米 SU7 Ultra 已完成申报 ；车长区间为 5086mm - 5315mm，车宽为 1970mm 或 2014mm，车高为 1465mm 或 1509mm，轴距固定为 3000mm。 新车采用 三电机四驱布局，前电机峰值功率 288kW，左右后电机峰值功率均为 425kW，系统综合最大功率达 1138kW ，对应的最高车速为 318km/h 。 外观方面，新车提供丰富的选装项，包括不同样式的前舱盖、前车标、车身拉花、车顶、后视镜、尾部拖车钩安装孔、翼子板装饰件、电动尾翼、侧裙装饰件、前后保险杠、轮辋样式、制动钳颜色等，用户可根据需求定制车辆外观细节。 工信部数据显示，新款小米 SU7 Ultra 搭载 93.7kWh 电池包，纯电续航申报了 475km、506km、530km、555km、616km、630km 多个版本，整车整备质量 2380kg 或 2375kg。",
         "sourceLang": "zh",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-360379fb6f71",
@@ -2233,7 +2317,9 @@
         "original": "Rivian says R2 is coming to Canada in mid-2027, still without a price. Rivian has put a rough date on the R2’s Canadian launch: mid-2027. Chief Software Officer Wassym Bensaid shared the timing on X today. What he didn’t share is a price. And with Canada charging a 25% tariff on US-built cars, that’s the number that matters most",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-e414b33dcd2d",
@@ -2280,7 +2366,9 @@
         "original": "Geely Battleship 700 survives 34-tonne load ahead of Project KO11 European launch. Geely stacked 34 tonnes (74,957 lbs) on a Battleship 700 body shell on Dec 23 ahead of its Brussels show debut as Project KO11. The doors still opened.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-2e8594a0b33b",
@@ -2331,7 +2419,9 @@
         "original": "\"스타리아·카니발 다 비켜라\"... 7만 대 팔아치운 기아, 내년엔 '더 큰 괴물' 낸다. [오토트리뷴=한민구 기자] 기아의 첫 번째 전동화 목적기반차량(PBV)인 PV5가 출시 이후 글로벌 누적 판매 7만 대를 돌파했다. 올해 1월부터 10월까지 5만 5,221대를 판매한 데 이어 주요 자동차 시상식에서도 30건 이상을 수상하며 유럽 전기 밴 시장까지 입지를 넓혔다.기아 IR 기준 올해 1~10월 판매 실적은 국내 2만 3,792대, 해외 3만 1,429대로 지난해 연간 판매 1만 5,853대를 더하면 누적 7만 1,074대에 달한다. 시장조사업체 데이터포스에 따르면 같은 기간 유럽 C세그먼트 전기 밴 시장에서 점유율",
         "sourceLang": "ko",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-663553bb5e2a",
@@ -2386,7 +2476,9 @@
         "original": "지커 한국서 2027년 공격 경영 ..T007 GT, 8X, 9X 출시에 PHEV 추가. 지리자동차의 프리미엄 브랜드 지커(Zeekr)가 2027년 한국 시장에 공격적인 신차 출시를 선포했다. 올해 7X 전기 SUV 한 대만으로 구성된 라인업으로 부진한 판매 실적을 기록했다. 20207년에는 대폭적인 신차 출시로 수입 전기차 시장에 상위권에 포진하겠다는 전략이다. 지커, 신형 009와 9X, 8X 플래그십 우선 지커는 국내에 세 가지 신모델을 출시할 예정이다. 순수 전기차인 중형 왜건 007 GT(7 GT)가 1월 가장 먼저 출시되고 이어 3열 대형 SUV 9X, 5인승 대형 SUV 8X 플러그인 하이브리드를 선보일 예정이다. 중국 자동차 전문 매체 이체(Yiche)에 따르면 007 GT의 한국 판매는 2027년 1월에 시작될 예정이다. 007 GT는 이미 지난 11월 한국 인증을 완료했다. 007 GT 007 GT는 유럽 구매자를 염두에 두고 스웨덴 예테보리에서 설계했다. 이 차량은 10월 8일 세 가지 버전으로 한국에서 차량 인증을 완료했다. 버전 배터리 인증 주행거리 기준 75kWh 460km 장거리 100kWh 580km 성능 (사륜구동) 100kWh 479km 퍼포먼스 버전은 637마력의 출력을 내며 정지 상태에서 시속 100km까지 3.3초 만에 가속한다. 800V 아키텍처를 사용해 75kWh 배터리는 10%에서 80%까지 충전하는 데 13분이 소요된다. 지커 8X 지커 8X 지커 8X 8X와 9X는 플러그인 하이브리드 파워트레인을 제공한다. 지커 9X는 한국에 출시할 첫 번째 플러그인 하이브리드 모델이다. 길이는 5,239mm이며 2025년 9월 중국에서 출시됐다.",
         "sourceLang": "ko",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "manual-zeekr-9x-kr-2027",
@@ -2436,7 +2528,9 @@
         "original": "Zeekr 9X announced for H2 2027.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-8f884d373535",
@@ -2484,7 +2578,9 @@
         "original": "Hyundai Ioniq P Testing Continues Ahead Of Launch – New Details. In addition to the advanced Pleos setup, Ioniq P will also get other premium features including Level 2 ADAS",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "manual-alpina-xb7-2027",
@@ -2531,7 +2627,9 @@
         "original": "Alpina XB7 announced for Date TBA.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-9d2692deeb4a",
@@ -2587,7 +2685,9 @@
         "original": "Chery QQ5 EV revealed in official images with LiDAR, following QQ3’s 20,000-unit month. Chery expands revived QQ family with QQ5 electric car.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     },
     {
       "id": "crawl-c460e657fb58",
@@ -2637,7 +2737,9 @@
         "original": "GWM unveils stretched six-seat 3.0L V6 Tank 700 GF as GT3 racer targets 2027 debut. Great Wall Motor unveiled the stretched six-seat Tank 700 GF on December 24, opening blind orders for the first model in its new GF performance line. Chairman Wei Jianjun also confirmed a June or July 2027 debut for its V8 GT3 race car.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "eventName": null,
+      "eventCity": null
     }
   ]
 }

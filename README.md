@@ -97,6 +97,8 @@ crawler or an LLM from the frontend, so cost/abuse stays bounded.
     "releaseKind": null,                 // world_premiere|market_premiere|showcar|null
     "market": null,                      // {code,label} for market premieres
     "eventPhase": "deliveries",          // premiere|launch|deliveries|unknown
+    "eventName": "Auto Shanghai",        // auto show of the premiere, or null
+    "eventCity": "Shanghai",             // (backend/shows.json calendar)
     "confidence": "confirmed",           // confirmed|likely|rumour
     "variantKind": "new_model",          // new_model|derivative|null
     "derivativeType": null,              // police|long_wheelbase|performance|
@@ -233,7 +235,15 @@ aliases (比亚迪=BYD, トヨタ=Toyota, 현대=Hyundai, …). Dates also resol
 relative/bare-year phrasing ("January 8", "2027 launch", "next year",
 明年上市) against the item's publication date, and announced-but-undated
 future releases (pre-sale/teaser/official images) are kept as
-precision `"tba"` entries instead of being dropped.
+precision `"tba"` entries instead of being dropped. Auto shows are a
+date anchor, not a scraped source: `backend/shows.json` holds the 2027
+show calendar (23 shows, multilingual aliases incl. 上海车展/北京车展/
+重庆车展/广州车展/成都车展, 東京オートサロン, 서울모빌리티쇼), so a
+premiere announced only as "debuts at Auto Shanghai" gets the show's
+start date and `eventName`/`eventCity` for the detail view. An explicit
+day/month date in the text always wins; month-only shows (Chengdu,
+Essen) anchor at month precision, and Paris/Geneva/LA have no 2027
+dates and never anchor.
 
 Honest gaps:
 - Many OEMs offer **no public RSS** on their press portals (Mercedes-Benz,
