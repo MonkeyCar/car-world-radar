@@ -135,6 +135,21 @@
    "id": "crawl-2965ce7f34fa",
    "reason": "duplicate Geely E5 Canada launch (merged into kept entry)",
    "removedAt": "2026-12-26"
+  },
+  {
+   "id": "crawl-7f0253059cf4",
+   "reason": "BYD 3000th flash-charging highway station opening, infrastructure not a car release",
+   "removedAt": "2026-12-27"
+  },
+  {
+   "id": "crawl-a993154af262",
+   "reason": "Hyundai Mobis CES 2027 technology showcase, supplier tech no vehicle model",
+   "removedAt": "2026-12-27"
+  },
+  {
+   "id": "crawl-387d89faf7b5",
+   "reason": "Jeep India upcoming-cars listicle/roadmap roundup, no specific dated model",
+   "removedAt": "2026-12-27"
   }
  ]
 }

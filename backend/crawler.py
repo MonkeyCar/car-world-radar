@@ -668,6 +668,17 @@ def _contains_code(text: str, codes: list[str]) -> bool:
                for c in codes)
 
 
+_INFRA_TITLE_TERMS = [
+    "charging station", "charging stations", "charging network",
+    "ladestation", "ladenetz", "闪充站", "闪充高速站", "充电站", "充电网络", "换电站",
+    "estación de carga", "station de recharge", "충전소", "充電ステーション",
+]
+_SUPPLIER_TECH_TERMS = ["mobis", "technologies at ces", "tecnologias de mobilidade",
+                        "mobility technologies", "robotics technologies"]
+_LISTICLE_TITLE_TERMS = ["upcoming cars", "cars in india: what to expect",
+                         "what to expect?", "best upcoming", "top upcoming"]
+
+
 def rejection_reason(item: dict) -> str | None:
     """Why this item is definitely not a car release, or None.
 
@@ -690,6 +701,17 @@ def rejection_reason(item: dict) -> str | None:
         return "motorcycle"  # scooter often only named in summary lead
     if _contains_any(title, _USED_CAR_TITLE_TERMS):
         return "used-car"
+    # Infrastructure openings (BYD 3000th flash-charging station),
+    # supplier CES tech showcases (Hyundai Mobis) and upcoming-cars
+    # listicles (Jeep India roundup) are not model releases (2026-12-27).
+    if _contains_any(title, _INFRA_TITLE_TERMS) \
+            or _contains_any(summary[:200], _INFRA_TITLE_TERMS):
+        return "infrastructure"
+    if _contains_any(title, _SUPPLIER_TECH_TERMS):
+        return "supplier-tech"
+    if _contains_any(title, _LISTICLE_TITLE_TERMS) \
+            and not _model_candidates(item["title"]):
+        return "listicle"
     # Conference: strong phrases may sit in the summary lead; a generic
     # "conference" only counts in the title with no model named there.
     # A vehicle actually being unveiled/sold at a conference still passes.
@@ -2589,6 +2611,16 @@ def _merge_pair(primary: dict, other: dict) -> dict:
     if sources:
         primary["sources"] = sources
         primary["source"] = sources[0]  # singular field kept for compat
+    # Editorial lock (2026-12-27): an entry with a manually curated
+    # description keeps its curated model/date/details/badges; a fresh
+    # crawl twin may only add sources and a photo. (Xiaomi SU7 Ultra was
+    # overwritten to "SU7" with wrong specs, ID. Tiguan to "Sports car".)
+    if (primary.get("description") or {}).get("method") == "manual":
+        if not primary.get("imageUrl") and other.get("imageUrl"):
+            for f in ("imageUrl", "imageSource", "imageCreditUrl",
+                      "imageOriginalUrl"):
+                primary[f] = other.get(f)
+        return primary
     primary["brand"] = normalize_brand_name(primary.get("brand", ""))
     pair_brand = _canonical_pair(primary.get("brand", ""),
                                  primary.get("model", ""))[0]

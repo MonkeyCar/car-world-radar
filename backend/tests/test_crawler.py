@@ -683,6 +683,36 @@ class TestRejection(unittest.TestCase):
                 self.assertEqual(
                     crawler.rejection_reason(self.item(title)), reason)
 
+    def test_2026_12_27_junk_examples(self):
+        for title, reason in [
+                ("比亚迪第3000座闪充高速站明日落成", "infrastructure"),
+                ("BYD opens 3000th flash charging station", "infrastructure"),
+                ("Hyundai Mobis apresentará 27 tecnologias de mobilidade "
+                 "e robótica na CES 2027", "supplier-tech"),
+                ("Upcoming Jeep Cars In India: What To Expect?", "listicle")]:
+            with self.subTest(title=title):
+                self.assertEqual(
+                    crawler.rejection_reason(self.item(title)), reason)
+
+    def test_editorial_lock_keeps_curated_fields(self):
+        primary = {"id": "a", "brand": "Xiaomi", "model": "SU7 Ultra",
+                   "details": {"powerPs": 1548},
+                   "description": {"method": "manual", "en": "x", "de": "y"},
+                   "source": {"name": "A", "url": "https://a.example"},
+                   "imageUrl": None}
+        other = {"id": "b", "brand": "Xiaomi", "model": "SU7",
+                 "details": {"powerPs": 392},
+                 "description": {"method": "template", "en": "", "de": ""},
+                 "source": {"name": "B", "url": "https://b.example"},
+                 "imageUrl": "https://img.example/x.jpg",
+                 "imageSource": "Xiaomi", "imageCreditUrl": None,
+                 "imageOriginalUrl": None}
+        kept = crawler._merge_pair(primary, other)
+        self.assertEqual(kept["model"], "SU7 Ultra")
+        self.assertEqual(kept["details"], {"powerPs": 1548})
+        self.assertEqual(kept["imageUrl"], "https://img.example/x.jpg")
+        self.assertEqual(len(kept["sources"]), 2)
+
     def test_road_models_are_not_rejected(self):
         for title, summary in [
                 # Real entry: road SUV + GT3 racer in the same story.
