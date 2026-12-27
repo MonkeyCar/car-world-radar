@@ -8,7 +8,7 @@
 name: Crawl release sources (daily)
 on:
   schedule:
-    - cron: "17 5 * * *" # once a day, 05:17 UTC — deliberately low-frequency
+    - cron: "47 22 * * *" # once a day, 05:17 UTC — deliberately low-frequency
   workflow_dispatch:
 permissions:
   contents: write # only to commit data/releases.json + assets/photos when changed
