@@ -268,3 +268,25 @@ html[data-theme="light"] .pill.kind-show{color:#1a1402}
 html[data-theme="dark"] .pill.kind:not(.kind-show){background:#7c3aed;border-color:#7c3aed;color:#fff}
 /* Header: tile + title left, week/range pinned right via margin. */
 .day-header{justify-content:flex-start}
+
+/* Settings in header + Archive tab + just-added highlight (2026-12-27) */
+.header-icon-btn{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);font:inherit;font-size:1.25rem;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center}
+.header-icon-btn:hover,.header-icon-btn:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.header-icon-btn[hidden]{display:none}
+.app-logo[hidden]{display:none}
+button.recent-count{font:inherit;text-align:left;cursor:pointer}
+button.recent-count:hover,button.recent-count:focus-visible{border-color:var(--accent);outline:none}
+button.recent-count.active{border-color:var(--accent);color:var(--text);
+  background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
+.archive-intro{margin:0;color:var(--muted);font-size:.88rem;min-width:0}
+.release-card{position:relative}
+.just-added-dot{position:absolute;top:10px;left:10px;width:11px;height:11px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent);
+  animation:just-added-pulse 1.8s ease-in-out infinite;z-index:2}
+@keyframes just-added-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.75}}
+@media (prefers-reduced-motion:reduce){.just-added-dot{animation:none}}
+.pill.just-added{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 65%,transparent);
+  background:color-mix(in srgb,var(--accent) 14%,transparent);font-weight:800}
+.cal-nav button:disabled{opacity:.35;cursor:default}

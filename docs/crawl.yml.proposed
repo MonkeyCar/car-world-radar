@@ -39,7 +39,7 @@ jobs:
         run: python backend/crawler.py
       - name: Commit data changes (only if changed)
         run: |
-          git add data/releases.json assets/photos 2>/dev/null || git add data/releases.json
+          git add data/releases.json data/rates.json assets/photos 2>/dev/null || git add data/releases.json data/rates.json
           if git diff --cached --quiet; then
             echo "No data changes."
           else

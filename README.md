@@ -38,7 +38,7 @@ India, Iran, Malaysia, UAE, …).
 ┌──────────────────────────── client (web / PWA / later native) ──────────────────────────────┐
 │  index.html + styles.css + app.js — deliberately dumb: fetches data/releases.json, renders. │
 │  NO AI, NO crawling, NO user-triggered data collection.                                      │
-│  Tabs: Timeline · Calendar · Settings (sticky bottom bar)                                    │
+│  Tabs: Timeline · Calendar · Archive (sticky bottom bar); Settings via header gear                                    │
 └──────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -60,10 +60,16 @@ crawler or an LLM from the frontend, so cost/abuse stays bounded.
   badges; tapping jumps to the Timeline entry, scrolls it into view and
   highlights it. Same filters as Timeline. Vague dates sit on the first day
   of their period.
-- **Settings** — language (English default / Deutsch), dark (default) /
-  light theme, home-market placeholder, notifications placeholder, about &
-  data sources, plus planned settings (watchlist, units, precision and
-  drivetrain filters).
+- **Archive** — releases whose release month has passed, newest month
+  first, last 12 months only; Timeline/Calendar start at the current month.
+  Entries added in the last 7 days carry a pulsing dot + "Just added" chip;
+  tapping the "new in the last 7 days" counter filters the Timeline to them.
+- **Settings** (gear in the header, back button to close) — language
+  (English default / Deutsch), dark (default) / light theme, currency
+  (EUR/USD/CNY/JPY; detail prices show source currency plus converted
+  settings currency in parentheses, rates in `data/rates.json` fetched
+  server-side from ECB via frankfurter.app with a dated fallback),
+  home-market placeholder, notifications placeholder, about & data sources.
 - **Detail sheet** — vehicle type, drivetrain (BEV/ICE/hybrid/REEV…), seats,
   PS/kW, range, dimensions, price, highlights (AI, Level 3, …), source link.
   Missing info → *"No further information known yet."*
@@ -115,7 +121,7 @@ crawler or an LLM from the frontend, so cost/abuse stays bounded.
       "vehicleType": "SUV",              // canonical EN (Sedan, Wagon, …)
       "drivetrain": "BEV + PHEV",        // code(s): BEV|PHEV|HEV|REEV|ICE|FCEV
       "seats": 7, "powerPs": 530, "powerKw": 390, "rangeKm": 700,
-      "price": { "amount": 45000, "currency": "EUR" },
+      "price": { "amount": 45000, "currency": "EUR" }, // + optional amountMax, approx
       "highlights": ["Level 3 autonomy", "LiDAR"]  // canonical EN, UI localises
     }
   }]

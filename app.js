@@ -7,7 +7,7 @@
 const I18N = {
   en: {tagline:"Upcoming car releases worldwide",demoData:"Demo data",country:"Country",manufacturer:"Manufacturer",
     clear:"Clear",allCountries:"All countries",allManufacturers:"All manufacturers",timeline:"Timeline",
-    calendar:"Calendar",settings:"Settings",today:"Today",language:"Language",languageHint:"UI language. Descriptions are translated server-side into English and German.",
+    calendar:"Calendar",archive:"Archive",settings:"Settings",back:"Back",today:"Today",currency:"Currency",currencyHint:"Prices show the source currency first, with your currency converted in parentheses.",ratesAsOf:"Exchange rates as of",archiveIntro:"Past releases from the last 12 months, newest month first.",archiveEmpty:"No past releases in the archive yet. Releases move here once their release month is over.",justAdded:"Just added",recentOnly:"Showing only releases added in the last 7 days — tap the counter again to clear.",language:"Language",languageHint:"UI language. Descriptions are translated server-side into English and German.",
     appearance:"Appearance",dark:"Dark",light:"Light",region:"Home market / region",worldwide:"Worldwide",europe:"Europe",china:"China",northAmerica:"North America",asiaOther:"Asia (other)",
     regionHint:"Placeholder for now — later this can prioritise launches in your market and local pricing.",
     notifications:"Release notifications",notificationsHint:"Coming later: reminders for favourite brands/models (needs the native app or web push).",
@@ -32,7 +32,7 @@ const I18N = {
     dataUpdated:"Data generated",entries:"entries"},
   de: {tagline:"Kommende Auto-Releases weltweit",demoData:"Demo-Daten",country:"Land",manufacturer:"Hersteller",
     clear:"Zurücksetzen",allCountries:"Alle Länder",allManufacturers:"Alle Hersteller",timeline:"Timeline",
-    calendar:"Kalender",settings:"Einstellungen",today:"Heute",language:"Sprache",languageHint:"Sprache der Oberfläche. Beschreibungen werden serverseitig auf Englisch und Deutsch übersetzt.",
+    calendar:"Kalender",archive:"Archiv",settings:"Einstellungen",back:"Zurück",today:"Heute",currency:"Währung",currencyHint:"Preise zeigen zuerst die Quellwährung, in Klammern deine Währung umgerechnet.",ratesAsOf:"Wechselkurse vom",archiveIntro:"Vergangene Releases der letzten 12 Monate, neuester Monat zuerst.",archiveEmpty:"Noch keine vergangenen Releases im Archiv. Releases wechseln hierher, sobald ihr Release-Monat vorbei ist.",justAdded:"Neu hinzugefügt",recentOnly:"Nur Releases der letzten 7 Tage — Zähler erneut tippen zum Aufheben.",language:"Sprache",languageHint:"Sprache der Oberfläche. Beschreibungen werden serverseitig auf Englisch und Deutsch übersetzt.",
     appearance:"Erscheinungsbild",dark:"Dunkel",light:"Hell",region:"Heimatmarkt / Region",worldwide:"Weltweit",europe:"Europa",china:"China",northAmerica:"Nordamerika",asiaOther:"Asien (sonstige)",
     regionHint:"Noch ein Platzhalter — später können damit Launches in deinem Markt und lokale Preise priorisiert werden.",
     notifications:"Release-Benachrichtigungen",notificationsHint:"Kommt später: Erinnerungen für Lieblingsmarken/-modelle (braucht die native App oder Web-Push).",
@@ -64,6 +64,11 @@ const state = {
   theme: localStorage.getItem("cwr-theme") || "dark",
   calCursor: null, // Date at first of displayed month
   filtersOpen: false, // collapsed by default; remembered while switching tabs
+  currency: localStorage.getItem("cwr-currency") || "EUR",
+  rates: {base:"EUR", date:"2026-12-27", source:"fallback",
+          rates:{EUR:1, USD:1.08, CNY:7.8, JPY:170, GBP:0.85}},
+  recentOnly: false, currentTab: "timeline", settingsOpen: false,
+  detailId: null,
 };
 const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k;
 const $ = (id) => document.getElementById(id);
@@ -327,14 +332,34 @@ function drivetrainLabel(v, short) {
   }).join(" + ");
 }
 const fmtNum = (n) => Number(n).toLocaleString(state.lang === "de" ? "de-DE" : "en-GB");
+function formatMoney(amount, currency) {
+  try {
+    return new Intl.NumberFormat(state.lang === "de" ? "de-DE" : "en-GB",
+      {style:"currency",currency,maximumFractionDigits:0}).format(amount);
+  } catch { return `${fmtNum(Math.round(amount))} ${currency}`; }
+}
+function convertMoney(amount, from, to) {
+  const rates = (state.rates && state.rates.rates) || {};
+  if (!rates[from] || !rates[to]) return null;
+  return amount / rates[from] * rates[to];
+}
 function priceLabel(price) {
   if (!price) return "";
   if (typeof price === "string") return price; // demo entries
   if (typeof price.amount !== "number" || !price.currency) return "";
-  try {
-    return new Intl.NumberFormat(state.lang === "de" ? "de-DE" : "en-GB",
-      {style:"currency",currency:price.currency,maximumFractionDigits:0}).format(price.amount);
-  } catch { return `${fmtNum(price.amount)} ${price.currency}`; }
+  const approx = price.approx ? "~" : "";
+  const source = price.amountMax
+    ? `${approx}${formatMoney(price.amount, price.currency)}–${formatMoney(price.amountMax, price.currency)}`
+    : `${approx}${formatMoney(price.amount, price.currency)}`;
+  if (price.currency === state.currency) return source;
+  const lo = convertMoney(price.amount, price.currency, state.currency);
+  if (lo === null) return source;
+  const round = (v) => state.currency === "JPY" || state.currency === "CNY"
+    ? Math.round(v / 100) * 100 : Math.round(v / 10) * 10;
+  const converted = price.amountMax
+    ? `~${formatMoney(round(lo), state.currency)}–${formatMoney(round(convertMoney(price.amountMax, price.currency, state.currency)), state.currency)}`
+    : `~${formatMoney(round(lo), state.currency)}`;
+  return `${source} (${converted})`;
 }
 /* Highlights are stored as canonical EN strings; localise the known
    shapes, pass anything else (incl. demo text) through. */
@@ -429,11 +454,35 @@ function matchesKindPhase(r) {
     default: return true;
   }
 }
-function filtered() {
-  return state.releases.filter((r) =>
-    (!state.country || r.brandCountry === state.country) &&
-    (!state.brand || r.brand === state.brand) &&
-    matchesKindPhase(r));
+function monthStart(date) { return new Date(date.getFullYear(), date.getMonth(), 1); }
+function archiveState(r, now = new Date()) {
+  if (!r.releaseDate || r.releaseDate.precision === "tba") return "current";
+  const end = parseDate(r.releaseDate.end || r.releaseDate.start);
+  const current = monthStart(now);
+  if (end >= current) return "current";
+  const cutoff = new Date(current.getFullYear(), current.getMonth() - 12, 1);
+  return end >= cutoff ? "archive" : "older";
+}
+function isArchived(r) { return archiveState(r) === "archive"; }
+function isJustAdded(r, now = new Date()) {
+  if (r.isDemo || !r.createdAt) return false;
+  const day = 86400000;
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const added = Date.parse(r.createdAt);
+  return !Number.isNaN(added) && added >= today - 6 * day && added <= today;
+}
+function justAddedBadge(r) {
+  return isJustAdded(r)
+    ? `<span class="pill just-added" title="${esc(t("justAdded"))}">✦ ${esc(t("justAdded"))}</span>` : "";
+}
+function filtered(scope = "current") {
+  return state.releases.filter((r) => {
+    const where = archiveState(r);
+    if (scope === "archive" ? where !== "archive" : where !== "current") return false;
+    if (scope === "current" && state.recentOnly && !isJustAdded(r)) return false;
+    return (!state.country || r.brandCountry === state.country) &&
+      (!state.brand || r.brand === state.brand) && matchesKindPhase(r);
+  });
 }
 
 
@@ -466,8 +515,9 @@ function renderTimeline() {
     String(a.releaseDate.end || "").localeCompare(String(b.releaseDate.end || "")) ||
     String(a.releaseDate.label || "").localeCompare(String(b.releaseDate.label || "")) ||
     a.brand.localeCompare(b.brand));
-  $("timelineStatus").textContent = items.length
-    ? `${items.length} ${items.length === 1 ? t("release") : t("releases")}` : "";
+  $("timelineStatus").textContent = state.recentOnly
+    ? t("recentOnly")
+    : (items.length ? `${items.length} ${items.length === 1 ? t("release") : t("releases")}` : "");
   if (!items.length) { list.innerHTML = `<p class="empty">${esc(t("noResults"))}</p>`; return; }
   let html = "", lastKey = null;
   for (const r of items) {
@@ -492,12 +542,46 @@ function renderTimeline() {
       lastKey = key;
     }
     const det = r.details || {};
-    html += `<button type="button" class="release-card" id="release-${esc(r.id)}" data-release-id="${esc(r.id)}">
+    html += `<button type="button" class="release-card${isJustAdded(r) ? " is-just-added" : ""}" id="release-${esc(r.id)}" data-release-id="${esc(r.id)}">${isJustAdded(r) ? `<span class="just-added-dot" aria-hidden="true"></span>` : ""}
       ${thumbHtml(r)}
       <span class="card-body">
         ${brandRow(r)}
         <span class="card-model">${esc(r.model)}</span>
-        <span class="card-meta">${kindBadge(r)}${phaseBadge(r)}${variantBadge(r)}${confidenceBadge(r)}${det.vehicleType ? `<span class="pill">${esc(vehicleTypeLabel(det.vehicleType))}</span>` : ""}${det.drivetrain ? `<span class="pill">${esc(drivetrainLabel(det.drivetrain, true))}</span>` : ""}${det.seats ? `<span class="pill">${esc(det.seats)} ${esc(t("seatUnit"))}</span>` : ""}${det.powerPs ? `<span class="pill">${esc(fmtNum(det.powerPs))} PS</span>` : ""}${r.isDemo ? `<span class="pill">${esc(t("demoData"))}</span>` : ""}</span>
+        <span class="card-meta">${justAddedBadge(r)}${kindBadge(r)}${phaseBadge(r)}${variantBadge(r)}${confidenceBadge(r)}${det.vehicleType ? `<span class="pill">${esc(vehicleTypeLabel(det.vehicleType))}</span>` : ""}${det.drivetrain ? `<span class="pill">${esc(drivetrainLabel(det.drivetrain, true))}</span>` : ""}${det.seats ? `<span class="pill">${esc(det.seats)} ${esc(t("seatUnit"))}</span>` : ""}${det.powerPs ? `<span class="pill">${esc(fmtNum(det.powerPs))} PS</span>` : ""}${r.isDemo ? `<span class="pill">${esc(t("demoData"))}</span>` : ""}</span>
+      </span></button>`;
+  }
+  list.innerHTML = html + "</div>";
+  list.querySelectorAll("[data-release-id]").forEach((el) =>
+    el.addEventListener("click", () => openDetail(el.dataset.releaseId)));
+}
+
+/* ---------- Archive ---------- */
+function renderArchive() {
+  const list = $("archiveList");
+  if (!list) return;
+  const items = filtered("archive").slice().sort((a, b) =>
+    String(b.releaseDate.end || b.releaseDate.start).localeCompare(String(a.releaseDate.end || a.releaseDate.start)) ||
+    b.releaseDate.start.localeCompare(a.releaseDate.start) || a.brand.localeCompare(b.brand));
+  $("archiveStatus").textContent = items.length
+    ? `${items.length} ${items.length === 1 ? t("release") : t("releases")}` : "";
+  if (!items.length) { list.innerHTML = `<p class="empty">${esc(t("archiveEmpty"))}</p>`; return; }
+  let html = "", lastKey = null;
+  for (const r of items) {
+    const end = parseDate(r.releaseDate.end || r.releaseDate.start);
+    const key = `${end.getFullYear()}-${end.getMonth()}`;
+    if (key !== lastKey) {
+      if (lastKey !== null) html += "</div>";
+      const title = end.toLocaleDateString(state.lang === "de" ? "de-DE" : "en-GB", {month:"long", year:"numeric"});
+      html += `<div class="day-group"><div class="day-header">${calTile(r, end, false, true)}<h2>${esc(title)}</h2></div>`;
+      lastKey = key;
+    }
+    const det = r.details || {};
+    html += `<button type="button" class="release-card${isJustAdded(r) ? " is-just-added" : ""}" id="release-${esc(r.id)}" data-release-id="${esc(r.id)}">${isJustAdded(r) ? `<span class="just-added-dot" aria-hidden="true"></span>` : ""}
+      ${thumbHtml(r)}
+      <span class="card-body">
+        ${brandRow(r)}
+        <span class="card-model">${esc(r.model)}</span>
+        <span class="card-meta">${justAddedBadge(r)}${kindBadge(r)}${phaseBadge(r)}${variantBadge(r)}${confidenceBadge(r)}${det.vehicleType ? `<span class="pill">${esc(vehicleTypeLabel(det.vehicleType))}</span>` : ""}${det.drivetrain ? `<span class="pill">${esc(drivetrainLabel(det.drivetrain, true))}</span>` : ""}${det.seats ? `<span class="pill">${esc(det.seats)} ${esc(t("seatUnit"))}</span>` : ""}${det.powerPs ? `<span class="pill">${esc(fmtNum(det.powerPs))} PS</span>` : ""}</span>
       </span></button>`;
   }
   list.innerHTML = html + "</div>";
@@ -509,6 +593,8 @@ function renderTimeline() {
 function renderCalendar() {
   const cursor = state.calCursor;
   const year = cursor.getFullYear(), month = cursor.getMonth();
+  const currentMonth = monthStart(new Date());
+  $("calPrev").disabled = cursor <= currentMonth;
   $("calTitle").textContent = cursor.toLocaleDateString(state.lang === "de" ? "de-DE" : "en-GB", {month: "long", year: "numeric"});
   const weekdays = state.lang === "de" ? ["Mo","Di","Mi","Do","Fr","Sa","So"] : ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
   $("calWeekdays").innerHTML = weekdays.map((d) => `<div>${d}</div>`).join("");
@@ -517,7 +603,7 @@ function renderCalendar() {
   // are listed under the calendar for every month they overlap.
   const byDay = new Map();
   const period = [];
-  const monthStart = `${year}-${String(month + 1).padStart(2, "0")}-01`;
+  const monthStartIso = `${year}-${String(month + 1).padStart(2, "0")}-01`;
   const monthEndDate = new Date(year, month + 1, 0);
   const monthEnd = `${year}-${String(month + 1).padStart(2, "0")}-${String(monthEndDate.getDate()).padStart(2, "0")}`;
   for (const r of filtered()) {
@@ -526,7 +612,7 @@ function renderCalendar() {
       if (!byDay.has(key)) byDay.set(key, []);
       byDay.get(key).push(r);
     } else if (r.releaseDate.precision !== "tba" &&
-               r.releaseDate.start <= monthEnd && r.releaseDate.end >= monthStart) {
+               r.releaseDate.start <= monthEnd && r.releaseDate.end >= monthStartIso) {
       period.push(r);
     }
   }
@@ -582,6 +668,7 @@ function jumpToRelease(id) {
 function openDetail(id) {
   const r = state.releases.find((x) => x.id === id);
   if (!r) return;
+  state.detailId = id;
   const d = r.details;
   const specs = [];
   if (d) {
@@ -644,7 +731,7 @@ function openDetail(id) {
   $("detailOverlay").hidden = false;
   $("detailClose").focus();
 }
-function closeDetail() { $("detailOverlay").hidden = true; }
+function closeDetail() { $("detailOverlay").hidden = true; state.detailId = null; }
 
 /* ---------- Filters / tabs / settings ---------- */
 function chipRow(id, type, values, current, allLabel, withFlags) {
@@ -670,7 +757,7 @@ function kindChipRow(id) {
    is never a surprise. */
 function updateFilterToggle() {
   const count = [state.country, state.brand, state.kindPhase].filter(Boolean).length;
-  for (const view of ["Timeline", "Calendar"]) {
+  for (const view of ["Timeline", "Calendar", "Archive"]) {
     const btn = $(`filterToggle${view}`), panel = $(`filters${view}`), badge = $(`filterBadge${view}`);
     if (!btn || !panel) continue;
     btn.setAttribute("aria-expanded", String(state.filtersOpen));
@@ -686,17 +773,13 @@ function updateFilterToggle() {
    entry's createdAt (date the crawler/editorial added it; preserved
    across merges). Window: today and the 6 days before it. */
 function updateRecentCount() {
-  const day = 86400000, now = new Date();
-  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-  const cutoff = today - 6 * day;
-  const n = state.releases.filter((r) => {
-    if (r.isDemo || !r.createdAt) return false;
-    const added = Date.parse(r.createdAt);
-    return !Number.isNaN(added) && added >= cutoff && added <= today;
-  }).length;
+  const n = state.releases.filter((r) => isJustAdded(r) && archiveState(r) === "current").length;
   for (const view of ["Timeline", "Calendar"]) {
     const el = $(`recentCount${view}`);
     if (el) el.textContent = fmtNum(n);
+    const btn = el && el.closest(".recent-count");
+    if (btn) { btn.classList.toggle("active", state.recentOnly);
+               btn.setAttribute("aria-pressed", String(state.recentOnly)); }
   }
 }
 function fillFilters() {
@@ -705,24 +788,54 @@ function fillFilters() {
     .filter((r) => !state.country || r.brandCountry === state.country)
     .map((r) => r.brand))].sort();
   if (state.brand && !brands.includes(state.brand)) state.brand = "";
-  for (const view of ["Timeline", "Calendar"]) {
+  for (const view of ["Timeline", "Calendar", "Archive"]) {
     chipRow(`filterCountry${view}`, "country", countries, state.country, t("allCountries"), true);
     chipRow(`filterBrand${view}`, "brand", brands, state.brand, t("allManufacturers"), false);
     kindChipRow(`filterKind${view}`);
   }
 }
-function applyFilters() { fillFilters(); updateFilterToggle(); updateRecentCount(); renderTimeline(); renderCalendar(); }
+function applyFilters() { fillFilters(); updateFilterToggle(); updateRecentCount(); renderTimeline(); renderCalendar(); renderArchive(); }
 function switchTab(name) {
+  state.currentTab = name;
+  state.settingsOpen = false;
+  updateHeader();
   document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
-  for (const view of ["timeline", "calendar", "settings"])
+  for (const view of ["timeline", "calendar", "archive", "settings"])
     $(`view-${view}`).hidden = view !== name;
   window.scrollTo({top: 0});
+}
+function openSettings() {
+  state.settingsOpen = true;
+  updateHeader();
+  for (const view of ["timeline", "calendar", "archive", "settings"])
+    $(`view-${view}`).hidden = view !== "settings";
+  window.scrollTo({top: 0});
+}
+function closeSettings() { switchTab(state.currentTab || "timeline"); }
+function updateHeader() {
+  const open = state.settingsOpen;
+  $("appLogo").hidden = open;
+  $("settingsBack").hidden = !open;
+  $("settingsOpen").hidden = open;
+  $("demoBadge").hidden = open || !state.releases.some((r) => r.isDemo);
+  $("headerTitle").textContent = open ? t("settings") : "Car Radar";
+  $("headerSubtitle").hidden = open;
+  $("settingsOpen").setAttribute("aria-label", t("settings"));
+  $("settingsBack").setAttribute("aria-label", t("back"));
 }
 function applyI18n() {
   document.documentElement.lang = state.lang;
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
   $("settingLanguage").value = state.lang;
   $("settingTheme").value = state.theme;
+  $("settingCurrency").value = state.currency;
+  updateRatesMeta();
+  updateHeader();
+}
+function updateRatesMeta() {
+  const el = $("ratesMeta");
+  if (el && state.rates && state.rates.date)
+    el.textContent = `${t("ratesAsOf")} ${state.rates.date}${state.rates.source ? ` · ${state.rates.source}` : ""}`;
 }
 function applyTheme() {
   document.documentElement.dataset.theme = state.theme;
@@ -733,28 +846,41 @@ async function init() {
   applyTheme(); applyI18n();
   const now = new Date(); state.calCursor = new Date(now.getFullYear(), now.getMonth(), 1);
   document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-  for (const view of ["Timeline", "Calendar"])
+  for (const view of ["Timeline", "Calendar", "Archive"])
     $(`filterToggle${view}`).addEventListener("click", () => {
       state.filtersOpen = !state.filtersOpen; updateFilterToggle();
     });
   updateFilterToggle();
   for (const id of ["filterCountryTimeline", "filterBrandTimeline", "filterKindTimeline",
-                    "filterCountryCalendar", "filterBrandCalendar", "filterKindCalendar"])
+                    "filterCountryCalendar", "filterBrandCalendar", "filterKindCalendar",
+                    "filterCountryArchive", "filterBrandArchive", "filterKindArchive"])
     $(id).addEventListener("click", (e) => {
       const chip = e.target.closest(".chip");
       if (!chip) return;
-      if (chip.dataset.filterClear) { state.country = ""; state.brand = ""; state.kindPhase = ""; }
+      if (chip.dataset.filterClear) { state.country = ""; state.brand = ""; state.kindPhase = ""; state.recentOnly = false; }
       else if (chip.dataset.filterType === "country") state.country = chip.dataset.filterValue;
       else if (chip.dataset.filterType === "kind") state.kindPhase = chip.dataset.filterValue;
       else state.brand = chip.dataset.filterValue;
       applyFilters();
     });
-  $("calPrev").addEventListener("click", () => { state.calCursor = new Date(state.calCursor.getFullYear(), state.calCursor.getMonth() - 1, 1); renderCalendar(); });
+  $("calPrev").addEventListener("click", () => { const prev = new Date(state.calCursor.getFullYear(), state.calCursor.getMonth() - 1, 1); if (prev >= monthStart(new Date())) { state.calCursor = prev; renderCalendar(); } });
   $("calNext").addEventListener("click", () => { state.calCursor = new Date(state.calCursor.getFullYear(), state.calCursor.getMonth() + 1, 1); renderCalendar(); });
   $("calToday").addEventListener("click", () => { const n = new Date(); state.calCursor = new Date(n.getFullYear(), n.getMonth(), 1); renderCalendar(); });
   $("detailClose").addEventListener("click", closeDetail);
   $("detailOverlay").addEventListener("click", (e) => { if (e.target === e.currentTarget) closeDetail(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
+  $("settingsOpen").addEventListener("click", openSettings);
+  $("settingsBack").addEventListener("click", closeSettings);
+  document.querySelectorAll(".recent-count").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      state.recentOnly = !state.recentOnly;
+      switchTab("timeline");
+      applyFilters();
+    }));
+  $("settingCurrency").addEventListener("change", (e) => {
+    state.currency = e.target.value; localStorage.setItem("cwr-currency", state.currency);
+    if (state.detailId) openDetail(state.detailId);
+  });
   $("settingLanguage").addEventListener("change", (e) => {
     state.lang = e.target.value; localStorage.setItem("cwr-lang", state.lang);
     applyI18n(); applyFilters();
@@ -763,10 +889,15 @@ async function init() {
     state.theme = e.target.value; localStorage.setItem("cwr-theme", state.theme); applyTheme();
   });
   try {
-    const [res, brandsRes] = await Promise.all([
+    const [res, brandsRes, ratesRes] = await Promise.all([
       fetch("data/releases.json", {cache: "no-cache"}),
       fetch("assets/brands.json", {cache: "no-cache"}).catch(() => null),
+      fetch("data/rates.json", {cache: "no-cache"}).catch(() => null),
     ]);
+    if (ratesRes && ratesRes.ok) {
+      const ratesData = await ratesRes.json().catch(() => null);
+      if (ratesData && ratesData.rates) { state.rates = ratesData; updateRatesMeta(); }
+    }
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     if (brandsRes && brandsRes.ok) {
       const brandsData = await brandsRes.json().catch(() => null);
@@ -775,9 +906,9 @@ async function init() {
     const data = await res.json();
     state.meta = data; state.releases = Array.isArray(data.releases) ? data.releases : [];
     $("demoBadge").hidden = !state.releases.some((r) => r.isDemo);
-    // Start calendar on the month of the next upcoming release if that's ahead.
-    const upcoming = state.releases.map((r) => r.releaseDate.start).filter((s) => s >= now.toISOString().slice(0, 10)).sort()[0];
-    if (upcoming) { const d = parseDate(upcoming); state.calCursor = new Date(d.getFullYear(), d.getMonth(), 1); }
+    // Timeline/Calendar always start at the current real month;
+    // earlier months live in the Archive tab.
+    state.calCursor = monthStart(now);
     $("dataMeta").textContent = data.generatedAt
       ? `${t("dataUpdated")}: ${data.generatedAt.slice(0, 10)} · ${state.releases.length} ${t("entries")}` : "";
     applyFilters();

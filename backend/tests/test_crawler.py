@@ -906,6 +906,42 @@ class TestExtractDetails(unittest.TestCase):
             crawler.extract_details("Preis ab 45.000 €")["price"],
             {"amount": 45000, "currency": "EUR"})
 
+    def test_price_approx_and_range(self):
+        self.assertEqual(
+            crawler.extract_details(
+                "priced from approx. €40,000 to €45,000")["price"],
+            {"amount": 40000, "currency": "EUR", "approx": True,
+             "amountMax": 45000})
+        self.assertEqual(
+            crawler.extract_details("售价约25万-30万元")["price"],
+            {"amount": 250000, "currency": "CNY", "approx": True,
+             "amountMax": 300000})
+        self.assertEqual(
+            crawler.extract_details("priced at $40k-$45k")["price"],
+            {"amount": 40000, "currency": "USD", "amountMax": 45000})
+
+    def test_price_japanese_yen(self):
+        self.assertEqual(crawler.extract_details("価格は450万円")["price"],
+                         {"amount": 4500000, "currency": "JPY"})
+        self.assertEqual(
+            crawler.extract_details("around ¥3,500,000 JPY")["price"],
+            {"amount": 3500000, "currency": "JPY", "approx": True})
+
+    def test_exchange_rates_parse_and_reject(self):
+        parsed = crawler.parse_exchange_rates(
+            {"date": "2026-12-24",
+             "rates": {"USD": 1.0695, "CNY": 7.1433, "JPY": 173.21,
+                       "GBP": 0.83718}})
+        self.assertEqual(parsed["base"], "EUR")
+        self.assertEqual(parsed["rates"]["EUR"], 1)
+        self.assertEqual(parsed["rates"]["JPY"], 173.21)
+        self.assertIsNone(crawler.parse_exchange_rates({"rates": {"USD": 1.1}}))
+        self.assertIsNone(crawler.parse_exchange_rates(
+            {"rates": {"USD": -1, "CNY": 7, "JPY": 170, "GBP": 0.8}}))
+        # Conversion arithmetic the frontend performs (EUR base).
+        eur = 250000 / parsed["rates"]["CNY"]
+        self.assertAlmostEqual(eur, 34997, delta=2)
+
     def test_no_false_drivetrain(self):
         self.assertIsNone(crawler.extract_details(
             "Kia EV4 premiere in 2027"))  # model name is not a spec

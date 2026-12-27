@@ -2108,7 +2108,7 @@ def _range_km(text: str) -> int | None:
     return None
 
 
-_CURRENCIES = {"$": "USD", "€": "EUR", "£": "GBP", "¥": "CNY", "元": "CNY",
+_CURRENCIES = {"$": "USD", "€": "EUR", "£": "GBP", "¥": "CNY", "元": "CNY", "円": "JPY",
                "USD": "USD", "EUR": "EUR", "GBP": "GBP", "CNY": "CNY",
                "RMB": "CNY", "JPY": "JPY", "Euro": "EUR", "Dollar": "USD"}
 
@@ -2165,13 +2165,75 @@ def _price(text: str) -> dict | None:
                 continue
             if not (1000 <= value <= 10_000_000):
                 continue
-            candidates.append((priority, m.start(), value, currency))
+            candidates.append((priority, m.start(), value, currency, m))
+    # CJK range without a leading symbol: 售价约25万-30万元 — register
+    # the low end so the range logic below can attach amountMax.
+    for m in re.finditer(rf"(?<![\d.,]){amount}\s*(?:[-–—~])\s*{amount}\s*(元|円)",
+                         text, re.I):
+        value = _parse_number(m.group(1))
+        if value is None:
+            continue
+        if m.group(2):
+            value *= 10000
+        if m.group(3):
+            value *= 1000
+        if 1000 <= value <= 10_000_000:
+            # Match object spans the whole range; emulate low-end match
+            # by storing position and letting tail scan start after the
+            # low amount via a trimmed pseudo-match below.
+            candidates.append((0, m.start(), value,
+                               "JPY" if m.group(7) == "円" else "CNY", m))
+    # Japanese yen written with the kanji (e.g. 450万円): the 万 in the
+    # amount group already scaled the value above via the 元 pattern
+    # shape, so handle 円 explicitly here.
+    for m in re.finditer(rf"(?<![\d.,]){amount}\s*円", text, re.I):
+        value = _parse_number(m.group(1))
+        if value is None:
+            continue
+        if m.group(2):
+            value *= 10000
+        if m.group(3):
+            value *= 1000
+        if 1000 <= value <= 10_000_000:
+            candidates.append((2, m.start(), value, "JPY", m))
     if not candidates:
         return None
-    _prio, _pos, value, currency = min(candidates)
+    _prio, _pos, value, currency, match = min(candidates, key=lambda c: (c[0], c[1]))
     if abs(value - round(value)) < 0.01:
         value = int(round(value))
-    return {"amount": value, "currency": currency}
+    price = {"amount": value, "currency": currency}
+    before = text[max(0, match.start() - 40):match.start()].lower()
+    if re.search(r"(approx|approximately|around|about|roughly|estimated|"
+                 r"expected|ca\.|circa|ungefähr|etwa|rund|~|≈|约|およそ|約)[.\s]*$",
+                 before) or "~" in text[max(0, match.start() - 12):match.start()]:
+        price["approx"] = True
+    if currency == "CNY" and re.search(r"\bJPY\b|円|\byen\b",
+                                       text[match.start():match.end() + 20], re.I):
+        currency = price["currency"] = "JPY"
+    # Range: "€40,000–€45,000", "$40k to $45k", "25万-30万元".
+    if len(match.groups()) >= 7 and match.group(4):
+        high = _parse_number(match.group(4))
+        if high is not None:
+            if match.group(5):
+                high *= 10000
+            if match.group(6):
+                high *= 1000
+            if value < high <= 10_000_000:
+                price["amountMax"] = int(round(high))
+    tail = text[match.end():match.end() + 40]
+    range_match = re.match(
+        rf"\s*(?:[-–—~]|to|bis)\s*(?:\$|€|£|¥)?\s*{amount}\s*"
+        rf"(USD|EUR|GBP|CNY|RMB|JPY|Euro|Dollar|元|円)?", tail, re.I)
+    if range_match:
+        high = _parse_number(range_match.group(1))
+        if high is not None:
+            if range_match.group(2):
+                high *= 10000
+            if range_match.group(3):
+                high *= 1000
+            if value < high <= 10_000_000:
+                price["amountMax"] = int(round(high)) if abs(high - round(high)) < 0.01 else high
+    return price
 
 
 def _highlights(text: str) -> list[str]:
@@ -3065,6 +3127,16 @@ def merge(existing: dict, new_entries: list[dict],
             original = (entry.get("description") or {}).get("original", "")
             if original:
                 entry["details"] = extract_details(original)
+        elif isinstance(entry["details"].get("price"), dict):
+            # Enrich a plain stored price with approx/range stated in
+            # the original announcement (amount/currency stay editorial).
+            original = (entry.get("description") or {}).get("original", "")
+            parsed = _price(original) if original else None
+            stored = entry["details"]["price"]
+            if parsed and parsed.get("currency") == stored.get("currency"):
+                for key in ("approx", "amountMax"):
+                    if parsed.get(key) and key not in stored:
+                        stored[key] = parsed[key]
         if not entry.get("imageUrl"):
             thumb = youtube_thumbnail((entry.get("source") or {}).get("url"))
             if thumb:
@@ -3115,6 +3187,51 @@ def merge(existing: dict, new_entries: list[dict],
             "note": note, "releases": releases}
 
 
+# --- Exchange rates (server-side, for frontend price conversion) ----------
+# The frontend only does arithmetic with these rates; fetching happens
+# here once per crawl. Frankfurter serves ECB reference rates for free
+# without a key. Any failure keeps the static fallback below (dated),
+# so price conversion never breaks offline.
+FALLBACK_RATES = {"base": "EUR", "date": "2026-12-27",
+                  "source": "fallback (approx.)",
+                  "rates": {"EUR": 1, "USD": 1.08, "CNY": 7.8,
+                            "JPY": 170, "GBP": 0.85}}
+RATES_URL = ("https://api.frankfurter.app/latest"
+             "?from=EUR&to=USD,CNY,JPY,GBP")
+
+
+def parse_exchange_rates(payload: dict) -> dict | None:
+    """Validate a Frankfurter/ECB payload into data/rates.json shape."""
+    rates = payload.get("rates") if isinstance(payload, dict) else None
+    if not isinstance(rates, dict):
+        return None
+    out = {"EUR": 1}
+    for code in ("USD", "CNY", "JPY", "GBP"):
+        value = rates.get(code)
+        if not isinstance(value, (int, float)) or value <= 0:
+            return None
+        out[code] = value
+    return {"base": "EUR", "date": payload.get("date") or
+            datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+            "source": "ECB via frankfurter.app", "rates": out}
+
+
+def fetch_exchange_rates(timeout: float = 15.0) -> dict:
+    try:
+        req = urllib.request.Request(
+            RATES_URL, headers={"User-Agent": USER_AGENT,
+                                "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        parsed = parse_exchange_rates(payload)
+        if parsed:
+            return parsed
+    except Exception as e:  # network/JSON/shape: fallback, never crash crawl
+        print(f"  ! exchange rates fetch failed ({e}); using fallback")
+    return copy.deepcopy(FALLBACK_RATES)
+
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     root = Path(__file__).resolve().parent.parent
@@ -3151,6 +3268,13 @@ def main() -> int:
         localised = localize_images(merged["releases"], Path(args.photos))
         if localised:
             print(f"Press photos localised/resized: {localised}")
+    if not args.dry_run:
+        rates = fetch_exchange_rates()
+        rates_path = output_path.parent / "rates.json"
+        rates_path.parent.mkdir(parents=True, exist_ok=True)
+        rates_path.write_text(json.dumps(rates, indent=2) + "\n",
+                              encoding="utf-8")
+        print(f"Exchange rates: {rates['date']} ({rates['source']})")
     changed = merged["releases"] != existing.get("releases")
     print(f"{len(new_entries)} new entr{'y' if len(new_entries) == 1 else 'ies'}; "
           f"total {len(merged['releases'])}; changed={changed}")

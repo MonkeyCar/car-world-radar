@@ -14,20 +14,22 @@
 <body>
 <header class="app-header">
   <div class="brand-lockup">
-    <img class="app-logo" src="assets/logo.svg" alt="" width="44" height="44">
+    <img id="appLogo" class="app-logo" src="assets/logo.svg" alt="" width="44" height="44">
+    <button type="button" id="settingsBack" class="header-icon-btn" hidden aria-label="Back">←</button>
     <div>
-      <h1>Car Radar</h1>
-      <p data-i18n="tagline">Upcoming car releases worldwide</p>
+      <h1 id="headerTitle">Car Radar</h1>
+      <p id="headerSubtitle" data-i18n="tagline">Upcoming car releases worldwide</p>
     </div>
   </div>
   <span id="demoBadge" class="demo-badge" hidden data-i18n="demoData">Demo data</span>
+  <button type="button" id="settingsOpen" class="header-icon-btn" aria-label="Settings">⚙</button>
 </header>
 
 <main>
   <!-- TIMELINE -->
   <section id="view-timeline" class="view" aria-label="Timeline">
     <div class="filter-bar">
-      <p class="recent-count"><span data-i18n="recentAdded">New releases added in the last 7 days:</span> <strong id="recentCountTimeline">–</strong></p>
+      <button type="button" class="recent-count" aria-pressed="false"><span data-i18n="recentAdded">New releases added in the last 7 days:</span> <strong id="recentCountTimeline">–</strong></button>
       <button type="button" class="filter-toggle" id="filterToggleTimeline" aria-expanded="false" aria-controls="filtersTimeline">
         <svg class="filter-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
         <span data-i18n="filters">Filters</span>
@@ -49,7 +51,7 @@
   <!-- CALENDAR -->
   <section id="view-calendar" class="view" hidden aria-label="Calendar">
     <div class="filter-bar">
-      <p class="recent-count"><span data-i18n="recentAdded">New releases added in the last 7 days:</span> <strong id="recentCountCalendar">–</strong></p>
+      <button type="button" class="recent-count" aria-pressed="false"><span data-i18n="recentAdded">New releases added in the last 7 days:</span> <strong id="recentCountCalendar">–</strong></button>
       <button type="button" class="filter-toggle" id="filterToggleCalendar" aria-expanded="false" aria-controls="filtersCalendar">
         <svg class="filter-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
         <span data-i18n="filters">Filters</span>
@@ -76,9 +78,30 @@
     <p class="hint" data-i18n="calHint">Tap a highlighted day to jump to its release in the Timeline. Releases without an exact day are listed under the calendar for their period.</p>
   </section>
 
+  <!-- ARCHIVE -->
+  <section id="view-archive" class="view" hidden aria-label="Archive">
+    <div class="filter-bar">
+      <p class="archive-intro" data-i18n="archiveIntro">Past releases from the last 12 months, newest month first.</p>
+      <button type="button" class="filter-toggle" id="filterToggleArchive" aria-expanded="false" aria-controls="filtersArchive">
+        <svg class="filter-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span data-i18n="filters">Filters</span>
+        <span class="filter-badge" id="filterBadgeArchive" hidden></span>
+        <span class="filter-chevron" aria-hidden="true">▾</span>
+      </button>
+    </div>
+    <div class="filters" id="filtersArchive" role="search" aria-hidden="true">
+      <div class="filters-inner">
+        <div class="chip-row" id="filterCountryArchive" role="group" aria-label="Country"></div>
+        <div class="chip-row" id="filterBrandArchive" role="group" aria-label="Manufacturer"></div>
+        <div class="chip-row chip-row-kind" id="filterKindArchive" role="group" aria-label="Release kind"></div>
+      </div>
+    </div>
+    <p id="archiveStatus" class="status" role="status"></p>
+    <div id="archiveList"></div>
+  </section>
+
   <!-- SETTINGS -->
   <section id="view-settings" class="view" hidden aria-label="Settings">
-    <h2 data-i18n="settings">Settings</h2>
     <div class="setting-card">
       <label for="settingLanguage"><span data-i18n="language">Language</span></label>
       <select id="settingLanguage">
@@ -93,6 +116,17 @@
         <option value="dark" data-i18n="dark">Dark</option>
         <option value="light" data-i18n="light">Light</option>
       </select>
+    </div>
+    <div class="setting-card">
+      <label for="settingCurrency"><span data-i18n="currency">Currency</span></label>
+      <select id="settingCurrency">
+        <option value="EUR">Euro (€)</option>
+        <option value="USD">US Dollar ($)</option>
+        <option value="CNY">Chinese Yuan / RMB (¥)</option>
+        <option value="JPY">Japanese Yen (¥)</option>
+      </select>
+      <p class="hint" data-i18n="currencyHint">Prices show the source currency first, with your currency converted in parentheses.</p>
+      <p class="hint" id="ratesMeta"></p>
     </div>
     <div class="setting-card">
       <label for="settingRegion"><span data-i18n="region">Home market / region</span></label>
@@ -140,7 +174,7 @@
 <nav class="tab-bar" aria-label="Main">
   <button type="button" class="tab active" data-tab="timeline"><span class="tab-icon" aria-hidden="true">≡</span><span data-i18n="timeline">Timeline</span></button>
   <button type="button" class="tab" data-tab="calendar"><span class="tab-icon" aria-hidden="true">▦</span><span data-i18n="calendar">Calendar</span></button>
-  <button type="button" class="tab" data-tab="settings"><span class="tab-icon" aria-hidden="true">⚙</span><span data-i18n="settings">Settings</span></button>
+  <button type="button" class="tab" data-tab="archive"><span class="tab-icon" aria-hidden="true">◷</span><span data-i18n="archive">Archive</span></button>
 </nav>
 
 <script src="app.js"></script>
