@@ -2851,6 +2851,49 @@
       "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxN-Csvy_9sveql5HJviDjA",
       "enabled": true,
       "language": "en"
+    },
+    {
+      "brand": "Motor1",
+      "name": "Motor1",
+      "country": "United States",
+      "type": "news",
+      "homepageUrl": "https://www.motor1.com/",
+      "feedUrl": "https://www.motor1.com/rss/news/all/",
+      "enabled": true,
+      "verifiedAt": "2026-12-27",
+      "language": "en"
+    },
+    {
+      "brand": "Carscoops",
+      "name": "Carscoops",
+      "country": "United States",
+      "type": "news",
+      "homepageUrl": "https://www.carscoops.com/",
+      "feedUrl": "https://www.carscoops.com/feed/",
+      "enabled": true,
+      "verifiedAt": "2026-12-27",
+      "language": "en"
+    },
+    {
+      "brand": "electrive",
+      "name": "electrive (EN)",
+      "country": "Germany",
+      "type": "news",
+      "homepageUrl": "https://www.electrive.com/",
+      "feedUrl": "https://www.electrive.com/feed/",
+      "enabled": true,
+      "verifiedAt": "2026-12-27",
+      "language": "en"
+    },
+    {
+      "brand": "Autocar India",
+      "name": "Autocar India",
+      "country": "India",
+      "type": "news",
+      "homepageUrl": "https://www.autocarindia.com/",
+      "feedUrl": null,
+      "enabled": false,
+      "language": "en"
     }
   ]
 }

@@ -9,7 +9,7 @@ India, Iran, Malaysia, UAE, …).
 > **14 real entries** — every one `isDemo: false` with a source link,
 > EN/DE description, confidence level and event phase. The former demo
 > entries were removed on 2026-12-26 and survive only as a test fixture
-> (`backend/tests/fixtures/demo_releases.json`). > Coverage: **163 verified
+> (`backend/tests/fixtures/demo_releases.json`). > Coverage: **166 verified
 > feeds** enabled (33 OEM press portals, 62 official YouTube channels,
 > 68 multilingual news sources incl. Gasgoo 盖世汽车 zh) and **179 OEM
 > brands** in the registry.
@@ -223,7 +223,7 @@ No build step, no dependencies: plain HTML/CSS/JS + Python 3 stdlib.
 
 ## Sources: global radar (verified 2026-12-25, expanded 2026-12-26/27)
 
-`backend/sources.json` holds 320 registered sources; **163 feeds are enabled**
+`backend/sources.json` holds 324 registered sources; **166 feeds are enabled**
 — every one fetched and verified (HTTP 200, parses as RSS/Atom, recent
 items) before enabling. Feed URLs are never guessed. Coverage:
 
