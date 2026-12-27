@@ -1,5 +1,5 @@
 "use strict";
-/* Car World Radar frontend.
+/* Car Radar frontend.
    Deliberately dumb: it only fetches the pre-collected data/releases.json
    (built server-side by backend/crawler.py) and renders it.
    No AI, no crawling, no user-triggered data collection. */
@@ -11,13 +11,13 @@ const I18N = {
     appearance:"Appearance",dark:"Dark",light:"Light",region:"Home market / region",worldwide:"Worldwide",europe:"Europe",china:"China",northAmerica:"North America",asiaOther:"Asia (other)",
     regionHint:"Placeholder for now — later this can prioritise launches in your market and local pricing.",
     notifications:"Release notifications",notificationsHint:"Coming later: reminders for favourite brands/models (needs the native app or web push).",
-    about:"About & data sources",aboutText:"Car World Radar collects upcoming release dates server-side from official OEM press portals and automotive news sources worldwide. This app only displays the collected data — no searching or AI runs on your device. Every real entry links back to its source.",
+    about:"About & data sources",aboutText:"Car Radar collects upcoming release dates server-side from official OEM press portals and automotive news sources worldwide. This app only displays the collected data — no searching or AI runs on your device. Every real entry links back to its source.",
     ideas:"Planned settings",idea1:"Favourite brands & models with a personal watchlist",idea2:"Units: km / miles, PS / kW / hp",
     idea3:"Date precision filter (exact day only vs. including vague dates)",idea4:"Drivetrain filter (BEV, hybrid, REEV, petrol…)",
     calHint:"Tap a highlighted day to jump to its release in the Timeline. Releases without an exact day are listed under the calendar for their period.",
-    kindNew:"NEW",kindShow:"SHOW",kindWorld:"World premiere",kindMarket:"Market premiere",kindShowcar:"Show car",periodReleases:"Period releases",dateTba:"Date TBA",announcedTba:"Announced · date TBA",
+    kindNew:"NEW",kindShow:"Concept car",kindWorld:"World premiere",kindMarket:"Market premiere",kindShowcar:"Concept car — not buyable directly",periodReleases:"Period releases",dateTba:"Date TBA",announcedTba:"Announced · date TBA",
     phasePremiere:"Premiere",phaseLaunch:"Launch",phaseDeliveries:"Deliveries",
-    filters:"Filters",recentAdded:"New releases added in the last 7 days:",filterAll:"All types",filterWorld:"🌐 World",filterMarket:"Market",filterShow:"Show",filterDeliveries:"Delivery",
+    filters:"Filters",recentAdded:"New releases added in the last 7 days:",filterAll:"All types",filterWorld:"World",filterMarket:"Market",filterShow:"Concept cars",filterDeliveries:"Delivery",
     confConfirmed:"Confirmed",confLikely:"Likely",confRumour:"Rumour",sources:"Sources",
     variantDerivative:"↳ Derivative",variantNewModel:"New model",derivativeOf:"Derivative",
     brandOfficialSub:"Official sub-brand of {parent}",brandPerformanceSub:"Performance sub-brand of {parent}",
@@ -36,13 +36,13 @@ const I18N = {
     appearance:"Erscheinungsbild",dark:"Dunkel",light:"Hell",region:"Heimatmarkt / Region",worldwide:"Weltweit",europe:"Europa",china:"China",northAmerica:"Nordamerika",asiaOther:"Asien (sonstige)",
     regionHint:"Noch ein Platzhalter — später können damit Launches in deinem Markt und lokale Preise priorisiert werden.",
     notifications:"Release-Benachrichtigungen",notificationsHint:"Kommt später: Erinnerungen für Lieblingsmarken/-modelle (braucht die native App oder Web-Push).",
-    about:"Über & Datenquellen",aboutText:"Car World Radar sammelt kommende Release-Termine serverseitig aus offiziellen OEM-Presseportalen und Auto-News-Quellen weltweit. Diese App zeigt nur die gesammelten Daten an — auf deinem Gerät läuft keine Suche und keine KI. Jeder echte Eintrag verlinkt auf seine Quelle.",
+    about:"Über & Datenquellen",aboutText:"Car Radar sammelt kommende Release-Termine serverseitig aus offiziellen OEM-Presseportalen und Auto-News-Quellen weltweit. Diese App zeigt nur die gesammelten Daten an — auf deinem Gerät läuft keine Suche und keine KI. Jeder echte Eintrag verlinkt auf seine Quelle.",
     ideas:"Geplante Einstellungen",idea1:"Lieblingsmarken & -modelle mit persönlicher Watchlist",idea2:"Einheiten: km / Meilen, PS / kW / hp",
     idea3:"Filter für Datumsgenauigkeit (nur exakter Tag vs. inkl. vager Angaben)",idea4:"Antriebsfilter (BEV, Hybrid, REEV, Verbrenner…)",
     calHint:"Tippe auf einen hervorgehobenen Tag, um zum Release in der Timeline zu springen. Releases ohne exakten Tag stehen unter dem Kalender für ihren Zeitraum.",
-    kindNew:"NEU",kindShow:"SHOW",kindWorld:"Weltpremiere",kindMarket:"Marktpremiere",kindShowcar:"Showcar",periodReleases:"Zeitraum-Releases",dateTba:"Termin offen",announcedTba:"Angekündigt · Termin offen",
+    kindNew:"NEU",kindShow:"Konzeptauto",kindWorld:"Weltpremiere",kindMarket:"Marktpremiere",kindShowcar:"Konzeptauto — nicht direkt käuflich",periodReleases:"Zeitraum-Releases",dateTba:"Termin offen",announcedTba:"Angekündigt · Termin offen",
     phasePremiere:"Premiere",phaseLaunch:"Marktstart",phaseDeliveries:"Auslieferung",
-    filters:"Filter",recentAdded:"Neue Releases der letzten 7 Tage:",filterAll:"Alle Typen",filterWorld:"🌐 Welt",filterMarket:"Markt",filterShow:"Show",filterDeliveries:"Lieferung",
+    filters:"Filter",recentAdded:"Neue Releases der letzten 7 Tage:",filterAll:"Alle Typen",filterWorld:"Welt",filterMarket:"Markt",filterShow:"Konzeptautos",filterDeliveries:"Lieferung",
     confConfirmed:"Bestätigt",confLikely:"Wahrscheinlich",confRumour:"Gerücht",sources:"Quellen",
     variantDerivative:"↳ Derivat",variantNewModel:"Neues Modell",derivativeOf:"Derivat",
     brandOfficialSub:"Offizielle Untermarke von {parent}",brandPerformanceSub:"Performance-Untermarke von {parent}",
@@ -201,8 +201,11 @@ function brandRow(r) {
 }
 
 /* Release-kind badge: world premiere (globe+NEW), market premiere
-   (NEW+flag, or NEW+region code like EU), showcar (SHOW). No badge when
+   (NEW+flag, or NEW+region code like EU), showcar (Concept car). No badge when
    the kind is unknown — never forced. */
+/* White monochrome globe (currentColor) for the world-premiere badge
+   and filter chip — the blue 🌐 emoji clashed with the purple chip. */
+const GLOBE_SVG = `<svg class="globe-icon" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg>`;
 const REGION_CODES = new Set(["EU","AS","NA","SA","AF","OC","ME"]);
 function flagForCode(code) {
   if (!code || REGION_CODES.has(code) || code.length !== 2) return null;
@@ -210,7 +213,7 @@ function flagForCode(code) {
 }
 function kindBadge(r) {
   if (r.releaseKind === "world_premiere")
-    return `<span class="pill kind kind-world" title="${esc(t("kindWorld"))}">🌐 ${esc(t("kindNew"))}</span>`;
+    return `<span class="pill kind kind-world" title="${esc(t("kindWorld"))}">${GLOBE_SVG} ${esc(t("kindNew"))}</span>`;
   if (r.releaseKind === "market_premiere") {
     const code = r.market && r.market.code;
     const flag = flagForCode(code);
@@ -398,9 +401,18 @@ function isoWeek(date) {
   const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
   return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
 }
-function fmtDate(iso) {
-  return parseDate(iso).toLocaleDateString(state.lang === "de" ? "de-DE" : "en-GB",
-    {weekday: "short", day: "numeric", month: "long", year: "numeric"});
+/* Month range for vague period headers ("Jan–Mar" for Q1/Spring/Early,
+   "Jan–Jun" for H1). Empty when it would just repeat the label: single
+   month, bare year, or a range inside one month. */
+function periodRange(r) {
+  const p = r.releaseDate.precision;
+  if (p === "month" || p === "year" || p === "day" || p === "tba") return "";
+  if (/–/.test(r.releaseDate.label || "")) return ""; // label already a range
+  const s = parseDate(r.releaseDate.start), e = parseDate(r.releaseDate.end || r.releaseDate.start);
+  if (s.getFullYear() === e.getFullYear() && s.getMonth() === e.getMonth()) return "";
+  const loc = state.lang === "de" ? "de-DE" : "en-GB";
+  const mon = (d) => d.toLocaleDateString(loc, {month: "short"}).replace(".", "");
+  return `${mon(s)}–${mon(e)}`;
 }
 /* Kind/phase filter chips: world/market/show match releaseKind,
    deliveries matches eventPhase (its entries have no kind badge). */
@@ -436,8 +448,8 @@ function calTile(r, d, isTba, vague) {
   if (p === "month") code = d.toLocaleDateString(loc, {month: "short"}).replace(".", "").toUpperCase();
   else if (p === "quarter") code = "Q" + (Math.floor(d.getMonth() / 3) + 1);
   else if (p === "half") code = "H" + (d.getMonth() < 6 ? 1 : 2);
-  else if (p === "year") code = String(d.getFullYear());
-  else code = (dateLabel(r.releaseDate.label).split(/[\s·]/)[0] || "").slice(0, 4).toUpperCase();
+  else if (p === "year") return `<span class="cal-tile period" aria-hidden="true"><span class="cal-tile-top">${state.lang === "de" ? "Jahr" : "Year"}</span><span class="cal-tile-num">${d.getFullYear()}</span></span>`;
+  else code = d.toLocaleDateString(loc, {month: "short"}).replace(".", "").toUpperCase();
   return `<span class="cal-tile period" aria-hidden="true"><span class="cal-tile-top">${d.getFullYear()}</span><span class="cal-tile-num">${esc(code)}</span></span>`;
 }
 
@@ -446,20 +458,33 @@ function renderTimeline() {
   const list = $("timelineList");
   const items = filtered().slice().sort((a, b) =>
     (a.releaseDate.precision === "tba") - (b.releaseDate.precision === "tba") ||
-    a.releaseDate.start.localeCompare(b.releaseDate.start) || a.brand.localeCompare(b.brand));
+    a.releaseDate.start.localeCompare(b.releaseDate.start) ||
+    String(a.releaseDate.end || "").localeCompare(String(b.releaseDate.end || "")) ||
+    String(a.releaseDate.label || "").localeCompare(String(b.releaseDate.label || "")) ||
+    a.brand.localeCompare(b.brand));
   $("timelineStatus").textContent = items.length
     ? `${items.length} ${items.length === 1 ? t("release") : t("releases")}` : "";
   if (!items.length) { list.innerHTML = `<p class="empty">${esc(t("noResults"))}</p>`; return; }
   let html = "", lastKey = null;
   for (const r of items) {
     const isTba = r.releaseDate.precision === "tba";
-    const key = isTba ? "tba" : r.releaseDate.start;
+    // Group by period identity, not start alone: Q1 / H1 / January /
+    // Early 2027 all start 1 Jan but are different groups.
+    const key = isTba ? "tba"
+      : [r.releaseDate.start, r.releaseDate.precision, r.releaseDate.label].join("|");
     if (key !== lastKey) {
       if (lastKey !== null) html += "</div>";
       const d = parseDate(r.releaseDate.start);
       const vague = r.releaseDate.precision !== "day";
-      html += `<div class="day-group"><div class="day-header">${calTile(r, d, isTba, vague)}<h2>${esc(isTba ? t("announcedTba") : vague ? dateLabel(r.releaseDate.label) : fmtDate(key))}</h2>` +
-        (isTba ? "" : `<span class="cw">${esc(t("week"))} ${isoWeek(d)}</span>`) + `</div>`;
+      // Exact day: tile (month+day) + year is enough, week at right.
+      // Vague period: period label, month range at right (no week —
+      // a quarter starting 1 Jan is not "Week 53").
+      const title = isTba ? t("announcedTba")
+        : vague ? dateLabel(r.releaseDate.label) : String(d.getFullYear());
+      const right = isTba ? "" : vague ? periodRange(r)
+        : `${t("week")} ${isoWeek(d)}`;
+      html += `<div class="day-group"><div class="day-header">${calTile(r, d, isTba, vague)}<h2>${esc(title)}</h2>` +
+        (right ? `<span class="cw">${esc(right)}</span>` : "") + `</div>`;
       lastKey = key;
     }
     const det = r.details || {};
@@ -632,7 +657,7 @@ function kindChipRow(id) {
     ["market", t("filterMarket")], ["show", t("filterShow")],
     ["deliveries", t("filterDeliveries")]];
   $(id).innerHTML = options.map(([value, label]) =>
-    `<button type="button" class="chip${value === state.kindPhase ? " active" : ""}" data-filter-type="kind" data-filter-value="${value}" aria-pressed="${value === state.kindPhase}">${esc(label)}</button>`).join("");
+    `<button type="button" class="chip${value === state.kindPhase ? " active" : ""}" data-filter-type="kind" data-filter-value="${value}" aria-pressed="${value === state.kindPhase}">${value === "world" ? GLOBE_SVG + " " : ""}${esc(label)}</button>`).join("");
 }
 /* Filters hidden behind a toggle button (rarely used, list gets the
    space). One shared open state for Timeline + Calendar; the badge on

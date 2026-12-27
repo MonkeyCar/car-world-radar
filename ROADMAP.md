@@ -1,4 +1,4 @@
-# Car World Radar — Roadmap to a trustworthy global release radar
+# Car Radar — Roadmap to a trustworthy global release radar
 
 Status 2026-12-26: public beta live (https://monkeycar.github.io/car-world-radar/),
 **14 real entries** (demo data removed 2026-12-26, kept only as

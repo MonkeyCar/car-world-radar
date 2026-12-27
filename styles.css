@@ -254,3 +254,13 @@ html[data-theme="light"] .pill.kind-show{color:#1a1402}
 .cal-tile.period .cal-tile-top{background:var(--surface-2);color:var(--muted)}
 .cal-tile.period .cal-tile-num{font-size:.82rem;padding:4px 0 5px}
 .day-header h2{font-size:1.02rem;font-weight:750}
+
+/* White globe icon inside purple world-premiere badge / filter chip. */
+.globe-icon{display:inline-block;vertical-align:-2px;color:inherit}
+.pill.kind-world .globe-icon{color:#fff}
+/* Filled kind badges are deep purple with white text in both themes
+   (dark accent #b79cff is for text on dark bg; white globe/text on it
+   would wash out). Light theme already does this via --accent. */
+html[data-theme="dark"] .pill.kind:not(.kind-show){background:#7c3aed;border-color:#7c3aed;color:#fff}
+/* Header: tile + title left, week/range pinned right via margin. */
+.day-header{justify-content:flex-start}

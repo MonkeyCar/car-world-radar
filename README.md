@@ -1,4 +1,4 @@
-# Car World Radar 🚗📡
+# Car Radar 🚗📡
 
 **Upcoming car releases worldwide** — like IMDb's "coming soon", but for cars.
 European, Japanese, South Korean and American brands, especially Chinese
@@ -52,7 +52,7 @@ crawler or an LLM from the frontend, so cost/abuse stays bounded.
   ISO calendar week (vague dates show their full period). Each entry:
   real manufacturer logo, model, image (fallback chain: press/spy photo →
   brand logo on a dark "radar stage" → initials). Badges show release
-  kind (🌐 world premiere / market flag / Show), event phase and
+  kind (🌐 world premiere / market flag / Concept car), event phase and
   confidence (confirmed/likely/rumour). Brand + country filters
   (country narrows the
   brand list). Tap an entry for details.
@@ -274,7 +274,7 @@ The web app is the single codebase. When ready:
 
 ```bash
 npm init -y && npm i @capacitor/core @capacitor/cli
-npx cap init "Car World Radar" com.example.carworldradar --web-dir .
+npx cap init "Car Radar" com.example.carworldradar --web-dir .
 npx cap add android && npx cap add ios
 npx cap sync   # after every web change; open in Android Studio / Xcode to build
 ```
