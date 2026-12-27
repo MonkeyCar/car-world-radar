@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T11:54:20Z",
+  "generatedAt": "2026-12-27T08:54:06Z",
   "note": "Real entries only: every entry has isDemo=false and a source link. Demo entries were removed on 2026-12-26 and are kept only as a test fixture (backend/tests/fixtures/demo_releases.json).",
   "releases": [
     {
@@ -73,10 +73,10 @@
         "label": "Q1 2027",
         "originalText": "赛豆科技AIVA ME7开启预订，预售价25万至35万元. 盖世汽车获悉 12月21日，在“AIVA生命进化日”技术发布会上，赛豆科技旗下AI汽车品牌AIVA首款量产车型ME7正式开启预订，预售价格区间为25万元至35万元，提供不同配置版本供用户选择。     图片来源：AIVA汽车  AIVA ME7定位具身智能SUV/纯电轿跑SUV，基于赛力斯魔方技术平台开发，车长4999毫米，轴距3050毫米。动力电池全系标配宁德时代产品，CLTC续航超过800公里。智舱层面，ME7首搭豆包座舱助手双擎版，火山引擎提供豆包大模型与智能座舱技术服务。  赛豆科技前身为赛力斯旗下蓝电科技，经重组后独立运营，赛力斯以股东身份在整车制造、供应链与质量体系上提供支持，宁德时代亦为股东方之一。预订用户支付2000元意向金可享2万元专属权益，含8000元尾款抵扣与1.2万元选装基金。渠道方面，12月底首批展车将抵达全国17座城市，2027年1月扩展至46城。"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
+      "imageUrl": "https://sds-file-cdn.aiva.auto/e68-app-public-prod/website/1792663019704.jpg",
+      "imageSource": "AIVA",
+      "imageCreditUrl": "https://www.aiva.auto/aiva/me7",
+      "imageOriginalUrl": "https://sds-file-cdn.aiva.auto/e68-app-public-prod/website/1792663019704.jpg",
       "logoUrl": null,
       "source": {
         "name": "盖世汽车 Gasgoo 新车",
@@ -112,6 +112,53 @@
         "de": "AIVAs Elektro-SUV ME7 startet im 1. Quartal 2027 in China, der Showroom-Ausbau beginnt im Januar; Preise ab 250.000 Yuan.",
         "original": "赛豆科技AIVA ME7开启预订，预售价25万至35万元. 盖世汽车获悉 12月21日，在“AIVA生命进化日”技术发布会上，赛豆科技旗下AI汽车品牌AIVA首款量产车型ME7正式开启预订，预售价格区间为25万元至35万元，提供不同配置版本供用户选择。 图片来源：AIVA汽车 AIVA ME7定位具身智能SUV/纯电轿跑SUV，基于赛力斯魔方技术平台开发，车长4999毫米，轴距3050毫米。动力电池全系标配宁德时代产品，CLTC续航超过800公里。智舱层面，ME7首搭豆包座舱助手双擎版，火山引擎提供豆包大模型与智能座舱技术服务。 赛豆科技前身为赛力斯旗下蓝电科技，经重组后独立运营，赛力斯以股东身份在整车制造、供应链与质量体系上提供支持，宁德时代亦为股东方之一。预订用户支付2000元意向金可享2万元专属权益，含8000元尾款抵扣与1.2万元选装基金。渠道方面，12月底首批展车将抵达全国17座城市，2027年1月扩展至46城。",
         "sourceLang": "zh",
+        "method": "manual"
+      }
+    },
+    {
+      "id": "crawl-9833a245902c",
+      "brand": "BMW Alpina",
+      "brandCountry": "Germany",
+      "model": "B7",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "precision": "year",
+        "label": "2027",
+        "originalText": "BMW ALPINA CONFIRMS MODEL PORTFOLIO FOR 2027: BMW ALPINA B7 AND BMW ALPINA XB7.. The first production model launched by the exclusive BMW Group brand will be the BMW ALPINA B7 sedan, which will make its debut in 2027. The BMW ALPINA XB7 will follow soon after. These iconic model names establish a clear link to the brand’s heritage.    The custom testing programmes that the BMW ALPINA B7 and BMW ALPINA XB7 are currently undergoing are designed to maintain the brand’s unique character. This includes the hallmark combination of exceptional high-speed performance and outstanding comfort – with a clear focus on long-distance journeys. The BMW ALPINA B7 – still clothed in camouflage wrap – recently demonstrated its capabilities on the high-speed test track in Nardò, Italy.    The model designations that have been announced conform to the traditional ALPINA naming convention. As far back as 1978, ALPINA models started with a “B”. From the late 1990s onwards, this letter was used to identify vehicles with petrol engines – the “B” deriving from German    Benzin   . In the early 2000s, the following digit was used to define the model series. The “7” corresponds to the luxury class, while SUV model names are prefixed with an “X”. The resulting model designations are clear and concise.    By continuing the long-standing tradition of independent model naming, the BMW Group emphasises its commitment to BMW ALPINA as an exclusive manufacturer of sophisticated, standalone automobiles.    The BMW ALPINA B7 will be launched in 2027, followed later that year by the BMW ALPI"
+      },
+      "imageUrl": "https://content.presspage.com/uploads/3228/b7a71673-9c27-4dbd-99f5-0ef9362d092a/500_DI26_000552031.jpg?10000",
+      "imageSource": "BMW",
+      "imageCreditUrl": "https://newsroom.bmwgroup.com/global/bmw-alpina-confirms-model-portfolio-for-2027-bmw-alpina-b7-and-bmw-alpina-xb7/",
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "BMW",
+        "url": "https://newsroom.bmwgroup.com/global/bmw-alpina-confirms-model-portfolio-for-2027-bmw-alpina-b7-and-bmw-alpina-xb7/"
+      },
+      "sources": [
+        {
+          "name": "BMW",
+          "url": "https://newsroom.bmwgroup.com/global/bmw-alpina-confirms-model-portfolio-for-2027-bmw-alpina-b7-and-bmw-alpina-xb7/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "world_premiere",
+      "market": null,
+      "eventPhase": "premiere",
+      "confidence": "confirmed",
+      "variantKind": "derivative",
+      "derivativeType": "performance",
+      "createdAt": "2026-12-26",
+      "details": {
+        "vehicleType": "Sedan",
+        "drivetrain": "ICE"
+      },
+      "description": {
+        "en": "The BMW Alpina B7 sedan, BMW Alpina's performance derivative of the BMW 7 Series, debuts in 2027 as the first model of BMW's new Alpina era; the XB7 SUV follows after.",
+        "de": "Die BMW Alpina B7 Limousine, BMW Alpinas Performance-Derivat des BMW 7er, debütiert 2027 als erstes Modell der neuen BMW-Alpina-Ära; der XB7 SUV folgt danach.",
+        "original": "BMW ALPINA CONFIRMS MODEL PORTFOLIO FOR 2027: BMW ALPINA B7 AND BMW ALPINA XB7.. The first production model launched by the exclusive BMW Group brand will be the BMW ALPINA B7 sedan, which will make its debut in 2027. The BMW ALPINA XB7 will follow soon after. These iconic model names establish a clear link to the brand’s heritage. The custom testing programmes that the BMW ALPINA B7 and BMW ALPINA XB7 are currently undergoing are designed to maintain the brand’s unique character. This includes the hallmark combination of exceptional high-speed performance and outstanding comfort – with a clear focus on long-distance journeys. The BMW ALPINA B7 – still clothed in camouflage wrap – recently demonstrated its capabilities on the high-speed test track in Nardò, Italy. The model designations that have been announced conform to the traditional ALPINA naming convention.",
+        "sourceLang": "en",
         "method": "manual"
       }
     },
@@ -273,53 +320,6 @@
         "de": "Der BMW i3 der Neuen Klasse wurde im November 2026 in Guangzhou vorgestellt; die Langversion i3 40L erreicht Kunden im Januar 2027.",
         "original": "新宝马i3广州车展上市：24.99万元起，全系标配Momenta辅助驾驶. 11月27日，盖世汽车获悉，在2026广州车展上，新世代BMW i3正式上市，共推出30L、40L、50L三款车型，全国统一售价分别为24.99万元、27.99万元和31.99万元。其中，40L版本将于2027年1月率先开启交付，其余两款车型计划于明年4月交付。 图片来源：宝马 作为宝马新世代平台的重要国产车型，新世代i3全系标配第六代BMW eDrive电驱技术、800V高压平台、驾控超级大脑及近40项高价值配置，三款车型CLTC续航分别为708km、802km和1028km。 电池方面，入门版30L搭载宝马与宁德时代联合开发的磷酸铁锂电池，采用麒麟电池技术；40L和50L则分别搭载86.9kWh和113.4kWh大圆柱电池，10%至80%直流快充均约需21分钟。 图片来源：宝马 智能化方面，宝马与Momenta联合开发的新一代智能驾驶辅助系统实现全系标配，基于Momenta R7强化学习与世界模型技术架构，覆盖城区、高速及开放道路等场景。视平线全景显示、宝马新世代操作系统X、华为HiCar等也纳入全系标配。 图片来源：宝马 值得关注的是，新世代i3采用全国统一价模式，消费者在全国宝马经销店享受统一售价。继今年成都车展推出新世代iX3之后，宝马新世代平台第二款国产车型正式落地。 随着两款核心产品相继入市，宝马将在中国市场以全新的电动化平台、本土辅助驾驶方案及定价模式，参与主流豪华新能源市场竞争。",
         "sourceLang": "zh",
-        "method": "manual"
-      }
-    },
-    {
-      "id": "crawl-9833a245902c",
-      "brand": "BMW Alpina",
-      "brandCountry": "Germany",
-      "model": "B7",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-12-31",
-        "precision": "year",
-        "label": "2027",
-        "originalText": "BMW ALPINA CONFIRMS MODEL PORTFOLIO FOR 2027: BMW ALPINA B7 AND BMW ALPINA XB7.. The first production model launched by the exclusive BMW Group brand will be the BMW ALPINA B7 sedan, which will make its debut in 2027. The BMW ALPINA XB7 will follow soon after. These iconic model names establish a clear link to the brand’s heritage.    The custom testing programmes that the BMW ALPINA B7 and BMW ALPINA XB7 are currently undergoing are designed to maintain the brand’s unique character. This includes the hallmark combination of exceptional high-speed performance and outstanding comfort – with a clear focus on long-distance journeys. The BMW ALPINA B7 – still clothed in camouflage wrap – recently demonstrated its capabilities on the high-speed test track in Nardò, Italy.    The model designations that have been announced conform to the traditional ALPINA naming convention. As far back as 1978, ALPINA models started with a “B”. From the late 1990s onwards, this letter was used to identify vehicles with petrol engines – the “B” deriving from German    Benzin   . In the early 2000s, the following digit was used to define the model series. The “7” corresponds to the luxury class, while SUV model names are prefixed with an “X”. The resulting model designations are clear and concise.    By continuing the long-standing tradition of independent model naming, the BMW Group emphasises its commitment to BMW ALPINA as an exclusive manufacturer of sophisticated, standalone automobiles.    The BMW ALPINA B7 will be launched in 2027, followed later that year by the BMW ALPI"
-      },
-      "imageUrl": "https://content.presspage.com/uploads/3228/b7a71673-9c27-4dbd-99f5-0ef9362d092a/500_DI26_000552031.jpg?10000",
-      "imageSource": "BMW",
-      "imageCreditUrl": "https://newsroom.bmwgroup.com/global/bmw-alpina-confirms-model-portfolio-for-2027-bmw-alpina-b7-and-bmw-alpina-xb7/",
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "BMW",
-        "url": "https://newsroom.bmwgroup.com/global/bmw-alpina-confirms-model-portfolio-for-2027-bmw-alpina-b7-and-bmw-alpina-xb7/"
-      },
-      "sources": [
-        {
-          "name": "BMW",
-          "url": "https://newsroom.bmwgroup.com/global/bmw-alpina-confirms-model-portfolio-for-2027-bmw-alpina-b7-and-bmw-alpina-xb7/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "world_premiere",
-      "market": null,
-      "eventPhase": "premiere",
-      "confidence": "confirmed",
-      "variantKind": "derivative",
-      "derivativeType": "performance",
-      "createdAt": "2026-12-26",
-      "details": {
-        "vehicleType": "Sedan",
-        "drivetrain": "ICE"
-      },
-      "description": {
-        "en": "The BMW Alpina B7 sedan, BMW Alpina's performance derivative of the BMW 7 Series, debuts in 2027 as the first model of BMW's new Alpina era; the XB7 SUV follows after.",
-        "de": "Die BMW Alpina B7 Limousine, BMW Alpinas Performance-Derivat des BMW 7er, debütiert 2027 als erstes Modell der neuen BMW-Alpina-Ära; der XB7 SUV folgt danach.",
-        "original": "BMW ALPINA CONFIRMS MODEL PORTFOLIO FOR 2027: BMW ALPINA B7 AND BMW ALPINA XB7.. The first production model launched by the exclusive BMW Group brand will be the BMW ALPINA B7 sedan, which will make its debut in 2027. The BMW ALPINA XB7 will follow soon after. These iconic model names establish a clear link to the brand’s heritage. The custom testing programmes that the BMW ALPINA B7 and BMW ALPINA XB7 are currently undergoing are designed to maintain the brand’s unique character. This includes the hallmark combination of exceptional high-speed performance and outstanding comfort – with a clear focus on long-distance journeys. The BMW ALPINA B7 – still clothed in camouflage wrap – recently demonstrated its capabilities on the high-speed test track in Nardò, Italy. The model designations that have been announced conform to the traditional ALPINA naming convention.",
-        "sourceLang": "en",
         "method": "manual"
       }
     },
@@ -644,55 +644,6 @@
       }
     },
     {
-      "id": "crawl-70e9d461daf1",
-      "brand": "Hyundai",
-      "brandCountry": "South Korea",
-      "model": "Creta",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-12-31",
-        "precision": "year",
-        "label": "2027",
-        "originalText": "Hyundai Creta And Kia Seltos To Get Strong-Hybrid Engines In 2027. GaadiWaadi - \n  Two of India’s most popular midsize SUVs are preparing for a major powertrain upgrade \n The next-generation Hyundai Creta and the new Kia Seltos are expected to get strong-hybrid options in 2027, bringing them into direct competition with the Grand Vitara, Victoris and Toyota Hyryder. The third-generation Hyundai Creta is expected to arrive in 2027, and a strong-hybrid powertrain will be one of its biggest additions. The new model, internally codenamed SX3, is expected to make its debut in the second quarter of the year. \n Hyundai is reportedly working on a hybrid version of its existing 1.5-litre naturally aspirated petrol engine. The current Creta’s engine produces 115hp, but the hybrid version will pair it with an electric motor and battery pack. Exact power and torque figures, battery capacity and claimed fuel efficiency have not been revealed yet. \n The new Creta is also expected to retain the existing petrol, turbo-petrol and diesel options, giving buyers a wider choice of powertrains. Apart from the mechanical changes, the next-generation SUV is expected to receive a substantial design and cabin overhaul, including a more modern infotainment system and Hyundai’s Pleos Connect technology. \n Also Read:  Kia To Launch Two New SUVs And One New MPV In 2027  \n   Source: MRD Vlogs/Instagram  \n Kia has already given us a closer look at what its hybrid plans involve. The second-generation Seltos hybrid was showcased at the 2026 Paris Motor Show, and its India la"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "GaadiWaadi",
-        "url": "https://gaadiwaadi.com/hyundai-creta-and-kia-seltos-to-get-strong-hybrid-engines-in-2027/"
-      },
-      "sources": [
-        {
-          "name": "GaadiWaadi",
-          "url": "https://gaadiwaadi.com/hyundai-creta-and-kia-seltos-to-get-strong-hybrid-engines-in-2027/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "launch",
-      "confidence": "rumour",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-27",
-      "details": {
-        "vehicleType": "SUV",
-        "drivetrain": "HEV + ICE",
-        "powerPs": 117,
-        "powerKw": 86
-      },
-      "description": {
-        "en": "Hyundai Creta And Kia Seltos To Get Strong-Hybrid Engines In 2027. GaadiWaadi - Two of India’s most popular midsize SUVs are preparing for a major powertrain upgrade The next-generation Hyundai Creta and the new Kia Seltos are expected to get strong-hybrid options in 2027, bringing them into direct competition with the Grand Vitara, Victoris and Toyota Hyryder. The third-generation Hyundai Creta is expected to arrive in 2027, and a strong-hybrid powertrain will be one of its biggest additions.",
-        "de": "Hyundai Creta und Kia Seltos erhalten 2027 Strong-Hybrid-Motoren. GaadiWaadi – Zwei der beliebtesten Mittelklasse-SUVs Indiens bereiten sich auf eine umfassende Modernisierung ihres Antriebsstrangs vor. Der Hyundai Creta der nächsten Generation und der neue Kia Seltos sollen 2027 mit Strong-Hybrid-Optionen ausgestattet werden, wodurch sie in direkte Konkurrenz zum Grand Vitara, zum Victoris und zum Toyota Hyryder treten werden.",
-        "original": "Hyundai Creta And Kia Seltos To Get Strong-Hybrid Engines In 2027. GaadiWaadi - Two of India’s most popular midsize SUVs are preparing for a major powertrain upgrade The next-generation Hyundai Creta and the new Kia Seltos are expected to get strong-hybrid options in 2027, bringing them into direct competition with the Grand Vitara, Victoris and Toyota Hyryder. The third-generation Hyundai Creta is expected to arrive in 2027, and a strong-hybrid powertrain will be one of its biggest additions. The new model, internally codenamed SX3, is expected to make its debut in the second quarter of the year. Hyundai is reportedly working on a hybrid version of its existing 1.5-litre naturally aspirated petrol engine. The current Creta’s engine produces 115hp, but the hybrid version will pair it with an electric motor and battery pack.",
-        "sourceLang": "en",
-        "method": "source+mymemory"
-      }
-    },
-    {
       "id": "crawl-d6ff53bfbd78",
       "brand": "Lancia",
       "brandCountry": "Italy",
@@ -803,10 +754,10 @@
         "label": "January 2027",
         "originalText": "Proton X30 AMA02 test video – water wading, heavy rain and rough roads; Jan 2027 launch. After testing in China, the Proton AMA02 has been filmed going through water, a shower booth and rough roads at home. Proton posted the 69-second film on Instagram today ahead of the A-segment SUV’s  January launch . \n The film is called  Engineered to Endure  and is labelled Episode 1. An earlier  seven-minute video  showed high-altitude and heat testing in Xinjiang. The AMA02 is expected to be called the X30, a name Proton  filed as a trademark  on December 3. \n  VIDEO: Proton AMA02 – Engineered to Endure, Episode 1  \n \n     \n \n  \n \n  \n  \n \n \n  \n            \n \n View this post on Instagram \n \n  \n \n \n  \n  \n  \n \n \n  \n  \n \n \n  \n  \n  \n \n \n \n  \n  \n \n   \n  A post shared by PROTON (@protoncars)  \n \n \n     \n Water wading test \n     \n In the wading test, a prototype drives through a pool and pushes a wave ahead of it. The water covers the grille and reaches the front edge of the bonnet. This car wears red camouflage, which marked the petrol version in the earlier video. The i-HEV hybrid was in yellow. The video provided no depth info for the test. \n     \n For the shower test, a red-camouflaged car goes through a booth where rows of nozzles spray it from both sides. \n Rough road track \n     \n A yellow-camouflaged car runs over raised strips in a section labelled “Simulation Track All-Terrain Test”. The same section also shows cobblestones. \n     \n An underbody camera shows the rear coil spring mounted separately from the damper, on what appears to be a torsion beam. The Saga uses a to"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
+      "imageUrl": "https://i.ytimg.com/vi/yG82hxc_gmM/maxresdefault.jpg",
+      "imageSource": "Proton",
+      "imageCreditUrl": "https://www.proton.com/happenings/2026/december/proton-takes-ama02-from-desert-heat-to-mountain-roads-in-preparation-for-global-markets",
+      "imageOriginalUrl": "https://i.ytimg.com/vi/yG82hxc_gmM/maxresdefault.jpg",
       "logoUrl": null,
       "source": {
         "name": "Paultan.org",
@@ -937,54 +888,6 @@
         "original": "Suzuki Fronx Terbaru Kepergok Dites Lagi, Kini Wujudnya Lebih Jelas. Suzuki Fronx terbaru tertangkap uji jalan di India. Dikenal sebagai varian CNG, model ini akan meluncur awal 2027 dengan desain dan fitur baru.",
         "sourceLang": "id",
         "method": "manual"
-      }
-    },
-    {
-      "id": "crawl-55ded9f21039",
-      "brand": "Toyota",
-      "brandCountry": "Japan",
-      "model": "Planning 3",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-12-31",
-        "precision": "year",
-        "label": "2027",
-        "originalText": "Toyota Planning 3 New SUVs For India Including Next-Gen Fortuner. GaadiWaadi - \n  The Next-gen Fortuner and rugged Land Cruiser FJ will cater to traditional SUV buyers, while an all-new seven-seater based on the Innova Hycross could bring a more family-oriented alternative \n Toyota’s SUV portfolio in India has largely revolved around the Fortuner, with the Urban Cruiser Hyryder and the Innova Hycross catering to different price points and customer requirements. However, the company appears to be looking at a wider spread of products over the next few years. Three upcoming models are expected to strengthen its presence in the premium SUV and three-row family SUV segments. \n 1. Next-generation Toyota Fortuner \n The Fortuner is due for a major generational change, with the new model expected to make its global debut in 2027 before reaching India. Currently being developed under the reported codename 582D, the SUV is expected to retain its ladder-frame construction, possibly with an updated version of Toyota’s IMV platform. Spy images point towards a more upright design, a flatter bonnet, a wider front end and split headlamps. \n   Speculative Rendering Based On Spy Shots  \n The cabin is also expected to receive a substantial technology upgrade, potentially including a larger touchscreen, digital instrument cluster and a 360-degree camera. The familiar 2.7-litre petrol and 2.8-litre diesel engines could continue, with the diesel expected to retain its 48V mild-hybrid assistance. These details are yet to be confirmed for the India-spec model. \n A"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "GaadiWaadi",
-        "url": "https://gaadiwaadi.com/toyota-planning-3-new-suvs-for-india-including-next-gen-fortuner/"
-      },
-      "sources": [
-        {
-          "name": "GaadiWaadi",
-          "url": "https://gaadiwaadi.com/toyota-planning-3-new-suvs-for-india-including-next-gen-fortuner/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "world_premiere",
-      "market": null,
-      "eventPhase": "premiere",
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-27",
-      "details": {
-        "vehicleType": "SUV",
-        "drivetrain": "HEV + ICE",
-        "seats": 7
-      },
-      "description": {
-        "en": "Toyota Planning 3 New SUVs For India Including Next-Gen Fortuner. GaadiWaadi - The Next-gen Fortuner and rugged Land Cruiser FJ will cater to traditional SUV buyers, while an all-new seven-seater based on the Innova Hycross could bring a more family-oriented alternative Toyota’s SUV portfolio in India has largely revolved around the Fortuner, with the Urban Cruiser Hyryder and the Innova Hycross catering to different price points and customer requirements.",
-        "de": "Toyota plant 3 neue SUVs für Indien, darunter den Fortuner der nächsten Generation. GaadiWaadi – Der Fortuner der nächsten Generation und der robuste Land Cruiser FJ werden traditionelle SUV-Käufer ansprechen, während ein völlig neuer Siebensitzer auf Basis des Innova Hycross eine familienfreundlichere Alternative bieten könnte.",
-        "original": "Toyota Planning 3 New SUVs For India Including Next-Gen Fortuner. GaadiWaadi - The Next-gen Fortuner and rugged Land Cruiser FJ will cater to traditional SUV buyers, while an all-new seven-seater based on the Innova Hycross could bring a more family-oriented alternative Toyota’s SUV portfolio in India has largely revolved around the Fortuner, with the Urban Cruiser Hyryder and the Innova Hycross catering to different price points and customer requirements. However, the company appears to be looking at a wider spread of products over the next few years. Three upcoming models are expected to strengthen its presence in the premium SUV and three-row family SUV segments. 1. Next-generation Toyota Fortuner The Fortuner is due for a major generational change, with the new model expected to make its global debut in 2027 before reaching India.",
-        "sourceLang": "en",
-        "method": "source+mymemory"
       }
     },
     {
@@ -1516,10 +1419,10 @@
         "label": "8 January 2027",
         "originalText": "Zeekr starts pre-sales of refreshed 001, with launch and deliveries set for January 8. The 2027 Zeekr 001 comes standard with a 900-volt high-voltage architecture and a 95-kWh battery, capable of charging from 10% to 80% in as little as 5.5 minutes. \n Read the full article on  CnEVPost ."
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
+      "imageUrl": "https://www.datocms-assets.com/128969/1756813406-2025_08_zeekr001_0001_v002_fa_srgb.jpg?auto=format%2Ccompress%2Cenhance&q=65&w=1920",
+      "imageSource": "Zeekr",
+      "imageCreditUrl": "https://www.zeekr.eu/models/001",
+      "imageOriginalUrl": "https://www.datocms-assets.com/128969/1756813406-2025_08_zeekr001_0001_v002_fa_srgb.jpg?auto=format%2Ccompress%2Cenhance&q=65&w=1920",
       "logoUrl": null,
       "source": {
         "name": "CnEVPost",
@@ -1729,10 +1632,10 @@
         "label": "15 January 2027",
         "originalText": "ランクルBASE、SCION BY TOYOTAのコンセプトモデル「SxS Concept」を東京オートサロン2027で日本初公開. トヨタ自動車が運営するランクルBASEは12月24日、幕張メッセで2027年1月15日～17日に開催される「東京オートサロン 2027」に出展すると発表した。"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
+      "imageUrl": "https://www.scionbytoyota.com/content/dam/scion/desktop/side-by-side-dune.jpg",
+      "imageSource": "Toyota",
+      "imageCreditUrl": "https://www.scionbytoyota.com/",
+      "imageOriginalUrl": "https://www.scionbytoyota.com/content/dam/scion/desktop/side-by-side-dune.jpg",
       "logoUrl": null,
       "source": {
         "name": "Car Watch",
@@ -2024,10 +1927,10 @@
         "label": "March 2027",
         "originalText": "0) including the battery, or RMB 170,800 under its BaaS (battery as a service) battery rental plan. \n The new model is scheduled to arrive at showrooms and open for order lock-ins in March 2027, with deliveries starting in early April. Nio founder, chairman, and CEO William Li revealed during a media roundtable on Sunday that  pre-orders for the all-new ET5T  have surpassed those of all previous Nio main-br"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
+      "imageUrl": "https://cdn-udp-public.eu.nio.com/www-nio/admin-file-upload/0/2026-12-19/8c8408/07.jpeg",
+      "imageSource": "NIO",
+      "imageCreditUrl": "https://www.nio.io/news/20261219001",
+      "imageOriginalUrl": "https://cdn-udp-public.eu.nio.com/www-nio/admin-file-upload/0/2026-12-19/8c8408/07.jpeg",
       "logoUrl": null,
       "source": {
         "name": "CnEVPost",
@@ -2442,10 +2345,10 @@
         "label": "H2 2027",
         "originalText": "지커 한국서 2027년 공격 경영 ..T007 GT, 8X, 9X 출시에 PHEV 추가. 지리자동차의 프리미엄 브랜드 지커(Zeekr)가 2027년 한국 시장에 공격적인 신차 출시를 선포했다. 올해 7X 전기 SUV 한 대만으로 구성된 라인업으로 부진한 판매 실적을 기록했다. 20207년에는 대폭적인 신차 출시로 수입 전기차 시장에 상위권에 포진하겠다는 전략이다. \n\n \n  \n 지커, 신형 009와 9X, 8X 플래그십 \n \n \n\n   \n\n   \n\n 우선 지커는 국내에 세 가지 신모델을 출시할 예정이다. 순수 전기차인 중형 왜건 007 GT(7 GT)가 1월 가장 먼저 출시되고 이어 3열 대형 SUV 9X, 5인승 대형 SUV 8X 플러그인 하이브리드를 선보일 예정이다. \n\n   \n\n   \n\n   \n\n 중국 자동차 전문 매체 이체(Yiche)에 따르면 007 GT의 한국 판매는 2027년 1월에 시작될 예정이다. 007 GT는 이미 지난 11월 한국 인증을 완료했다. \n\n \n  \n 007 GT \n \n \n\n 007 GT는 유럽 구매자를 염두에 두고 스웨덴 예테보리에서 설계했다. 이 차량은 10월 8일 세 가지 버전으로 한국에서 차량 인증을 완료했다. \n\n 버전     배터리  인증 주행거리 \n\n 기준     75kWh 460km \n\n 장거리  100kWh 580km \n\n 성능 (사륜구동) 100kWh 479km \n\n   \n\n 퍼포먼스 버전은 637마력의 출력을 내며 정지 상태에서 시속 100km까지 3.3초 만에 가속한다. 800V 아키텍처를 사용해 75kWh 배터리는 10%에서 80%까지 충전하는 데 13분이 소요된다. \n\n \n  \n 지커 8X \n \n \n\n \n  \n 지커 8X \n \n \n\n \n  \n 지커 8X \n \n \n\n   \n\n 8X와 9X는 플러그인 하이브리드 파워트레인을 제공한다. 지커 9X는 한국에 출시할 첫 번째 플러그인 하이브리드 모델이다. 길이는 5,239mm이며 2025년 9월 중국에서 출시됐다. \n\n   \n\n   \n\n 최상위 모델은 2.0리터 엔진과 3개의 전기 모터를 결합하여 무려 1030kW(1381마력)의 출력을 낸다. 중국 CLTC 기준으로 최대 전기 주행거리는 380km다. 국내 인증을 받으면 300km 전후가 될 것으로 보인다. \n\n   \n\n   \n\n   \n\n 9X와 같은 플랫폼이지만 조금 작은 8X는 2026년 4월 중국에서 출시됐다. 기간 한정으로 32만9800~47만3800위안(6700만~9600만원)에 판매됐다. 파워트레인은 동일한 구성이라 최대 1030kW(1381마력)의 출력을 제공한다. CLTC 기준 최대 410km까지 전기 주행이 가능하다. \n\n \n  \n 8일 영종도에서 열린 지커 데이에 전시된 8X,7X \n \n \n\n \n  \n 지커 데이 \n \n \n\n   \n\n   \n\n   \n\n 지커는 지난 6월 7X 모델을 한국에 출시했지만 최종 인증이 늦어지면서 10월 21일부터 고객 인도를 시작했다. 가격은 프로 모델이 5299만원, 주력인 맥스가 5999만원, 고성능 울트라 모델이 6999만원이다. \n\n   \n\n   \n\n   \n\n 전 세계적으로 7X 누적 판매량이 25만 대를 돌파했다. 11월에만"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
+      "imageUrl": "https://www.datocms-assets.com/144541/1774591212-pad.jpg?auto=format%2Ccompress%2Cenhance&q=65&w=1600",
+      "imageSource": "Zeekr",
+      "imageCreditUrl": "https://www.zeekrlife.com/en-ae/models/8x",
+      "imageOriginalUrl": "https://www.datocms-assets.com/144541/1774591212-pad.jpg?auto=format%2Ccompress%2Cenhance&q=65&w=1600",
       "logoUrl": null,
       "source": {
         "name": "CarGuy Korea",
@@ -2584,50 +2487,6 @@
       }
     },
     {
-      "id": "crawl-c1d55f581889",
-      "brand": "Jaecoo",
-      "brandCountry": "China",
-      "model": "J5",
-      "releaseDate": {
-        "start": "2026-12-27",
-        "end": "2027-12-27",
-        "precision": "tba",
-        "label": "Date TBA",
-        "originalText": "JSW Motors Hints At Second Car Launch – Will It Be Jaecoo J5 Or iCAUR V23?"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "RushLane",
-        "url": "https://www.rushlane.com/jsw-motors-hints-at-second-car-launch-will-it-be-jaecoo-j5-or-icaur-v23-12564036.html"
-      },
-      "sources": [
-        {
-          "name": "RushLane",
-          "url": "https://www.rushlane.com/jsw-motors-hints-at-second-car-launch-will-it-be-jaecoo-j5-or-icaur-v23-12564036.html"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "premiere",
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-27",
-      "details": null,
-      "description": {
-        "en": "JSW Motors Hints At Second Car Launch – Will It Be Jaecoo J5 Or iCAUR V23?. JSW Motors teased five upcoming vehicles alongside Combat at its Goa media drive. A new social media post suggests the company could soon reveal which one will arrive first.",
-        "de": "Jaecoo J5, angekündigt für Date TBA. Weitere Details sind noch nicht bekannt.",
-        "original": "JSW Motors Hints At Second Car Launch – Will It Be Jaecoo J5 Or iCAUR V23?. JSW Motors teased five upcoming vehicles alongside Combat at its Goa media drive. A new social media post suggests the company could soon reveal which one will arrive first.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
       "id": "manual-alpina-xb7-2027",
       "brand": "BMW Alpina",
       "brandCountry": "Germany",
@@ -2639,10 +2498,10 @@
         "label": "Date TBA",
         "originalText": "Alpina XB7 announced for Date TBA."
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
+      "imageUrl": "https://content.presspage.com/uploads/3228/24368ec8-c7bc-4f42-8432-648cf30f65ba/1920_DI26_000552235.jpg?10000",
+      "imageSource": "BMW",
+      "imageCreditUrl": "https://newsroom.bmwgroup.com/global/bmw-alpina-confirms-model-portfolio-for-2027-bmw-alpina-b7-and-bmw-alpina-xb7/",
+      "imageOriginalUrl": "https://content.presspage.com/uploads/3228/24368ec8-c7bc-4f42-8432-648cf30f65ba/1920_DI26_000552235.jpg?10000",
       "logoUrl": null,
       "source": {
         "name": "BMW",
