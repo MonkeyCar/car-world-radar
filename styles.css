@@ -235,8 +235,7 @@ html[data-theme="light"] .pill.kind-show{color:#1a1402}
   background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:12px;
   padding:8px 12px;margin-bottom:6px;font:inherit}
 .cal-period-row:hover,.cal-period-row:focus-visible{border-color:var(--accent);outline:none}
-.cal-period-name{font-weight:700;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cal-period-row .pill{margin-right:0}
+.cal-period-name{font-weight:700;flex:1 1 auto;min-width:0;line-height:1.25;overflow-wrap:break-word}
 .cal-period-label{margin-left:auto;color:var(--accent);font-weight:700;font-size:.85rem;white-space:nowrap;flex-shrink:0}
 
 .detail-desc{line-height:1.55;margin:10px 0}

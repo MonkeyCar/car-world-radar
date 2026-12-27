@@ -505,7 +505,7 @@ function renderCalendar() {
     periodHost.innerHTML = `<h3 class="cal-period-title">${esc(t("periodReleases"))} · ${esc(monthName)}</h3>` +
       period.map((r) => `<button type="button" class="cal-period-row" data-jump="${esc(r.id)}">
         ${logoBadge(r)}<span class="cal-period-name">${esc(r.brand)} ${esc(r.model)}</span>
-        ${kindBadge(r)}${phaseBadge(r)}${variantBadge(r)}<span class="cal-period-label">${esc(dateLabel(r.releaseDate.label))}</span></button>`).join("");
+        <span class="cal-period-label">${esc(dateLabel(r.releaseDate.label))}</span></button>`).join("");
     periodHost.hidden = false;
   } else {
     periodHost.innerHTML = "";
