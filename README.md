@@ -102,6 +102,8 @@ crawler or an LLM from the frontend, so cost/abuse stays bounded.
     "derivativeType": null,              // police|long_wheelbase|performance|
                                          // special_edition|facelift|
                                          // body_variant|special_vehicle|null
+    "createdAt": "2026-12-26",           // date added (drives the app's
+                                         // "new in the last 7 days" count)
     "description": {                     // translated server-side, see below
       "en": "…", "de": "…",             // concise summary per UI language
       "original": "…",                   // announcement excerpt (source language)

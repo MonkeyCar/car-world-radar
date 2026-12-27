@@ -60,6 +60,23 @@ class TestMerge(unittest.TestCase):
         # Re-merging the same crawled entry does not duplicate or overwrite.
         self.assertEqual(len(crawler.merge(merged, new)["releases"]), 2)
 
+    def test_created_at_backfilled_and_preserved(self):
+        # Entries without createdAt (date added) get stamped today;
+        # an existing createdAt is never moved by a later merge.
+        import datetime
+        today = datetime.datetime.now(
+            datetime.timezone.utc).strftime("%Y-%m-%d")
+        existing = {"schemaVersion": 1, "releases": [
+            {"id": "old-1", "brand": "Audi", "model": "Nuvolari",
+             "isDemo": False, "releaseDate": {"start": "2027-03-01"},
+             "createdAt": "2026-12-26"},
+            {"id": "manual-1", "brand": "BYD", "model": "Ti7",
+             "isDemo": False, "releaseDate": {"start": "2027-02-01"}}]}
+        merged = crawler.merge(existing, [])
+        by_id = {r["id"]: r for r in merged["releases"]}
+        self.assertEqual(by_id["old-1"]["createdAt"], "2026-12-26")
+        self.assertEqual(by_id["manual-1"]["createdAt"], today)
+
 
 class TestModelFromTitle(unittest.TestCase):
     # The 7 headlines from the first real crawl (2026-12-25).
@@ -699,19 +716,22 @@ class TestRejection(unittest.TestCase):
                    "details": {"powerPs": 1548},
                    "description": {"method": "manual", "en": "x", "de": "y"},
                    "source": {"name": "A", "url": "https://a.example"},
-                   "imageUrl": None}
+                   "imageUrl": None, "createdAt": "2026-12-27"}
         other = {"id": "b", "brand": "Xiaomi", "model": "SU7",
                  "details": {"powerPs": 392},
                  "description": {"method": "template", "en": "", "de": ""},
                  "source": {"name": "B", "url": "https://b.example"},
                  "imageUrl": "https://img.example/x.jpg",
                  "imageSource": "Xiaomi", "imageCreditUrl": None,
-                 "imageOriginalUrl": None}
+                 "imageOriginalUrl": None, "createdAt": "2026-12-20"}
         kept = crawler._merge_pair(primary, other)
         self.assertEqual(kept["model"], "SU7 Ultra")
         self.assertEqual(kept["details"], {"powerPs": 1548})
         self.assertEqual(kept["imageUrl"], "https://img.example/x.jpg")
         self.assertEqual(len(kept["sources"]), 2)
+        # Earliest createdAt survives the editorial lock (drives the
+        # app's "new releases added in the last 7 days" count).
+        self.assertEqual(kept["createdAt"], "2026-12-20")
 
     def test_road_models_are_not_rejected(self):
         for title, summary in [

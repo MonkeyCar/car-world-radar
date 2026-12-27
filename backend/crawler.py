@@ -2615,6 +2615,11 @@ def _merge_pair(primary: dict, other: dict) -> dict:
     # description keeps its curated model/date/details/badges; a fresh
     # crawl twin may only add sources and a photo. (Xiaomi SU7 Ultra was
     # overwritten to "SU7" with wrong specs, ID. Tiguan to "Sports car".)
+    # createdAt (date added; drives the app's "new in the last 7 days"
+    # count) always keeps the earliest value, editorial lock or not.
+    created = [e["createdAt"] for e in (primary, other) if e.get("createdAt")]
+    if created:
+        primary["createdAt"] = min(created)
     if (primary.get("description") or {}).get("method") == "manual":
         if not primary.get("imageUrl") and other.get("imageUrl"):
             for f in ("imageUrl", "imageSource", "imageCreditUrl",
@@ -2699,9 +2704,6 @@ def _merge_pair(primary: dict, other: dict) -> dict:
     if not primary.get("variantKind") and other.get("variantKind"):
         primary["variantKind"] = other["variantKind"]
         primary["derivativeType"] = other.get("derivativeType")
-    created = [e["createdAt"] for e in (primary, other) if e.get("createdAt")]
-    if created:
-        primary["createdAt"] = min(created)
     return primary
 
 
@@ -2747,6 +2749,12 @@ def merge(existing: dict, new_entries: list[dict],
                     rebuilt["eventPhase"] = phase
             rebuilt.setdefault("eventPhase", phase)
             by_id[entry_id] = rebuilt
+    # Backfill createdAt (date added) where missing; new crawl entries
+    # always carry it, so this only stamps new manual entries.
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    for entry in by_id.values():
+        if not entry.get("createdAt"):
+            entry["createdAt"] = today
     # Backfill variantKind/derivativeType on entries that predate the
     # fields, from the stored original announcement + model name.
     # Editorial values already present are never overwritten.
