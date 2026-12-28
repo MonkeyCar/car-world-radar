@@ -3832,6 +3832,148 @@
    "enabled": false,
    "language": "fa",
    "note": "Iranian auto news; probed 2026-12-28: 418 reauthentication required for crawler UA. Registry only."
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost BYD",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/byd/",
+   "feedUrl": "https://cnevpost.com/byd/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en",
+   "note": "Brand feed verified fetched+parsed 2026-12-28 (50 items, months-deep window vs main feed)."
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost Geely",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/geely/",
+   "feedUrl": "https://cnevpost.com/geely/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en",
+   "note": "Brand feed verified fetched+parsed 2026-12-28 (50 items, months-deep window vs main feed)."
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost Great Wall Motor 长城",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/gwm/",
+   "feedUrl": "https://cnevpost.com/gwm/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en",
+   "note": "Brand feed verified fetched+parsed 2026-12-28 (50 items, months-deep window vs main feed)."
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost Leapmotor 零跑",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/leapmotor/",
+   "feedUrl": "https://cnevpost.com/leapmotor/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en",
+   "note": "Brand feed verified fetched+parsed 2026-12-28 (50 items, months-deep window vs main feed)."
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost XPeng 小鹏",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/xpeng/",
+   "feedUrl": "https://cnevpost.com/xpeng/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en",
+   "note": "Brand feed verified fetched+parsed 2026-12-28 (50 items, months-deep window vs main feed)."
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost NIO 蔚来",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/nio/",
+   "feedUrl": "https://cnevpost.com/nio/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en",
+   "note": "Brand feed verified fetched+parsed 2026-12-28 (50 items, months-deep window vs main feed)."
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost Li Auto 理想",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/li-auto/",
+   "feedUrl": "https://cnevpost.com/li-auto/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en",
+   "note": "Brand feed verified fetched+parsed 2026-12-28 (50 items, months-deep window vs main feed)."
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost Xiaomi 小米",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/xiaomi/",
+   "feedUrl": "https://cnevpost.com/xiaomi/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en",
+   "note": "Brand feed verified fetched+parsed 2026-12-28 (50 items, months-deep window vs main feed)."
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost Zeekr 极氪",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/zeekr/",
+   "feedUrl": "https://cnevpost.com/zeekr/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en",
+   "note": "Brand feed verified fetched+parsed 2026-12-28 (50 items, months-deep window vs main feed)."
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost Neta 哪吒",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/neta/",
+   "feedUrl": "https://cnevpost.com/neta/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en",
+   "note": "Brand feed verified fetched+parsed 2026-12-28 (50 items, months-deep window vs main feed)."
+  },
+  {
+   "brand": "MIIT",
+   "name": "MIIT 工信部新车申报公告",
+   "country": "China",
+   "type": "government",
+   "homepageUrl": "https://www.miit.gov.cn/jgsj/qyj/wjfb/index.html",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "zh",
+   "note": "Probed 2026-12-28: filing announcement lists are JS-rendered, no SSR article links/RSS; no bypass. Models surface via Gasgoo/CnEVPost brand feeds instead. Retest if MIIT adds RSS/API."
+  },
+  {
+   "brand": "Autohome",
+   "name": "Autohome/Dongchedi/Yiche",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://www.autohome.com.cn/",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "zh",
+   "note": "No official RSS; scraping would violate ToS/robots intent, not done. Covered via Gasgoo + CnEVPost brand feeds."
   }
  ]
 }

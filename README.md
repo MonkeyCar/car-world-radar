@@ -268,8 +268,8 @@ No build step, no dependencies: plain HTML/CSS/JS + Python 3 stdlib.
 
 ## Sources: global radar (verified 2026-12-25, expanded 2026-12-26/27)
 
-`backend/sources.json` holds 395 registered sources; **192 feeds and
-16 HTML/JSON press adapters are enabled (208 total)** — every one fetched and verified
+`backend/sources.json` holds 407 registered sources; **202 feeds and
+16 HTML/JSON press adapters are enabled (218 total)** — every one fetched and verified
 (HTTP 200, parses, recent items) before enabling. Feed URLs are never
 guessed. Press adapters (2026-12-28, Timo-approved) cover OEM/JV press
 pages without RSS: a source carries an `adapter` (list-page URL +
