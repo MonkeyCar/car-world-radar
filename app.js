@@ -425,16 +425,25 @@ function logoStage(r, large) {
   return `<div class="logo-stage${large ? " large" : ""}" style="--brand-accent:${esc(info.accent)}">
     ${centre}${label}</div>`;
 }
-/* Press/spy photo failed to load -> fall back to the logo stage. */
+/* Photo display chain (2026-12-28 root fix): localised file first,
+   then the remote official/CC original, then the logo stage. Entries
+   whose local file is not in the repo yet (404) or that only carry
+   imageOriginalUrl must never show the logo while a photo exists. */
+function photoSrc(r) { return r.imageUrl || r.imageOriginalUrl || ""; }
 function imageFallback(img, id) {
   const r = state.releases.find((x) => x.id === id);
+  if (r && r.imageOriginalUrl && img.dataset.stage !== "orig"
+      && !img.src.endsWith(r.imageOriginalUrl)) {
+    img.dataset.stage = "orig";
+    img.src = r.imageOriginalUrl;
+    return;
+  }
   const host = img.closest(".thumb, .detail-hero");
   if (r && host) host.innerHTML = logoStage(r, host.classList.contains("detail-hero"));
 }
-/* Image fallback chain: press/spy photo -> brand logo stage -> initials. */
 function thumbHtml(r) {
-  if (r.imageUrl) {
-    return `<div class="thumb"><img src="${esc(r.imageUrl)}" alt="${esc(r.brand)} ${esc(r.model)}" loading="lazy"
+  if (photoSrc(r)) {
+    return `<div class="thumb"><img src="${esc(photoSrc(r))}" alt="${esc(r.brand)} ${esc(r.model)}" loading="lazy"
       onerror="imageFallback(this,'${esc(r.id)}')"></div>`;
   }
   return `<div class="thumb">${logoStage(r, false)}</div>`;
@@ -764,8 +773,8 @@ function openDetail(id) {
     && r.releaseDate.originalText.length <= 40
     ? ` <span class="hint">(${esc(t("announcedAs"))}: “${esc(r.releaseDate.originalText)}”)</span>` : "";
   $("detailContent").innerHTML = `
-    <div class="detail-hero">${r.imageUrl
-      ? `<img src="${esc(r.imageUrl)}" alt="${esc(r.brand)} ${esc(r.model)}" onerror="imageFallback(this,'${esc(r.id)}')">` +
+    <div class="detail-hero">${photoSrc(r)
+      ? `<img src="${esc(photoSrc(r))}" alt="${esc(r.brand)} ${esc(r.model)}" onerror="imageFallback(this,'${esc(r.id)}')">` +
         (r.imageSource ? `<p class="image-credit">${esc(t("imageCredit"))}: ${r.imageCreditUrl
           ? `<a href="${esc(r.imageCreditUrl)}" target="_blank" rel="noopener">${esc(r.imageSource)}</a>`
           : esc(r.imageSource)}</p>` : "")

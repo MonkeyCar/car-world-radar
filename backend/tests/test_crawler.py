@@ -1441,6 +1441,30 @@ class TestPhotoLocalisation(unittest.TestCase):
             self.assertIn("https://oem.example/big.jpg", downloads)
             self.assertEqual((photos / "crawl-abc.jpg").read_bytes(), b"x")
 
+    def test_localize_missing_local_file_redownloads_original(self):
+        # 2026-12-28: local path not in repo (404 live) must not be
+        # skipped forever; original-only entries get a displayable URL.
+        import tempfile
+        releases = [
+            {"id": "manual-x", "imageUrl": "assets/photos/manual-x.jpg",
+             "imageOriginalUrl": "https://oem.example/x.jpg"},
+            {"id": "manual-y", "imageUrl": None,
+             "imageOriginalUrl": "https://oem.example/y.jpg"},
+            {"id": "manual-z", "imageUrl": "assets/photos/manual-z.jpg",
+             "imageOriginalUrl": "https://oem.example/z.jpg"},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            photos = Path(tmp) / "photos"; photos.mkdir()
+            (photos / "manual-z.jpg").write_bytes(b"present")
+            changed = crawler.localize_images(
+                releases, photos, download_fn=lambda u: b"bytes",
+                resize_fn=lambda data: b"jpeg")
+            self.assertEqual(changed, 2)
+            self.assertTrue((photos / "manual-x.jpg").exists())
+            self.assertTrue((photos / "manual-y.jpg").exists())
+            self.assertEqual((photos / "manual-z.jpg").read_bytes(),
+                             b"present")
+
     def test_og_image_prefers_large_landscape_over_small_logo(self):
         page = """<html><head>
           <meta property="og:image" content="https://oem.example/logo.png">

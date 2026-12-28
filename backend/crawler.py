@@ -877,7 +877,21 @@ def localize_images(releases: list[dict], photos_dir: Path,
     for entry in releases:
         url = entry.get("imageUrl") or ""
         if not url.startswith(("http://", "https://")):
-            continue  # no image, or already local
+            # Root fix 2026-12-28: a local path whose file is not in
+            # the repo (manual/editorial entries localised outside
+            # Actions, binary push impossible) 404s forever if skipped.
+            # Re-download from the remote original; likewise promote
+            # an original-only entry to a displayable remote imageUrl
+            # immediately (localisation then replaces it).
+            original = entry.get("imageOriginalUrl") or ""
+            local_file = photos_dir / Path(url).name if url else None
+            if original.startswith(("http://", "https://")) and (
+                    not url or not (local_file and local_file.exists()
+                                    and local_file.stat().st_size > 0)):
+                url = original
+                entry["imageUrl"] = url
+            else:
+                continue  # no image, or already local and present
         safe_id = re.sub(r"[^A-Za-z0-9._-]", "-", entry.get("id") or "")
         if not safe_id:
             continue
