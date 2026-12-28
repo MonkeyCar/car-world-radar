@@ -260,6 +260,101 @@
    "id": "crawl-476cf3cc32fa",
    "reason": "Hyundai Pleos 27 developer conference, no vehicle release",
    "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-e5c62c699d9a",
+   "reason": "BMW iX production-end news, not a release",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-21587db2fc55",
+   "reason": "Seres-backed AIVA battery-swap news, not a car",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-cc49ca991f62",
+   "reason": "beVisioneers summit event, not a car",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-5aa2adf6f031",
+   "reason": "Motoring Newsmaker listicle (Toyota Fortuner spied), no release date/model entry",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-5037f89a1437",
+   "reason": "Bentley Lifestyle collaboration/capsule, not a car",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-adaa0ca9ae06",
+   "reason": "Bentley digital commissioning ecosystem news",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-f6edcb62a758",
+   "reason": "Bentley factory tour/visitor experience, not a car",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-3709bfae42ad",
+   "reason": "Chery local-production consideration, company news",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-8db154cd1636",
+   "reason": "MG South Africa roll-out company news, no model",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-ee22f31e684c",
+   "reason": "XPeng ADAS/FSD-rival software news, not a model",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-0a51358146e1",
+   "reason": "Tech Mahindra book prize, not a car",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-03553dc35c8f",
+   "reason": "Ferrari F40 classic/news item, no new release",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-ede980194564",
+   "reason": "Daihatsu TAS2027 show preview without a model",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-983edab96de4",
+   "reason": "Honda TAS2027 show preview without a model",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-5103b7f86d9b",
+   "reason": "Jetour bakkie newsmaker listicle, unnamed model",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-9880847b6756",
+   "reason": "Mazda CX-3 duplicate of crawl-887c4f36fab1",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-0120c10f395d",
+   "reason": "Mazda Spirit Racing 3 duplicate of 3 Hot Hatch Prototype TAS entry",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-c5a22be44bc7",
+   "reason": "Nissan Skyline duplicate/wrong US market; JP entry kept",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-ea8adfa665f1",
+   "reason": "EMTA Kei EV duplicate of TAS entry",
+   "removedAt": "2026-12-28"
   }
  ]
 }

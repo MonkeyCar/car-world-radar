@@ -2704,3 +2704,78 @@ class TestArabicPersian(unittest.TestCase):
         for name in ("Saudi Auto", "Almuraba", "Akharin Khodro",
                      "KhodroDaily", "Pedal"):
             self.assertIn(name, enabled)
+
+
+class TestCleanupAndPhotoResolver20261228(unittest.TestCase):
+    """Timo post-crawl findings 2026-12-28: junk classes + photo resolver."""
+
+    def item(self, title, summary=""):
+        return {"title": title, "summary": summary}
+
+    def test_junk_classes_rejected(self):
+        for title in (
+                "Seres-backed Aiva reportedly explores joining CATL "
+                "battery swap network",
+                "Malaysia hosts beVisioneers summit for the second time",
+                "New Toyota Fortuner spied – 2026 Motoring Newsmaker No 11",
+                "Lifestyle Bentley and PICANTE reveal first collaboration "
+                "car and second capsule collection",
+                "Bentley unveils next-generation digital commissioning "
+                "ecosystem",
+                "Bentley Motors announces new factory tour and visitor "
+                "experience, launching January 2027",
+                "Chery considers local production in Canada, plans sales "
+                "launch in 2027",
+                "MG's 2027 product roll-out starting with first-time "
+                "hybrids in January",
+                "Xpeng's Tesla FSD rival to launch in New Zealand in 2027",
+                "Tech Mahindra Global India Book Prize Unveils its "
+                "Inaugural Shortlist",
+                "BMW unplugging iX at the end of 2026"):
+            with self.subTest(title=title):
+                self.assertIsNotNone(
+                    crawler.rejection_reason(self.item(title)))
+                self.assertFalse(crawler.looks_like_release(
+                    self.item(title)))
+
+    def test_model_name_fixes(self):
+        self.assertEqual(crawler.model_from_title(
+            "Ford Frontline set to launch in 2027", "Ford"), "Frontline")
+        self.assertEqual(crawler.model_from_title(
+            "Ford Ranger Super Duty: NZ pricing revealed", "Ford"),
+            "Ranger Super Duty")
+        self.assertEqual(crawler.model_from_title(
+            "Facelift Hyundai Santa Fe officially revealed", "Hyundai"),
+            "Santa Fe")
+        self.assertEqual(crawler.model_from_title(
+            "全新艾瑞泽 7 将于 1 月上市", "Chery"), "Arrizo 7")
+
+    def test_commons_photo_requires_brand_model_and_cc(self):
+        payload = {"query": {"pages": {
+            "1": {"title": "File:2026 Nevo Q05.jpg", "imageinfo": [{
+                "width": 4608, "height": 3456,
+                "thumburl": "https://upload.wikimedia.org/q05.jpg",
+                "descriptionurl": "https://commons.wikimedia.org/wiki/File:2026_Nevo_Q05.jpg",
+                "extmetadata": {"LicenseShortName": {"value": "CC BY-SA 4.0"}}}]},
+            "2": {"title": "File:Changan logo Q05.jpg", "imageinfo": [{
+                "width": 4000, "height": 3000,
+                "thumburl": "https://upload.wikimedia.org/logo.jpg",
+                "extmetadata": {"LicenseShortName": {"value": "CC0"}}}]},
+            "3": {"title": "File:Changan Q05 press.jpg", "imageinfo": [{
+                "width": 4000, "height": 3000,
+                "thumburl": "https://upload.wikimedia.org/press.jpg",
+                "extmetadata": {"LicenseShortName": {"value": "All rights reserved"}}}]},
+        }}}
+        found = crawler._commons_photo(
+            "Changan", "Q05", fetch_json_fn=lambda url: payload)
+        self.assertIsNotNone(found)
+        self.assertIn("q05.jpg", found[0])
+        self.assertIn("CC BY-SA", found[2])
+
+    def test_photo_motif_suspect(self):
+        self.assertTrue(crawler._photo_motif_suspect(
+            "https://x.example/brand-logo.png"))
+        self.assertTrue(crawler._photo_motif_suspect(
+            "https://x.example/fleet-arrival.jpg"))
+        self.assertFalse(crawler._photo_motif_suspect(
+            "https://x.example/model-front-2026.jpg"))

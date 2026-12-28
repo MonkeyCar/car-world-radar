@@ -412,9 +412,241 @@ def press_image(source: dict, item: dict) -> str | None:
     return None
 
 
+# --- Multi-step photo resolver (2026-12-28, Timo) ---------------------------
+# Feed/og images alone left most near/past releases photo-less even though
+# launched cars have press material everywhere. Resolver steps for an
+# entry without a (good) photo, official/CC only, credit always set:
+#   1. adapter cover / official og:image (backfill_press_photos above)
+#   2. official-domain image embedded in the entry's source article
+#      (news articles often embed the OEM press shot from the OEM CDN;
+#      only the OEM-hosted file is taken, never the outlet's own photo)
+#   3. Wikimedia Commons intitle search "Brand Model" (CC/PD only,
+#      filename must name brand AND model, recent years preferred)
+#   4. Wikipedia infobox image of the "Brand Model" article
+# Motif scoring rejects logo/interior/steering/badge/teaser/silhouette
+# filenames; a suspect existing photo is re-resolved and replaced only
+# when a better candidate is found.
+_PHOTO_SUSPECT_TERMS = ("default-og", "default_og", "placeholder",
+                        "logo", "interior", "steering", "dashboard",
+                        "badge", "teaser", "silhouette", "fleet",
+                        "audience", "stage", "people", "portrait",
+                        "wordmark", "emblem", "close-up", "closeup")
+_PHOTO_GOOD_TERMS = ("front", "exterior", "3/4", "three-quarter")
+
+
+def _photo_motif_suspect(url: str | None) -> bool:
+    name = urllib.parse.unquote(
+        urllib.parse.urlparse(url or "").path).lower()
+    return any(term in name for term in _PHOTO_SUSPECT_TERMS)
+
+
+def _fetch_json(url: str, timeout: float = 20.0):
+    req = urllib.request.Request(url, headers={
+        "User-Agent": USER_AGENT, "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read(2_000_000).decode(
+                "utf-8", "replace"))
+    except Exception:
+        return None
+
+
+def _commons_photo(brand: str, model: str, fetch_json_fn=None):
+    """Best CC/PD Commons photo whose filename names brand AND model.
+    Returns (image_url, credit_url, source_label) or None."""
+    fetch_json_fn = fetch_json_fn or _fetch_json
+    # Model core: drop trim/prototype suffixes that kill intitle hits.
+    core = re.sub(r"\b(?:prototype|concept|facelift|next generation)\b",
+                  "", model, flags=re.IGNORECASE).strip(" ()")
+    if not core or core.lower() in ("announced model",):
+        return None
+    pages = {}
+    # Brand+model first; distinctive coded models (Q05, GX) also try
+    # model-only intitle ("2026 Nevo Q05" carries no Changan token) —
+    # the brand/sub-brand filename filter below still applies.
+    queries = [f'intitle:"{brand} {core}" filetype:bitmap']
+    if any(ch.isdigit() for ch in core):
+        queries.append(f'intitle:"{core}" filetype:bitmap')
+    for query in queries:
+        params = {"action": "query", "format": "json",
+                  "generator": "search", "gsrsearch": query,
+                  "gsrnamespace": 6, "gsrlimit": 20,
+                  "prop": "imageinfo",
+                  "iiprop": "url|size|extmetadata", "iiurlwidth": 1200}
+        data = fetch_json_fn("https://commons.wikimedia.org/w/api.php?"
+                             + urllib.parse.urlencode(params))
+        pages.update(((data or {}).get("query") or {}).get("pages")
+                     or {})
+    # Sub-brand filenames count for the parent ("2026 Nevo Q05" is a
+    # Changan; "AITO M7" files carry no Seres/Huawei token).
+    _sub = {"changan": ("nevo", "deepal"), "byd": ("denza", "yangwang",
+            "fangchengbao"), "gac": ("aion", "hyptec"),
+            "saic": ("mg", "roewe", "maxus"), "geely": ("zeekr", "lynk"),
+            "chery": ("jaecoo", "omoda", "exeed", "jetour"),
+            "great wall": ("haval", "tank", "ora", "wey"),
+            "dongfeng": ("voyah", "mhero"), "baic": ("arcfox",),
+            "faw": ("hongqi", "bestune"), "seres": ("aito",),
+            "huawei": ("aito", "luxeed", "stelato", "maextro",
+                       "shangjie"), "volkswagen": ("vw",),
+            "mercedes-benz": ("mercedes", "amg"),
+            "bmw alpina": ("alpina",)}
+    brand_tokens = [t for t in re.split(r"[^a-z0-9]+", brand.lower())
+                    if len(t) > 2] + list(_sub.get(brand.lower(), ()))
+    model_tokens = [t for t in re.split(r"[^a-z0-9]+", core.lower())
+                     if t]
+    best = None
+    for page in pages.values():
+        title = page.get("title") or ""
+        name = title.lower()
+        if not name.endswith((".jpg", ".jpeg", ".png")):
+            continue
+        if brand_tokens and not any(t in name for t in brand_tokens):
+            continue
+        if not all(t in name for t in model_tokens):
+            continue
+        if _photo_motif_suspect(title):
+            continue
+        info = (page.get("imageinfo") or [{}])[0]
+        license_name = ((info.get("extmetadata") or {})
+                        .get("LicenseShortName") or {}).get("value") or ""
+        if not re.match(r"(CC0|CC BY|Public domain|PD)", license_name):
+            continue
+        width, height = info.get("width") or 0, info.get("height") or 0
+        if width < 800 or (height and width < height):
+            continue  # small or portrait: not a card motif
+        score = min(width, 4000) / 100.0
+        if any(term in name for term in ("cross", "wagon", "touring",
+                "convertible", "cabrio", "pickup")) and not any(
+                term in core.lower() for term in ("cross", "wagon",
+                "touring", "convertible", "cabrio", "pickup")):
+            continue  # sibling body style (Corolla Cross != Corolla)
+        years = [int(y) for y in re.findall(r"(?<!\d)(?:19|20)\d\d(?!\d)", title + " " + (info.get("thumburl") or ""))]
+        short = re.match(r"file:(1[89]|2[0-2])[_ ]", name)
+        if short:
+            years.append(2000 + int(short.group(1)))
+        if years and max(years) < 2023:
+            continue  # previous generation / classic namesake (Gamma 1980)
+        if years:
+            score += max(0, max(years) - 2020) * 8  # current gen wins
+        if any(term in name for term in _PHOTO_GOOD_TERMS):
+            score += 15
+        if "rear" in name:
+            score -= 10
+        image = _valid_image_url(info.get("thumburl") or info.get("url"))
+        credit = info.get("descriptionurl") or (
+            "https://commons.wikimedia.org/wiki/"
+            + urllib.parse.quote(title.replace(" ", "_")))
+        if image and (best is None or score > best[0]):
+            best = (score, image, credit,
+                    f"Wikimedia Commons ({license_name})")
+    return best[1:] if best else None
+
+
+def _wikipedia_photo(brand: str, model: str, fetch_json_fn=None):
+    """Infobox image of the en.wikipedia "Brand Model" article.
+    The file itself lives on Commons (free licence); credit = article."""
+    fetch_json_fn = fetch_json_fn or _fetch_json
+    core = re.sub(r"\b(?:prototype|concept|facelift)\b", "", model,
+                  flags=re.IGNORECASE).strip(" ()")
+    if not core:
+        return None
+    params = {"action": "query", "format": "json", "redirects": 1,
+              "titles": f"{brand} {core}", "prop": "pageimages",
+              "piprop": "original|thumbnail", "pithumbsize": 1200}
+    data = fetch_json_fn("https://en.wikipedia.org/w/api.php?"
+                         + urllib.parse.urlencode(params))
+    pages = ((data or {}).get("query") or {}).get("pages") or {}
+    for page in pages.values():
+        if page.get("missing") is not None:
+            continue
+        # Article title must really be about this brand+model.
+        title = (page.get("title") or "").lower()
+        if not title.startswith(f"{brand.lower()} {core.lower()}"):
+            continue
+        image = _valid_image_url(
+            (page.get("thumbnail") or {}).get("source")
+            or (page.get("original") or {}).get("source"))
+        if image and not _photo_motif_suspect(image):
+            return (image,
+                    "https://en.wikipedia.org/wiki/"
+                    + urllib.parse.quote(
+                        (page.get("title") or "").replace(" ", "_")),
+                    "Wikimedia Commons via Wikipedia")
+    return None
+
+
+def _official_embedded_image(entry: dict, sources: list[dict],
+                             fetch_html_fn=None):
+    """OEM-hosted image embedded in the entry's source article page.
+    Only files on a registered official domain of the entry's brand
+    are accepted — the news outlet's own photography is never taken."""
+    brand_sources = [s for s in sources
+                     if s.get("type") in ("oem", "social")
+                     and normalize_brand_name(s.get("brand") or "")
+                     == normalize_brand_name(entry.get("brand") or "")]
+    if not brand_sources:
+        return None
+    urls = [s.get("url") for s in entry.get("sources") or []] + \
+        [(entry.get("source") or {}).get("url")]
+    for url in urls:
+        if not url:
+            continue
+        if fetch_html_fn is not None:
+            body = fetch_html_fn(url)
+        else:
+            req = urllib.request.Request(url, headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "text/html,application/xhtml+xml"})
+            try:
+                with urllib.request.urlopen(req, timeout=15) as resp:
+                    if "html" not in (resp.headers.get(
+                            "Content-Type") or "html"):
+                        continue
+                    body = resp.read(1_500_000).decode(
+                        "utf-8", "replace")
+                    url = resp.geturl()
+            except Exception:
+                continue
+        if not body:
+            continue
+        parser = _OgImageParser()
+        try:
+            parser.feed(body)
+            parser.close()
+        except Exception:
+            continue
+        for _score, _order, content in sorted(
+                parser.candidates, reverse=True):
+            image = _valid_image_url(
+                urllib.parse.urljoin(url, content))
+            model_tokens = [t for t in re.split(
+                r"[^a-z0-9]+", (entry.get("model") or "").lower())
+                if len(t) >= 3]
+            if image and not _photo_motif_suspect(image) and any(
+                    t in image.lower() for t in model_tokens) and any(
+                    is_official_url(s, image) for s in brand_sources):
+                return image, url, entry.get("brand")
+    return None
+
+
+def resolve_entry_photo(entry: dict, sources: list[dict],
+                        fetch_json_fn=None, fetch_html_fn=None):
+    """Steps 2-4 of the photo resolver for one entry.
+    Returns (image_url, credit_url, source_label) or None."""
+    found = _official_embedded_image(entry, sources, fetch_html_fn)
+    if found:
+        return found
+    found = _commons_photo(entry.get("brand") or "",
+                           entry.get("model") or "", fetch_json_fn)
+    if found:
+        return found
+    return _wikipedia_photo(entry.get("brand") or "",
+                            entry.get("model") or "", fetch_json_fn)
+
+
 def backfill_press_photos(releases: list[dict], sources: list[dict],
                           og_image_fn=None, adapter_items_fn=None,
-                          limit: int = 25) -> int:
+                          limit: int = 60, resolver_fn=None) -> int:
     """Retry official press photos for existing photo-less entries.
 
     Launch-day/archive entries (Timo 2026-12-28) often arrived via a
@@ -428,10 +660,25 @@ def backfill_press_photos(releases: list[dict], sources: list[dict],
     og_image_fn = og_image_fn or fetch_og_image
     # Newest releases first: December/archive launch entries are the
     # ones with press material waiting (Timo 2026-12-28).
-    todo = sorted((e for e in releases if not e.get("imageUrl")
-                   and not e.get("isDemo")),
-                  key=lambda e: (e.get("releaseDate") or {}).get("start")
-                  or "", reverse=True)[:limit]
+    # Near/past releases first (press material exists for launched
+    # cars), then the rest by release date; entries whose existing
+    # photo motif looks wrong (logo/person/fleet filename) are
+    # re-resolved and replaced only on a better hit.
+    today = datetime.now(timezone.utc).date()
+    def _todo_key(e):
+        start = (e.get("releaseDate") or {}).get("start") or "9999"
+        try:
+            days = (datetime.strptime(start, "%Y-%m-%d").date()
+                    - today).days
+        except ValueError:
+            days = 9999
+        near = 0 if days <= 45 else 1
+        return (near, abs(days) if near else days)
+    todo = sorted((e for e in releases if not e.get("isDemo") and (
+                   not e.get("imageUrl")
+                   or _photo_motif_suspect(e.get("imageOriginalUrl")
+                                           or e.get("imageUrl")))),
+                  key=_todo_key)[:limit]
     if not todo:
         return 0
     # (1) adapter cover images by link
@@ -497,7 +744,35 @@ def backfill_press_photos(releases: list[dict], sources: list[dict],
                             break
                 if image:
                     break
+        if image and _photo_motif_suspect(image):
+            image = None  # generic/default og image is not a car photo
         if image:
+            # Official og image of a different model (GMC homepage
+            # Yukon hero for the HUMMER entry): filename words must
+            # not name another model while missing this one entirely.
+            fname = urllib.parse.unquote(urllib.parse.urlparse(
+                image).path).lower()
+            tokens = [t for t in re.split(
+                r"[^a-z0-9]+", (entry.get("model") or "").lower())
+                if len(t) >= 3]
+            words = [w for w in re.split(r"[^a-z]+", fname)
+                     if len(w) > 3 and w not in (
+                         "image", "photo", "hero", "front", "rear",
+                         "content", "media", "dam", "english", "index",
+                         "images", "sept", "jpg", "jpeg", "png")]
+            if tokens and words and not any(t in fname for t in tokens) \
+                    and any(w not in (entry.get("brand") or "").lower()
+                            for w in words):
+                image = None
+        if not image:
+            # Multi-step resolver: official embedded image, Wikimedia
+            # Commons CC search, Wikipedia infobox (see above).
+            found = (resolver_fn or resolve_entry_photo)(entry, sources)
+            if found:
+                image, credit, brand = found
+        if image and image == entry.get("imageOriginalUrl"):
+            image = None  # same suspect motif re-found: keep, no churn
+        if image and image != entry.get("imageUrl"):
             # Crawler-added photo on an existing entry = Update badge
             # (not on the day it was just added).
             today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -1143,6 +1418,26 @@ def rejection_reason(item: dict) -> str | None:
         return "software-update"
     if _contains_any(title, _SUPPLIER_COMPONENT_TERMS):
         return "supplier-component"
+    # 2026-12-28 post-crawl junk (Timo): battery-swap/network news,
+    # summits/events, lifestyle collaborations, digitalisation and
+    # factory-tour press, local-production considerations, company
+    # roll-out news without a model, ADAS-software rivals, book prizes,
+    # production-end stories and "Motoring Newsmaker No N" listicles.
+    if _contains_any(title, (
+            "swap network", "explores joining", "summit",
+            "capsule collection", "collaboration car", "factory tour",
+            "visitor experience", "digital commissioning",
+            "commissioning ecosystem", "local production",
+            "product roll-out", "product rollout", "book prize",
+            "fsd rival", "motoring newsmaker", "newsmaker no",
+            "unplugging", "hosts bevision", "bevisioneers",
+            "considering local", "considers local")):
+        return "company-news"
+    if _contains_any(summary[:300], (
+            "production of the", "production will officially come to an end",
+            "come to an end after")) and _contains_any(
+            title, ("ending", "unplugging", "end of")):
+        return "production-end"
     # "New 7 Seater Launches 2027 – Mahindra, Tata, ..." listicle shape:
     # a launches-<year> title naming several brands is a roundup.
     if re.search(r"launches?\s+20\d\d\s*[\u2013\-]", title):
@@ -1306,7 +1601,8 @@ BRAND_ALIASES = {
     "兰博基尼": "Lamborghini", "宾利": "Bentley", "劳斯莱斯": "Rolls-Royce",
     "阿斯顿马丁": "Aston Martin", "迈凯伦": "McLaren", "布加迪": "Bugatti",
     "斯柯达": "Skoda", "西雅特": "SEAT", "达契亚": "Dacia",
-    "欧拉": "ORA", "神行者": "Freelander", "魏牌": "Wey", "智跑": "Kia",
+    "欧拉": "ORA", "艾瑞泽": "Arrizo",   # Chery Arrizo (全新艾瑞泽 7 = new Arrizo 7)
+    "神行者": "Freelander", "魏牌": "Wey", "智跑": "Kia",
     # Japanese katakana/kanji brand names
     "トヨタ": "Toyota", "ホンダ": "Honda", "ニッサン": "Nissan",
     "日産": "Nissan", "マツダ": "Mazda", "スバル": "Subaru",
@@ -1726,6 +2022,8 @@ _NON_MODEL_WORDS = {
     "celebration", "heritage", "venture", "automotive", "get", "gets",
     "has", "have", "will", "with", "from", "for", "and", "the",
     "opens", "presents", "introduces", "announces", "shows", "brings",
+    "motor", "company", "south", "africa", "global", "india",
+    "lifestyle", "innovation", "factory", "considers", "hosts",
     "makes", "takes", "goes", "times",
 }
 # Clause starters: everything from here on is headline, not model name.
@@ -1819,6 +2117,7 @@ def _multi_model(text: str, context: str = "") -> str | None:
 # Known native-script model names -> Latin model name. Only names verified
 # in real headlines; unknown native strings are rejected, never guessed.
 _NATIVE_MODEL_ALIASES = {
+    "艾瑞泽": "Arrizo",   # Chery Arrizo (全新艾瑞泽 7 = new Arrizo 7)
     "神行者": "Freelander",   # Chery-JLR Freelander (神行者8 = Freelander 8)
     "蓝山": "Lanshan",        # Wey Lanshan (二代蓝山 = 2nd-gen Lanshan)
     "海鲸": "Haijing",        # BYD Haijing flagship MPV
@@ -2069,6 +2368,16 @@ def model_from_title(title: str, brand: str, summary: str = "") -> str:
                 r"novedades|novelties|new models|nuovi modelli)\b",
                 t, re.IGNORECASE):
         return ""
+
+    # Known multi-word model names generic patterns truncate
+    # ("Hyundai Santa Fe" -> "Santa", "Ranger Super Duty" -> "Ranger
+    # Super", "Ford F-150" -> "150", "Ford Frontline" lost behind
+    # "Ford Motor Company" prose; 2026-12-28).
+    for known in ("Ranger Super Duty", "Santa Fe", "Land Cruiser",
+                  "Grand Cherokee", "Range Rover", "F-150", "Frontline"):
+        if re.search(r"(?<![A-Za-z0-9])" + re.escape(known)
+                     + r"(?![A-Za-z0-9])", t, re.IGNORECASE):
+            return known
 
     specific = _specific_model(t, brand)
     if specific:

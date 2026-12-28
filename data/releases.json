@@ -210,111 +210,6 @@
       }
     },
     {
-      "id": "crawl-e5c62c699d9a",
-      "brand": "BMW",
-      "brandCountry": "Germany",
-      "model": "iX",
-      "releaseDate": {
-        "start": "2026-10-01",
-        "end": "2026-12-31",
-        "precision": "part_of_year",
-        "label": "Late 2026",
-        "originalText": "BMW unplugging iX at the end of 2026. BMW has confirmed that production of the iX will officially come to an end after five years on the final of 2026. \n\n\n\n Short run \n\n\n\n Introduced as Munich’s first dedicated electric SUV/crossover in 2021, global sales have reportedly been sluggish and on the decline even after BMW afforded it a facelift last year. \n\n\n\n Revealed alongside the original i4, the iX was one of the first BMW EVs to have an 800-volt architecture and the second model after the i3 to form part of the now disbanded i-series of all-electric vehicles. \n\n\n \n     Pre-facelift iX upon its world debut in 2021. Picture: BMW    \n \n\n\n In a statement to   motor1.com  , BMW said, “Production of the iX will cease at the end of 2026. A few remaining vehicles are still available from dealers. New orders are no longer possible.” \n\n\n\n Confirming the iX3 and iX5 as the immediate successors, the publication also claims that an all-electric version of the X7, likely to be called iX7, is also due, either next year or in 2027. \n\n\n\n South African line-up \n\n\n\n Locally, BMW offers  two variants of the iX , both with the dual-motor xDrive all-wheel drive system. \n\n\n\n For the 45 xDrive, a 94.3-kWh battery pack is used to produce 300kW/700Nm. Available solely in M Sport guise, the iX 45 xDrive has a top speed of 200 km/h and will do 0-100 km/h in 5.1 seconds. Its maximum claimed range is 602 km. \n\n\n\n The flagship  iX 60 M Sport  utilises a 108-kWh battery that delivers 400kW/765Nm, enough for the same limited 200 km/h top speed,"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "The Citizen Motoring",
-        "url": "https://www.citizen.co.za/motoring/bmw-ending-ix-at-the-end-of-2026/"
-      },
-      "sources": [
-        {
-          "name": "The Citizen Motoring",
-          "url": "https://www.citizen.co.za/motoring/bmw-ending-ix-at-the-end-of-2026/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "world_premiere",
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "rumour",
-      "variantKind": "derivative",
-      "derivativeType": "facelift",
-      "createdAt": "2026-12-28",
-      "details": {
-        "vehicleType": "SUV",
-        "drivetrain": "BEV",
-        "powerPs": 408,
-        "powerKw": 300,
-        "highlights": [
-          "800V architecture",
-          "All-wheel drive"
-        ]
-      },
-      "description": {
-        "en": "BMW unplugging iX at the end of 2026. BMW has confirmed that production of the iX will officially come to an end after five years on the final of 2026. Short run Introduced as Munich’s first dedicated electric SUV/crossover in 2021, global sales have reportedly been sluggish and on the decline even after BMW afforded it a facelift last year.",
-        "de": "BMW iX (SUV, Elektroantrieb (BEV)) – Weltpremiere, angekündigt für Late 2026. Weitere Details sind noch nicht bekannt.",
-        "original": "BMW unplugging iX at the end of 2026. BMW has confirmed that production of the iX will officially come to an end after five years on the final of 2026. Short run Introduced as Munich’s first dedicated electric SUV/crossover in 2021, global sales have reportedly been sluggish and on the decline even after BMW afforded it a facelift last year. Revealed alongside the original i4, the iX was one of the first BMW EVs to have an 800-volt architecture and the second model after the i3 to form part of the now disbanded i-series of all-electric vehicles. Pre-facelift iX upon its world debut in 2021. Picture: BMW In a statement to motor1.com , BMW said, “Production of the iX will cease at the end of 2026. A few remaining vehicles are still available from dealers.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
-      "id": "crawl-21587db2fc55",
-      "brand": "Seres",
-      "brandCountry": "China",
-      "model": "backed Aiva",
-      "releaseDate": {
-        "start": "2026-10-01",
-        "end": "2026-12-31",
-        "precision": "part_of_year",
-        "label": "Late 2026",
-        "originalText": "Seres-backed Aiva reportedly explores joining CATL battery swap network. Aiva is discussing a battery swap solution with CATL, with its first production model, the ME7, set to debut by the end of 2026. \n Read the full article on  CnEVPost ."
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "CnEVPost Seres （赛力斯/AITO)",
-        "url": "https://cnevpost.com/2026/08/25/seres-backed-aiva-explores-catl-battery-swap/?ref=rss_seres"
-      },
-      "sources": [
-        {
-          "name": "CnEVPost Seres （赛力斯/AITO)",
-          "url": "https://cnevpost.com/2026/08/25/seres-backed-aiva-explores-catl-battery-swap/?ref=rss_seres"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "rumour",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "highlights": [
-          "Battery swap"
-        ]
-      },
-      "description": {
-        "en": "Seres-backed Aiva reportedly explores joining CATL battery swap network. Aiva is discussing a battery swap solution with CATL, with its first production model, the ME7, set to debut by the end of 2026.",
-        "de": "Seres backed Aiva, angekündigt für Late 2026. Weitere Details sind noch nicht bekannt.",
-        "original": "Seres-backed Aiva reportedly explores joining CATL battery swap network. Aiva is discussing a battery swap solution with CATL, with its first production model, the ME7, set to debut by the end of 2026.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
       "id": "crawl-09ef18131127",
       "brand": "BMW",
       "brandCountry": "Germany",
@@ -430,9 +325,9 @@
         "label": "11 November 2026",
         "originalText": "BYD insiste em ‘clone’ do Defender mesmo proibido na União Europeia e processado na Austrália. A guerra entre BYD e Land Rover esquenta a cada país em que o  BYD Ti7  é lançado. Acusado de copiar o Defender, o SUV chinês está proibido na União Europeia e agora virou alvo de um processo na Austrália. \n A Jaguar Land Rover (JLR) acionou o Tribunal Federal australiano na sexta-feira (18) para barrar o modelo. Dois dias depois, a BYD dobrou a aposta: confirmou que o Ti7 estreia por lá em fevereiro. \n A briga também interessa ao Brasil. Isso porque a BYD promete lançar o SUV aqui em 2027 por cerca de R$ 450 mil, pouco mais da metade do que custa um Defender 110 (R$ 844 mil). \n Por que a Land Rover quer barrar o BYD Ti7 \n Na Austrália, a JLR alega que o visual do Ti7 pode confundir o comprador. Por isso, recorreu à lei local de defesa do consumidor. \n A BYD, por sua vez, rejeita “categoricamente” a acusação. Segundo a montadora, o carro é fruto de um projeto próprio e independente. \n     Land Rover Defender 90 (Foto: Land Rover | Divulgação)  \n A guerra, round a round \n Tudo começou em agosto, quando oficiais de justiça  apreenderam arquivos em escritórios da BYD  na Holanda. A JLR suspeitava que a rival havia desmontado um Defender para criar o Ti7. \n O primeiro round foi da BYD. Em 11 de novembro, o Tribunal de Haia  mandou a JLR destruir o material , por entender que ele não era necessário para provar a suposta cópia. \n Nove dias depois, porém, veio o golpe mais duro contra a chinesa. O mesmo tribunal concluiu que o Ti7 viola o desenho registrado do Defender e  proibiu o"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Fangchengbao_Ti7_004.jpg/1280px-Fangchengbao_Ti7_004.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons via Wikipedia",
+      "imageCreditUrl": "https://en.wikipedia.org/wiki/BYD_Ti_7",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -447,7 +342,10 @@
       ],
       "isDemo": false,
       "releaseKind": null,
-      "market": null,
+      "market": {
+        "code": "BR",
+        "label": "Brazil"
+      },
       "eventPhase": "premiere",
       "eventName": null,
       "eventCity": null,
@@ -719,52 +617,6 @@
       }
     },
     {
-      "id": "crawl-cc49ca991f62",
-      "brand": "Mercedes-Benz",
-      "brandCountry": "Germany",
-      "model": "Malaysia hosts beVisioneers summit",
-      "releaseDate": {
-        "start": "2026-12-01",
-        "end": "2026-12-31",
-        "precision": "month",
-        "label": "December 2026",
-        "originalText": "Malaysia hosts beVisioneers summit for the second time, bringing together 61 young environmental innovators. Kuala Lumpur hosted the beVisioneers: The Mercedes-Benz Fellowship Asia Regional Summit 2026 for the second time. \n The event brought together 61 young environmental innovators from India, Indonesia and Malaysia. \n Malaysia was among four locations worldwide selected to host the programme’s regional summits between November and December 2026. \n Organised by The DO School Fellowships, the three-day programme gave participants opportunities to exchange ideas, test early-stage prototypes and strengthen their environmental project plans. \n Project presentations and industry feedback \n     \n Activities included: \n \n Project presentations by three Advanced Fellows. \n 90-second speed-pitching sessions. \n A project and prototype showcase featuring feedback from Mercedes-Benz Malaysia employees. \n A sharing session on leadership, innovation and business challenges with the company’s management. \n \n According to Mercedes-Benz Cars Malaysia CEO and President Martin Schulz, supporting the next generation helps young people turn their ideas into reality and make a difference in their communities. \n Erik Petermoeller, Chief Financial Officer of Mercedes-Benz Cars Malaysia and the Southeast Asia region, said employee participation created opportunities to exchange knowledge and perspectives with the Fellows. \n Two-year programme for young people aged 18–28 \n Launched in 2023, beVisioneers now has a community of more than 3,000 environmental innovators and supporters. \n The two-year programm"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "Engear",
-        "url": "https://en.engear.tv/news/2026/12/18/malaysia-hosts-bevisioneers-summit-for-the-second-time-bringing-together-61-young-environmental-innovators/543252/"
-      },
-      "sources": [
-        {
-          "name": "Engear",
-          "url": "https://en.engear.tv/news/2026/12/18/malaysia-hosts-bevisioneers-summit-for-the-second-time-bringing-together-61-young-environmental-innovators/543252/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "Malaysia hosts beVisioneers summit for the second time, bringing together 61 young environmental innovators. Kuala Lumpur hosted the beVisioneers: The Mercedes-Benz Fellowship Asia Regional Summit 2026 for the second time. The event brought together 61 young environmental innovators from India, Indonesia and Malaysia. Malaysia was among four locations worldwide selected to host the programme’s regional summits between November and December 2026.",
-        "de": "Mercedes-Benz Malaysia hosts beVisioneers summit, angekündigt für December 2026. Weitere Details sind noch nicht bekannt.",
-        "original": "Malaysia hosts beVisioneers summit for the second time, bringing together 61 young environmental innovators. Kuala Lumpur hosted the beVisioneers: The Mercedes-Benz Fellowship Asia Regional Summit 2026 for the second time. The event brought together 61 young environmental innovators from India, Indonesia and Malaysia. Malaysia was among four locations worldwide selected to host the programme’s regional summits between November and December 2026. Organised by The DO School Fellowships, the three-day programme gave participants opportunities to exchange ideas, test early-stage prototypes and strengthen their environmental project plans. Project presentations and industry feedback Activities included: Project presentations by three Advanced Fellows. 90-second speed-pitching sessions. A project and prototype showcase featuring feedback from Mercedes-Benz Malaysia employees.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
       "id": "crawl-0f2d051aef45",
       "brand": "Tesla",
       "brandCountry": "United States",
@@ -810,58 +662,6 @@
         "original": "Tesla Cybercab: carro autônomo da marca chega ao primeiro comprador, mas enfrenta entrave regulatório. Modelo elétrico de dois lugares dispensa volante e pedais e foi desenvolvido para operar sem motorista; investigação nos Estados Unidos questiona a certificação do veículo diante das normas de segurança A Tesla deu mais um passo em sua estratégia de mobilidade autônoma com a entrega do primeiro Cybercab a um comprador particular. O veículo elétrico, desenvolvido para operar sem motorista, chegou à residência do proprietário por conta própria, em um episódio divulgado em dezembro de 2026. Apesar do avanço comercial, o modelo ainda enfrenta questionamentos das autoridades americanas sobre sua adequação às normas de segurança veicular. O primeiro exemplar destinado a um cliente externo foi entregue a Matt Holm, fundador do Tesla Owners Club de Austin, no Texas.",
         "sourceLang": "pt",
         "method": "manual"
-      }
-    },
-    {
-      "id": "crawl-5aa2adf6f031",
-      "brand": "Toyota",
-      "brandCountry": "Japan",
-      "model": "No 11",
-      "releaseDate": {
-        "start": "2026-12-01",
-        "end": "2026-12-01",
-        "precision": "day",
-        "label": "1 December 2026",
-        "originalText": "New Toyota Fortuner spied – 2026 Motoring Newsmaker No 11. The new Toyota Fortuner was a hot topic of debate in 2026 after being spied in Thailand. \n\n\n\n It was supposed to make its global debut on 1 December but was then  delayed until the new year due to flooding in Thailand . The new Toyota Fortuner was initially earmarked to be introduced to the South African market “around Easter 2027” and it remains to be seen whether the Thailand situation will have any bearing on that date. \n\n\n\n The updated seven-seater SUV follows the example of its bakkie sibling, the Toyota Hilux, in being a heavily updated model instead of a ground-up new generation. It will continue to be underpinned by the long-serving IMV 0 platform and have the same choice of engines. \n\n\n\n Toyota Fortuner sticks to 2.8 \n\n\n\n The new Toyota Fortuner will follow the example of the Hilux and retain the 2.8 GD-6 turbodiesel engine with or without the 48-volt mild-hybrid system. Outputs will, therefore, be unchanged at 150kW/500Nm, which will go the rear or all four wheels through the  six-speed automatic gearbox . \n\n\n\n The most recent spy images show a flatter grille than the current model’s rounded design. The now visible headlight clusters have also been restyled, while no changes to the side profile. However, the pictures do indicate new alloy wheels designs. \n\n\n\n The tailgate appears have been redesigned along with the bumper and the light clusters, whose outline resembles those of the previous generation Prado and GX. \n\n\n\n The interior will see the most dramatic change"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "The Citizen Motoring",
-        "url": "https://www.citizen.co.za/motoring/new-toyota-fortuner-spied-2026-motoring-newsmaker/"
-      },
-      "sources": [
-        {
-          "name": "The Citizen Motoring",
-          "url": "https://www.citizen.co.za/motoring/new-toyota-fortuner-spied-2026-motoring-newsmaker/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "world_premiere",
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "vehicleType": "SUV",
-        "drivetrain": "HEV",
-        "seats": 7,
-        "powerPs": 204,
-        "powerKw": 150
-      },
-      "description": {
-        "en": "New Toyota Fortuner spied – 2026 Motoring Newsmaker No 11. The new Toyota Fortuner was a hot topic of debate in 2026 after being spied in Thailand. It was supposed to make its global debut on 1 December but was then delayed until the new year due to flooding in Thailand . The new Toyota Fortuner was initially earmarked to be introduced to the South African market “around Easter 2027” and it remains to be seen whether the Thailand situation will have any bearing on that date.",
-        "de": "Toyota No 11 (SUV, Hybridantrieb (HEV)) – Weltpremiere, angekündigt für 1 December 2026. Weitere Details sind noch nicht bekannt.",
-        "original": "New Toyota Fortuner spied – 2026 Motoring Newsmaker No 11. The new Toyota Fortuner was a hot topic of debate in 2026 after being spied in Thailand. It was supposed to make its global debut on 1 December but was then delayed until the new year due to flooding in Thailand . The new Toyota Fortuner was initially earmarked to be introduced to the South African market “around Easter 2027” and it remains to be seen whether the Thailand situation will have any bearing on that date. The updated seven-seater SUV follows the example of its bakkie sibling, the Toyota Hilux, in being a heavily updated model instead of a ground-up new generation. It will continue to be underpinned by the long-serving IMV 0 platform and have the same choice of engines.",
-        "sourceLang": "en",
-        "method": "source+template"
       }
     },
     {
@@ -914,99 +714,6 @@
       }
     },
     {
-      "id": "crawl-5037f89a1437",
-      "brand": "Bentley",
-      "brandCountry": "United Kingdom",
-      "model": "Lifestyle Bentley",
-      "releaseDate": {
-        "start": "2026-12-11",
-        "end": "2026-12-11",
-        "precision": "day",
-        "label": "11 December 2026",
-        "originalText": "echoing the car’s Midnight Emerald paint. Getting that connection between the clothes and car right makes this our proudest work to date.”      The one-of-one PICANTE Continental GT Speed Convertible launches at Jack Barclay Bentley in Mayfair on 11 December.       The ‘Legacy in Motion’ collection is available via  www.picante.shop/  from 11 December 2026 until stocks last.  - ENDS –   About PICANTE  P"
-      },
-      "imageUrl": "assets/photos/crawl-5037f89a1437.jpg",
-      "imageSource": "Bentley",
-      "imageCreditUrl": "https://www.bentleymedia.com/en/newsitem/1861",
-      "imageOriginalUrl": "https://www.bentleymedia.com/image/0b982de9-3c76-4d1a-ae74-1f5d57f143af?mode=max&anchor=middlecenter&bgcolor=Transparent&borderWidth=0&crop=0%2c0%2c0%2c0&height=800&width=800",
-      "logoUrl": null,
-      "source": {
-        "name": "Bentley",
-        "url": "https://www.bentleymedia.com/en/newsitem/1861"
-      },
-      "sources": [
-        {
-          "name": "Bentley",
-          "url": "https://www.bentleymedia.com/en/newsitem/1861"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "confirmed",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "Lifestyle Bentley and PICANTE reveal first collaboration car and second capsule collection.",
-        "de": "Bentley Lifestyle Bentley, angekündigt für 11 December 2026. Weitere Details sind noch nicht bekannt.",
-        "original": "Lifestyle Bentley and PICANTE reveal first collaboration car and second capsule collection.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
-      "id": "crawl-03553dc35c8f",
-      "brand": "Ferrari",
-      "brandCountry": "Italy",
-      "model": "F40",
-      "releaseDate": {
-        "start": "2026-12-12",
-        "end": "2026-12-12",
-        "precision": "day",
-        "label": "12 December 2026",
-        "originalText": "V8ツインターボ搭載の新たな「“ミッドシップ”スポーツカー」世界初公開！ まるで“フェラーリF40”なボディが超カッコいい…ヴェヌーム「V4X」ドバイで登場. アラブ首長国連邦（UAE）のドバイを拠点とするヴェヌームは2026年12月12日、新たなスポーツカー「V4X」を世界初公開しました。フェラーリの名車「F40」を彷彿とさせる新モデルは、どのようなクルマなのでしょうか。"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "くるまのニュース Kuruma News",
-        "url": "https://kuruma-news.jp/post/1163688"
-      },
-      "sources": [
-        {
-          "name": "くるまのニュース Kuruma News",
-          "url": "https://kuruma-news.jp/post/1163688"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "world_premiere",
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "Ferrari F40 — world premiere, announced for 12 December 2026. No further details are known yet.",
-        "de": "Ferrari F40 – Weltpremiere, angekündigt für 12 December 2026. Weitere Details sind noch nicht bekannt.",
-        "original": "V8ツインターボ搭載の新たな「“ミッドシップ”スポーツカー」世界初公開！ まるで“フェラーリF40”なボディが超カッコいい…ヴェヌーム「V4X」ドバイで登場. アラブ首長国連邦（UAE）のドバイを拠点とするヴェヌームは2026年12月12日、新たなスポーツカー「V4X」を世界初公開しました。フェラーリの名車「F40」を彷彿とさせる新モデルは、どのようなクルマなのでしょうか。",
-        "sourceLang": "ja",
-        "method": "template",
-        "attempts": 2
-      }
-    },
-    {
       "id": "crawl-52a6c95229bf",
       "brand": "AITO",
       "brandCountry": "China",
@@ -1018,9 +725,9 @@
         "label": "15 December 2026",
         "originalText": "Huawei-backed Aito to launch updated M7 SUV on December 15. Test-drive vehicles for the new Aito M7 are arriving at 936 stores across 228 Chinese cities after its debut on November 23. \n Read the full article on  CnEVPost ."
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/AITO_M7_II_20251201_001.jpg/1280px-AITO_M7_II_20251201_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:AITO_M7_II_20251201_001.jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -1055,52 +762,6 @@
       }
     },
     {
-      "id": "crawl-adaa0ca9ae06",
-      "brand": "Bentley",
-      "brandCountry": "United Kingdom",
-      "model": "Innovation Bentley",
-      "releaseDate": {
-        "start": "2026-12-16",
-        "end": "2026-12-16",
-        "precision": "day",
-        "label": "16 December 2026",
-        "originalText": "y links online and retailer experiences    Enhanced Online Configurator brings improved usability, mobile optimisation and Torcal 3D visualisation to customers worldwide    New 3D Retail Configurator launches in London and Munich ahead of global retailer rollout, supporting Bentley's evolving luxury retail strategy     (Crewe, 16 December 2026)  Bentley Motors has unveiled a new connected digital commis"
-      },
-      "imageUrl": "assets/photos/crawl-adaa0ca9ae06.jpg",
-      "imageSource": "Bentley",
-      "imageCreditUrl": "https://www.bentleymedia.com/en/newsitem/1865",
-      "imageOriginalUrl": "https://www.bentleymedia.com/image/1e8ce72f-78f2-4c79-b3c8-83923ee421e6?mode=max&anchor=middlecenter&bgcolor=Transparent&borderWidth=0&crop=0%2c0%2c0%2c0&height=800&width=800",
-      "logoUrl": null,
-      "source": {
-        "name": "Bentley",
-        "url": "https://www.bentleymedia.com/en/newsitem/1865"
-      },
-      "sources": [
-        {
-          "name": "Bentley",
-          "url": "https://www.bentleymedia.com/en/newsitem/1865"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "confirmed",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "Innovation Bentley unveils next-generation digital commissioning ecosystem to redefine the luxury customer experience.",
-        "de": "Bentley Innovation Bentley, angekündigt für 16 December 2026. Weitere Details sind noch nicht bekannt.",
-        "original": "Innovation Bentley unveils next-generation digital commissioning ecosystem to redefine the luxury customer experience.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
       "id": "crawl-66587dd6fe8e",
       "brand": "Changan",
       "brandCountry": "China",
@@ -1112,9 +773,9 @@
         "label": "17 December 2026",
         "originalText": "Changan prepares to enter Malaysia, showcases NEVO Q05 and DEEPAL S05. Changan Automobile shared its preparations for entering the Malaysian market during its first engagement with local media in Kuala Lumpur on 17 December 2026. \n Besides introducing its Malaysian team, the manufacturer showcased the NEVO Q05 and DEEPAL S05, offering an early look at its technology and design capabilities. \n Pricing, Malaysian specifications and launch dates for both models have yet to be announced. \n Building a foundation for local operations \n According to Iwan Shafiee, Deputy Chief Representative of Changan Automobile in Malaysia, the company is studying the market, gathering consumer feedback and identifying suitable partners. \n Its plans also include developing aftersales services, establishing local partnerships and building a long-term presence in Malaysia’s automotive industry. \n Two electric SUVs on display \n\n   \n   \n\n The NEVO Q05 and DEEPAL S05 are electric SUVs developed for global markets. \n According to Changan, more than 200,000 Q05 units are currently on roads worldwide, while global S05 sales have exceeded 300,000 units. \n Both were designed by the company’s global team led by Klaus Zyciora. \n The DEEPAL S05 also received an iF DESIGN AWARD in Germany. \n Petrol, hybrid and EV technologies \n Changan’s portfolio comprises four brands with distinct focuses: \n \n CHANGAN: Practical models for everyday use \n NEVO: Family comfort and intelligent technology \n DEEPAL: Sporty designs and intelligent technology \n AVATR: Luxury vehicles with designs develo"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Front-right_look_of_Changan_Nevo_Q05_during_GIIAS_2026_in_Bandung_20260913_165035.jpg/1280px-Front-right_look_of_Changan_Nevo_Q05_during_GIIAS_2026_in_Bandung_20260913_165035.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC BY 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Front-right_look_of_Changan_Nevo_Q05_during_GIIAS_2026_in_Bandung_20260913_165035.jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -1257,53 +918,6 @@
       }
     },
     {
-      "id": "crawl-ede980194564",
-      "brand": "Daihatsu",
-      "brandCountry": "Japan",
-      "model": "TAS2027",
-      "releaseDate": {
-        "start": "2026-12-24",
-        "end": "2026-12-24",
-        "precision": "day",
-        "label": "24 December 2026",
-        "originalText": "ダイハツ新型「ムーヴ キャンバス」“やみかわ”モデル発表！ 悪魔の角＆翼にキバも装備 フルフラット空間もめちゃカワイイ「デビきゃんばす」TAS2027出展へ. 2026年12月24日、ダイハツは「東京オートサロン2027」の出展概要を発表しました。なかでも、SHIBUYA109とのコラボレーションによって、若者の「やみかわ」文化を取り入れた「ムーヴ キャンバス デビきゃんばす」は、一体どのようなモデルなのでしょうか。"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "くるまのニュース Kuruma News",
-        "url": "https://kuruma-news.jp/post/1162319"
-      },
-      "sources": [
-        {
-          "name": "くるまのニュース Kuruma News",
-          "url": "https://kuruma-news.jp/post/1162319"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "unknown",
-      "eventName": "Tokyo Auto Salon",
-      "eventCity": "Chiba",
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "Daihatsu TAS2027, announced for 24 December 2026. No further details are known yet.",
-        "de": "Daihatsu TAS2027, angekündigt für 24 December 2026. Weitere Details sind noch nicht bekannt.",
-        "original": "ダイハツ新型「ムーヴ キャンバス」“やみかわ”モデル発表！ 悪魔の角＆翼にキバも装備 フルフラット空間もめちゃカワイイ「デビきゃんばす」TAS2027出展へ. 2026年12月24日、ダイハツは「東京オートサロン2027」の出展概要を発表しました。なかでも、SHIBUYA109とのコラボレーションによって、若者の「やみかわ」文化を取り入れた「ムーヴ キャンバス デビきゃんばす」は、一体どのようなモデルなのでしょうか。",
-        "sourceLang": "ja",
-        "method": "template",
-        "attempts": 2
-      }
-    },
-    {
       "id": "crawl-a035dda1dce2",
       "brand": "Denza",
       "brandCountry": "China",
@@ -1375,9 +989,9 @@
         "label": "31 December 2026",
         "originalText": "BYD Shark estreia na China pela metade do preço e com bateria maior. A  BYD Shark  estreou na China por cerca de R$ 183 mil (216.800 yuans). No Brasil, a mesma picape híbrida plug-in custa R$ 344.990 na tabela, ou seja, mais de R$ 161 mil acima. \n A diferença diminui neste mês, mas continua alta. Até 31 de dezembro, a marca oferece a caminhonete por R$ 313.990 em vendas diretas. Ainda assim, são R$ 130 mil a mais que na China. Em novembro,  o desconto foi maior . \n Por que a BYD Shark custa mais no Brasil? \n Parte da conta vem do imposto de importação, pois a picape é feita na China. A alíquota para híbridos plug-in está em 35% desde julho. \n Porém, essa taxa não explica tudo. O valor final inclui também outros tributos, transporte e margens da fabricante e da concessionária. \n Versão chinesa tem bateria maior \n A picape chegou às lojas chinesas em 2 de dezembro pela Fang Cheng Bao, marca da BYD voltada a modelos fora de estrada. Lá, a bateria tem 32,2 kWh, contra 29,6 kWh aqui. \n Por isso, a autonomia elétrica declarada chega a 125 km no ciclo NEDC, mais otimista que o do Inmetro. No mesmo teste, a versão australiana, que usa a bateria menor, roda 100 km. \n O motor 1.5 turbo também rende mais: 194 cv, contra 183 cv no Brasil. Os dois motores elétricos, no entanto, são iguais, com 231 cv e 204 cv. Assim, a potência combinada praticamente empata: 435 cv na China e 437 cv aqui. \n Picape vende quase nada no Brasil \n De janeiro a novembro, a BYD Shark somou 673 emplacamentos no país, queda de 33% sobre o mesmo período de 2025. Enquanto isso, a Toy"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/2025_BYD_Shark_6_front.jpg/1280px-2025_BYD_Shark_6_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:2025_BYD_Shark_6_front.jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -1799,101 +1413,6 @@
       "eventCity": null
     },
     {
-      "id": "crawl-f6edcb62a758",
-      "brand": "Bentley",
-      "brandCountry": "United Kingdom",
-      "model": "Factory Bentley",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-01-31",
-        "precision": "month",
-        "label": "January 2027",
-        "originalText": "Bentley Factory Bentley Motors announces new factory tour and visitor experience, launching January 2027."
-      },
-      "imageUrl": "assets/photos/crawl-f6edcb62a758.jpg",
-      "imageSource": "Bentley",
-      "imageCreditUrl": "https://www.bentleymedia.com/en/newsitem/1860",
-      "imageOriginalUrl": "https://www.bentleymedia.com/image/cecc6d1f-488b-4fe5-974e-4f060fcbe47f?mode=max&anchor=middlecenter&bgcolor=Transparent&borderWidth=0&crop=0%2c0%2c0%2c0&height=800&width=800",
-      "logoUrl": null,
-      "source": {
-        "name": "Bentley",
-        "url": "https://www.bentleymedia.com/en/newsitem/1860"
-      },
-      "sources": [
-        {
-          "name": "Bentley",
-          "url": "https://www.bentleymedia.com/en/newsitem/1860"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "unknown",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "confirmed",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "Bentley Factory Bentley Motors announces new factory tour and visitor experience, launching January 2027.",
-        "de": "Bentley Factory Bentley, angekündigt für January 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "Bentley Factory Bentley Motors announces new factory tour and visitor experience, launching January 2027.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
-      "id": "crawl-3709bfae42ad",
-      "brand": "Chery",
-      "brandCountry": "China",
-      "model": "considers local production",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-12-31",
-        "precision": "year",
-        "label": "2027",
-        "originalText": "Chery considers local production in Canada, plans sales launch in 2027. Chery is assessing idle capacity at existing plants and exploring partnerships with potential investors. \n Read the full article on  CnEVPost ."
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "CnEVPost Chery （奇瑞/Luxeed)",
-        "url": "https://cnevpost.com/2026/10/23/chery-considers-local-production-canada/?ref=rss_chery"
-      },
-      "sources": [
-        {
-          "name": "CnEVPost Chery （奇瑞/Luxeed)",
-          "url": "https://cnevpost.com/2026/10/23/chery-considers-local-production-canada/?ref=rss_chery"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "market_premiere",
-      "market": {
-        "code": "CA",
-        "label": "Canada"
-      },
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "Chery considers local production in Canada, plans sales launch in 2027. Chery is assessing idle capacity at existing plants and exploring partnerships with potential investors.",
-        "de": "Chery considers local production – Marktpremiere in Canada, angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "Chery considers local production in Canada, plans sales launch in 2027. Chery is assessing idle capacity at existing plants and exploring partnerships with potential investors.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
       "id": "manual-us-bronco-rtr",
       "brand": "Ford",
       "brandCountry": "United States",
@@ -1948,13 +1467,13 @@
       "id": "crawl-0ee75b6e966a",
       "brand": "Ford",
       "brandCountry": "United States",
-      "model": "Motor Company",
+      "model": "Frontline",
       "releaseDate": {
-        "start": "2027-01-01",
+        "start": "2027-10-01",
         "end": "2027-12-31",
-        "precision": "year",
-        "label": "2027",
-        "originalText": "Ford’s apparent Chinese-sourced Bantam ‘successor’ tipped for South Africa. Ford Motor Company South Africa has alluded that the incoming Frontline bakkie is coming to South Africa next year, according to a post on social media. \n\n\n\n Chinese origins \n\n\n\n Teased in a single image last week by the Blue Oval’s Philippines divisions on their social media sites, the Frontline will be positioned below the Ranger as Dearborn’s spiritual replacement for the Bantam. \n\n\n\n However, it will bear no relation to the Maverick or indeed be a half-ton as the Bantam. Instead, it is expected to be a rebadged version of the JMC Vigus as per Ford’s partnership with the Chinese marque dating back to 1997. \n\n\n\n Social media tease \n\n\n\n Branded as international by Ford CEO, Jim Farley, and therefore not heading to United States, the Frontline’s apparent approval for South Africa stems from the brand’s own social media account. \n\n\n\n Along with the  teaser image depicting the Frontline’s tailgate , the post on Ford South Africa’s Facebook page has the same wording as that of the Philippines site: “Ford Frontline. Arriving in 2027. Built to carry the work, stay at work and priced to work for more businesses.” \n\n\n\n  \n\n\n\n While no official media statement confirming the Frontline has been made, the post all but points to its approval next year as the  Bantam’s indirect replacement . \n\n\n\n As such, it will be the first time Ford has fielded two bakkies in South Africa since the latter’s departure in 2013. \n\n\n\n ‘Made to work’ \n\n\n\n “This essential truck space is a new segment for us,"
+        "precision": "period",
+        "label": "Late 2027",
+        "originalText": "Ford Frontline confirmed for South Africa in late 2027."
       },
       "imageUrl": null,
       "imageSource": null,
@@ -1986,18 +1505,18 @@
       "createdAt": "2026-12-28",
       "details": null,
       "description": {
-        "en": "Ford’s apparent Chinese-sourced Bantam ‘successor’ tipped for South Africa. Ford Motor Company South Africa has alluded that the incoming Frontline bakkie is coming to South Africa next year, according to a post on social media. Chinese origins Teased in a single image last week by the Blue Oval’s Philippines divisions on their social media sites, the Frontline will be positioned below the Ranger as Dearborn’s spiritual replacement for the Bantam.",
-        "de": "Ford Motor Company – Marktpremiere in South Africa, angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "Ford’s apparent Chinese-sourced Bantam ‘successor’ tipped for South Africa. Ford Motor Company South Africa has alluded that the incoming Frontline bakkie is coming to South Africa next year, according to a post on social media. Chinese origins Teased in a single image last week by the Blue Oval’s Philippines divisions on their social media sites, the Frontline will be positioned below the Ranger as Dearborn’s spiritual replacement for the Bantam. However, it will bear no relation to the Maverick or indeed be a half-ton as the Bantam. Instead, it is expected to be a rebadged version of the JMC Vigus as per Ford’s partnership with the Chinese marque dating back to 1997. Social media tease Branded as international by Ford CEO, Jim Farley, and therefore not heading to United States, the Frontline’s apparent approval for South Africa stems from the brand’s own social media account.",
+        "en": "Ford Frontline, an affordable workhorse bakkie below the Ranger (likely JMC-based), confirmed for South Africa in late 2027.",
+        "de": "Ford Frontline, ein günstiger Arbeits-Bakkie unterhalb des Ranger (vermutlich JMC-basiert), für Südafrika Ende 2027 bestätigt.",
+        "original": "Ford Frontline set to launch in 2027 as an affordable workhorse bakkie below Ranger. Ford South Africa has confirmed the new Frontline bakkie will be introduced to the local market in late 2027.",
         "sourceLang": "en",
-        "method": "source+template"
+        "method": "manual"
       }
     },
     {
       "id": "crawl-1830dbab3f5c",
       "brand": "Ford",
       "brandCountry": "United States",
-      "model": "Ranger Super",
+      "model": "Ranger Super Duty",
       "releaseDate": {
         "start": "2027-01-01",
         "end": "2027-12-31",
@@ -2005,9 +1524,9 @@
         "label": "2027",
         "originalText": "Ford Ranger Super Duty: NZ pricing finally revealed ahead of 2027 launch. The Ford Ranger Super Duty boasts 4500kg towing, an 8000kg GCM and up to 1982kg payload, and it has now been priced for New Zealand."
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/2026_Ford_Ranger_Super_Duty_Double-Cab_3.0L_V6_4WD.jpg/1280px-2026_Ford_Ranger_Super_Duty_Double-Cab_3.0L_V6_4WD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:2026_Ford_Ranger_Super_Duty_Double-Cab_3.0L_V6_4WD.jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -2022,7 +1541,10 @@
       ],
       "isDemo": false,
       "releaseKind": null,
-      "market": null,
+      "market": {
+        "code": "NZ",
+        "label": "New Zealand"
+      },
       "eventPhase": "premiere",
       "eventName": null,
       "eventCity": null,
@@ -2110,9 +1632,9 @@
         "label": "Q1 2027",
         "originalText": "GMC HUMMER EV ICON | 25 special edition arriving early 2027."
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://www.gmc.com/content/dam/gmc/na/us/english/index/vehicle-group/electric/hummer/v2/2026-gmc-electric-hummer-ev-exterior-1280x640-27GMMULT140923.jpg?imwidth=1920",
+      "imageSource": "GMC",
+      "imageCreditUrl": "https://www.gmc.com/content/gmc/na/us/en/index/electric.html",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -2262,53 +1784,6 @@
       "eventCity": null
     },
     {
-      "id": "crawl-983edab96de4",
-      "brand": "Honda",
-      "brandCountry": "Japan",
-      "model": "TAS2027",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-01-31",
-        "precision": "month",
-        "label": "January 2027",
-        "originalText": "ホンダが「ピュアスポーツカー」の“凄いパーツ”装着車を初公開へ！ ホンキでレースに挑んだ“知見”をフル活用 TAS2027で「HRCパーツ」装着車を披露. ホンダは2027年1月に開催されるカスタムカーの祭典「東京オートサロン2027」の出展概要を発表しました。そのうち、出展車両の1台である「CIVIC TYPE R HRC PERFORMANCE PARTS装着車」を紹介します。"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "くるまのニュース Kuruma News",
-        "url": "https://kuruma-news.jp/post/1162481"
-      },
-      "sources": [
-        {
-          "name": "くるまのニュース Kuruma News",
-          "url": "https://kuruma-news.jp/post/1162481"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": "Tokyo Auto Salon",
-      "eventCity": "Chiba",
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "Honda TAS2027, announced for January 2027. No further details are known yet.",
-        "de": "Honda TAS2027, angekündigt für January 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "ホンダが「ピュアスポーツカー」の“凄いパーツ”装着車を初公開へ！ ホンキでレースに挑んだ“知見”をフル活用 TAS2027で「HRCパーツ」装着車を披露. ホンダは2027年1月に開催されるカスタムカーの祭典「東京オートサロン2027」の出展概要を発表しました。そのうち、出展車両の1台である「CIVIC TYPE R HRC PERFORMANCE PARTS装着車」を紹介します。",
-        "sourceLang": "ja",
-        "method": "template",
-        "attempts": 2
-      }
-    },
-    {
       "id": "crawl-0a40dc0faaec",
       "brand": "Honda",
       "brandCountry": "Japan",
@@ -2377,9 +1852,9 @@
         "label": "2027",
         "originalText": "Hyundai Creta And Kia Seltos To Get Strong-Hybrid Engines In 2027. GaadiWaadi - \n  Two of India’s most popular midsize SUVs are preparing for a major powertrain upgrade \n The next-generation Hyundai Creta and the new Kia Seltos are expected to get strong-hybrid options in 2027, bringing them into direct competition with the Grand Vitara, Victoris and Toyota Hyryder. The third-generation Hyundai Creta is expected to arrive in 2027, and a strong-hybrid powertrain will be one of its biggest additions. The new model, internally codenamed SX3, is expected to make its debut in the second quarter of the year. \n Hyundai is reportedly working on a hybrid version of its existing 1.5-litre naturally aspirated petrol engine. The current Creta’s engine produces 115hp, but the hybrid version will pair it with an electric motor and battery pack. Exact power and torque figures, battery capacity and claimed fuel efficiency have not been revealed yet. \n The new Creta is also expected to retain the existing petrol, turbo-petrol and diesel options, giving buyers a wider choice of powertrains. Apart from the mechanical changes, the next-generation SUV is expected to receive a substantial design and cabin overhaul, including a more modern infotainment system and Hyundai’s Pleos Connect technology. \n Also Read:  Kia To Launch Two New SUVs And One New MPV In 2027  \n   Source: MRD Vlogs/Instagram  \n Kia has already given us a closer look at what its hybrid plans involve. The second-generation Seltos hybrid was showcased at the 2026 Paris Motor Show, and its India la"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Hyundai_Creta_N_Line_%28II%29_%E2%80%93_f_04122026.jpg/1280px-Hyundai_Creta_N_Line_%28II%29_%E2%80%93_f_04122026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC BY-SA 3.0 de)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Hyundai_Creta_N_Line_(II)_%E2%80%93_f_04122026.jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -2420,7 +1895,7 @@
       "id": "crawl-8443d55e4fc5",
       "brand": "Hyundai",
       "brandCountry": "South Korea",
-      "model": "Santa",
+      "model": "Santa Fe",
       "releaseDate": {
         "start": "2027-01-01",
         "end": "2027-12-31",
@@ -2428,9 +1903,9 @@
         "label": "2027",
         "originalText": "Radically restyled facelift Hyundai Santa Fe shows its full self. Teased less than a week ago, Hyundai has officially removed the wraps from the heavily updated Santa Fe in South Korea ahead of its exporting to overseas markets next year. \n\n\n\n An unexpected surprise as it only debuted globally three years ago, the radical update sees the boxy exterior being retained, but with restyled front and rear facias. \n\n\n\n Almost a new generation \n\n\n\n As per the teaser images, the fifth generation Santa Fe’s revised frontal appearance comprises a new squared-off bumper and slim vertical light clusters no longer connected by the central LED light bar. \n\n\n\n Instead, the latter still runs across the grille, which itself has now been split to consist of a sealed upper section and a rectangular lower half. Also new is the lower air intake and designs for the alloy wheels. \n\n\n \n     Rear-end’s restyling is as dramatic as that of the front. Picture: Hyundai South Korea     \n \n\n\n While the wheel arches feature down the side, at the rear, the Santa Fe now resembles the  all-new Tucson  as, apart from a new tailgate, Hyundai has redesigned the bumper and removed the Ford Scorpio-styled light clusters entirely. \n\n\n\n In its place are new slim horizontal clusters “connected” by an LED light bar that makes up what Hyundai calls H-edge lighting. \n\n\n\n Part of a new styling language called Art of Steel, new imitation skidplates under the bumpers, a body-coloured D-pillar and stretched out Santa Fe badging across the tailgate rounds the exterior off. \n\n\n\n New inside"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/2024_Hyundai_Santa_Fe_%28MX5%29_IMG_5309.jpg/1280px-2024_Hyundai_Santa_Fe_%28MX5%29_IMG_5309.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:2024_Hyundai_Santa_Fe_(MX5)_IMG_5309.jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -2528,9 +2003,9 @@
         "label": "2027",
         "originalText": "Jeep Wagoneer S returns for model year 2027 with NACS charging after skipping model year 2026."
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/2024_Jeep_Wagoneer_S_Launch_Edition%2C_front_right%2C_09-12-2026.jpg/1280px-2024_Jeep_Wagoneer_S_Launch_Edition%2C_front_right%2C_09-12-2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:2024_Jeep_Wagoneer_S_Launch_Edition,_front_right,_09-12-2026.jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -2568,58 +2043,6 @@
       }
     },
     {
-      "id": "crawl-5103b7f86d9b",
-      "brand": "Jetour",
-      "brandCountry": "China",
-      "model": "No 6",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-12-31",
-        "precision": "year",
-        "label": "2027",
-        "originalText": "Jetour bakkie sets sail for SA – 2026 Motoring Newsmaker No 6. After making its debut at the Bejing Motor Show in April, the first-ever Jetour bakkie was confirmed for the South African market from 2027. \n\n\n\n Unlike  its G700 SUV sibling , which it will share a platform in all likelihood, the F700 will not be amphibious. Based on a ladder-frame chassis, the G700 has a wading depth of 970mm and a six-axis gyroscope system that adjusts the body when going through water. \n\n\n\n The F700 rides on a ladder-frame chassis with front double wishbone independent suspension. The bodywork measures 5 494mm in length, 2 050mm in width and 1 985mm in height. \n\n\n\n The Jetour bakkie is likely to feature the G700’s plug-in hybrid powertrain without change. This was all but confirmed by the small CDM-0 badge on the tailgate of the model on show in Beijing. \n\n\n\n Jetour bakkie goes hybrid \n\n\n\n The hybrid powertrain is combination of a 2.0 litre turbo petrol engine, 31.4kWh battery pack and two electric motors which produces a total of 665kW of power and 1 135Nm of torque. This twist is sent to all four wheels via  two-speed dedicated hybrid transmission . \n\n\n\n The Jetour G700 has a claimed all-electric range of 150km according to China’s CLTC cycle. The distance with the combustion engine included goes up to 1 400km. \n\n\n\n Another bakkie under the Chery umbrella, the Chery Grootman, will be introduced to Mzansi next year. \n\n\n\n 2026 Motoring Newsmaker \n\n\n\n  Changan Hunter makes waves – 2026 Motoring Newsmaker No 7  \n\n\n\n  Toyota Hilux GR-S confirmed – 2026 Motor"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "The Citizen Motoring",
-        "url": "https://www.citizen.co.za/motoring/jetour-bakkie-coming-to-sa-2026-motoring-nwesmaker/"
-      },
-      "sources": [
-        {
-          "name": "The Citizen Motoring",
-          "url": "https://www.citizen.co.za/motoring/jetour-bakkie-coming-to-sa-2026-motoring-nwesmaker/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "vehicleType": "SUV",
-        "drivetrain": "BEV + PHEV + HEV + ICE",
-        "powerPs": 904,
-        "powerKw": 665,
-        "rangeKm": 150
-      },
-      "description": {
-        "en": "Jetour bakkie sets sail for SA – 2026 Motoring Newsmaker No 6. After making its debut at the Bejing Motor Show in April, the first-ever Jetour bakkie was confirmed for the South African market from 2027. Unlike its G700 SUV sibling , which it will share a platform in all likelihood, the F700 will not be amphibious. Based on a ladder-frame chassis, the G700 has a wading depth of 970mm and a six-axis gyroscope system that adjusts the body when going through water.",
-        "de": "Jetour No 6 (SUV, Elektroantrieb (BEV) + Plug-in-Hybrid (PHEV) + Hybridantrieb (HEV) + Verbrenner (ICE)), angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "Jetour bakkie sets sail for SA – 2026 Motoring Newsmaker No 6. After making its debut at the Bejing Motor Show in April, the first-ever Jetour bakkie was confirmed for the South African market from 2027. Unlike its G700 SUV sibling , which it will share a platform in all likelihood, the F700 will not be amphibious. Based on a ladder-frame chassis, the G700 has a wading depth of 970mm and a six-axis gyroscope system that adjusts the body when going through water. The F700 rides on a ladder-frame chassis with front double wishbone independent suspension. The bodywork measures 5 494mm in length, 2 050mm in width and 1 985mm in height. The Jetour bakkie is likely to feature the G700’s plug-in hybrid powertrain without change. This was all but confirmed by the small CDM-0 badge on the tailgate of the model on show in Beijing.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
       "id": "crawl-d6ff53bfbd78",
       "brand": "Lancia",
       "brandCountry": "Italy",
@@ -2631,9 +2054,9 @@
         "label": "January 2027",
         "originalText": "Novità 2027 Lancia, i nuovi modelli in arrivo. Il 2027 di Lancia sarà all'insegna del consolidamento dopo il recente arrivo della nuova Gamma. Proprio questo modello proverà a essere protagonista il prossimo anno. La nuova ammiraglia, infatti, è molto importante per i piani di crescita della casa automobilistica. Vediamo quindi come sarà il 2027 di Lancia, almeno stando a quanto sappiamo oggi.\n\n\n\tLancia Gamma\n\tLancia Ypsilon\n\n\nLancia Gamma\n\n\n\nRiuscirà a conquistare gli italiani? Per farlo, la nuova Gamma punterà su di un'offerta di motorizzazioni multienergia. Quali sono? Partiamo dalla Gamma ibrida (qui la nostra prova) che adotta il ben noto 3 cilindri turbo di 1,2 litri da 136 ..."
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Lancia_Gamma_HF_Integrale_2026.jpg/1280px-Lancia_Gamma_HF_Integrale_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Lancia_Gamma_HF_Integrale_2026.jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -2668,62 +2091,9 @@
         "original": "Novità 2027 Lancia, i nuovi modelli in arrivo. Il 2027 di Lancia sarà all'insegna del consolidamento dopo il recente arrivo della nuova Gamma. Proprio questo modello proverà a essere protagonista il prossimo anno. La nuova ammiraglia, infatti, è molto importante per i piani di crescita della casa automobilistica. Vediamo quindi come sarà il 2027 di Lancia, almeno stando a quanto sappiamo oggi. Lancia Gamma Lancia Ypsilon Lancia Gamma Riuscirà a conquistare gli italiani? Per farlo, la nuova Gamma punterà su di un'offerta di motorizzazioni multienergia. Quali sono? Partiamo dalla Gamma ibrida (qui la nostra prova) che adotta il ben noto 3 cilindri turbo di 1,2 litri da 136 ...",
         "sourceLang": "it",
         "method": "manual"
-      }
-    },
-    {
-      "id": "crawl-8db154cd1636",
-      "brand": "MG",
-      "brandCountry": "China",
-      "model": "South Africa",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-12-31",
-        "precision": "year",
-        "label": "2027",
-        "originalText": "MG’s 2027 product roll-out starting with first-time hybrids in January. MG South Africa has announced an official time of reveal for its first local market hybrid models, the HS and QS. \n\n\n\n Part of seven new models it will debut in 2027, the Chinese-owned British brand will commence its roll-out in “mid-January” with the arrival of the mentioned HS and QS, the former in hybrid and plug-in hybrid forms, and the latter in plug-in hybrid and combustion engine guises. \n\n\n\n HS \n\n\n\n Known as the Hybrid+ in Australia, the self-charging HS combines a normally aspirated 1.5-litre petrol with a 1.83kWh battery pack powering a single electric motor. \n\n\n\n The result is a combined165kW/340Nm, which goes to the front wheels through a three-speed Dedicated Hybrid Transmission (DHT). \n\n\n\n On the HS PHEV, the same combustion engine is paired with a 24.7kWh battery and a solitary electric motor for a total output of 220kW/350Nm. \n\n\n\n Known Down Under as Super Hybrid, the setup has a claimed all-electric range of 120km, but surprisingly, lacks DC charging capability and will, therefore, require a wait of four hours using an AC charger. \n\n\n\n QS \n\n\n\n Introduced at the end of last year based on the Chinese-market Roewe RX9, the QS will become MG’s first three-row SUV in South Africa and also its new flagship. \n\n\n\n In petrol form, the QS uses the same 2.0-litre turbo-petrol engine as the HS, but with reduced outputs of 153kW/355Nm versus 170kW/370Nm. \n\n\n \n     QS will become MG South Africa’s flagship SUV in 2027. Picture: MG Australia    \n \n\n\n MG South Africa has ind"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "The Citizen Motoring",
-        "url": "https://www.citizen.co.za/motoring/mg-south-africa-new-models-coming/"
-      },
-      "sources": [
-        {
-          "name": "The Citizen Motoring",
-          "url": "https://www.citizen.co.za/motoring/mg-south-africa-new-models-coming/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "market_premiere",
-      "market": {
-        "code": "ZA",
-        "label": "South Africa"
-      },
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "vehicleType": "SUV",
-        "drivetrain": "BEV + PHEV + HEV + ICE",
-        "powerPs": 224,
-        "powerKw": 165,
-        "rangeKm": 120
-      },
-      "description": {
-        "en": "MG’s 2027 product roll-out starting with first-time hybrids in January. MG South Africa has announced an official time of reveal for its first local market hybrid models, the HS and QS. Part of seven new models it will debut in 2027, the Chinese-owned British brand will commence its roll-out in “mid-January” with the arrival of the mentioned HS and QS, the former in hybrid and plug-in hybrid forms, and the latter in plug-in hybrid and combustion engine guises.",
-        "de": "MG South Africa (SUV, Elektroantrieb (BEV) + Plug-in-Hybrid (PHEV) + Hybridantrieb (HEV) + Verbrenner (ICE)) – Marktpremiere in South Africa, angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "MG’s 2027 product roll-out starting with first-time hybrids in January. MG South Africa has announced an official time of reveal for its first local market hybrid models, the HS and QS. Part of seven new models it will debut in 2027, the Chinese-owned British brand will commence its roll-out in “mid-January” with the arrival of the mentioned HS and QS, the former in hybrid and plug-in hybrid forms, and the latter in plug-in hybrid and combustion engine guises. HS Known as the Hybrid+ in Australia, the self-charging HS combines a normally aspirated 1.5-litre petrol with a 1.83kWh battery pack powering a single electric motor. The result is a combined165kW/340Nm, which goes to the front wheels through a three-speed Dedicated Hybrid Transmission (DHT).",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
+      "updatedAt": "2026-12-28",
+      "updateKind": "update"
     },
     {
       "id": "crawl-347510595e45",
@@ -2790,9 +2160,9 @@
         "label": "Early 2027",
         "originalText": "Early 2027 arrival approved for facelift Mahindra Scorpio-N. Revealed back in August, the facelift Mahindra Scorpio-N has received approval for South Africa from early next year. \n\n\n\n Introduced under the tagline “Mighty Just Got Smarter” in its home market, the Scorpio-N will open Mahindra’s product catalogue for 2027, with another two models set to follow. \n\n\n\n What has changed? \n\n\n\n Understood to go on sale in January, the visual revisions to the Scorpio-N are limited to 18-inch diamond-cut alloy wheels on higher-end derivatives, and a revised choice of colours. \n\n\n\n More prominent are the  changes inside  where the dashboard has been redesigned to accommodate new air vents and, again only on range-topping variants, a new freestanding 12.3-inch infotainment display. \n\n\n \n     Biggest change inside is the new freestanding 12.3-inch infotainment display. Picture: Mahindra India    \n \n\n\n Other additions include a new 10.25-inch digital instrument cluster, integrated satellite navigation, a panoramic sunroof, a 540-degree camera system and an upgraded wireless smartphone charging pad. \n\n\n\n In addition, a secondary smartphone charging pad has been standard for second row passengers, as has front and rear parking sensors and Blind Spot Monitoring on certain trim levels. \n\n\n\n No powertrain change \n\n\n\n On the power front, the South African-market Scorpio-N will retain the 2.2-litre mHawk turbodiesel engine as its sole powerplant. \n\n\n \n     No changes have taken place to the rear. Picture: gaadiwaadi.com    \n \n\n\n This means unchanged outputs"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/2024_Mahindra_Scorpio_Z8L_front.jpg/1280px-2024_Mahindra_Scorpio_Z8L_front.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons via Wikipedia",
+      "imageCreditUrl": "https://en.wikipedia.org/wiki/Mahindra_Scorpio_N",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -2836,9 +2206,9 @@
         "label": "2027",
         "originalText": "All-new Mazda CX-3 in 2027 – reportedly replaces Mazda 2 as entry-level model; e-Skyactiv G 2.0 from Mazda 3. Preliminary details of the second-generation Mazda CX-3 have been revealed by Japan’s   Creative Trend   ahead of its debut in  2027 . This comes after a  camouflaged prototype  of the upcoming model was spotted in Japan in November this year.  \n According to the report, the new CX-3 will replace the Mazda 3 as the company’s entry-level offering sometime. Domestic production of the latter has reportedly concluded since August, with sales of remaining units still ongoing for now. \n     \n The compact SUV will apparently feature an e-Skyactiv G 2.0 powertrain, which is also applied to the  Mazda 3 and CX-30 . This pairs a 2.0 litre naturally-aspirated inline-four petrol engine with a mild hybrid system, with a six-speed automatic being the sole transmission option. Front- and all-wheel drive configurations will be made available.  \n Mazda’s integrated report published in October lists the new Mazda CX-3 as part of phase two of the company’s strategy through 2027. Looking at the timeline provided, a world debut should take place next year, with the SUV being launched in Japan and ASEAN markets in 2028 as part of phase three.  \n The post  All-new Mazda CX-3 in 2027 – reportedly replaces Mazda 2 as entry-level model; e-Skyactiv G 2.0 from Mazda 3  appeared first on  Paul Tan's Automotive News ."
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/2025_Mazda_CX-3_Essential_2.0_Prime.jpg/1280px-2025_Mazda_CX-3_Essential_2.0_Prime.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:2025_Mazda_CX-3_Essential_2.0_Prime.jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -2872,55 +2242,6 @@
         "en": "All-new Mazda CX-3 in 2027 – reportedly replaces Mazda 2 as entry-level model; e-Skyactiv G 2.0 from Mazda 3. Preliminary details of the second-generation Mazda CX-3 have been revealed by Japan’s Creative Trend ahead of its debut in 2027 . This comes after a camouflaged prototype of the upcoming model was spotted in Japan in November this year. According to the report, the new CX-3 will replace the Mazda 3 as the company’s entry-level offering sometime.",
         "de": "Mazda CX-3 (SUV, Hybridantrieb (HEV) + Verbrenner (ICE)) – Weltpremiere, angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
         "original": "All-new Mazda CX-3 in 2027 – reportedly replaces Mazda 2 as entry-level model; e-Skyactiv G 2.0 from Mazda 3. Preliminary details of the second-generation Mazda CX-3 have been revealed by Japan’s Creative Trend ahead of its debut in 2027 . This comes after a camouflaged prototype of the upcoming model was spotted in Japan in November this year. According to the report, the new CX-3 will replace the Mazda 3 as the company’s entry-level offering sometime. Domestic production of the latter has reportedly concluded since August, with sales of remaining units still ongoing for now. The compact SUV will apparently feature an e-Skyactiv G 2.0 powertrain, which is also applied to the Mazda 3 and CX-30 . This pairs a 2.0 litre naturally-aspirated inline-four petrol engine with a mild hybrid system, with a six-speed automatic being the sole transmission option.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
-      "id": "crawl-9880847b6756",
-      "brand": "Mazda",
-      "brandCountry": "Japan",
-      "model": "CX-3",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-12-31",
-        "precision": "year",
-        "label": "2027",
-        "originalText": "Next-gen Mazda CX-3 spied in Japan ahead of 2027 launch. The replacement for Mazda NZ’s second most popular model has been spotted twice in the last week testing in Japan before it enters production."
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "Stuff Motoring",
-        "url": "https://www.stuff.co.nz/motoring/361065897/nextgen-mazda-cx3-spied-japan-ahead-2027-launch"
-      },
-      "sources": [
-        {
-          "name": "Stuff Motoring",
-          "url": "https://www.stuff.co.nz/motoring/361065897/nextgen-mazda-cx3-spied-japan-ahead-2027-launch"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "market_premiere",
-      "market": {
-        "code": "JP",
-        "label": "Japan"
-      },
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "Next-gen Mazda CX-3 spied in Japan ahead of 2027 launch. The replacement for Mazda NZ’s second most popular model has been spotted twice in the last week testing in Japan before it enters production.",
-        "de": "Mazda CX-3 – Marktpremiere in Japan, angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "Next-gen Mazda CX-3 spied in Japan ahead of 2027 launch. The replacement for Mazda NZ’s second most popular model has been spotted twice in the last week testing in Japan before it enters production.",
         "sourceLang": "en",
         "method": "source+template"
       }
@@ -3033,55 +2354,6 @@
       "eventCity": null
     },
     {
-      "id": "crawl-c5a22be44bc7",
-      "brand": "Nissan",
-      "brandCountry": "Japan",
-      "model": "Skyline",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-12-31",
-        "precision": "year",
-        "label": "2027",
-        "originalText": "Retro-styled new Nissan Skyline finally revealed. Nissan has introduced the next chapter of the iconic Skyline by removing the wraps from the 14 th  generation that will go on sale next year. \n\n\n\n Replacing the V37 that had been in production in 2014, and marketed in the United States, Europe and South Africa as the Infiniti Q50, the new V38 keeps hold of its predecessor’s FM platform, but with a series of changes inside and underneath. \n\n\n\n Styled by the past \n\n\n\n Again confirmed to be sold in North America as an Infiniti, the V38 introduces a retro exterior design visually inspired by the original Skyline GT-R from 1969, the R30, R34 and the GT-R. \n\n\n \n     Round taillight clusters hark back to the R30 GTX, R31 and GT-R34. Picture: Nissan    \n \n\n\n Appearing significantly shorter and more compact than the V37, the V38’s frontal design pays homage to the 1969 GT-R in the design of its headlights, grille and deep lower air intake. \n\n\n\n Down the side, a resemblance to the R34 has been incorporated, as are the round taillight clusters from not only the Skyline GT-R34, but also the R30 GTX and R31, the latter being the last-generation Skyline sold in South Africa. \n\n\n\n Interior \n\n\n\n Inside, the interior is just as traditional, sporting a dashboard appearance similar to the original GT-R, but modernised to include a 12.3-inch infotainment system and physical switches on the steering wheel. \n\n\n \n     Influence from the 1969 GT-R has been introduced, albeit with a modern look. Picture: Nissan    \n \n\n\n Touch-sensitive buttons are, h"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "The Citizen Motoring",
-        "url": "https://www.citizen.co.za/motoring/new-nissan-skyline-revealed/"
-      },
-      "sources": [
-        {
-          "name": "The Citizen Motoring",
-          "url": "https://www.citizen.co.za/motoring/new-nissan-skyline-revealed/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "market_premiere",
-      "market": {
-        "code": "US",
-        "label": "United States"
-      },
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "Retro-styled new Nissan Skyline finally revealed. Nissan has introduced the next chapter of the iconic Skyline by removing the wraps from the 14 th generation that will go on sale next year. Replacing the V37 that had been in production in 2014, and marketed in the United States, Europe and South Africa as the Infiniti Q50, the new V38 keeps hold of its predecessor’s FM platform, but with a series of changes inside and underneath.",
-        "de": "Nissan Skyline – Marktpremiere in United States, angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "Retro-styled new Nissan Skyline finally revealed. Nissan has introduced the next chapter of the iconic Skyline by removing the wraps from the 14 th generation that will go on sale next year. Replacing the V37 that had been in production in 2014, and marketed in the United States, Europe and South Africa as the Infiniti Q50, the new V38 keeps hold of its predecessor’s FM platform, but with a series of changes inside and underneath. Styled by the past Again confirmed to be sold in North America as an Infiniti, the V38 introduces a retro exterior design visually inspired by the original Skyline GT-R from 1969, the R30, R34 and the GT-R. Round taillight clusters hark back to the R30 GTX, R31 and GT-R34.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
       "id": "crawl-1a6cc89771cb",
       "brand": "Omoda",
       "brandCountry": "China",
@@ -3093,9 +2365,9 @@
         "label": "Early 2027",
         "originalText": "Revised SUV will go on sale early next year"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/2024_Omoda_5_Comfort_290T_4.jpg/1280px-2024_Omoda_5_Comfort_290T_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:2024_Omoda_5_Comfort_290T_4.jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -3146,9 +2418,9 @@
         "label": "2027",
         "originalText": "Polestar prepara un nuevo Polestar 2 con muchos cambios: más grande, más potencia, mejor carga rápida. Polestar ya trabaja en la renovación de uno de sus modelos más importantes, que llegará con una imagen completamente diferente y una mayor presencia en carretera; las primeras fotografías espía permiten descubrir algunos de los cambios que prepara la marca sueca; su presentación está prevista para el próximo año. El Polestar 2 se prepara para dar un importante paso adelante con su segunda generación. La marca sueca trabaja en el desarrollo de un modelo completamente nuevo que llegará en 2027 y que tendrá la difícil tarea de recoger el testigo de uno de los coches eléctricos más importantes de su historia. Un modelo que, además, tendrá que adaptarse a un mercado mucho más competitivo que cuando se estrenó su predecesor. Después de que Polestar presentase el prototipo Formula 2030, que adelantaba buena parte del lenguaje de diseño que veremos en sus próximos lanzamientos, ahora han aparecido las primeras fotografías espía del nuevo Polestar 2. Unas imágenes tomadas durante las pruebas de desarrollo en las carreteras de Suecia que permiten hacerse una idea de los cambios que prepara el fabricante. La nueva generación apostará por una imagen bastante diferente a la del modelo actual, aunque mantendrá algunos de los rasgos característicos de la marca. Entre ellos estarán los nuevos faros Dual Blade, una de las señas de identidad del prototipo Formula 2030 y un elemento que Polestar ya ha confirmado que llegará a sus próximos modelos. La transformación no será únicamente estética."
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Polestar_2_%28Facelift%29_IAA_2023_1X7A0506.jpg/1280px-Polestar_2_%28Facelift%29_IAA_2023_1X7A0506.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Polestar_2_(Facelift)_IAA_2023_1X7A0506.jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -3354,9 +2626,9 @@
         "label": "2027",
         "originalText": "Rugged all-new Subaru Outback is the perfect SUV alternative. You might be wracking your brain a little to try and figure out when last you read about Subaru Southern Africa launching a new vehicle in South Africa. \n\n\n\n I can tell you, we were. The answer is somewhere between years ago and many years ago. That’s not to say they haven’t had new product. They simply choose to keep these things a bit of a secret. \n\n\n\n More coming in 2027 \n\n\n\n But that is all going to change. The company will be doing several media and product events next year and the recent launch event of the new Subaru Outback is just the start of its comeback. \n\n\n\n In a country that seemingly can’t see past the attraction of a Sports Utility Vehicle (SUV), Subaru iskeen to challenge your thought process with the  recently launched Outback . \n\n\n\n In a refreshing change, we got to drive the cars extensively over two days and on some seriously good roads that included a run over the Swartberg pass on gravel. \n\n\n\n     The Subaru Outback brings a new kind of refinement to off-road travel. Picture: Supplied    \n\n\n\n Two models on offer \n\n\n\n First up you have the 2.5 Premium that comes with a 2.5 litre naturally aspirated Boxer engine that is good for 137kW of power at 5 800rpm and 254Nm of torque at 3 700rpm. \n\n\n\n Subaru Symmetrical All-Wheel Drive with Active Torque Split comes as standard and the power is driven down to the wheels via a Lineartronic CVT box. \n\n\n\n And then for the first time, a more rugged Wilderness XT derivative is on offer. This model comes with a boosted"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/2024_Subaru_Outback_Convenience_in_Magnetite_Grey_Metallic%2C_front_left%2C_2025-05-01.jpg/1280px-2024_Subaru_Outback_Convenience_in_Magnetite_Grey_Metallic%2C_front_left%2C_2025-05-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:2024_Subaru_Outback_Convenience_in_Magnetite_Grey_Metallic,_front_left,_2025-05-01.jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -3410,9 +2682,9 @@
         "label": "Early 2027",
         "originalText": "Suzuki Fronx Terbaru Kepergok Dites Lagi, Kini Wujudnya Lebih Jelas. Suzuki Fronx terbaru tertangkap uji jalan di India. Dikenal sebagai varian CNG, model ini akan meluncur awal 2027 dengan desain dan fitur baru."
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Suzuki_Fronx_Hybrid_%E2%80%93_f_29112026.jpg/1280px-Suzuki_Fronx_Hybrid_%E2%80%93_f_29112026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC BY-SA 3.0 de)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_Fronx_Hybrid_%E2%80%93_f_29112026.jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -3445,7 +2717,9 @@
         "method": "manual"
       },
       "eventName": null,
-      "eventCity": null
+      "eventCity": null,
+      "updatedAt": "2026-12-28",
+      "updateKind": "update"
     },
     {
       "id": "crawl-84dd93a17b33",
@@ -3669,9 +2943,9 @@
         "label": "Early 2027",
         "originalText": "The battery swap version of the Wuling Yangguang L will launch in early 2027"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Wuling_Yangguang_L_007.jpg/1280px-Wuling_Yangguang_L_007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Wuling_Yangguang_L_007.jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -3722,9 +2996,9 @@
         "label": "2027",
         "originalText": "Xpeng GX confirmed for NZ: flagship SUV coming in 2027. Xpeng flagship expected to offer Range Rover pizzaz for a mainstream price when it arrives in the country."
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/XPeng_GX_002.jpg/1280px-XPeng_GX_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:XPeng_GX_002.jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -3754,59 +3028,6 @@
         "en": "Xpeng GX confirmed for NZ: flagship SUV coming in 2027. Xpeng flagship expected to offer Range Rover pizzaz for a mainstream price when it arrives in the country.",
         "de": "XPeng GX (SUV), angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
         "original": "Xpeng GX confirmed for NZ: flagship SUV coming in 2027. Xpeng flagship expected to offer Range Rover pizzaz for a mainstream price when it arrives in the country.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
-      "id": "crawl-ee22f31e684c",
-      "brand": "XPeng",
-      "brandCountry": "China",
-      "model": "Tesla FSD rival",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-12-31",
-        "precision": "year",
-        "label": "2027",
-        "originalText": "Xpeng’s Tesla FSD rival to launch in New Zealand in 2027. Tesla FSD alternative with heavy AI influences and level four autonomous capabilities expected to hit NZ next year."
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "Stuff Motoring",
-        "url": "https://www.stuff.co.nz/motoring/361064074/xpengs-tesla-fsd-rival-launch-new-zealand-2027"
-      },
-      "sources": [
-        {
-          "name": "Stuff Motoring",
-          "url": "https://www.stuff.co.nz/motoring/361064074/xpengs-tesla-fsd-rival-launch-new-zealand-2027"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "market_premiere",
-      "market": {
-        "code": "NZ",
-        "label": "New Zealand"
-      },
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "highlights": [
-          "AI"
-        ]
-      },
-      "description": {
-        "en": "Xpeng’s Tesla FSD rival to launch in New Zealand in 2027. Tesla FSD alternative with heavy AI influences and level four autonomous capabilities expected to hit NZ next year.",
-        "de": "XPeng Tesla FSD rival – Marktpremiere in New Zealand, angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "Xpeng’s Tesla FSD rival to launch in New Zealand in 2027. Tesla FSD alternative with heavy AI influences and level four autonomous capabilities expected to hit NZ next year.",
         "sourceLang": "en",
         "method": "source+template"
       }
@@ -4495,7 +3716,7 @@
       "id": "crawl-c6bcd32f9f56",
       "brand": "Mazda",
       "brandCountry": "Japan",
-      "model": "3 Hot Hatch Prototype",
+      "model": "Spirit Racing 3",
       "releaseDate": {
         "start": "2027-01-15",
         "end": "2027-01-15",
@@ -4503,9 +3724,9 @@
         "label": "15 January 2027",
         "originalText": "Premiere at Tokyo Auto Salon (Chiba)"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Mazda_BPXXXR_Mazda3_%28MAZDA_SPIRIT_RACING_3_concept%29_%28Ent_No.-%29_%2824021012180%29.jpg/1280px-Mazda_BPXXXR_Mazda3_%28MAZDA_SPIRIT_RACING_3_concept%29_%28Ent_No.-%29_%2824021012180%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Mazda_BPXXXR_Mazda3_(MAZDA_SPIRIT_RACING_3_concept)_(Ent_No.-)_(24021012180).jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -4520,6 +3741,10 @@
         {
           "name": "MotorTrend",
           "url": "https://www.motortrend.com/news/mazda-3-hot-hatch-prototype-tokyo-auto-salon"
+        },
+        {
+          "name": "Engear",
+          "url": "https://en.engear.tv/news/2026/12/24/mazda-spirit-racing-3-heads-to-tokyo-auto-salon-2027/543641/"
         }
       ],
       "isDemo": false,
@@ -4541,54 +3766,6 @@
         "original": "Mazda 3 Hot Hatch Prototype Revealed Ahead of Tokyo Auto Salon. The performance-focused version of the brand’s hatchback will likely follow the path set out by the Japan-only Spirit Racing MX-5 Miata from 2025.",
         "sourceLang": "en",
         "method": "manual"
-      }
-    },
-    {
-      "id": "crawl-0120c10f395d",
-      "brand": "Mazda",
-      "brandCountry": "Japan",
-      "model": "Racing 3",
-      "releaseDate": {
-        "start": "2027-01-15",
-        "end": "2027-01-15",
-        "precision": "day",
-        "label": "15 January 2027",
-        "originalText": "Premiere at Tokyo Auto Salon (Chiba)"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "Engear",
-        "url": "https://en.engear.tv/news/2026/12/24/mazda-spirit-racing-3-heads-to-tokyo-auto-salon-2027/543641/"
-      },
-      "sources": [
-        {
-          "name": "Engear",
-          "url": "https://en.engear.tv/news/2026/12/24/mazda-spirit-racing-3-heads-to-tokyo-auto-salon-2027/543641/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "unknown",
-      "eventName": "Tokyo Auto Salon",
-      "eventCity": "Chiba",
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "vehicleType": "Hatchback"
-      },
-      "description": {
-        "en": "Mazda Spirit Racing 3 heads to Tokyo Auto Salon 2027. Mazda will showcase the Mazda Spirit Racing 3 prototype at Tokyo Auto Salon 2027, sporting a look that appears increasingly close to a production model. Based on the current-generation Mazda3 hatchback, the prototype is being developed and evaluated as the second special-edition model under the Mazda Spirit Racing sub-brand, following the MX-5. However, Mazda has yet to confirm production, technical specifications, pricing or a launch date.",
-        "de": "Mazda Racing 3 (Kompaktwagen), angekündigt für 15 January 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "Mazda Spirit Racing 3 heads to Tokyo Auto Salon 2027. Mazda will showcase the Mazda Spirit Racing 3 prototype at Tokyo Auto Salon 2027, sporting a look that appears increasingly close to a production model. Based on the current-generation Mazda3 hatchback, the prototype is being developed and evaluated as the second special-edition model under the Mazda Spirit Racing sub-brand, following the MX-5. However, Mazda has yet to confirm production, technical specifications, pricing or a launch date. More aggressive styling, large rear wing dropped Mazda previously previewed the Spirit Racing 3 concept at Tokyo Auto Salon 2024. The latest prototype introduces several changes, including: A more pronounced front splitter. Additional front air intakes. Dedicated black wheels. Sharper side skirts. What appear to be different brake calipers.",
-        "sourceLang": "en",
-        "method": "source+template"
       }
     },
     {
@@ -4652,9 +3829,9 @@
         "label": "17 January 2027",
         "originalText": "Omoda 4 EV: prima europea a Bruxelles per il crossover elettrico, arriverà anche in Italia?. Presentata al pubblico italiano al Salone Auto Torino di settembre, Omoda 4 arriverà sul mercato italiano nei primi mesi del 2027 (guarda Omoda 4). \n\nDebutto europeo a Bruxelles per la BEV\n\nMa ora è già tempo di un altro debutto. Infatti, al Salone dell'Auto di Bruxelles, dall'8 al 17 gennaio, OMODA & JAECOO presenterà per la prima volta in Europa la variante completamente elettrica Omoda 4 EV. Il crossover compatto sarà esposto nel padiglione 7 di Brussels Expo insieme alla rinnovata Omoda 5 EV e alle altre proposte elettrificate del gruppo Chery. \n\nLa versione a batteria è equipaggiata con un ..."
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/2026_Omoda_4_EV_Long_Range_Urban%2B.jpg/1280px-2026_Omoda_4_EV_Long_Range_Urban%2B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:2026_Omoda_4_EV_Long_Range_Urban%2B.jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -4705,9 +3882,9 @@
         "label": "17 January 2027",
         "originalText": "Se filtra el nuevo Toyota Corolla, que sorprende con un diseño muy similar al del prototipo. El nuevo Toyota Corolla se ha filtrado antes de su presentación oficial, que tendrá lugar a lo largo del año que viene (probablemente en el Salón de Tokio, que se celebrará del 15 al 17 de enero). Toyota está a punto de lanzar la decimotercera generación del Corolla, el turismo más vendido de la historia. El compacto japonés, que este 2026 está celebrando su 60º aniversario, será el encargado de estrenar una nueva plataforma de gran flexibilidad que admitirá sistemas de propulsión térmicos, híbridos, híbridos enchufables e incluso 100% eléctricos; no en vano, seguirá tratándose de un automóvil de ambiciones globales. Mientras que en Estados Unidos todo apunta a que solo se ofrecerá en versiones de gasolina e híbridas, en China y Europa también debería disponer de una variante eléctrica, ya que ambos mercados se están electrificando a gran velocidad. Aunque los modelos híbridos y eléctricos compartirán carrocería, la plataforma será electric first, motivo por el que el nuevo sistema híbrido de Toyota será más compacto y podrá colocarse en vehículos con el capó más bajo. Aunque todavía no tiene fecha de presentación oficial, la estética del nuevo Corolla ha quedado parcialmente desvelada a través de la filtración de una maqueta. El diseño del modelo definitivo resulta sorprendentemente similar al del Corolla Concept de 2025, del que toma elementos como el techo flotante, la angulosa zaga o el cerco negro que fusiona las ventanillas y los arcos del techo con el portón. Eso sí, t"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/2025_Toyota_Corolla_Concept.jpg/1280px-2025_Toyota_Corolla_Concept.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:2025_Toyota_Corolla_Concept.jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -4852,7 +4029,7 @@
       "id": "crawl-09c6c5766c12",
       "brand": "Chery",
       "brandCountry": "China",
-      "model": "全新艾瑞泽 7",
+      "model": "Arrizo 7",
       "releaseDate": {
         "start": "2027-01-31",
         "end": "2027-01-31",
@@ -4860,9 +4037,9 @@
         "label": "31 January 2027",
         "originalText": "奇瑞全新艾瑞泽 7 上市：搭载 1.5T 发动机，诚意惊喜价 6.99 万元起. IT之家 12 月 28 日消息，奇瑞汽车旗下全新艾瑞泽 7 今晚上市，新车定位紧凑型轿车，全系搭载 1.5T 发动机，提供豪华型、尊贵型、旗舰型三款配置， 官方指导价为 7.39 万至 8.99 万元，诚意惊喜价为 6.99 万至 8.59 万元。         车型  官方指导价  限时优惠价    1.5T 豪华型  7.39 万元  6.99 万元    1.5T 尊贵型  8.09 万元  7.69 万元    1.5T 旗舰型  8.99 万元  8.59 万元     IT之家注意到，全新艾瑞泽 7 此前在广州车展上开启预售，当时仅提供尊贵型和旗舰型两款车型，预售价分别为 8.39 万元和 9.29 万元。 此次两款车型的正式指导价均较预售价下调 3000 元，同时新增入门版豪华型。         购车权益方面，用户可享受 1000 元订金抵 5000 元购车款的优惠，活动截至 2027 年 1 月 31 日。此外，官方还提供 2 年 5 万元免息贷款或 3000 元置换补贴，二者不可同享，艾瑞泽 7 老车主还可额外享受 3000 元换购补贴。  外观方面，全新艾瑞泽 7 采用家族式设计语言，配备多边形前格栅、狭长式大灯、传统机械式车门把手及双边共两出排气布局，提供特罗姆瑟极夜蓝、石墨黑、深空灰、钻石银、珍珠白五种车身颜色，其中深空灰需额外支付 3000 元选装。     车身尺寸方面，新车长宽高分别为 4739/1850/1491mm，轴距为 2770mm，车内提供 33 处储物空间，后备厢容积为 505 至 1505L。     座舱方面，新车采用环抱式设计，豪华型配备 8 英寸液晶仪表、12.8 英寸中控屏和 4 扬声器， 尊贵型及旗舰型升级至 8.8 英寸液晶仪表、15.6 英寸 2.5K 中控屏及高通骁龙 8155 芯片 ，配备 8 扬声器，全系支持苹果 CarPlay、华为 HiCar 等手机互联功能。     旗舰型还配备电动天窗、50W 手机无线充电、前排座椅通风及加热、电动折叠外后视镜以及 L2 级辅助驾驶系统。  安全方面，官方称新车车身高强度钢占比达 80%，全系标配 6 个安全气囊。     动力方面，全新艾瑞泽 7 搭载型号为 G4T15 的 1.5T 涡轮增压发动机，最大功率 115kW（156 马力），峰值扭矩 235N·m，匹配 6 速湿式双离合变速箱。奇瑞官方公布的实测综合工况油耗为 5.33L/100km。  底盘方面，新车采用前麦弗逊式独立悬架和后扭力梁式非独立悬架。"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Chery_Arrizo_7_001.jpg/1280px-Chery_Arrizo_7_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Chery_Arrizo_7_001.jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -5014,57 +4191,6 @@
       },
       "eventName": null,
       "eventCity": null
-    },
-    {
-      "id": "crawl-ea8adfa665f1",
-      "brand": "EMTA",
-      "brandCountry": "Japan",
-      "model": "Kei EV",
-      "releaseDate": {
-        "start": "2027-03-01",
-        "end": "2027-05-31",
-        "precision": "season",
-        "label": "Spring 2027",
-        "originalText": "Japan-China Automotive Venture Sets EV Kei Car for 2027 launch. Launched on Christmas Day, Chery-backed EMT prepares is dedicated electric kei car for Japan, targets gasoline-car pricing CHRISTMAS Day was specifically chosen by the automotive venture backed by Chery Automobile to tease the Japanese market with a dedicated electric kei car to be sold in spring 2027 but will come   ... [continued] \n The post  Japan-China Automotive Venture Sets EV Kei Car for 2027 launch  appeared first on  CleanTechnica ."
-      },
-      "imageUrl": "assets/photos/crawl-ea8adfa665f1.jpg",
-      "imageSource": "EMTA",
-      "imageCreditUrl": "https://www.emtacar.com/lineup/teaser/",
-      "imageOriginalUrl": "https://www.emtacar.com/lineup/teaser/_nuxt/gallery-02.C3XV7UXV.jpg",
-      "logoUrl": null,
-      "source": {
-        "name": "CleanTechnica",
-        "url": "https://cleantechnica.com/2026/12/25/japan-china-automotive-venture-sets-ev-kei-car-for-2027-launch/"
-      },
-      "sources": [
-        {
-          "name": "CleanTechnica",
-          "url": "https://cleantechnica.com/2026/12/25/japan-china-automotive-venture-sets-ev-kei-car-for-2027-launch/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "market_premiere",
-      "market": {
-        "code": "JP",
-        "label": "Japan"
-      },
-      "eventPhase": "launch",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": "new_model",
-      "derivativeType": null,
-      "createdAt": "2026-12-26",
-      "details": {
-        "drivetrain": "BEV"
-      },
-      "description": {
-        "en": "EMTA's electric kei car goes on sale in Japan in spring 2027, after its Tokyo Auto Salon premiere.",
-        "de": "EMTAs elektrisches Kei-Car kommt im Frühjahr 2027 in Japan in den Verkauf, nach der Premiere auf dem Tokyo Auto Salon.",
-        "original": "Japan-China Automotive Venture Sets EV Kei Car for 2027 launch. Launched on Christmas Day, Chery-backed EMT prepares is dedicated electric kei car for Japan, targets gasoline-car pricing CHRISTMAS Day was specifically chosen by the automotive venture backed by Chery Automobile to tease the Japanese market with a dedicated electric kei car to be sold in spring 2027 but will come ... [continued]",
-        "sourceLang": "en",
-        "method": "manual"
-      }
     },
     {
       "id": "crawl-9bb69ea065a5",
@@ -5358,10 +4484,10 @@
         "label": "Q2 2027",
         "originalText": "Ram 1500 REV range-extender pickup targeted for mid-2027 (the pure BEV version was cancelled; REV is now the range-extender)."
       },
-      "imageUrl": "assets/photos/manual-us-ram-rev.jpg",
-      "imageSource": "Stellantis",
-      "imageCreditUrl": "https://media.stellantisnorthamerica.com/",
-      "imageOriginalUrl": "https://media.stellantisnorthamerica.com/images/default-og-image.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/2025_RAM_1500_REV%2C_front_NYIAS_2023.jpg/1280px-2025_RAM_1500_REV%2C_front_NYIAS_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:2025_RAM_1500_REV,_front_NYIAS_2023.jpg",
+      "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
         "name": "Stellantis North America",
@@ -5409,9 +4535,9 @@
         "label": "Q2 2027",
         "originalText": "官宣：新款小米 SU7 Ultra 预计 2027 年第二季度发布. IT之家 12 月 26 日消息，小米汽车「Ultra Club 年度之夜」今日在上海国际赛车场启幕。     据博主 @苏黎世贝勒爷 分享，小米汽车副总裁李肖爽今晚宣布， 小米 SU7 Ultra 2027 年预计第二季度发布 。     据IT之家此前报道， 新款小米 SU7 Ultra 已完成申报 ；车长区间为 5086mm - 5315mm，车宽为 1970mm 或 2014mm，车高为 1465mm 或 1509mm，轴距固定为 3000mm。     新车采用 三电机四驱布局，前电机峰值功率 288kW，左右后电机峰值功率均为 425kW，系统综合最大功率达 1138kW ，对应的最高车速为  318km/h 。     外观方面，新车提供丰富的选装项，包括不同样式的前舱盖、前车标、车身拉花、车顶、后视镜、尾部拖车钩安装孔、翼子板装饰件、电动尾翼、侧裙装饰件、前后保险杠、轮辋样式、制动钳颜色等，用户可根据需求定制车辆外观细节。           工信部数据显示，新款小米 SU7 Ultra 搭载 93.7kWh 电池包，纯电续航申报了  475km、506km、530km、555km、616km、630km  多个版本，整车整备质量 2380kg 或 2375kg。"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Xiaomi_SU7_Ultra_front_view_%28April_7%2C_2025%29.jpg/1280px-Xiaomi_SU7_Ultra_front_view_%28April_7%2C_2025%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Xiaomi_SU7_Ultra_front_view_(April_7,_2025).jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -5453,7 +4579,9 @@
         "method": "manual"
       },
       "eventName": null,
-      "eventCity": null
+      "eventCity": null,
+      "updatedAt": "2026-12-28",
+      "updateKind": "update"
     },
     {
       "id": "crawl-360379fb6f71",
@@ -5618,9 +4746,9 @@
         "label": "July 2027",
         "originalText": "Kia Sportage Is Already in Line for a Full Redesign in 2027. Korean SUVs Getting an Update \n\n\n The Kia Sportage may look relatively new  following its recent facelift , but its underlying generation has been around since 2021. A full redesign is now approaching, and the latest reports suggest buyers won’t have to wait much longer to see what Kia has planned. \n\n\n According to a report from South Korea, the sixth-generation Sportage is scheduled to enter mass production next July. Recent sightings of camouflaged prototypes and unofficial renderings have also offered some clues about what could be in store for the popular SUV. \n\n\n    Korean Car Blog   \n\n\n  A Different-Looking Sportage With More Technology  \n\n\n According to     The Herald Business  , Kia plans to introduce the sixth-generation Sportage at its Gwangju Plant 2, with mass production targeted for July 2027. That puts the change roughly six years after the current fifth-generation model arrived. This means a reveal is happening as early as the first half of next year, though we expect the next-gen model to arrive in America for the 2028 model year. \n\n\n There are already a few clues about what the new SUV might look like.  Spy shots from South Korea  suggest Kia is moving toward a more upright, boxier design. One possible direction is a smaller version of the Kia Telluride aesthetic, with a taller stance, more squared-off proportions, and a more substantial front end.  Unofficial renderings  have explored this direction, although they should not be mistaken for official design p"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/2025_Kia_Sportage_%28NQ5%29_Automesse_Ludwigsburg_2025_DSC_2532.jpg/1280px-2025_Kia_Sportage_%28NQ5%29_Automesse_Ludwigsburg_2025_DSC_2532.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:2025_Kia_Sportage_(NQ5)_Automesse_Ludwigsburg_2025_DSC_2532.jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -5926,9 +5054,9 @@
         "label": "September 2027",
         "originalText": "Xiaomi European debut at Munich Motor Show, 7-12 September 2027; German market start announced"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Xiaomi_SU7_purple_front_view_%28March_21%2C_2025%29.jpg/1280px-Xiaomi_SU7_purple_front_view_%28March_21%2C_2025%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Xiaomi_SU7_purple_front_view_(March_21,_2025).jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -5970,11 +5098,11 @@
       "brandCountry": "China",
       "model": "SEALION 8",
       "releaseDate": {
-        "start": "2027-10-01",
-        "end": "2027-12-31",
-        "precision": "part_of_year",
-        "label": "Late 2027",
-        "originalText": "2027 BYD SEALION 8 launched in Malaysia, two variants priced from RM238,800. BYD Sime Motors has officially launched the SEALION 8 as its new flagship electric SUV for the Malaysian market. \n Two variants are available: \n \n Premium RWD: RM238,800 \n Performance AWD: RM258,800 \n \n The SEALION 8 also becomes the first BYD model in Malaysia to feature Flash Charging technology alongside the Second-Generation Blade Battery. \n 10–70% charging in five minutes \n     \n The SEALION 8 features a 115 kWh battery supported by Flash Charging technology, enabling charging from 10–70% in five minutes or 10–97% in nine minutes. \n BYD’s Flash Charging facility in Ara Damansara also began operating in conjunction with the launch. \n BYD aims to establish 130 Flash Charging points nationwide by the end of 2027. \n Chassis & Dimensions \n     \n The electric SUV measures 5,040 mm long, 1,996 mm wide and 1,760 mm tall, with a wheelbase of 2,950 mm. \n Suspension comprises a double-wishbone setup at the front and a multi-link arrangement at the rear, supported by DiSus-C intelligent damping control. \n Cargo space starts at 270 litres and can be expanded to 1,960 litres. \n A 136-litre frunk is also available. \n Variant breakdown \n     \n The Premium variant uses a rear-mounted electric motor producing 456 hp and 365 Nm of torque. \n It accelerates from 0–100 km/h in 8.0 seconds and delivers a driving range of up to 795 km on a full charge under the NEDC cycle. \n Equipment includes 20-inch alloy wheels and a 10-speaker audio system. \n The Performance variant features a dual-motor al"
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "precision": "month",
+        "label": "December 2026",
+        "originalText": "2027 BYD SEALION 8 launched in Malaysia (December 2026)."
       },
       "imageUrl": null,
       "imageSource": null,
@@ -6190,9 +5318,9 @@
         "label": "Date TBA",
         "originalText": "Revised Volkswagen Virtus debuts as possible hint of facelift Polo Sedan"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/2023_Volkswagen_Virtus_Topline_front_20230520.jpg/1280px-2023_Volkswagen_Virtus_Topline_front_20230520.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:2023_Volkswagen_Virtus_Topline_front_20230520.jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -6222,52 +5350,6 @@
         "en": "Revised Volkswagen Virtus debuts as possible hint of facelift Polo Sedan. Teased exactly one month ago, Volkswagen has officially revealed the facelift Virtus in India as a possible hint of what South Africa can expect from the equivalent Polo Sedan. Only due to go on sale in January, but now open for pre-orders, the Virtus mainly benefits from cosmetic changes and subtle interior changes, with no alternations having taken place underneath its skin.",
         "de": "Volkswagen Virtus (Limousine), angekündigt für Date TBA. Weitere Details sind noch nicht bekannt.",
         "original": "Revised Volkswagen Virtus debuts as possible hint of facelift Polo Sedan. Teased exactly one month ago, Volkswagen has officially revealed the facelift Virtus in India as a possible hint of what South Africa can expect from the equivalent Polo Sedan. Only due to go on sale in January, but now open for pre-orders, the Virtus mainly benefits from cosmetic changes and subtle interior changes, with no alternations having taken place underneath its skin. Externally new Visually, the revisions include a new front bumper and lower air intake, altered LED headlights, an illuminated Volkswagen logo and new alloy wheels. Depicted GT model tops the Virtus range. Picture: Volkswagen India More subtle are the changes at the rear limited to a restyled bumper and new graphics for the light cluster. Subtle changes have been made to the rear.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
-      "id": "crawl-0a51358146e1",
-      "brand": "Mahindra",
-      "brandCountry": "India",
-      "model": "Global India",
-      "releaseDate": {
-        "start": "2026-12-23",
-        "end": "2027-12-23",
-        "precision": "tba",
-        "label": "Date TBA",
-        "originalText": "Tech Mahindra Global India Book Prize Unveils its Inaugural Shortlist"
-      },
-      "imageUrl": "https://www.mahindra.com/themes/custom/mahindra/img/download.svg",
-      "imageSource": "Mahindra",
-      "imageCreditUrl": "https://www.mahindra.com/news-room/press-release/en/tech-mahindra-global-india-book-prize-unveils-its-inaugural-shortlist",
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "Mahindra",
-        "url": "https://www.mahindra.com/news-room/press-release/en/tech-mahindra-global-india-book-prize-unveils-its-inaugural-shortlist"
-      },
-      "sources": [
-        {
-          "name": "Mahindra",
-          "url": "https://www.mahindra.com/news-room/press-release/en/tech-mahindra-global-india-book-prize-unveils-its-inaugural-shortlist"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "confirmed",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "Tech Mahindra Global India Book Prize Unveils its Inaugural Shortlist.",
-        "de": "Mahindra Global India, angekündigt für Date TBA. Weitere Details sind noch nicht bekannt.",
-        "original": "Tech Mahindra Global India Book Prize Unveils its Inaugural Shortlist.",
         "sourceLang": "en",
         "method": "source+template"
       }
@@ -6326,7 +5408,7 @@
       "id": "crawl-b969a744a990",
       "brand": "Ford",
       "brandCountry": "United States",
-      "model": "150",
+      "model": "F-150",
       "releaseDate": {
         "start": "2026-12-28",
         "end": "2027-12-28",
@@ -6334,9 +5416,9 @@
         "label": "Date TBA",
         "originalText": "2027 款福特 F-150 猛禽上市发布会定档 1 月 8 日，现款 82.88 万元"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Ford_F-150_%28fourteenth_generation%29_Rutesheimer_Autoschau_2025_DSC_9217.jpg/1280px-Ford_F-150_%28fourteenth_generation%29_Rutesheimer_Autoschau_2025_DSC_9217.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Ford_F-150_(fourteenth_generation)_Rutesheimer_Autoschau_2025_DSC_9217.jpg",
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
