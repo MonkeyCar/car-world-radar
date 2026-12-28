@@ -451,9 +451,58 @@ def _fetch_json(url: str, timeout: float = 20.0):
         return None
 
 
-def _commons_photo(brand: str, model: str, fetch_json_fn=None):
+_FACELIFT_PHOTO_TERMS = ("facelift", "updated", "revised", "refresh",
+                         "new-", "new_", " mk2", "mark 2", "series 2",
+                         "phase 2", "lci")
+
+
+def _photo_years(text: str) -> list[int]:
+    years = [int(y) for y in re.findall(
+        r"(?<!\d)(?:19|20)\d\d(?!\d)", text or "")]
+    short = re.match(r"file:(1[89]|2[0-2])[_ ]", (text or "").lower())
+    if short:
+        years.append(2000 + int(short.group(1)))
+    return years
+
+
+def _facelift_min_year(entry: dict) -> int | None:
+    """Earliest acceptable Commons-photo year for a facelift entry.
+
+    A facelift/derivative release must not be illustrated with the
+    pre-facelift car (Timo 2026-12-28: Omoda 5 facelift 2027 showed
+    a 2024 Commons photo). Photos dated before release-year-minus-1
+    are the old generation unless the filename itself says facelift/
+    new. Returns None for non-facelift entries."""
+    is_facelift = (entry.get("derivativeType") == "facelift"
+                   or "facelift" in (entry.get("model") or "").lower()
+                   or entry.get("variantKind") == "derivative")
+    if not is_facelift:
+        return None
+    start = (entry.get("releaseDate") or {}).get("start") or ""
+    match = re.match(r"(\d{4})", start)
+    return int(match.group(1)) - 1 if match else None
+
+
+def _photo_wrong_generation(entry: dict, url: str | None) -> bool:
+    """Existing Commons/Wikipedia photo predates a facelift entry."""
+    min_year = _facelift_min_year(entry)
+    if min_year is None or not url:
+        return False
+    name = urllib.parse.unquote(
+        urllib.parse.urlparse(url).path).lower()
+    if "wikimedia" not in url and "wikipedia" not in url:
+        return False
+    years = _photo_years(name)
+    return bool(years and max(years) < min_year
+                and not any(t in name for t in _FACELIFT_PHOTO_TERMS))
+
+
+def _commons_photo(brand: str, model: str, fetch_json_fn=None,
+                   min_year: int | None = None):
     """Best CC/PD Commons photo whose filename names brand AND model.
-    Returns (image_url, credit_url, source_label) or None."""
+    Returns (image_url, credit_url, source_label) or None. With
+    min_year (facelift entries), photos dated before it are rejected
+    unless the filename indicates facelift/new."""
     fetch_json_fn = fetch_json_fn or _fetch_json
     # Model core: drop trim/prototype suffixes that kill intitle hits.
     core = re.sub(r"\b(?:prototype|concept|facelift|next generation)\b",
@@ -520,12 +569,12 @@ def _commons_photo(brand: str, model: str, fetch_json_fn=None):
                 term in core.lower() for term in ("cross", "wagon",
                 "touring", "convertible", "cabrio", "pickup")):
             continue  # sibling body style (Corolla Cross != Corolla)
-        years = [int(y) for y in re.findall(r"(?<!\d)(?:19|20)\d\d(?!\d)", title + " " + (info.get("thumburl") or ""))]
-        short = re.match(r"file:(1[89]|2[0-2])[_ ]", name)
-        if short:
-            years.append(2000 + int(short.group(1)))
+        years = _photo_years(title + " " + (info.get("thumburl") or ""))
         if years and max(years) < 2023:
             continue  # previous generation / classic namesake (Gamma 1980)
+        if min_year is not None and years and max(years) < min_year \
+                and not any(t in name for t in _FACELIFT_PHOTO_TERMS):
+            continue  # pre-facelift car (Omoda 5 2024 for 2027 facelift)
         if years:
             score += max(0, max(years) - 2020) * 8  # current gen wins
         if any(term in name for term in _PHOTO_GOOD_TERMS):
@@ -542,7 +591,8 @@ def _commons_photo(brand: str, model: str, fetch_json_fn=None):
     return best[1:] if best else None
 
 
-def _wikipedia_photo(brand: str, model: str, fetch_json_fn=None):
+def _wikipedia_photo(brand: str, model: str, fetch_json_fn=None,
+                     min_year: int | None = None):
     """Infobox image of the en.wikipedia "Brand Model" article.
     The file itself lives on Commons (free licence); credit = article."""
     fetch_json_fn = fetch_json_fn or _fetch_json
@@ -566,6 +616,11 @@ def _wikipedia_photo(brand: str, model: str, fetch_json_fn=None):
         image = _valid_image_url(
             (page.get("thumbnail") or {}).get("source")
             or (page.get("original") or {}).get("source"))
+        years = _photo_years(image or "")
+        if min_year is not None and years and max(years) < min_year \
+                and not any(t in (image or "").lower()
+                            for t in _FACELIFT_PHOTO_TERMS):
+            continue  # infobox still shows the pre-facelift car
         if image and not _photo_motif_suspect(image):
             return (image,
                     "https://en.wikipedia.org/wiki/"
@@ -636,12 +691,15 @@ def resolve_entry_photo(entry: dict, sources: list[dict],
     found = _official_embedded_image(entry, sources, fetch_html_fn)
     if found:
         return found
+    min_year = _facelift_min_year(entry)
     found = _commons_photo(entry.get("brand") or "",
-                           entry.get("model") or "", fetch_json_fn)
+                           entry.get("model") or "", fetch_json_fn,
+                           min_year=min_year)
     if found:
         return found
     return _wikipedia_photo(entry.get("brand") or "",
-                            entry.get("model") or "", fetch_json_fn)
+                            entry.get("model") or "", fetch_json_fn,
+                            min_year=min_year)
 
 
 def backfill_press_photos(releases: list[dict], sources: list[dict],
@@ -677,7 +735,10 @@ def backfill_press_photos(releases: list[dict], sources: list[dict],
     todo = sorted((e for e in releases if not e.get("isDemo") and (
                    not e.get("imageUrl")
                    or _photo_motif_suspect(e.get("imageOriginalUrl")
-                                           or e.get("imageUrl")))),
+                                           or e.get("imageUrl"))
+                   or _photo_wrong_generation(
+                       e, e.get("imageOriginalUrl")
+                       or e.get("imageUrl")))),
                   key=_todo_key)[:limit]
     if not todo:
         return 0
@@ -770,6 +831,17 @@ def backfill_press_photos(releases: list[dict], sources: list[dict],
             found = (resolver_fn or resolve_entry_photo)(entry, sources)
             if found:
                 image, credit, brand = found
+        if not image and _photo_wrong_generation(
+                entry, entry.get("imageOriginalUrl")
+                or entry.get("imageUrl")):
+            # Wrong generation and nothing better found: logo beats
+            # showing the pre-facelift car (Timo 2026-12-28).
+            entry["imageUrl"] = None
+            entry["imageSource"] = None
+            entry["imageCreditUrl"] = None
+            entry["imageOriginalUrl"] = None
+            updated += 1
+            continue
         if image and image == entry.get("imageOriginalUrl"):
             image = None  # same suspect motif re-found: keep, no churn
         if image and image != entry.get("imageUrl"):

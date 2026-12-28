@@ -2796,6 +2796,51 @@ class TestCleanupAndPhotoResolver20261228(unittest.TestCase):
         self.assertIn("q05.jpg", found[0])
         self.assertIn("CC BY-SA", found[2])
 
+    def test_facelift_rejects_pre_facelift_commons_photo(self):
+        def page(title, url):
+            return {"title": title, "imageinfo": [{
+                "width": 4000, "height": 3000, "thumburl": url,
+                "descriptionurl": "https://commons.wikimedia.org/wiki/"
+                + title.replace(" ", "_"),
+                "extmetadata": {"LicenseShortName":
+                                {"value": "CC BY-SA 4.0"}}}]}
+        payload = {"query": {"pages": {
+            "1": page("File:2024 Omoda 5 Comfort.jpg",
+                      "https://upload.wikimedia.org/2024_omoda_5.jpg"),
+            "2": page("File:2025 Omoda 5 facelift.jpg",
+                      "https://upload.wikimedia.org/2025_omoda_5.jpg"),
+        }}}
+        # 2027 facelift: 2024 pre-facelift rejected, filename-flagged
+        # facelift photo accepted despite predating release-year-1.
+        found = crawler._commons_photo(
+            "Omoda", "5", fetch_json_fn=lambda url: payload,
+            min_year=2026)
+        self.assertIsNotNone(found)
+        self.assertIn("2025_omoda_5", found[0])
+        payload["query"]["pages"].pop("2")
+        self.assertIsNone(crawler._commons_photo(
+            "Omoda", "5", fetch_json_fn=lambda url: payload,
+            min_year=2026))
+        # Without min_year the 2024 photo is fine (non-facelift).
+        self.assertIsNotNone(crawler._commons_photo(
+            "Omoda", "5", fetch_json_fn=lambda url: payload))
+
+    def test_photo_wrong_generation(self):
+        entry = {"brand": "Omoda", "model": "5",
+                 "variantKind": "derivative",
+                 "derivativeType": "facelift",
+                 "releaseDate": {"start": "2027-01-01"}}
+        self.assertEqual(crawler._facelift_min_year(entry), 2026)
+        self.assertTrue(crawler._photo_wrong_generation(
+            entry, "https://thumb.wikimedia.org/2024_Omoda_5.jpg"))
+        self.assertFalse(crawler._photo_wrong_generation(
+            entry, "https://thumb.wikimedia.org/2026_Omoda_5.jpg"))
+        self.assertFalse(crawler._photo_wrong_generation(
+            entry, "https://cdn.example.com/2024_Omoda_5.jpg"))
+        entry["derivativeType"] = None
+        entry["variantKind"] = None
+        self.assertIsNone(crawler._facelift_min_year(entry))
+
     def test_photo_motif_suspect(self):
         self.assertTrue(crawler._photo_motif_suspect(
             "https://x.example/brand-logo.png"))
