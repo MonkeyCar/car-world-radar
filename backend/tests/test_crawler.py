@@ -735,6 +735,52 @@ class TestRejection(unittest.TestCase):
                     crawler.rejection_reason(self.item(title)), reason)
                 self.assertFalse(crawler.looks_like_release(self.item(title)))
 
+    def test_2026_12_28_gate_failure_junk(self):
+        # Entries that killed manual runs #9/#10 at the quality gate.
+        for title, reason in [
+                ("车没换、钱没花白拿城市领航！比亚迪天神之眼C率先推送宋Pro DM-i",
+                 "software-update"),
+                ("BYD 자율주행 300만대 무료 출시 OTA update", "software-update"),
+                ("Los Tesla Model 3 y Model Y estrenan el sistema V2L",
+                 "software-update"),
+                ("レクサス『TZ』、発光エンブレム採用…東海理化が新開発",
+                 "supplier-component"),
+                ("E周看点｜蔚来与宁德时代共研大圆柱电池", "listicle"),
+                ("New 7 Seater Launches 2027 – Mahindra, Tata, Maruti",
+                 "listicle"),
+                ("Mahindra & Hyundai To Kick Off New Year – "
+                 "2 Big Launches Confirmed", "listicle")]:
+            with self.subTest(title=title):
+                self.assertEqual(
+                    crawler.rejection_reason(self.item(title)), reason)
+
+    def test_merge_sanitation_drops_junk_keeps_manual(self):
+        # Filterable junk is dropped in merge(), never failing the
+        # workflow gate; editorially curated entries are exempt.
+        def entry(eid, brand, model, original, method="auto"):
+            return {"id": eid, "brand": brand, "model": model,
+                    "isDemo": False, "releaseKind": None, "market": None,
+                    "eventPhase": "launch", "eventName": None,
+                    "eventCity": None, "createdAt": "2026-12-28",
+                    "details": None, "imageUrl": None,
+                    "releaseDate": {"start": "2027-01-01",
+                                    "end": "2027-01-31",
+                                    "precision": "month",
+                                    "label": "January 2027"},
+                    "description": {"original": original, "en": "x",
+                                    "de": "x", "method": method}}
+        existing = {"releases": [
+            entry("a", "BYD", "300", "比亚迪天神之眼C城市领航OTA推送"),
+            entry("b", "EMTA", "EMTA", "EMTA premiere at Tokyo"),
+            entry("c", "Hyundai", "200 Jutaan", "Hyundai Ioniq P launch"),
+            entry("d", "Toyota", "Highlander 9X",
+                  "新能源汉兰达9X，2027年一季度全球首发"),
+            entry("e", "BYD", "300", "比亚迪天神之眼C", method="manual"),
+        ]}
+        out = crawler.merge(existing, [])
+        ids = {r["id"] for r in out["releases"]}
+        self.assertEqual(ids, {"d", "e"})
+
     def test_rejection_multilingual(self):
         for title, reason in [
                 ("Formel-1-Auto feiert Premiere", "motorsport"),
@@ -1213,10 +1259,17 @@ class TestCurrentDataQualityGate(unittest.TestCase):
                 # Details come from the stored original; editorially
                 # corrected entries (manual descriptions) may refine them.
                 if r["description"].get("method") != "manual":
-                    self.assertEqual(
-                        r["details"],
-                        crawler.extract_details(
-                            r["description"]["original"]))
+                    # Highlights may be unioned in from a merged
+                    # duplicate report, so they need not be derivable
+                    # from the primary original alone; every other
+                    # detail field must match extraction exactly.
+                    stored = dict(r["details"] or {})
+                    highlights = stored.pop("highlights", [])
+                    self.assertIsInstance(highlights, list)
+                    extracted = dict(crawler.extract_details(
+                        r["description"]["original"]) or {})
+                    extracted.pop("highlights", None)
+                    self.assertEqual(stored or None, extracted or None)
                 self.assertIn("imageSource", r)
                 self.assertEqual(r["imageUrl"] is None,
                                  r["imageSource"] is None)

@@ -875,7 +875,23 @@ _INFRA_TITLE_TERMS = [
 _SUPPLIER_TECH_TERMS = ["mobis", "technologies at ces", "tecnologias de mobilidade",
                         "mobility technologies", "robotics technologies"]
 _LISTICLE_TITLE_TERMS = ["upcoming cars", "cars in india: what to expect",
-                         "what to expect?", "best upcoming", "top upcoming"]
+                         "what to expect?", "best upcoming", "top upcoming",
+                         # 2026-12-28 gate failure run: multi-model
+                         # roundups that slipped through as one entry.
+                         "big launches", "launches confirmed",
+                         "周看点", "weekly roundup", "week in review"]
+# Software/feature rollouts for existing cars are not releases
+# (2026-12-28: BYD God's Eye OTA as "BYD 300", Tesla V2L function).
+_SOFTWARE_TITLE_TERMS = [
+    "ota推送", "ota update", "over-the-air update", "software update",
+    "天神之眼", "城市领航", "자율주행", "sistema v2l", "v2l function",
+    "bidirectional charging function", "función v2l",
+]
+# Supplier component news (2026-12-28: Tokai Rika illuminated emblem
+# for the Lexus TZ became a "Lexus TZ" release).
+_SUPPLIER_COMPONENT_TERMS = [
+    "东海理化", "発光エンブレム", "illuminated emblem",
+]
 
 
 def rejection_reason(item: dict) -> str | None:
@@ -916,6 +932,14 @@ def rejection_reason(item: dict) -> str | None:
         return "infrastructure"
     if _contains_any(title, _SUPPLIER_TECH_TERMS):
         return "supplier-tech"
+    if _contains_any(title, _SOFTWARE_TITLE_TERMS):
+        return "software-update"
+    if _contains_any(title, _SUPPLIER_COMPONENT_TERMS):
+        return "supplier-component"
+    # "New 7 Seater Launches 2027 – Mahindra, Tata, ..." listicle shape:
+    # a launches-<year> title naming several brands is a roundup.
+    if re.search(r"launches?\s+20\d\d\s*[\u2013\-]", title):
+        return "listicle"
     # Show premiere roundups naming a brand+model are release news, not
     # listicle junk ("Auto Shanghai 2027: BYD Seal 08 world premiere");
     # generic upcoming-cars lists without a model stay rejected.
@@ -1109,7 +1133,7 @@ BRAND_ALIASES = {
     "一汽大众": "Volkswagen", "一汽-大众": "Volkswagen",
     "上汽大众": "Volkswagen", "一汽奥迪": "Audi", "上汽奥迪": "Audi",
     "华晨宝马": "BMW", "北京奔驰": "Mercedes-Benz",
-    "广汽丰田": "Toyota", "一汽丰田": "Toyota",
+    "广汽丰田": "Toyota", "一汽丰田": "Toyota", "汉兰达": "Toyota",
     "广汽本田": "Honda", "东风本田": "Honda", "东风日产": "Nissan",
     "长安福特": "Ford", "长安马自达": "Mazda", "北京现代": "Hyundai",
     "悦达起亚": "Kia", "东风悦达起亚": "Kia",
@@ -1493,6 +1517,7 @@ _NATIVE_MODEL_ALIASES = {
     "神行者": "Freelander",   # Chery-JLR Freelander (神行者8 = Freelander 8)
     "蓝山": "Lanshan",        # Wey Lanshan (二代蓝山 = 2nd-gen Lanshan)
     "海鲸": "Haijing",        # BYD Haijing flagship MPV
+    "汉兰达": "Highlander",  # GAC Toyota Highlander (汉兰达9X)
     "セリカ": "Celica",       # Toyota GR Celica (GRセリカ)
     "レヴエルト": "Revuelto",  # Lamborghini Revuelto (レヴエルト SV)
 }
@@ -3557,7 +3582,33 @@ def merge(existing: dict, new_entries: list[dict],
             rebuilt.setdefault("imageOriginalUrl", None)
             entry.clear()
             entry.update(rebuilt)
-    deduped, merged_count = dedupe_releases(list(by_id.values()))
+    # Sanitation (2026-12-28): filterable junk must be dropped here,
+    # never fail the whole workflow at the quality gate (manual runs
+    # #9/#10 died that way: crawler+health OK, gate FAIL, no commit).
+    # Editorially curated (manual description) and demo entries are
+    # exempt — a human put them there. The gate then only catches
+    # structural corruption (demo in live data, dup ids, bad schema).
+    kept_entries = []
+    for entry in by_id.values():
+        desc = entry.get("description") or {}
+        if entry.get("isDemo") or desc.get("method") == "manual":
+            kept_entries.append(entry)
+            continue
+        original = desc.get("original", "")
+        reason = rejection_reason(
+            {"title": original[:160], "summary": original})
+        model = (entry.get("model") or "").strip()
+        if not reason and model.lower() == (entry.get("brand") or "").lower():
+            reason = "model-is-brand"
+        if not reason and re.search(
+                r"\b(jutaan|million|millones)\b", model, re.IGNORECASE):
+            reason = "price-as-model"
+        if reason:
+            print(f"  - sanitation drop {entry.get('brand')} "
+                  f"{model}: {reason}")
+            continue
+        kept_entries.append(entry)
+    deduped, merged_count = dedupe_releases(kept_entries)
     if merged_count:
         print(f"Duplicate merging: {merged_count} entr"
               f"{'y' if merged_count == 1 else 'ies'} merged into existing "
