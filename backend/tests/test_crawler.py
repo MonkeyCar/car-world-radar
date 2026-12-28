@@ -2841,6 +2841,56 @@ class TestCleanupAndPhotoResolver20261228(unittest.TestCase):
         entry["variantKind"] = None
         self.assertIsNone(crawler._facelift_min_year(entry))
 
+    def test_photo_model_year_matching(self):
+        # Model year in filename/caption vs release year +-1.
+        self.assertEqual(crawler._photo_model_years(
+            "/thumb/4/42/2024_Subaru_Outback.jpg/1280px-2024_Subaru.jpg"),
+            [2024, 2024])
+        self.assertFalse(crawler._photo_year_ok(
+            2027, "File:2024 Hyundai Santa Fe.jpg"))
+        self.assertTrue(crawler._photo_year_ok(
+            2027, "File:2026 Hyundai Santa Fe.jpg"))
+        self.assertTrue(crawler._photo_year_ok(
+            2027, "File:Hyundai Santa Fe.jpg",
+            caption="The 2027 model year Santa Fe"))
+        self.assertFalse(crawler._photo_year_ok(
+            2027, "File:Hyundai Santa Fe.jpg",
+            caption="2024 Hyundai Santa Fe"))
+        # Taken date only: older than release-1 = predecessor,
+        # unless concept/show photo.
+        self.assertFalse(crawler._photo_year_ok(
+            2027, "File:Xiaomi SU7 Ultra (April 7, 2025).jpg"))
+        self.assertTrue(crawler._photo_year_ok(
+            2027, "File:Toyota Corolla Concept 2025.jpg",
+            concept=True))
+        self.assertTrue(crawler._photo_year_ok(
+            2027, "File:XPeng GX 002.jpg"))
+        self.assertEqual(crawler._photo_taken_year(
+            "2025:04:07 10:00:00"), 2025)
+
+    def test_commons_rejects_predecessor_model_year(self):
+        def page(title, url, desc=""):
+            return {"title": title, "imageinfo": [{
+                "width": 4000, "height": 3000, "thumburl": url,
+                "descriptionurl": "https://commons.wikimedia.org/wiki/"
+                + title.replace(" ", "_"),
+                "extmetadata": {
+                    "LicenseShortName": {"value": "CC BY-SA 4.0"},
+                    "ImageDescription": {"value": desc}}}]}
+        payload = {"query": {"pages": {
+            "1": page("File:2024 Subaru Outback.jpg",
+                      "https://upload.wikimedia.org/2024_outback.jpg"),
+            "2": page("File:Subaru Outback front.jpg",
+                      "https://upload.wikimedia.org/outback.jpg",
+                      desc="2027 Subaru Outback"),
+        }}}
+        found = crawler._commons_photo(
+            "Subaru", "Outback", fetch_json_fn=lambda url: payload,
+            release_year=2027)
+        self.assertIsNotNone(found)
+        self.assertIn("outback.jpg", found[0])
+        self.assertNotIn("2024", found[0])
+
     def test_photo_motif_suspect(self):
         self.assertTrue(crawler._photo_motif_suspect(
             "https://x.example/brand-logo.png"))
