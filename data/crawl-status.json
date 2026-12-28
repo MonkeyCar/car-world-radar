@@ -1,58 +1,30 @@
 {
-  "lastRunAt": "2026-12-28T13:38:33Z",
-  "entries": 125,
-  "newEntries": 43,
+  "lastRunAt": "2026-12-28T21:41:09Z",
+  "entries": 138,
+  "newEntries": 49,
   "entriesChanged": true,
-  "feedsEnabled": 208,
-  "feedsOk": 201,
+  "feedsEnabled": 218,
+  "feedsOk": 215,
   "feedsEmpty": [
     {
-      "label": "JLR Media (Land Rover)",
-      "consecutiveEmpty": 2,
-      "lastOkAt": null
+      "label": "JLR Media (Jaguar)",
+      "consecutiveEmpty": 1,
+      "lastOkAt": "2026-12-28"
     }
   ],
   "feedsFailed": [
     {
-      "label": "16 Válvulas",
+      "label": "Elektrowóz",
       "status": "fetch_failed",
-      "error": "HTTP Error 415: Unsupported Media Type",
-      "consecutiveFailures": 2,
-      "lastOkAt": null
-    },
-    {
-      "label": "Autolife Thailand",
-      "status": "fetch_failed",
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1011)>",
-      "consecutiveFailures": 1,
-      "lastOkAt": null
-    },
-    {
-      "label": "ETNews",
-      "status": "fetch_failed",
-      "error": "<urlopen error timed out>",
-      "consecutiveFailures": 2,
-      "lastOkAt": null
-    },
-    {
-      "label": "GaadiWaadi",
-      "status": "fetch_failed",
-      "error": "HTTP Error 415: Unsupported Media Type",
+      "error": "HTTP Error 403: Forbidden",
       "consecutiveFailures": 1,
       "lastOkAt": "2026-12-28"
-    },
-    {
-      "label": "RushLane",
-      "status": "fetch_failed",
-      "error": "HTTP Error 415: Unsupported Media Type",
-      "consecutiveFailures": 2,
-      "lastOkAt": null
     },
     {
       "label": "Saudi Auto",
       "status": "fetch_failed",
       "error": "HTTP Error 403: Forbidden",
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastOkAt": null
     }
   ],

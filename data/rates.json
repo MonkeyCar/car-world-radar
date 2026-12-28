@@ -1,12 +1,12 @@
 {
   "base": "EUR",
-  "date": "2026-12-24",
+  "date": "2026-12-28",
   "source": "ECB via frankfurter.app",
   "rates": {
     "EUR": 1,
-    "USD": 1.0695,
-    "CNY": 7.1433,
-    "JPY": 173.21,
-    "GBP": 0.83718
+    "USD": 1.0677,
+    "CNY": 7.1355,
+    "JPY": 173.58,
+    "GBP": 0.83538
   }
 }
