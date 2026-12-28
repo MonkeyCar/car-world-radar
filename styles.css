@@ -5,12 +5,13 @@
 :root{
   --bg:#17171c; --surface:#202028; --surface-2:#2b2b35; --text:#f3f1f8; --muted:#aaa6ba;
   --accent:#b79cff; --on-accent:#1e1238; --accent-2:#fbbf24; --border:#353541; --danger:#f87171;
-  --radius:16px; --tabbar-h:68px;
+  --c-update:#60a5fa; --on-update:#0a1f44; --c-delay:#fb923c; --on-delay:#3a1c00; --c-delivery:#4ade80; --on-delivery:#052e16; --radius:16px; --tabbar-h:68px;
   font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 html[data-theme="light"]{
   --bg:#e9e9ee; --surface:#f8f8fa; --surface-2:#e2e2ea; --text:#1b1826; --muted:#5d5a6e;
   --accent:#6d28d9; --on-accent:#ffffff; --accent-2:#92400e; --border:#cfcfda;
+  --c-update:#2563eb; --on-update:#ffffff; --c-delay:#c2410c; --on-delay:#ffffff; --c-delivery:#15803d; --on-delivery:#ffffff;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);padding-bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom))}
@@ -223,11 +224,11 @@ html[data-theme="light"] .pill.kind-show{color:#1a1402}
 .detail-kind{display:flex;align-items:center;gap:8px;font-weight:650;flex-wrap:wrap}
 .detail-kind .pill{margin-right:0}
 /* Event-phase badge (only without a release-kind badge): deliveries in
-   amber, launch in accent, both tinted outlines so NEW stays dominant. */
+   green, launch in accent, both tinted outlines so NEW stays dominant. */
 .pill.phase{font-weight:800;letter-spacing:.02em}
-.pill.phase-deliveries{color:var(--accent-2);
-  border-color:color-mix(in srgb,var(--accent-2) 60%,transparent);
-  background:color-mix(in srgb,var(--accent-2) 14%,transparent)}
+.pill.phase-deliveries{color:var(--c-delivery);
+  border-color:color-mix(in srgb,var(--c-delivery) 60%,transparent);
+  background:color-mix(in srgb,var(--c-delivery) 14%,transparent)}
 .pill.phase-launch{color:var(--muted)}
 .detail-phase{color:var(--muted)}
 /* Confidence: neutral gray in V2 (only kind/deliveries/derivative carry
@@ -304,15 +305,14 @@ button.archive-intro{margin:0;color:var(--muted);font-size:.88rem;min-width:0}
 @media (prefers-reduced-motion:reduce){.just-added-dot{animation:none}}
 .pill.just-added{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 65%,transparent);
   background:color-mix(in srgb,var(--accent) 14%,transparent);font-weight:800}
-/* Update (teal) / Delay (amber) badges, calmer than just-added purple */
-.pill.updated{color:#0e7490;border-color:color-mix(in srgb,#0e7490 60%,transparent);
-  background:color-mix(in srgb,#0e7490 12%,transparent);font-weight:800}
-.pill.delayed{color:#b45309;border-color:color-mix(in srgb,#b45309 60%,transparent);
-  background:color-mix(in srgb,#b45309 12%,transparent);font-weight:800}
-html[data-theme="dark"] .pill.updated{color:#67e8f9}
-html[data-theme="dark"] .pill.delayed{color:#fbbf24}
-.just-added-dot.updated{background:#0891b2;box-shadow:0 0 0 3px color-mix(in srgb,#0891b2 28%,transparent)}
-.just-added-dot.delayed{background:#d97706;box-shadow:0 0 0 3px color-mix(in srgb,#d97706 28%,transparent)}
+/* Update (blue) / Delay (orange) badges, calmer than just-added purple;
+   same category colours as the News count badges. */
+.pill.updated{color:var(--c-update);border-color:color-mix(in srgb,var(--c-update) 60%,transparent);
+  background:color-mix(in srgb,var(--c-update) 12%,transparent);font-weight:800}
+.pill.delayed{color:var(--c-delay);border-color:color-mix(in srgb,var(--c-delay) 60%,transparent);
+  background:color-mix(in srgb,var(--c-delay) 12%,transparent);font-weight:800}
+.just-added-dot.updated{background:var(--c-update);box-shadow:0 0 0 3px color-mix(in srgb,var(--c-update) 28%,transparent)}
+.just-added-dot.delayed{background:var(--c-delay);box-shadow:0 0 0 3px color-mix(in srgb,var(--c-delay) 28%,transparent)}
 .cal-nav button:disabled{opacity:.35;cursor:default}
 
 .header-icon-btn svg{display:block;flex:none}
@@ -323,4 +323,7 @@ html[data-theme="dark"] .pill.delayed{color:#fbbf24}
 .news-section-title{display:flex;align-items:center;gap:8px;font-size:.95rem;margin:0 2px 8px;color:var(--text)}
 .news-count{background:var(--accent);color:var(--on-accent);border-radius:999px;min-width:22px;height:22px;
   padding:0 7px;display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800}
+.news-updates .news-count{background:var(--c-update);color:var(--on-update)}
+.news-delays .news-count{background:var(--c-delay);color:var(--on-delay)}
+.news-deliveries .news-count{background:var(--c-delivery);color:var(--on-delivery)}
 .news-empty{color:var(--muted);font-size:.88rem;margin:0 2px}
