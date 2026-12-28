@@ -2447,6 +2447,67 @@ class TestHimaAndPhotoBackfill(unittest.TestCase):
         self.assertIsNone(releases[2]["imageUrl"])
 
 
+    def test_backfill_matches_official_domain_not_only_name(self):
+        # Manual entries cite "Stellantis North America", the registry
+        # says "Stellantis North America Media" (2026-12-28): the
+        # official-domain match must still find the OEM source.
+        releases = [{
+            "brand": "Dodge", "model": "Charger SIXPACK",
+            "imageUrl": None, "releaseDate": {"start": "2026-07-01"},
+            "source": {"name": "Stellantis North America",
+                       "url": "https://media.example-na.com/release/1"},
+            "sources": []}]
+        sources = [{"brand": "Stellantis",
+                    "name": "Stellantis North America Media",
+                    "type": "oem", "enabled": True,
+                    "homepageUrl": "https://media.example-na.com/"}]
+        n = crawler.backfill_press_photos(
+            releases, sources,
+            og_image_fn=lambda s, i: "https://cdn.example/charger.jpg",
+            adapter_items_fn=lambda s: [])
+        self.assertEqual(n, 1)
+        self.assertEqual(releases[0]["imageSource"], "Stellantis")
+
+    def test_og_image_gallery_background_image(self):
+        # Stellantis NA press-kit pages: no og:image, no body <img>,
+        # only a CSS background on the gallery tile (2026-12-28).
+        html_text = ('<a class="media-item" href="/image-gallery.do">'
+                     '<div class="image" style="background-image:'
+                     "url('https://cdn.example/libraryImages/DG027__mid.jpg')"
+                     '"></div></a>')
+        self.assertEqual(
+            crawler.extract_og_image(html_text, "https://example.com/"),
+            "https://cdn.example/libraryImages/DG027__mid.jpg")
+
+    def test_download_image_accepts_octet_stream(self):
+        # BMW presspage serves JPEGs as application/octet-stream;
+        # rejecting them kept every BMW photo a remote hotlink.
+        import unittest.mock as mock
+
+        class Resp:
+            headers = {"Content-Type": "application/octet-stream"}
+
+            def read(self, _n):
+                return b"jpeg-bytes"
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        with mock.patch.object(crawler.urllib.request, "urlopen",
+                               return_value=Resp()):
+            self.assertEqual(
+                crawler._download_image("https://cdn.example/x.jpg"),
+                b"jpeg-bytes")
+        Resp.headers = {"Content-Type": "text/html"}
+        with mock.patch.object(crawler.urllib.request, "urlopen",
+                               return_value=Resp()):
+            self.assertIsNone(
+                crawler._download_image("https://cdn.example/x.jpg"))
+
+
 class TestUpdateDelayBadges(unittest.TestCase):
     """Update/Delay badges (Timo 2026-12-28): crawler-only stamps."""
 

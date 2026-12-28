@@ -1611,9 +1611,9 @@
    }
   },
   "Scout": {
-   "logo": null,
+   "logo": "assets/logos/scout.svg",
    "accent": "#8a94a6",
-   "mono": false,
+   "mono": true,
    "brandType": "official_subbrand",
    "parentBrand": "Volkswagen",
    "note": {
@@ -1677,9 +1677,9 @@
    }
   },
   "Slate": {
-   "logo": null,
+   "logo": "assets/logos/slate.svg",
    "accent": "#8a94a6",
-   "mono": false,
+   "mono": true,
    "brandType": "manufacturer",
    "parentBrand": null,
    "note": {

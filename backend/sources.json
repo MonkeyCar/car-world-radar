@@ -202,7 +202,16 @@
    "type": "oem",
    "homepageUrl": "https://www.mazda.com",
    "feedUrl": null,
-   "enabled": false
+   "enabled": true,
+   "adapter": {
+    "kind": "html",
+    "url": "https://newsroom.mazda.com/en/publicity/release/",
+    "linkPattern": "/en/publicity/release/\\d{4}/\\d{6}/[^\\\"']+\\.html",
+    "datePattern": "[A-Z][a-z]{2,3}\\. \\d{1,2}, \\d{4}",
+    "titleStripPattern": "^[A-Z][a-z]{2,3}\\. \\d{1,2}, \\d{4} (Production and Sales|Company Information|Investor Relations|Products and Technology|Environment and CSR|Other News) "
+   },
+   "language": "en",
+   "note": "HTML press adapter verified 2026-12-28 (fetched+parsed with crawler UA, robots.txt allows https://newsroom.mazda.com/en/publicity/release/)."
   },
   {
    "brand": "Subaru",
@@ -219,7 +228,8 @@
    "type": "oem",
    "homepageUrl": "https://www.globalsuzuki.com",
    "feedUrl": null,
-   "enabled": false
+   "enabled": false,
+   "note": "Probed 2026-12-28: globalnews list loads custom XML (/globalnews/release.xml, article/date/message, no year) that neither feed nor adapter parser reads. Covered via JP news + Daihatsu feed (kei)."
   },
   {
    "brand": "Hyundai",
@@ -236,7 +246,8 @@
    "type": "oem",
    "homepageUrl": "https://www.kia.com",
    "feedUrl": null,
-   "enabled": false
+   "enabled": false,
+   "note": "Probed 2026-12-28: worldwide.kia.com/en/newsroom is JS-rendered (no article anchors in SSR HTML), no RSS. Covered via KR news + YouTube."
   },
   {
    "brand": "Genesis",
@@ -245,7 +256,8 @@
    "homepageUrl": "https://www.genesisnewsusa.com/",
    "feedUrl": "https://www.genesisnewsusa.com/rss",
    "enabled": false,
-   "language": "en"
+   "language": "en",
+   "note": "Probed 2026-12-28: genesisnewsusa.com/rss returns JS HTML shell, not a feed. Covered via KR/US news."
   },
   {
    "brand": "KG Mobility",
@@ -253,7 +265,8 @@
    "type": "oem",
    "homepageUrl": "https://www.kg-mobility.com",
    "feedUrl": null,
-   "enabled": false
+   "enabled": false,
+   "note": "Probed 2026-12-28: no RSS, press list JS-rendered. Covered via KR news."
   },
   {
    "brand": "Tesla",
@@ -357,7 +370,8 @@
    "type": "oem",
    "homepageUrl": "https://www.lamborghini.com",
    "feedUrl": null,
-   "enabled": false
+   "enabled": false,
+   "note": "Probed 2026-12-28: media/news paths redirect to homepage for crawler UA, no RSS. Covered via news."
   },
   {
    "brand": "Volvo",
@@ -425,7 +439,8 @@
    "type": "oem",
    "homepageUrl": "https://vinfastauto.com",
    "feedUrl": null,
-   "enabled": false
+   "enabled": false,
+   "note": "Probed 2026-12-28: vinfastauto.com 403 to crawler UA; vinfastauto.us/newsroom anchors carry only 'Read more' (headline outside anchor), HTML adapter not viable. Covered via VnExpress + YouTube."
   },
   {
    "brand": "Togg",
@@ -433,7 +448,16 @@
    "type": "oem",
    "homepageUrl": "https://www.togg.com.tr",
    "feedUrl": null,
-   "enabled": false
+   "enabled": true,
+   "adapter": {
+    "kind": "html",
+    "url": "https://mediacenter.togg.com.tr/press-release/archive",
+    "linkPattern": "^/press-release/[a-z0-9-]+$",
+    "datePattern": "(January|February|March|April|May|June|July|August|September|October|November|December) \\d{1,2}, \\d{4}",
+    "titleStripPattern": "^Bulletin | (January|February|March|April|May|June|July|August|September|October|November|December) \\d{1,2}, \\d{4}$"
+   },
+   "language": "en",
+   "note": "HTML press adapter verified 2026-12-28 (fetched+parsed with crawler UA, robots.txt allows https://mediacenter.togg.com.tr/press-release/archive)."
   },
   {
    "brand": "Tata Motors",
@@ -441,7 +465,8 @@
    "type": "oem",
    "homepageUrl": "https://www.tatamotors.com",
    "feedUrl": null,
-   "enabled": false
+   "enabled": false,
+   "note": "Probed 2026-12-28: /feed/ is a stale 2023 WordPress feed with junk titles; press list has no new items since Sep 2025 (PV/CV demerger, TMPV press via stock-exchange filings). Covered via IN news + YouTube."
   },
   {
    "brand": "Mahindra",
@@ -449,7 +474,16 @@
    "type": "oem",
    "homepageUrl": "https://www.mahindra.com",
    "feedUrl": null,
-   "enabled": false
+   "enabled": true,
+   "adapter": {
+    "kind": "html",
+    "url": "https://www.mahindra.com/newsroom/press-release",
+    "linkPattern": "/news-room/press-release/en/",
+    "datePattern": "\\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) \\d{4}",
+    "titleStripPattern": "\\s+\\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) \\d{4}.*$"
+   },
+   "language": "en",
+   "note": "HTML press adapter verified 2026-12-28 (fetched+parsed with crawler UA, robots.txt allows https://www.mahindra.com/newsroom/press-release)."
   },
   {
    "brand": "Proton",
@@ -457,7 +491,8 @@
    "type": "oem",
    "homepageUrl": "https://www.proton.com",
    "feedUrl": null,
-   "enabled": false
+   "enabled": false,
+   "note": "Probed 2026-12-28: /happenings list is JS-rendered (0 anchors in SSR HTML), no RSS. Covered via Paultan/Engear + YouTube."
   },
   {
    "brand": "Perodua",
@@ -465,7 +500,16 @@
    "type": "oem",
    "homepageUrl": "https://www.perodua.com.my",
    "feedUrl": null,
-   "enabled": false
+   "enabled": true,
+   "adapter": {
+    "kind": "html",
+    "url": "https://www.perodua.com.my/articles/list",
+    "linkPattern": "^/articles/[a-z0-9-]+$",
+    "datePattern": "\\d{4}-\\d{2}-\\d{2}",
+    "titleStripPattern": "^(Press Release|Tips & Guides) \\d{4}-\\d{2}-\\d{2} "
+   },
+   "language": "en",
+   "note": "HTML press adapter verified 2026-12-28 (fetched+parsed with crawler UA, robots.txt allows https://www.perodua.com.my/articles/list)."
   },
   {
    "brand": "Iran Khodro",
@@ -473,7 +517,8 @@
    "type": "oem",
    "homepageUrl": "https://www.ikco.ir",
    "feedUrl": null,
-   "enabled": false
+   "enabled": false,
+   "note": "Probed 2026-12-28: ikco.ir unreachable from research network; fa keyword/brand-alias support missing in crawler. Registry only."
   },
   {
    "brand": "Lada / AvtoVAZ",
@@ -481,7 +526,8 @@
    "type": "oem",
    "homepageUrl": "https://www.lada.ru",
    "feedUrl": null,
-   "enabled": false
+   "enabled": false,
+   "note": "Probed 2026-12-28: lada.ru 403 to crawler UA (bot wall, not bypassed). Covered via Kolesa.ru (ru)."
   },
   {
    "brand": "W Motors",
@@ -497,7 +543,15 @@
    "type": "oem",
    "homepageUrl": "https://www.rimac-automobili.com",
    "feedUrl": null,
-   "enabled": false
+   "enabled": true,
+   "adapter": {
+    "kind": "html",
+    "url": "https://www.rimac-newsroom.com/search?t=press-releases",
+    "linkPattern": "^/press-releases/rimac-automobili/",
+    "datePattern": "(January|February|March|April|May|June|July|August|September|October|November|December) \\d{1,2}, \\d{4}"
+   },
+   "language": "en",
+   "note": "HTML press adapter verified 2026-12-28 (fetched+parsed with crawler UA, robots.txt allows https://www.rimac-newsroom.com/search?t=press-releases)."
   },
   {
    "brand": "CarNewsChina",
@@ -1047,7 +1101,8 @@
    "type": "oem",
    "homepageUrl": "https://www.mitsubishi-motors.com",
    "feedUrl": null,
-   "enabled": false
+   "enabled": false,
+   "note": "Probed 2026-12-28: /en/newsroom/newsrelease/ list is JS-rendered (article pages exist, list has no anchors), no RSS. Covered via JP/SEA news."
   },
   {
    "brand": "Daihatsu",
@@ -1241,7 +1296,17 @@
    "type": "oem",
    "homepageUrl": "https://www.bugatti.com",
    "feedUrl": null,
-   "enabled": false
+   "enabled": true,
+   "adapter": {
+    "kind": "html",
+    "url": "https://newsroom.bugatti.com/",
+    "linkPattern": "^/press-releases/[a-z0-9-]+$",
+    "datePattern": "\\d{1,2}/\\d{1,2}/\\d{4}",
+    "dateOrder": "mdy",
+    "titleStripPattern": "^Press release \\d{1,2}/\\d{1,2}/\\d{4} | Read article.*$"
+   },
+   "language": "en",
+   "note": "HTML press adapter verified 2026-12-28 (fetched+parsed with crawler UA, robots.txt allows https://newsroom.bugatti.com/)."
   },
   {
    "brand": "DS",
@@ -1294,7 +1359,16 @@
    "type": "oem",
    "homepageUrl": "https://www.bentleymotors.com",
    "feedUrl": null,
-   "enabled": false
+   "enabled": true,
+   "adapter": {
+    "kind": "html",
+    "url": "https://www.bentleymedia.com/en",
+    "linkPattern": "en/newsitem/\\d+",
+    "datePattern": "\\d{2} (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC) \\d{2}",
+    "titleStripPattern": "^\\d{2} (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC) \\d{2} "
+   },
+   "language": "en",
+   "note": "HTML press adapter verified 2026-12-28 (fetched+parsed with crawler UA, robots.txt allows https://www.bentleymedia.com/en)."
   },
   {
    "brand": "Lotus",
@@ -1302,7 +1376,8 @@
    "type": "oem",
    "homepageUrl": null,
    "feedUrl": null,
-   "enabled": false
+   "enabled": false,
+   "note": "Probed 2026-12-28: lotuscars.com/en/press is JS-rendered (only gallery links in SSR HTML), no RSS. Covered via YouTube + UK news."
   },
   {
    "brand": "Mini",
@@ -1318,7 +1393,8 @@
    "type": "oem",
    "homepageUrl": "https://www.mclaren.com",
    "feedUrl": null,
-   "enabled": false
+   "enabled": false,
+   "note": "Probed 2026-12-28: cars.mclaren.press release list 404/login-gated for crawler UA, no RSS. Covered via YouTube + UK news."
   },
   {
    "brand": "Morgan",
@@ -1355,7 +1431,8 @@
    "type": "oem",
    "homepageUrl": null,
    "feedUrl": null,
-   "enabled": false
+   "enabled": false,
+   "note": "Probed 2026-12-28: press via Cision (news.cision.com/koenigsegg); list anchors are quote excerpts, not headlines, no RSS link. Covered via news."
   },
   {
    "brand": "Ineos",
@@ -1475,7 +1552,8 @@
    "type": "oem",
    "homepageUrl": null,
    "feedUrl": null,
-   "enabled": false
+   "enabled": false,
+   "note": "Probed 2026-12-28: press-release list is JS-rendered (AEM, no anchors in SSR HTML), no RSS. Covered via IN news."
   },
   {
    "brand": "Force Motors",
@@ -3410,6 +3488,157 @@
    "enabled": false,
    "language": "en",
    "note": "/en/news is a stale press-coverage aggregator (newest 2026-06-24), /en/press static press kit, feed paths 403 (probed 2026-12-28). Covered via US news + editorial entries."
+  },
+  {
+   "brand": "Autolife Thailand",
+   "name": "Autolife Thailand",
+   "country": "Thailand",
+   "type": "news",
+   "homepageUrl": "https://www.autolifethailand.tv/",
+   "feedUrl": "https://autolifethailand.tv/feed/",
+   "enabled": true,
+   "language": "th",
+   "note": "Feed verified 2026-12-28 (fetched+parsed, recent items) for coverage-gap audit."
+  },
+  {
+   "brand": "Engear",
+   "name": "Engear",
+   "country": "Malaysia",
+   "type": "news",
+   "homepageUrl": "https://en.engear.tv/",
+   "feedUrl": "https://en.engear.tv/feed/",
+   "enabled": true,
+   "language": "en",
+   "note": "Feed verified 2026-12-28 (fetched+parsed, recent items) for coverage-gap audit."
+  },
+  {
+   "brand": "WhichCar",
+   "name": "WhichCar",
+   "country": "Australia",
+   "type": "news",
+   "homepageUrl": "https://www.whichcar.com.au/",
+   "feedUrl": "https://www.whichcar.com.au/feed",
+   "enabled": true,
+   "language": "en",
+   "note": "Feed verified 2026-12-28 (fetched+parsed, recent items) for coverage-gap audit."
+  },
+  {
+   "brand": "The Citizen Motoring",
+   "name": "The Citizen Motoring",
+   "country": "South Africa",
+   "type": "news",
+   "homepageUrl": "https://www.citizen.co.za/motoring/",
+   "feedUrl": "https://www.citizen.co.za/motoring/feed/",
+   "enabled": true,
+   "language": "en",
+   "note": "Feed verified 2026-12-28 (fetched+parsed, recent items) for coverage-gap audit."
+  },
+  {
+   "brand": "Stuff Motoring",
+   "name": "Stuff Motoring",
+   "country": "New Zealand",
+   "type": "news",
+   "homepageUrl": "https://www.stuff.co.nz/motoring",
+   "feedUrl": "https://www.stuff.co.nz/rss/motoring",
+   "enabled": true,
+   "language": "en",
+   "note": "Feed verified 2026-12-28 (fetched+parsed, recent items) for coverage-gap audit."
+  },
+  {
+   "brand": "AutoPapo",
+   "name": "AutoPapo",
+   "country": "Brazil",
+   "type": "news",
+   "homepageUrl": "https://autopapo.com.br/",
+   "feedUrl": "https://autopapo.com.br/feed/",
+   "enabled": true,
+   "language": "pt",
+   "note": "Feed verified 2026-12-28 (fetched+parsed, recent items) for coverage-gap audit."
+  },
+  {
+   "brand": "CarTVNews",
+   "name": "CarTVNews",
+   "country": "South Korea",
+   "type": "news",
+   "homepageUrl": "https://www.cartvnews.com/",
+   "feedUrl": "https://www.cartvnews.com/rss/allArticle.xml",
+   "enabled": true,
+   "language": "ko",
+   "note": "Feed verified 2026-12-28 (fetched+parsed, recent items) for coverage-gap audit."
+  },
+  {
+   "brand": "Saudi Auto",
+   "name": "Saudi Auto",
+   "country": "Saudi Arabia",
+   "type": "news",
+   "homepageUrl": "https://saudiauto.com.sa/",
+   "feedUrl": "https://saudiauto.com.sa/feed/",
+   "enabled": false,
+   "language": "ar",
+   "note": "Feed verified 2026-12-28 (fetched+parsed, recent items) but NOT enabled: crawler has no Arabic release keywords/brand aliases yet, so it would yield ~0 entries. Enable after ar/fa keyword support."
+  },
+  {
+   "brand": "SAIPA",
+   "country": "Iran",
+   "type": "oem",
+   "homepageUrl": "https://www.saipacorp.com",
+   "feedUrl": null,
+   "enabled": false,
+   "note": "Registry only: site unreachable from research network 2026-12-28, fa support missing."
+  },
+  {
+   "brand": "Pars Khodro",
+   "country": "Iran",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false,
+   "note": "SAIPA subsidiary; registry only (see SAIPA)."
+  },
+  {
+   "brand": "Innoson",
+   "country": "Nigeria",
+   "type": "oem",
+   "homepageUrl": "https://www.innosonvehicles.com",
+   "feedUrl": null,
+   "enabled": false,
+   "note": "Registry only: no verified feed/adapter probed 2026-12-28."
+  },
+  {
+   "brand": "Kantanka",
+   "country": "Ghana",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false,
+   "note": "Registry only: no verified feed/adapter probed 2026-12-28."
+  },
+  {
+   "brand": "Wallyscar",
+   "country": "Tunisia",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false,
+   "note": "Registry only: no verified feed/adapter probed 2026-12-28."
+  },
+  {
+   "brand": "Laraki",
+   "country": "Morocco",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false,
+   "note": "Registry only: no verified feed/adapter probed 2026-12-28."
+  },
+  {
+   "brand": "Mureza",
+   "country": "Zimbabwe",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false,
+   "note": "Registry only: no verified feed/adapter probed 2026-12-28."
   }
  ]
 }

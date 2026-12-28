@@ -268,8 +268,8 @@ No build step, no dependencies: plain HTML/CSS/JS + Python 3 stdlib.
 
 ## Sources: global radar (verified 2026-12-25, expanded 2026-12-26/27)
 
-`backend/sources.json` holds 361 registered sources; **180 feeds and
-9 HTML/JSON press adapters are enabled** — every one fetched and verified
+`backend/sources.json` holds 376 registered sources; **187 feeds and
+16 HTML/JSON press adapters are enabled (203 total)** — every one fetched and verified
 (HTTP 200, parses, recent items) before enabling. Feed URLs are never
 guessed. Press adapters (2026-12-28, Timo-approved) cover OEM/JV press
 pages without RSS: a source carries an `adapter` (list-page URL +
@@ -283,13 +283,15 @@ No bot-wall or login bypass: SAIC-VW (signed CMS API), Dongfeng Nissan
 stay registry-only with a note. Working adapters: FAW-VW, BMW
 Brilliance (via the BMW Group APAC Chinese newsroom it links),
 Beijing Benz, GAC Toyota, Dongfeng Honda, SAIC-GM, Mercedes-Benz
-Media, Porsche Newsroom. Coverage:
+Media, Porsche Newsroom, plus (coverage-gap audit 2026-12-28)
+Mahindra, Perodua, Bentley Media, Rimac Newsroom, Mazda Newsroom,
+Togg Media Center and Bugatti Newsroom. Coverage:
 
 | Tier | Enabled | What |
 | --- | ---: | --- |
-| OEM press portals (`oem`) | 33 | BMW Group, Volkswagen, Audi, Toyota, Honda, Nissan, Hyundai, Rivian, Subaru, Skoda, Rolls-Royce, Smart, Daihatsu, Stellantis brands (Peugeot/Citroën/Opel/Fiat/Alfa/Maserati/DS/Lancia/Jeep/Vauxhall/Abarth + Stellantis NA), GM brands (Chevrolet/Cadillac/GMC + GM), Aston Martin, Morgan, JLR (feeds currently empty upstream) |
+| OEM press portals (`oem`) | 49 | BMW Group, Volkswagen, Audi, Toyota, Honda, Nissan, Hyundai, Rivian, Subaru, Skoda, Rolls-Royce, Smart, Daihatsu, Stellantis brands (Peugeot/Citroën/Opel/Fiat/Alfa/Maserati/DS/Lancia/Jeep/Vauxhall/Abarth + Stellantis NA), GM brands (Chevrolet/Cadillac/GMC + GM), Aston Martin, Morgan, JLR (feeds currently empty upstream) + 16 press adapters (above) |
 | Official social (`social`) | 62 | Official OEM **YouTube** channels via YouTube RSS (VW, BMW, Mercedes-Benz, Audi, Porsche, Toyota, Hyundai, Kia, Ford, Tesla, BYD, NIO, XPeng, Geely, Chery, VinFast, Tata, Renault, Volvo, Nissan, Honda, Peugeot, Stellantis, MG, Xiaomi, Rivian, Lucid, Skoda, Dacia, Mahindra, Proton, Togg) |
-| News (`news`) | 81 | CarNewsChina, CnEVPost, Electrek, Gasgoo 盖世汽车 (zh new-cars/NEV/OEM), InsideChinaAuto, InsideEVs, CleanTechnica, RushLane/MotorBeam/AutoX (IN), DetikOto (ID), CarGuide.ph (PH), Kuruma News (JP), AutoTribune/AutoDaily (KR) + more across languages/regions |
+| News (`news`) | 92 | CarNewsChina, CnEVPost, Electrek, Gasgoo 盖世汽车 (zh new-cars/NEV/OEM), InsideChinaAuto, InsideEVs, CleanTechnica, RushLane/MotorBeam/AutoX (IN), DetikOto (ID), CarGuide.ph (PH), Kuruma News (JP), AutoTribune/AutoDaily/CarTVNews (KR), Autolife Thailand, Engear (MY), WhichCar (AU), Stuff Motoring (NZ), The Citizen Motoring (ZA), AutoPapo (BR) + more across languages/regions |
 
 Enabled-feed languages: en 123, es 7, ja 5, ko 5, zh 5, fr 4, it 4, tr 4,
 de 3, pt 3, nl/vi 2 each, cs/el/id/pl/ro/ru/sv/th 1 each. Keyword filter and
@@ -309,11 +311,51 @@ day/month date in the text always wins; month-only shows (Chengdu,
 Essen) anchor at month precision, and Paris/Geneva/LA have no 2027
 dates and never anchor.
 
+### Coverage-gap audit (2026-12-28)
+
+Data-driven check (89 entries, 189 enabled sources before the audit):
+entries by brand country were CN 26, US 24, JP 15, DE 14, KR 4, IT/IN 2,
+SE/MY 1 — i.e. 52 of 188 registry brands had any entry, and markets
+LATAM, Middle East, Africa, Oceania (except AU 2), Russia/CIS and most
+of SE Asia had **zero** entries. Enabled sources by region: Europe/Intl
+79, East Asia 52, North America 33, SE Asia 7, South Asia 6, LATAM 5,
+Turkey 4, Oceania 2, Russia/CIS 1, Middle East/Africa 0. Biggest gaps
+vs expected launch volume: (1) India OEMs (Tata/Maruti 0 entries despite
+IN being a top-3 market), (2) SE Asia (Perodua/Proton/VinFast), (3)
+LATAM/Mexico, Middle East, Africa, NZ (no sources at all), (4) Korea
+domestic OEMs (Kia/Genesis/KG), Japan kei/volume (Suzuki/Mitsubishi/
+Mazda), (5) luxury/hypercar (Ferrari, Bentley, Lotus, McLaren, Rimac,
+Koenigsegg, Bugatti — all 0 entries), (6) Russia/Iran (Lada, IKCO/SAIPA).
+
+Added after fetch+parse verification with the crawler UA (robots.txt
+honoured, no bypass): HTML press adapters for Mahindra, Perodua,
+Bentley, Rimac, Mazda, Togg, Bugatti; news feeds Autolife Thailand
+(th), Engear (MY, en), WhichCar (AU), Stuff Motoring (NZ), The Citizen
+Motoring (ZA — first African source), AutoPapo (BR, pt), CarTVNews
+(KR, ko). Registry-only additions: SAIPA, Pars Khodro, Innoson (NG),
+Kantanka (GH), Wallyscar (TN), Laraki (MA), Mureza (ZW), and Saudi Auto
+(ar feed verified but **not enabled**: the crawler has no Arabic/Persian
+release keywords or brand aliases yet).
+
+Remaining gaps, ranked: (1) ar/fa keyword+alias support, then enable
+Saudi Auto and probe Iranian/Arabic outlets (IKCO/SAIPA unreachable from
+the research network); (2) JS-rendered OEM newsrooms with no SSR anchors
+(Kia, Mitsubishi, Maruti Suzuki, Proton, Lotus, Genesis) and custom-XML
+Suzuki — needs a JSON-endpoint adapter per site or editorial entries;
+(3) bot-walled press sites (Ferrari, Lada, Ford, Volvo, McLaren,
+Lamborghini redirect) — retest once from GitHub Actions, never bypass;
+(4) Tata PV press (post-demerger filings only), VinFast (headline
+outside anchor), Koenigsegg/Cision (quote anchors) — editorial + news
+coverage; (5) Mexico/LATAM-es and Russia/CIS news (Motor1 MX/BR,
+Autocosmos, Drom, AutoNews.ru blocked/disconnected from the research
+network — retest from Actions); (6) China volume still under-covered
+relative to >100 launches/year — Gasgoo/CnEVPost remain the firehose.
+
 Honest gaps:
 - Many OEMs offer **no public RSS** on their press portals (Mercedes-Benz,
-  Porsche, Ferrari, Lamborghini, Lucid, Bentley, Lotus and essentially all Chinese OEMs
+  Porsche, Ferrari, Lamborghini, Lucid, Lotus and essentially all Chinese OEMs
   checked: BYD, NIO, XPeng, Geely, GWM, SAIC/MG, Dongfeng, GAC, Changan,
-  Chery, Li Auto — plus VinFast, Tata, Mahindra, Togg, Proton). Those brands
+  Chery, Li Auto — plus VinFast, Tata, Proton). Those brands
   are covered via their YouTube channels and the news feeds instead.
 - Some press sites block automated clients (403: Ford media, Volvo,
   Leapmotor, Hongqi, Lada; McLaren press only serves browser UAs) or were

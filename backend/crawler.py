@@ -267,6 +267,16 @@ class _OgImageParser(HTMLParser):
             elif key in ("twitter:image", "twitter:image:src") and content:
                 self._add(content, 80)
             return
+        # Gallery covers are often CSS background images, not <img>
+        # (Stellantis NA media site: the Charger press-kit page has no
+        # og:image and no body <img>, only a libraryImages background
+        # on the gallery tile — Timo 2026-12-28). Score below og:image
+        # and sized body photos, above unknown-size <img>.
+        style = a.get("style", "")
+        if "background" in style:
+            for bg in re.findall(r"url\(\s*['\"]?([^'\")]+)['\"]?\s*\)",
+                                 style):
+                self._add(bg.strip(), 50, alt=a.get("alt", ""))
         if tag == "img":
             # Largest srcset candidate wins; width attr is the fallback.
             src, width = a.get("src", "").strip(), None
@@ -446,14 +456,33 @@ def backfill_press_photos(releases: list[dict], sources: list[dict],
                 credit = url
                 break
         if not image:
-            source = by_name.get((entry.get("source") or {}).get("name"))
-            if source and source.get("type") in ("oem", "social"):
+            # Match the registered OEM/social source by name (primary
+            # source first, then the sources list), else by official
+            # domain: manual entries cite e.g. "Stellantis North
+            # America" while the registry calls it "Stellantis North
+            # America Media", which silently skipped the og:image
+            # backfill for Pacifica/Charger (Timo 2026-12-28). The
+            # domain match is the actual trust check either way —
+            # fetch_og_image re-verifies it before requesting.
+            names = [(entry.get("source") or {}).get("name")] + \
+                [s.get("name") for s in entry.get("sources") or []]
+            candidates = [by_name[n] for n in names if n in by_name]
+            candidates += [s for s in sources
+                           if s.get("type") in ("oem", "social")
+                           and s not in candidates
+                           and any(url and is_official_url(s, url)
+                                   for url in urls)]
+            for source in candidates:
+                if source.get("type") not in ("oem", "social"):
+                    continue
                 for url in urls:
                     if url and is_official_url(source, url):
                         image = og_image_fn(source, {"link": url})
                         if image:
                             credit, brand = url, source.get("brand")
                             break
+                if image:
+                    break
         if image:
             # Crawler-added photo on an existing entry = Update badge
             # (not on the day it was just added).
@@ -525,7 +554,17 @@ def _download_image(url: str, timeout: float = 30.0) -> bytes | None:
     })
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            if not (resp.headers.get("Content-Type") or "").startswith("image/"):
+            # Some press CDNs serve JPEGs as application/octet-stream
+            # (BMW presspage: every BMW/Alpina photo stayed a remote
+            # hotlink because of this check, Timo 2026-12-28). Accept
+            # generic binary types too — resize_photo_bytes decodes
+            # the bytes with Pillow before anything is stored, so a
+            # non-image payload still never lands in assets/photos/.
+            ctype = (resp.headers.get("Content-Type") or "").split(";")[0] \
+                .strip().lower()
+            if ctype and not (ctype.startswith("image/")
+                              or ctype in ("application/octet-stream",
+                                           "binary/octet-stream")):
                 return None
             data = resp.read(PHOTO_MAX_DOWNLOAD + 1)
     except Exception:
@@ -708,9 +747,11 @@ def _robots_for(url: str, cache: dict):
     return parser.can_fetch("CarWorldRadar", url), float(delay)
 
 
-def _adapter_date(raw: str | None) -> str | None:
+def _adapter_date(raw: str | None, order: str | None = None) -> str | None:
     """Adapter date text -> ISO date string (published), or None.
-    Handles ISO, 2026年11月19日, 24/11/2026 and 'December 15, 2026'."""
+    Handles ISO, 2026年11月19日, 24/11/2026 (dd/mm; adapter may set
+    "dateOrder": "mdy" for US-style 12/17/2026, Bugatti), 'December 15,
+    2026', 'Dec. 24, 2026' (Mazda) and '16 DEC 26' (Bentley)."""
     if not raw:
         return None
     raw = raw.strip()
@@ -718,15 +759,25 @@ def _adapter_date(raw: str | None) -> str | None:
         re.search(r"(\d{4})年(\d{1,2})月(\d{1,2})日", raw)
     if m:
         return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
-    m = re.search(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", raw)  # dd/mm/yyyy
+    m = re.search(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", raw)
     if m:
-        return f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
+        a, b = int(m.group(1)), int(m.group(2))
+        # dd/mm unless the adapter declares mdy or dd/mm is impossible
+        month, day = (a, b) if order == "mdy" or (b > 12 >= a) else (b, a)
+        if 1 <= month <= 12 and 1 <= day <= 31:
+            return f"{m.group(3)}-{month:02d}-{day:02d}"
+        return None
     parsed = parse_published(raw)
     if parsed:
         return parsed.isoformat()
-    for fmt in ("%B %d, %Y", "%d %B %Y", "%b %d, %Y"):
+    # Abbreviated months: "Dec. 24, 2026", "Sept. 29, 2026", "16 DEC 26"
+    cleaned = re.sub(r"\b(Sept|Sep|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Oct|Nov|Dec)"
+                     r"\.?(?=\s)", lambda mm: mm.group(1)[:3].title(), raw,
+                     flags=re.I)
+    for fmt in ("%B %d, %Y", "%d %B %Y", "%b %d, %Y", "%d %b %y",
+                "%d %b %Y"):
         try:
-            return datetime.strptime(raw, fmt).date().isoformat()
+            return datetime.strptime(cleaned, fmt).date().isoformat()
         except ValueError:
             continue
     return None
@@ -769,7 +820,8 @@ def _parse_html_adapter(html_text: str, adapter: dict,
                 matches = list(date_re.finditer(before))
                 dm = matches[-1] if matches else None
             if dm:
-                published = _adapter_date(dm.group(0))
+                published = _adapter_date(dm.group(0),
+                                          adapter.get("dateOrder"))
         if strip_re:
             title = re.sub(r"\s+", " ",
                            strip_re.sub(" ", title)).strip(" |-·")
