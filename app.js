@@ -7,7 +7,7 @@
 const I18N = {
   en: {tagline:"Upcoming car releases worldwide",demoData:"Demo data",country:"Country",manufacturer:"Manufacturer",
     clear:"Clear",allCountries:"All countries",allManufacturers:"All manufacturers",timeline:"Timeline",
-    calendar:"Calendar",archive:"Archive",settings:"Settings",back:"Back",today:"Today",currency:"Currency",currencyHint:"Prices show the source currency first, with your currency converted in parentheses.",ratesAsOf:"Exchange rates as of",archiveIntro:"Past releases from the last 12 months, newest month first.",archiveEmpty:"No past releases in the archive yet. Releases move here once their release month is over.",justAdded:"Just added",recentOnly:"Showing only releases added in the last 7 days — tap the counter again to clear.",language:"Language",languageHint:"UI language. Descriptions are translated server-side into English and German.",
+    calendar:"Calendar",archive:"Archive",settings:"Settings",back:"Back",today:"Today",currency:"Currency",currencyHint:"Prices show the source currency first, with your currency converted in parentheses.",ratesAsOf:"Exchange rates as of",archiveIntro:"Past releases from the last 12 months, newest month first.",archiveEmpty:"No past releases in the archive yet. Releases move here once their release month is over.",justAdded:"Just added",releasesTab:"Releases",favouritesTab:"Favourites",favAdd:"Add to favourites",favDone:"Favourited",favEmpty:"No favourites yet. Open a release and tap \u201c☆ Add to favourites\u201d in its detail view.",recentOnly:"Showing only releases added in the last 7 days — tap the counter again to clear.",language:"Language",languageHint:"UI language. Descriptions are translated server-side into English and German.",
     appearance:"Appearance",dark:"Dark",light:"Light",region:"Home market / region",worldwide:"Worldwide",europe:"Europe",china:"China",northAmerica:"North America",asiaOther:"Asia (other)",
     regionHint:"Placeholder for now — later this can prioritise launches in your market and local pricing.",
     notifications:"Release notifications",notificationsHint:"Coming later: reminders for favourite brands/models (needs the native app or web push).",
@@ -32,7 +32,7 @@ const I18N = {
     dataUpdated:"Data generated",entries:"entries"},
   de: {tagline:"Kommende Auto-Releases weltweit",demoData:"Demo-Daten",country:"Land",manufacturer:"Hersteller",
     clear:"Zurücksetzen",allCountries:"Alle Länder",allManufacturers:"Alle Hersteller",timeline:"Timeline",
-    calendar:"Kalender",archive:"Archiv",settings:"Einstellungen",back:"Zurück",today:"Heute",currency:"Währung",currencyHint:"Preise zeigen zuerst die Quellwährung, in Klammern deine Währung umgerechnet.",ratesAsOf:"Wechselkurse vom",archiveIntro:"Vergangene Releases der letzten 12 Monate, neuester Monat zuerst.",archiveEmpty:"Noch keine vergangenen Releases im Archiv. Releases wechseln hierher, sobald ihr Release-Monat vorbei ist.",justAdded:"Neu hinzugefügt",recentOnly:"Nur Releases der letzten 7 Tage — Zähler erneut tippen zum Aufheben.",language:"Sprache",languageHint:"Sprache der Oberfläche. Beschreibungen werden serverseitig auf Englisch und Deutsch übersetzt.",
+    calendar:"Kalender",archive:"Archiv",settings:"Einstellungen",back:"Zurück",today:"Heute",currency:"Währung",currencyHint:"Preise zeigen zuerst die Quellwährung, in Klammern deine Währung umgerechnet.",ratesAsOf:"Wechselkurse vom",archiveIntro:"Vergangene Releases der letzten 12 Monate, neuester Monat zuerst.",archiveEmpty:"Noch keine vergangenen Releases im Archiv. Releases wechseln hierher, sobald ihr Release-Monat vorbei ist.",justAdded:"Neu hinzugefügt",releasesTab:"Releases",favouritesTab:"Favoriten",favAdd:"Zu Favoriten hinzufügen",favDone:"Favorit",favEmpty:"Noch keine Favoriten. Öffne ein Release und tippe in der Detailansicht auf \u201e☆ Zu Favoriten hinzufügen\u201c.",recentOnly:"Nur Releases der letzten 7 Tage — Zähler erneut tippen zum Aufheben.",language:"Sprache",languageHint:"Sprache der Oberfläche. Beschreibungen werden serverseitig auf Englisch und Deutsch übersetzt.",
     appearance:"Erscheinungsbild",dark:"Dunkel",light:"Hell",region:"Heimatmarkt / Region",worldwide:"Weltweit",europe:"Europa",china:"China",northAmerica:"Nordamerika",asiaOther:"Asien (sonstige)",
     regionHint:"Noch ein Platzhalter — später können damit Launches in deinem Markt und lokale Preise priorisiert werden.",
     notifications:"Release-Benachrichtigungen",notificationsHint:"Kommt später: Erinnerungen für Lieblingsmarken/-modelle (braucht die native App oder Web-Push).",
@@ -68,8 +68,24 @@ const state = {
   rates: {base:"EUR", date:"2026-12-27", source:"fallback",
           rates:{EUR:1, USD:1.08, CNY:7.8, JPY:170, GBP:0.85}},
   recentOnly: false, currentTab: "timeline", settingsOpen: false,
+  listTab: "releases", // timeline segmented tabs: releases | favourites
+  favourites: loadFavourites(), // Set of release ids, on-device only
   detailId: null,
 };
+/* Favourites: ids starred in the detail view only (list cards stay
+   calm, no star). Persisted on-device; frontend stays dumb. */
+function loadFavourites() {
+  try {
+    const ids = JSON.parse(localStorage.getItem("cwr-favourites") || "[]");
+    return new Set(Array.isArray(ids) ? ids.filter((x) => typeof x === "string") : []);
+  } catch { return new Set(); }
+}
+function isFavourite(r) { return state.favourites.has(r.id); }
+function toggleFavourite(id) {
+  if (state.favourites.has(id)) state.favourites.delete(id);
+  else state.favourites.add(id);
+  try { localStorage.setItem("cwr-favourites", JSON.stringify([...state.favourites])); } catch {}
+}
 const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -509,16 +525,30 @@ function calTile(r, d, isTba, vague) {
 /* ---------- Timeline ---------- */
 function renderTimeline() {
   const list = $("timelineList");
-  const items = filtered().slice().sort((a, b) =>
+  const base = filtered();
+  const favCount = base.filter(isFavourite).length;
+  // Segmented tabs replace the old "58 Releases" count line; counts
+  // follow the active filters / New-pill so tabs never promise more
+  // than the list below them shows.
+  $("releasesTabCount").textContent = fmtNum(base.length);
+  $("favouritesTabCount").textContent = fmtNum(favCount);
+  for (const [id, key] of [["listTabReleases", "releases"], ["listTabFavourites", "favourites"]]) {
+    const btn = $(id), active = state.listTab === key;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", String(active));
+  }
+  const items = (state.listTab === "favourites" ? base.filter(isFavourite) : base).slice().sort((a, b) =>
     (a.releaseDate.precision === "tba") - (b.releaseDate.precision === "tba") ||
     a.releaseDate.start.localeCompare(b.releaseDate.start) ||
     String(a.releaseDate.end || "").localeCompare(String(b.releaseDate.end || "")) ||
     String(a.releaseDate.label || "").localeCompare(String(b.releaseDate.label || "")) ||
     a.brand.localeCompare(b.brand));
-  $("timelineStatus").textContent = state.recentOnly
-    ? t("recentOnly")
-    : (items.length ? `${items.length} ${items.length === 1 ? t("release") : t("releases")}` : "");
-  if (!items.length) { list.innerHTML = `<p class="empty">${esc(t("noResults"))}</p>`; return; }
+  $("timelineStatus").textContent = state.recentOnly ? t("recentOnly") : "";
+  if (!items.length) {
+    const empty = state.listTab === "favourites" && !state.releases.some(isFavourite)
+      ? t("favEmpty") : t("noResults");
+    list.innerHTML = `<p class="empty">${esc(empty)}</p>`; return;
+  }
   let html = "", lastKey = null;
   for (const r of items) {
     const isTba = r.releaseDate.precision === "tba";
@@ -722,12 +752,21 @@ function openDetail(id) {
     ${brandClassLabel(r) ? `<p class="brand-class brand-class-${esc(brandClass(r).type)}">${esc(brandClassLabel(r))}${brandClass(r).note && brandClass(r).note[state.lang] && brandClass(r).note[state.lang] !== brandClassLabel(r) ? ` <span class="hint">${esc(brandClass(r).note[state.lang])}</span>` : ""}</p>` : ""}
     <h2 id="detailTitle">${esc(r.model)}</h2>
     <p><strong>${esc(dateLabel(r.releaseDate.label))}</strong>${announced}</p>
+    <p class="detail-fav-row"><button type="button" class="fav-btn${isFavourite(r) ? " active" : ""}" id="detailFavBtn" aria-pressed="${isFavourite(r)}"><span aria-hidden="true">${isFavourite(r) ? "★" : "☆"}</span> ${esc(t(isFavourite(r) ? "favDone" : "favAdd"))}</button></p>
     ${r.eventName ? `<p class="detail-event">🎪 ${esc(t("eventPremiere"))}: ${esc(r.eventName)}${r.eventCity ? ` (${esc(r.eventCity)})` : ""}</p>` : ""}
     ${(r.releaseKind || r.confidence || pLabel || r.variantKind) ? `<p class="detail-kind">${kindBadge(r)}${pBadge}${r.releaseKind ? `<span>${esc(kindLabel(r))}</span>` : ""}${pLabel && !pBadge ? `<span class="detail-phase">${esc(pLabel)}</span>` : ""}${variantBadge(r)}${r.variantKind ? `<span>${esc(variantLabel(r))}</span>` : ""}${confidenceBadge(r)}</p>` : ""}
     ${r.isDemo ? `<p class="hint">⚠ ${esc(t("demoNote"))}</p>` : ""}
     ${descText ? `<p class="detail-desc">${esc(descText)}</p>` : ""}
     ${specs.length ? `<dl class="spec-grid">${specs.join("")}</dl>` : ((descText || highlights) ? "" : `<p>${esc(t("noInfo"))}</p>`)}
     ${highlights}${originalToggle}${source}`;
+  $("detailFavBtn").addEventListener("click", () => {
+    toggleFavourite(r.id);
+    const btn = $("detailFavBtn"), active = isFavourite(r);
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+    btn.innerHTML = `<span aria-hidden="true">${active ? "★" : "☆"}</span> ${esc(t(active ? "favDone" : "favAdd"))}`;
+    renderTimeline(); // tab counts / favourites list behind the sheet
+  });
   $("detailOverlay").hidden = false;
   $("detailClose").focus();
 }
@@ -846,6 +885,8 @@ async function init() {
   applyTheme(); applyI18n();
   const now = new Date(); state.calCursor = new Date(now.getFullYear(), now.getMonth(), 1);
   document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+  for (const [id, key] of [["listTabReleases", "releases"], ["listTabFavourites", "favourites"]])
+    $(id).addEventListener("click", () => { state.listTab = key; renderTimeline(); });
   for (const view of ["Timeline", "Calendar", "Archive"])
     $(`filterToggle${view}`).addEventListener("click", () => {
       state.filtersOpen = !state.filtersOpen; updateFilterToggle();
