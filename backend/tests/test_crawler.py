@@ -1312,13 +1312,15 @@ class TestPhotoLocalisation(unittest.TestCase):
             # Failure keeps remote URL; already-local untouched.
             self.assertEqual(releases[1]["imageUrl"],
                              "https://oem.example/bad.jpg")
-            # Second run: local file adopted, no re-download of abc.
+            # Editorial replacement: a remote imageUrl re-downloads and
+            # overwrites the old local file (2026-12-28 motif fixes).
             releases[0]["imageUrl"] = "https://oem.example/big.jpg"
             downloads.clear()
             self.assertEqual(crawler.localize_images(
                 releases, photos, download_fn=fake_download,
                 resize_fn=lambda data: b"x"), 1)
-            self.assertNotIn("https://oem.example/big.jpg", downloads)
+            self.assertIn("https://oem.example/big.jpg", downloads)
+            self.assertEqual((photos / "crawl-abc.jpg").read_bytes(), b"x")
 
     def test_og_image_prefers_large_landscape_over_small_logo(self):
         page = """<html><head>
@@ -1340,6 +1342,33 @@ class TestPhotoLocalisation(unittest.TestCase):
         self.assertEqual(
             crawler.extract_og_image(page2, "https://oem.example/press"),
             "https://oem.example/hero.jpg")
+
+    def test_og_image_penalizes_person_fleet_teaser_motifs(self):
+        # Timo 2026-12-28: person foreground / fleet / teaser crops lose
+        # against a clean single-car shot, but still win when alone.
+        page = """<html><head>
+          <meta property="og:image"
+                content="https://oem.example/ceo-on-stage.jpg">
+          <meta property="og:image:width" content="1920">
+          <meta property="og:image:height" content="1080">
+          </head><body>
+          <img src="https://oem.example/model-front-three-quarter.jpg"
+               width="1600" height="900" alt="Model front">
+          </body></html>"""
+        self.assertEqual(
+            crawler.extract_og_image(page, "https://oem.example/press"),
+            "https://oem.example/model-front-three-quarter.jpg")
+        for bad in ("fleet-arrived-at-port.jpg", "model-teaser.jpg",
+                    "badge-closeup.jpg"):
+            page2 = page.replace("ceo-on-stage.jpg", bad)
+            self.assertEqual(
+                crawler.extract_og_image(page2, "https://oem.example/press"),
+                "https://oem.example/model-front-three-quarter.jpg", bad)
+        # Penalty, not ban: the only candidate is still returned.
+        only = page.split("</head>")[0] + "</head><body></body></html>"
+        self.assertEqual(
+            crawler.extract_og_image(only, "https://oem.example/press"),
+            "https://oem.example/ceo-on-stage.jpg")
 
 class TestFunnelFixes(unittest.TestCase):
     """2026-12-26 diagnosis: YouTube summaries, native-script brands,

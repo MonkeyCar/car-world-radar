@@ -240,6 +240,11 @@
    "id": "crawl-d0d65b7e86de",
    "reason": "Skoda year-in-review 2026, no specific model or date",
    "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-2a91d33089c4",
+   "reason": "Duplicate of Subaru Uncharted Wilderness (crawl-4cb83faeb82f): Wilderness trim of the Uncharted EV, same 5 Jan 2027 debut (Car and Driver); merged 2026-12-28",
+   "removedAt": "2026-12-28"
   }
  ]
 }

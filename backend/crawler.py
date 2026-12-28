@@ -199,15 +199,34 @@ class _OgImageParser(HTMLParser):
         self._order = 0
         self._pending_og: dict | None = None
 
+    # Motif penalties (Timo 2026-12-28): a person in the foreground, a
+    # fleet/shipment row, a stage/audience shot or a pure teaser/badge
+    # crop hides the car. Filename/alt heuristics only — when such an
+    # image is the ONLY candidate it still wins (penalty, not ban),
+    # but any clean single-car shot outranks it.
+    _MOTIF_PENALTIES = (
+        (("ceo", "executive", "portrait", "people", "person", "audience",
+          "crowd", "stage", "unveil", "presentation", "speaker",
+          "media_contact", "media-contacts"), 60),
+        (("fleet", "shipment", "arrived", "arrival", "port-", "harbour",
+          "harbor", "lineup", "line-up", "row-of", "transport"), 55),
+        (("teaser", "silhouette", "badge", "emblem", "wordmark",
+          "detail-crop", "closeup", "close-up"), 50),
+    )
+
     def _add(self, url: str, base_score: float,
-             width: int | None = None, height: int | None = None):
+             width: int | None = None, height: int | None = None,
+             alt: str = ""):
         if not url or url.startswith("data:"):
             return
-        name = url.lower()
+        name = (url + " " + (alt or "")).lower()
         if any(w in name for w in ("logo", "icon", "sprite", "favicon",
                                    "avatar", "placeholder", "tracking")):
             return  # never a press photo of the car
         score = base_score
+        for words, penalty in self._MOTIF_PENALTIES:
+            if any(w in name for w in words):
+                score -= penalty
         if width:
             score += min(width, 2400) / 100.0  # bigger is better, capped
             if width < 400:
@@ -253,7 +272,8 @@ class _OgImageParser(HTMLParser):
             # Body press photos only when plausibly large; unknown size
             # scores below any og:image so the hero shot stays preferred.
             if src and (width is None or width >= 600):
-                self._add(src, 60 if width else 40, width, height)
+                self._add(src, 60 if width else 40, width, height,
+                          a.get("alt", ""))
 
     def _flush_og(self):
         og, self._pending_og = self._pending_og, None
@@ -418,8 +438,10 @@ def localize_images(releases: list[dict], photos_dir: Path,
                     resize_fn=resize_photo_bytes) -> int:
     """Localise remote press images into assets/photos/<id>.jpg.
 
-    Idempotent: entries already pointing at a local file are skipped, an
-    existing local file is adopted without re-downloading, failures keep
+    Idempotent: entries already pointing at a local file are skipped.
+    A remote imageUrl always (re)downloads, so an editorially replaced
+    press photo overwrites the old local file instead of adopting it.
+    Failures keep
     the remote URL (retried next run). Returns how many entries changed.
     Two entries sharing one remote image each get their own file copy
     (named by entry id, so blocklist/removal stays per-entry)."""
@@ -432,11 +454,14 @@ def localize_images(releases: list[dict], photos_dir: Path,
         if not safe_id:
             continue
         target = photos_dir / f"{safe_id}.jpg"
-        if not (target.exists() and target.stat().st_size > 0):
-            data = download_fn(url)
-            resized = resize_fn(data) if data else None
-            if not resized:
+        data = download_fn(url)
+        resized = resize_fn(data) if data else None
+        if not resized:
+            if target.exists() and target.stat().st_size > 0:
+                pass  # download failed: adopt existing local file
+            else:
                 continue  # keep remote URL; retry next run
+        else:
             try:
                 photos_dir.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(resized)
