@@ -1179,7 +1179,8 @@ class TestCurrentDataQualityGate(unittest.TestCase):
                 # Description in both UI languages (step: translations).
                 self.assertTrue(r["description"]["en"])
                 self.assertTrue(r["description"]["de"])
-        audi = next(r for r in self.releases if r["brand"] == "Audi")
+        audi = next(r for r in self.releases
+                    if r["brand"] == "Audi" and r["model"] == "Nuvolari")
         self.assertEqual(audi["details"]["powerPs"], 1001)
         # Official Audi press photo (og:image of the press release,
         # backfilled 2026-12-26; crawler fetches it for new OEM entries).
@@ -1945,3 +1946,149 @@ class TestShowCalendar(unittest.TestCase):
         crawler._merge_pair(primary, other)
         self.assertEqual(primary["eventName"], "CES")
         self.assertEqual(primary["model"], "M3 Electric")  # lock holds
+
+
+class TestOperations20261228(unittest.TestCase):
+    """Roadmap step 6 (operations/monitoring) + 2026-12-28 crawl junk."""
+
+    def test_past_edition_report_does_not_anchor_to_next_year(self):
+        from datetime import date
+        show = crawler.show_premiere("全新深蓝L07广州车展发布")
+        self.assertIsNotNone(show)
+        # Published during Guangzhou 2026 (late Nov 2026): no anchor
+        # to the 2027-11-19 show.
+        self.assertIsNone(crawler.resolve_show_date(
+            None, show, date(2026, 11, 27)))
+        # Announced ahead of the 2027 show: anchors as before.
+        anchored = crawler.resolve_show_date(None, show, date(2027, 10, 1))
+        self.assertEqual(anchored["start"], "2027-11-19")
+
+    def test_auction_and_motorsport_in_summary_lead(self):
+        camaro = {"title": "The Ultimate IROC-Z Chevy Camaro Has Yellow "
+                           "Paint. It's Also For Sale.",
+                  "summary": "Set to cross the block Jan. 15 at Mecum's "
+                             "Kissimmee auction, it is a former show car."}
+        self.assertEqual(crawler.rejection_reason(camaro), "auction")
+        celica = {"title": "Toyota Is Finally Ready to Show Off Its "
+                           "New Celica",
+                  "summary": "The GR Celica Rally1 will star at Tokyo "
+                             "Auto Salon before the 2027 WRC season."}
+        self.assertEqual(crawler.rejection_reason(celica), "motorsport")
+
+    def test_corporate_tech_titles_rejected(self):
+        for title in ("Honda Motor Co., Ltd. Announces New President",
+                      "Chevy Silverado Is Getting a Free AI Assistant",
+                      "Toyota says its all-solid-state EV batteries "
+                      "are coming in 2027",
+                      "Maserati takes center stage at the Brussels "
+                      "Motor Show 2027",
+                      "IT早报 1228：比亚迪发布天神之眼"):
+            self.assertFalse(
+                crawler.looks_like_release(
+                    {"title": title, "summary": "Launch in 2027."}),
+                title)
+
+    def test_italian_pubdate_parsed(self):
+        from datetime import date
+        self.assertEqual(
+            crawler.parse_published("Dom, 27 Dic 2026 17:48:21 +0100"),
+            date(2026, 12, 27))
+
+    def test_feed_health_streaks(self):
+        # One failing, one empty, one ok feed; streaks carry over.
+        sources = [
+            {"brand": "BYD", "country": "China", "type": "oem",
+             "name": "Broken", "feedUrl": "https://example.com/broken",
+             "enabled": True},
+            {"brand": "NIO", "country": "China", "type": "oem",
+             "name": "Empty", "feedUrl": "https://example.com/empty",
+             "enabled": True},
+            {"brand": "XPeng", "country": "China", "type": "oem",
+             "name": "Fine", "feedUrl": "https://example.com/fine",
+             "enabled": True},
+        ]
+        orig_fetch = crawler.fetch
+
+        def fake_fetch(url, cache_entry):
+            if url.endswith("broken"):
+                raise OSError("HTTP Error 503")
+            if url.endswith("empty"):
+                return (b'<?xml version="1.0"?><rss version="2.0">'
+                        b'<channel></channel></rss>', {})
+            return RSS, {}
+
+        crawler.fetch = fake_fetch
+        try:
+            state = {"feedHealth": {
+                "https://example.com/broken":
+                    {"consecutiveFailures": 2, "consecutiveEmpty": 0,
+                     "lastOkAt": "2026-12-20"},
+                "https://example.com/empty":
+                    {"consecutiveFailures": 0, "consecutiveEmpty": 6,
+                     "lastOkAt": "2026-12-01"}}}
+            _entries, state = crawler.crawl(
+                sources, state, delay=0,
+                translate_fn=lambda *a: None,
+                og_image_fn=None, article_date_fn=None)
+        finally:
+            crawler.fetch = orig_fetch
+        health = state["feedHealth"]
+        broken = health["https://example.com/broken"]
+        self.assertEqual(broken["status"], "fetch_failed")
+        self.assertEqual(broken["consecutiveFailures"], 3)
+        self.assertEqual(broken["lastOkAt"], "2026-12-20")
+        empty = health["https://example.com/empty"]
+        self.assertEqual(empty["status"], "empty")
+        self.assertEqual(empty["consecutiveEmpty"], 7)
+        fine = health["https://example.com/fine"]
+        self.assertEqual(fine["status"], "ok")
+        self.assertEqual(fine["consecutiveFailures"], 0)
+
+
+class TestHealthcheck(unittest.TestCase):
+    def _data_dir(self, tmp, generated_at, entries=30, status=None):
+        import json as _json
+        releases = [{"id": f"r{i}", "isDemo": False}
+                    for i in range(entries)]
+        (tmp / "releases.json").write_text(_json.dumps(
+            {"generatedAt": generated_at, "releases": releases}))
+        if status is not None:
+            (tmp / "crawl-status.json").write_text(_json.dumps(status))
+        return tmp
+
+    def test_fresh_data_ok_stale_data_fails(self):
+        import tempfile
+        from datetime import datetime, timezone
+        import healthcheck
+        now = datetime(2026, 12, 28, 12, 0, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            self._data_dir(tmp, "2026-12-28T02:35:17Z", status={
+                "lastRunAt": "2026-12-28T02:35:17Z", "feedsEnabled": 166,
+                "feedsFailed": [], "chronicFailures": [],
+                "chronicEmpty": []})
+            failures, _warnings = healthcheck.check(tmp, now=now)
+            self.assertEqual(failures, [])
+            self._data_dir(tmp, "2026-12-25T02:35:17Z")
+            failures, _warnings = healthcheck.check(tmp, now=now)
+            self.assertTrue(any("generatedAt" in f for f in failures))
+
+    def test_mass_feed_failure_and_chronic_warning(self):
+        import tempfile
+        from datetime import datetime, timezone
+        import healthcheck
+        now = datetime(2026, 12, 28, 12, 0, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            self._data_dir(tmp, "2026-12-28T02:35:17Z", status={
+                "lastRunAt": "2026-12-28T02:35:17Z", "feedsEnabled": 10,
+                "feedsFailed": [{"label": f"F{i}"} for i in range(6)],
+                "chronicFailures": [{"label": "Toyota",
+                                     "consecutiveFailures": 4,
+                                     "error": "HTTP 403"}],
+                "chronicEmpty": [{"label": "JLR Media (Jaguar)",
+                                  "consecutiveEmpty": 9}]})
+            failures, warnings = healthcheck.check(tmp, now=now)
+            self.assertTrue(any("feeds failed" in f for f in failures))
+            self.assertTrue(any("Toyota" in w for w in warnings))
+            self.assertTrue(any("JLR" in w for w in warnings))

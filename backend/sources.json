@@ -1910,7 +1910,7 @@
       "type": "news",
       "homepageUrl": "https://autoblog.com.ar/",
       "feedUrl": "https://autoblog.com.ar/feed/",
-      "enabled": true,
+      "enabled": false,
       "language": "es"
     },
     {
@@ -1928,8 +1928,9 @@
       "type": "news",
       "homepageUrl": "https://forococheselectricos.com/",
       "feedUrl": "https://forococheselectricos.com/feed",
-      "enabled": false,
-      "language": "es"
+      "enabled": true,
+      "language": "es",
+      "verifiedAt": "2026-12-28"
     },
     {
       "brand": "Híbridos y Eléctricos",

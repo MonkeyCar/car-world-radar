@@ -11,7 +11,7 @@ India, Iran, Malaysia, UAE, …).
 > entries were removed on 2026-12-26 and survive only as a test fixture
 > (`backend/tests/fixtures/demo_releases.json`). > Coverage: **166 verified
 > feeds** enabled (33 OEM press portals, 62 official YouTube channels,
-> 68 multilingual news sources incl. Gasgoo 盖世汽车 zh) and **179 OEM
+> 71 multilingual news sources incl. Gasgoo 盖世汽车 zh) and **179 OEM
 > brands** in the registry.
 > Features: release-kind badges (world/market premiere, show car),
 > confidence (confirmed/likely/rumour), event phase
@@ -212,14 +212,57 @@ No build step, no dependencies: plain HTML/CSS/JS + Python 3 stdlib.
 2. **Settings → Pages → Source: "GitHub Actions"** — `.github/workflows/pages.yml`
    deploys the static site on every push to `main`.
 3. `.github/workflows/crawl.yml` runs the tests + crawler **once a day**
-   (05:17 UTC, plus manual dispatch) and commits `data/releases.json` only
-   when it changed. A push to `main` then redeploys Pages automatically.
-   Note: scheduled workflows only run on the default branch, and GitHub may
-   delay/disable schedules on inactive forks.
+   (cron 22:47 UTC, plus manual dispatch; GitHub delays scheduled runs by
+   hours — observed 3.6–6.5 h — so data lands in the early morning
+   Europe/Berlin) and commits the data files when they changed. A push to
+   `main` then redeploys Pages automatically. Note: scheduled workflows
+   only run on the default branch, and GitHub may delay/disable schedules
+   on inactive forks. The current workflow replacement (persistent crawler
+   state, health check, failure issue) is prepared in
+   `docs/crawl.yml.proposed` — see "Operations & monitoring".
 4. Optional LLM fallback: set repo *variables* `CWR_LLM_ENABLED=1`,
    `CWR_LLM_PROVIDER`, `CWR_LLM_MODEL`, `CWR_LLM_BASE_URL` and the *secret*
    `CWR_LLM_API_KEY` (hosted free tier only). Leave unset to stay 100 %
    rule-based.
+
+## Operations & monitoring (2026-12-28)
+
+- **Run history:** all 8 crawl runs 2026-12-25…28 succeeded (4 scheduled,
+  4 manual); no failures. Scheduled runs start hours after their cron
+  time (GitHub-side delay), which is why the cron sits at 22:47 UTC.
+- **Persistent state:** the crawler's `backend/.cache` (ETag/Last-Modified
+  per feed, seen item hashes, feed-health streaks) must survive between
+  Actions runs, otherwise every run re-fetches all 166 feeds in full and
+  reprocesses old feed items — on 2026-12-28 that resurfaced November
+  items as "new" entries. `docs/crawl.yml.proposed` restores/saves the
+  cache via `actions/cache` (unique key per run + restore prefix, saved
+  only after a successful run). Until Timo copies that file over
+  `.github/workflows/crawl.yml` (the Muse GitHub App cannot write
+  workflow files), state does not persist and the editorial blocklist
+  (`backend/blocklist.json`) is what keeps removed junk out.
+- **Health check:** `python3 backend/healthcheck.py` reads the committed
+  data only: `generatedAt` age (FAIL > 36 h), entry count, duplicate/demo
+  entries, and `data/crawl-status.json` (written by every crawl: last
+  run, entry count, per-feed failures/empties with consecutive streaks).
+  The proposed workflow runs it plus the data quality gate after the
+  crawl and *before* the commit, so junk or a mass feed failure blocks
+  publication instead of going live. The crawler always rewrites
+  `data/releases.json`, so `generatedAt` is an honest heartbeat even on
+  quiet days.
+- **Alerting:** the proposed workflow opens (or comments on) a GitHub
+  issue on any failure. A scheduled run that never starts cannot alert
+  about itself; that case needs an outside check of `generatedAt` /
+  crawl-status age (healthcheck against the live data, e.g. a daily
+  Muse check) — recommended in addition, not instead.
+- **Feed health (checked 2026-12-28 from the research network; Actions
+  may differ, streaks in crawl-status are the ground truth):** 108/166
+  feeds OK; YouTube RSS answered 503 for 54/62 channels from this
+  network (IP rate-limit, not 54 dead channels — do not disable on this
+  evidence), Toyota press 403, Le Blog Auto timeout, JLR feeds empty
+  upstream (kept enabled). Autoblog Argentina only serves a browser UA
+  (415 for the crawler) and was disabled; Foro Coches Eléctricos (ES)
+  verified working and enabled instead — still 166 enabled feeds.
+  Genesis/Polestar `/rss` URLs return HTML, not feeds, and stay disabled.
 
 ## Sources: global radar (verified 2026-12-25, expanded 2026-12-26/27)
 
@@ -231,7 +274,7 @@ items) before enabling. Feed URLs are never guessed. Coverage:
 | --- | ---: | --- |
 | OEM press portals (`oem`) | 33 | BMW Group, Volkswagen, Audi, Toyota, Honda, Nissan, Hyundai, Rivian, Subaru, Skoda, Rolls-Royce, Smart, Daihatsu, Stellantis brands (Peugeot/Citroën/Opel/Fiat/Alfa/Maserati/DS/Lancia/Jeep/Vauxhall/Abarth + Stellantis NA), GM brands (Chevrolet/Cadillac/GMC + GM), Aston Martin, Morgan, JLR (feeds currently empty upstream) |
 | Official social (`social`) | 62 | Official OEM **YouTube** channels via YouTube RSS (VW, BMW, Mercedes-Benz, Audi, Porsche, Toyota, Hyundai, Kia, Ford, Tesla, BYD, NIO, XPeng, Geely, Chery, VinFast, Tata, Renault, Volvo, Nissan, Honda, Peugeot, Stellantis, MG, Xiaomi, Rivian, Lucid, Skoda, Dacia, Mahindra, Proton, Togg) |
-| News (`news`) | 68 | CarNewsChina, CnEVPost, Electrek, Gasgoo 盖世汽车 (zh new-cars/NEV/OEM), InsideChinaAuto, InsideEVs, CleanTechnica, RushLane/MotorBeam/AutoX (IN), DetikOto (ID), CarGuide.ph (PH), Kuruma News (JP), AutoTribune/AutoDaily (KR) + more across languages/regions |
+| News (`news`) | 71 | CarNewsChina, CnEVPost, Electrek, Gasgoo 盖世汽车 (zh new-cars/NEV/OEM), InsideChinaAuto, InsideEVs, CleanTechnica, RushLane/MotorBeam/AutoX (IN), DetikOto (ID), CarGuide.ph (PH), Kuruma News (JP), AutoTribune/AutoDaily (KR) + more across languages/regions |
 
 Enabled-feed languages: en 56, es 7, ja 5, ko 5, zh 5, tr 4, de 3, it 3,
 pt 3, fr/nl/vi 2 each, cs/el/id/ro/ru/sv/th 1 each. Keyword filter and

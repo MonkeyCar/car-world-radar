@@ -692,9 +692,17 @@ def rejection_reason(item: dict) -> str | None:
     summary = item.get("summary", "").lower()
     road_sale = _contains_any(f"{title}. {summary}", _ROAD_SALE_TERMS)
     if not road_sale and (_contains_any(title, _MOTORSPORT_TITLE_TERMS)
-                          or _contains_code(title, _MOTORSPORT_TITLE_CODES)):
+                          or _contains_code(title, _MOTORSPORT_TITLE_CODES)
+                          # 2026-12-28: rally/F1 cars whose titles hide it
+                          # ("Toyota Is Finally Ready...", "AMR Dreadnought
+                          # First Look") name WRC/Rally1/F1 in the lead.
+                          or _contains_code(summary[:300],
+                                            _MOTORSPORT_TITLE_CODES)):
         return "motorsport"
-    if _contains_any(title, _AUCTION_TITLE_TERMS):
+    if _contains_any(title, _AUCTION_TITLE_TERMS) \
+            or _contains_any(summary[:300], _AUCTION_TITLE_TERMS):
+        # 2026-12-28: classic Camaro "also for sale" — the Mecum auction
+        # was only in the summary lead, not the title.
         return "auction"
     if _contains_any(title, _MOTORCYCLE_TITLE_TERMS) \
             or _contains_code(title, _MOTORCYCLE_TITLE_CODES) \
@@ -790,6 +798,17 @@ def looks_like_release(item: dict) -> bool:
             "concours d’élégance", "festival of speed", "sells two plants",
             "underrated", "過小評価", "乗車定員", "in practice",
             "behind the scenes", "how ford took over", "drifting",
+            # 2026-12-28 crawl: personnel (Honda new president), software
+            # feature (Silverado AI assistant), battery tech without a
+            # model (Toyota solid-state), show attendance without a named
+            # model (Maserati at Brussels), year-in-review (Skoda journey),
+            # general-tech digest/hotel stories from zh tech portals
+            # (IT之家早报 phone item as "BYD K90", Lamborghini hotel).
+            "new president", "announces president", "ai assistant",
+            "solid-state batteries", "solid state batteries",
+            "solid-state ev batteries", "solid-state battery",
+            "takes center stage", "takes centre stage",
+            "journey through", "早报", "酒店",
             "로봇", "ロボット", "个月卖", "同场验证", "安全验证",
             "验证 “安全", "corridas gt", "carro oficial da")):
         return False
@@ -2354,7 +2373,22 @@ def parse_published(raw: str | None):
         parsed = parsedate_to_datetime(raw)
         return parsed.date() if parsed else None
     except Exception:
-        return None
+        pass
+    # Italian/Spanish RFC-822 dates ("Dom, 27 Dic 2026", AlVolante feed
+    # checked 2026-12-28) defeat parsedate_to_datetime; map month names.
+    months = {"gen": 1, "ene": 1, "feb": 2, "mar": 3, "apr": 4, "abr": 4,
+              "mag": 5, "may": 5, "giu": 6, "jun": 6, "lug": 7, "jul": 7,
+              "ago": 8, "set": 9, "sep": 9, "ott": 10, "oct": 10,
+              "nov": 11, "dic": 12}
+    m = re.search(r"(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?\s+(\d{4})", raw)
+    if m and m.group(2).lower() in months:
+        from datetime import date as _date
+        try:
+            return _date(int(m.group(3)), months[m.group(2).lower()],
+                         int(m.group(1)))
+        except ValueError:
+            return None
+    return None
 
 
 _TBA_OFFICIAL_TERMS = ["reveals", "unveils", "debuts", "introduces",
@@ -2462,13 +2496,32 @@ def show_release_date(show: dict) -> dict | None:
             "originalText": f"Premiere at {show['name']} ({show['city']}){note}"}
 
 
-def resolve_show_date(explicit: dict | None, show: dict | None) -> dict | None:
+def resolve_show_date(explicit: dict | None, show: dict | None,
+                      published=None) -> dict | None:
     """Explicit day/month date in the text wins over the show anchor;
     a vague period (quarter/half/year/TBA) or no date at all is
-    sharpened to the show start."""
+    sharpened to the show start.
+
+    Past-edition guard (2026-12-28): reports FROM last year's edition
+    must not anchor to next year's show. The 2026-11 Guangzhou reports
+    (Deepal L07, Nissan NX7 launched there) were dated to the
+    2027-11-19 Guangzhou show because the registry only holds 2027
+    and crawler state was not persisted, so November feed items were
+    reprocessed in December. An item published around the previous
+    edition (show start minus ~1 year, -7/+45 days) or after the
+    show itself never anchors."""
     anchor = show_release_date(show) if show else None
     if explicit and explicit.get("precision") in ("day", "month"):
         return explicit
+    if anchor and published is not None:
+        from datetime import date as _date, timedelta as _td
+        start = _date.fromisoformat(anchor["start"])
+        prev_edition = start - _td(days=365)
+        if prev_edition - _td(days=7) <= published \
+                <= prev_edition + _td(days=45):
+            return explicit
+        if published > start + _td(days=45):
+            return explicit
     return anchor or explicit
 
 
@@ -2565,14 +2618,42 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
           translate_fn=translate.translate_text,
           og_image_fn=fetch_og_image,
           article_date_fn=fetch_article_date) -> tuple[list[dict], dict]:
-    """Returns (new release entries, updated state)."""
+    """Returns (new release entries, updated state).
+
+    Feed health (operations step, 2026-12-28): every enabled feed's
+    outcome (ok / unchanged-304 / empty / fetch- or parse-failed) is
+    recorded in state["feedHealth"] with consecutive failure/empty
+    streaks carried across runs, so "broken or empty for days" is
+    visible in data/crawl-status.json without reading Actions logs
+    (which need a GitHub sign-in). Streaks only mean something once
+    the state persists between runs (actions/cache, see
+    docs/crawl.yml.proposed)."""
     seen: set[str] = set(state.get("seenHashes", []))
     feed_cache: dict = state.get("feeds", {})
+    prev_health: dict = state.get("feedHealth", {})
+    health: dict = {}
     new_entries = []
     article_fetches = 0  # budget for article-body date rescue (below)
     enabled = [s for s in sources if s.get("enabled") and s.get("feedUrl")]
     print(f"{len(enabled)} enabled source(s) with verified feeds "
           f"({len(sources)} registered in total).")
+    today_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    def record(label, url, status, items=None, error=None):
+        prev = prev_health.get(url, {})
+        failed = status in ("fetch_failed", "parse_failed")
+        health[url] = {
+            "label": label, "status": status, "items": items,
+            "error": (str(error)[:160] if error else None),
+            "consecutiveFailures":
+                prev.get("consecutiveFailures", 0) + 1 if failed else 0,
+            "consecutiveEmpty":
+                prev.get("consecutiveEmpty", 0) + 1
+                if status == "empty" else 0,
+            "lastOkAt": prev.get("lastOkAt") if failed
+                        or status == "empty" else today_iso,
+        }
+
     for i, source in enumerate(enabled):
         label = source.get("name") or source["brand"]
         if i:
@@ -2582,10 +2663,12 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
             body, cache_entry = fetch(url, feed_cache.get(url, {}))
         except Exception as e:  # one bad source must not kill the run
             print(f"  ! {label}: fetch failed ({e}); skipping")
+            record(label, url, "fetch_failed", error=e)
             continue
         feed_cache[url] = cache_entry
         if body is None:
             print(f"  = {label}: unchanged (304)")
+            record(label, url, "unchanged")
             continue
         try:
             # Cap per feed: some press feeds carry 1000+ archive items;
@@ -2593,7 +2676,9 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
             items = parse_feed(body)[:60]
         except ET.ParseError as e:
             print(f"  ! {label}: feed parse failed ({e}); skipping")
+            record(label, url, "parse_failed", error=e)
             continue
+        record(label, url, "ok" if items else "empty", items=len(items))
         fresh = 0
         for item in items:
             h = item_hash(item["title"], item["link"])
@@ -2613,7 +2698,8 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
             # the text wins, the show is recorded either way.
             show = show_premiere(snippet)
             if show:
-                release_date = resolve_show_date(release_date, show)
+                release_date = resolve_show_date(release_date, show,
+                                                 published)
             if source.get("type") == "news":
                 # Brand must be prominent (title / summary lead); a brand
                 # mentioned only in passing must not claim the entry.
@@ -2738,7 +2824,14 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
                 entry["description"]["attempts"] = 1  # retried on later runs
             new_entries.append(entry)
         print(f"  + {label}: {len(items)} items, {fresh} new release candidate(s)")
-    state = {"seenHashes": sorted(seen), "feeds": feed_cache}
+    failed = [h for h in health.values()
+              if h["status"] in ("fetch_failed", "parse_failed")]
+    empty = [h for h in health.values() if h["status"] == "empty"]
+    print(f"Feed health: {len(health) - len(failed) - len(empty)} ok/"
+          f"unchanged, {len(empty)} empty, {len(failed)} failed "
+          f"of {len(health)} enabled feeds.")
+    state = {"seenHashes": sorted(seen), "feeds": feed_cache,
+             "feedHealth": health}
     return new_entries, state
 
 
@@ -3281,9 +3374,44 @@ def main() -> int:
     if args.dry_run:
         print("Dry run: nothing written.")
         return 0
-    if changed:
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        output_path.write_text(json.dumps(merged, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # Always write, even when no entry changed (2026-12-28): generatedAt
+    # is the app's "data updated" date and the health check's heartbeat;
+    # a successful crawl that found nothing must still move it, or a
+    # healthy quiet day looks like a missed run.
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(merged, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # Crawl status for monitoring (backend/healthcheck.py): last run,
+    # entry count and feed health incl. chronic failures, committed
+    # with the data so it is readable without Actions-log sign-in.
+    health = state.get("feedHealth", {})
+    failed = [{"label": h["label"], "status": h["status"],
+               "error": h["error"],
+               "consecutiveFailures": h["consecutiveFailures"],
+               "lastOkAt": h["lastOkAt"]}
+              for h in health.values()
+              if h["status"] in ("fetch_failed", "parse_failed")]
+    empty = [{"label": h["label"],
+              "consecutiveEmpty": h["consecutiveEmpty"],
+              "lastOkAt": h["lastOkAt"]}
+             for h in health.values() if h["status"] == "empty"]
+    status = {
+        "lastRunAt": merged["generatedAt"],
+        "entries": len(merged["releases"]),
+        "newEntries": len(new_entries),
+        "entriesChanged": changed,
+        "feedsEnabled": len(health),
+        "feedsOk": len(health) - len(failed) - len(empty),
+        "feedsEmpty": empty,
+        "feedsFailed": sorted(failed, key=lambda f: f["label"]),
+        "chronicFailures": [f for f in failed
+                            if f["consecutiveFailures"] >= 3],
+        "chronicEmpty": [e for e in empty
+                         if e["consecutiveEmpty"] >= 7],
+    }
+    status_path = output_path.parent / "crawl-status.json"
+    status_path.write_text(json.dumps(status, indent=2,
+                                      ensure_ascii=False) + "\n",
+                           encoding="utf-8")
     state_path.parent.mkdir(parents=True, exist_ok=True)
     state_path.write_text(json.dumps(state, indent=2), encoding="utf-8")
     return 0

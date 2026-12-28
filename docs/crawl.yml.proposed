@@ -1,17 +1,38 @@
 # PROPOSED replacement for .github/workflows/crawl.yml
 # (Timo: replace the workflow file contents with this file — the Muse
-# GitHub App cannot write .github/workflows/. Changes vs current:
-#  1. pip install Pillow so press photos are resized server-side
-#     (max 1200px JPEG) into assets/photos/.
-#  2. Commit step also adds assets/photos, and triggers on photo-only
-#     changes too, not just data/releases.json.)
+# GitHub App cannot write .github/workflows/. Prepared 2026-12-28,
+# roadmap step 6 "operations + monitoring". Changes vs the live file:
+#  1. Persistent crawler state: backend/.cache (ETags/Last-Modified,
+#     seenHashes, feed-health streaks) is restored/saved via
+#     actions/cache, so unchanged feeds answer 304 and old feed items
+#     are not reprocessed every day. Cache key is unique per run with
+#     a restore-prefix, because Actions caches are immutable; old
+#     entries expire automatically. The cache is only saved after a
+#     successful run, so a blocked/failed crawl reprocesses its items
+#     once the cause is fixed instead of silently swallowing them.
+#  2. Commit step also adds data/rates.json (exchange rates; this was
+#     still missing live) and data/crawl-status.json (last run, entry
+#     count, feed health — readable without Actions-log sign-in).
+#  3. Health check + data quality gate AFTER the crawl, before the
+#     commit: backend/healthcheck.py fails on stale data, too few
+#     entries or >50% failed feeds; the quality-gate tests fail on
+#     junk entries (as on 2026-12-28). Either failure blocks the data
+#     commit instead of publishing bad data.
+#  4. On any failure, an issue is opened (or commented on, if one is
+#     already open) so a broken crawl is visible without watching
+#     Actions. A scheduled run that never starts cannot alert about
+#     itself — that case is covered by checking generatedAt /
+#     crawl-status age from outside (healthcheck.py, e.g. via Muse).
+# Until this file is copied over, the live workflow keeps working as
+# before (daily crawl, no persistent state, no alerting).)
 name: Crawl release sources (daily)
 on:
   schedule:
-    - cron: "47 22 * * *" # 22:47 UTC; GitHub delays scheduled runs ~6.5h, so this lands ~06:17 Europe/Berlin
+    - cron: "47 22 * * *" # 22:47 UTC; GitHub delays scheduled runs (observed ~3.6-6.5h), so data lands in the early morning Europe/Berlin
   workflow_dispatch:
 permissions:
-  contents: write # only to commit data/releases.json + assets/photos when changed
+  contents: write # only to commit data + assets/photos when changed
+  issues: write # only to open/comment the crawl-failure issue
 jobs:
   crawl:
     runs-on: ubuntu-latest
@@ -24,6 +45,13 @@ jobs:
         run: pip install --quiet Pillow
       - name: Run unit tests
         run: python -m unittest discover -s backend/tests -v
+      - name: Restore crawler state (ETags, seen hashes, feed health)
+        uses: actions/cache/restore@v4
+        with:
+          path: backend/.cache
+          key: crawl-state-${{ github.run_id }}
+          restore-keys: |
+            crawl-state-
       - name: Run crawler
         # Optional LLM fallback stays OFF unless these repo variables/secrets
         # are set deliberately (see backend/llm_fallback.py). Default: rule-based only.
@@ -37,9 +65,13 @@ jobs:
           CWR_LLM_API_KEY: ${{ secrets.CWR_LLM_API_KEY }}
           CWR_TRANSLATE_EMAIL: ${{ vars.CWR_TRANSLATE_EMAIL }}
         run: python backend/crawler.py
+      - name: Health check (fresh data, entry count, feed failures)
+        run: python backend/healthcheck.py
+      - name: Data quality gate (no junk entries go live)
+        run: python -m unittest discover -s backend/tests -k TestCurrentDataQualityGate -v
       - name: Commit data changes (only if changed)
         run: |
-          git add data/releases.json data/rates.json assets/photos 2>/dev/null || git add data/releases.json data/rates.json
+          git add data/releases.json data/rates.json data/crawl-status.json assets/photos 2>/dev/null || git add data/releases.json data/rates.json data/crawl-status.json
           if git diff --cached --quiet; then
             echo "No data changes."
           else
@@ -47,4 +79,22 @@ jobs:
             git config user.email "actions@users.noreply.github.com"
             git commit -m "data: update releases from daily crawl"
             git push
+          fi
+      - name: Save crawler state for the next run
+        uses: actions/cache/save@v4
+        with:
+          path: backend/.cache
+          key: crawl-state-${{ github.run_id }}
+      - name: Open or update crawl-failure issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Crawl failed: daily release crawl needs attention"
+          body="The daily crawl workflow failed. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} — data was not committed if the health check or quality gate blocked it. Check data/crawl-status.json age and the run log, fix the cause, then re-run the workflow manually."
+          existing=$(gh issue list --state open --limit 20 --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
           fi

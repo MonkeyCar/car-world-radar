@@ -1,11 +1,11 @@
 # Car Radar — Roadmap to a trustworthy global release radar
 
-Status 2026-12-26: public beta live (https://monkeycar.github.io/car-world-radar/),
-**14 real entries** (demo data removed 2026-12-26, kept only as
-`backend/tests/fixtures/demo_releases.json`), 89 verified feeds
-(13 OEM press, 32 YouTube social, 44 multilingual news), 175 OEM brands
-in the registry, 136 brand logo files, daily crawler, no LLM costs.
-Steps 1–4 were pulled forward and completed on 2026-12-26.
+Status 2026-12-28: public beta live (https://monkeycar.github.io/car-world-radar/),
+**58 real entries** after the 2026-12-28 crawl review (76 raw, 18 junk/
+duplicates removed + blocklisted), **166 enabled feeds** (33 OEM press,
+62 YouTube social, 71 multilingual news), daily crawler, no LLM costs,
+182 backend tests. Steps 1–6 done; step 6's workflow changes wait on
+Timo copying `docs/crawl.yml.proposed` over `.github/workflows/crawl.yml`.
 
 | Date | Step | Outcome |
 |---|---|---|
@@ -14,8 +14,8 @@ Steps 1–4 were pulled forward and completed on 2026-12-26.
 | 2026-12-26 (planned 12-28) | 2. Event type + market | ✅ Done — release kind (world/market premiere, show car) + market field, event phase (premiere/launch/deliveries), UI badges/filter |
 | 2026-12-26 (planned 12-29) | 3. Detail enrichment + press images | ✅ Done — rule-based specs/highlights extraction, press images only from OEM/YouTube feeds with attribution (no news-photo hotlinking) |
 | 2026-12-26 (planned 12-30) | 4. Demo data out, beta check | ✅ Done — 14 demo entries removed to a test fixture, 14 real entries remain, beta checklist verified locally |
-| 2026-12-27 | 5. Source gaps | Re-probe 403 press portals, more Chinese/regional sources, social-channel gaps |
-| 2026-12-28 | 6. Operations | Crawl failure/missed-run alerting, persistent crawler state in Actions |
+| 2026-12-27 | 5. Source gaps | ✅ Done — 166 feeds (Stellantis/UK/US gaps closed, Motor1/Carscoops/electrive EN added), show calendar, UI_V2, settings/currency/archive |
+| 2026-12-28 | 6. Operations | ✅ Done in code — feed-health streaks + `data/crawl-status.json`, `backend/healthcheck.py`, quality gate after crawl, failure-issue step and persistent `backend/.cache` via actions/cache all prepared in `docs/crawl.yml.proposed` (Timo copies it over; until then no persistent state/alerting). All 8 runs 25.–28.12. succeeded; scheduled delay 3.6–6.5 h. Feed check: Autoblog Argentina disabled (browser-UA only), Foro Coches Eléctricos enabled, JLR empty upstream, YouTube 503 from research network (streaks will tell from Actions) |
 | 2026-12-29 | 7. Product packaging | Favourites + notifications concept, Android/iOS (Capacitor) path, legal/privacy checklist |
 
 Each step reports back to Timo in chat the same morning; code changes are

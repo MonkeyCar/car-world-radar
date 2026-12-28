@@ -1,5 +1,5 @@
 {
- "note": "Editorially removed crawl entries. The crawler excludes these ids on every merge, so removed false positives do not return on the next run (crawler state is not persisted in GitHub Actions).",
+ "note": "Editorially removed crawl entries. The crawler excludes these ids on every merge, so removed false positives do not return on the next run (also once crawler state persists via actions/cache, the blocklist stays the editorial record).",
  "blocked": [
   {
    "id": "crawl-3d98a4a94ce4",
@@ -150,6 +150,96 @@
    "id": "crawl-387d89faf7b5",
    "reason": "Jeep India upcoming-cars listicle/roadmap roundup, no specific dated model",
    "removedAt": "2026-12-27"
+  },
+  {
+   "id": "crawl-6dce19015938",
+   "reason": "BYD K90 is a REDMI phone in a general-tech digest (IT之家早报), not a BYD car",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-60525888fc71",
+   "reason": "Chevrolet Silverado/GMC Sierra AI-assistant software rollout, no new model",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-86aed679eb2e",
+   "reason": "Lamborghini hotel/debt lifestyle story, no vehicle release",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-55ded9f21039",
+   "reason": "Toyota India SUV roadmap listicle, no specific dated model",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-24bcaf386849",
+   "reason": "Toyota solid-state battery technology story, no vehicle model",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-7f7406a33a11",
+   "reason": "Maserati Brussels show attendance, no model named",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-6bc234b4ea2a",
+   "reason": "duplicate Mahindra Beacon 11 Jan 2027 (merged into kept entry)",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-cdf4fbf7fc95",
+   "reason": "Classic IROC-Z Camaro at Mecum auction 15 Jan, not a new release",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-60b0a2c44681",
+   "reason": "GR Celica Rally1 WRC race car, motorsport not production release",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-eb3d802a5c15",
+   "reason": "BYD L3 autonomous-driving regulation story, L3 is not a model",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-a178d9f9d3d7",
+   "reason": "Maruti/Tata compact-SUV listicle, no specific dated model",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-dbee7d040e8f",
+   "reason": "Deepal L07/S07 launched at Guangzhou show Nov 2026; 2027 date was past-edition anchor error",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-20befb9c5c53",
+   "reason": "GAC 启境 brand-logo event at Guangzhou Nov 2026, no dated model release",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-463ca61b62e3",
+   "reason": "Dongfeng Nissan NX7 launched at Guangzhou show Nov 2026; 2027 date was past-edition anchor error",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-1fd450d3e18f",
+   "reason": "Xiaomi SU7 Ultra regulatory filing Nov 2026, no launch date; Guangzhou 2027 anchor was spurious",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-c273b5fe7874",
+   "reason": "Honda new-president personnel announcement, no vehicle",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-13918be003cf",
+   "reason": "Aston Martin AMR Dreadnought motorsport campaign, not a road car",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-d0d65b7e86de",
+   "reason": "Skoda year-in-review 2026, no specific model or date",
+   "removedAt": "2026-12-28"
   }
  ]
 }

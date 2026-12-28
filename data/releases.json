@@ -7,7 +7,7 @@
       "id": "crawl-6ffc30f25759",
       "brand": "Audi",
       "brandCountry": "Germany",
-      "model": "A2",
+      "model": "A2 e-tron",
       "releaseDate": {
         "start": "2026-12-01",
         "end": "2026-12-31",
@@ -17,7 +17,7 @@
       },
       "imageUrl": "assets/photos/crawl-6ffc30f25759.jpg",
       "imageSource": "Audi",
-      "imageCreditUrl": null,
+      "imageCreditUrl": "https://www.audi.com/en/media-releases/audi-a2-e-tron-at-the-paris-motor-show-efficient-electric-mobility-for-europe-18370",
       "imageOriginalUrl": "https://uploads.audi.com/system/production/media/133991/images/caa5588e52e8fba4412f14c3ccdace7fdc5ae292/A264801_blog.jpg?1791873086",
       "logoUrl": null,
       "source": {
@@ -31,11 +31,11 @@
         }
       ],
       "isDemo": false,
-      "releaseKind": "world_premiere",
+      "releaseKind": null,
       "market": null,
-      "eventPhase": "premiere",
-      "eventName": "Paris Motor Show",
-      "eventCity": "Paris",
+      "eventPhase": "deliveries",
+      "eventName": null,
+      "eventCity": null,
       "confidence": "confirmed",
       "variantKind": null,
       "derivativeType": null,
@@ -44,11 +44,11 @@
         "drivetrain": "BEV"
       },
       "description": {
-        "en": "Audi A2 e-tron at the Paris Motor Show: efficient electric mobility for Europe. Following its world premiere in early September, the Audi A2 e-tron is being presented to an international trade-show audience for the first time at the Paris Motor Show. The all-electric compact car is the most efficient Audi ever built. With WLTP-rated energy consumption of 12.8 kWh/100 km and a range of up to 646 kilometers , it sets a new benchmark for efficient premium mobility.",
-        "de": "Audi A2 (Elektroantrieb (BEV)) – Weltpremiere, angekündigt für December 2026. Weitere Details sind noch nicht bekannt.",
+        "en": "Audi A2 e-tron reaches European roads from December 2026, after its world premiere in early September. The all-electric compact car is presented as the most efficient Audi ever built, with WLTP consumption of 12.8 kWh/100 km and up to 646 km range.",
+        "de": "Der Audi A2 e-tron kommt ab Dezember 2026 auf europäische Straßen, nach seiner Weltpremiere Anfang September. Der elektrische Kompaktwagen gilt als effizientester Audi aller Zeiten, mit 12,8 kWh/100 km WLTP-Verbrauch und bis zu 646 km Reichweite.",
         "original": "Audi A2 e-tron at the Paris Motor Show: efficient electric mobility for Europe. Following its world premiere in early September, the Audi A2 e-tron is being presented to an international trade-show audience for the first time at the Paris Motor Show. The all-electric compact car is the most efficient Audi ever built. With WLTP-rated energy consumption of 12.8 kWh/100 km and a range of up to 646 kilometers , it sets a new benchmark for efficient premium mobility. Designed to meet the needs of European customers and built at Audi’s plant in Ingolstadt, the Audi A2 e-tron combines high efficiency, everyday practicality, and connected digital features.",
         "sourceLang": "en",
-        "method": "source+template"
+        "method": "manual"
       }
     },
     {
@@ -81,7 +81,7 @@
       "isDemo": false,
       "releaseKind": null,
       "market": null,
-      "eventPhase": "unknown",
+      "eventPhase": "deliveries",
       "eventName": null,
       "eventCity": null,
       "confidence": "likely",
@@ -92,63 +92,11 @@
         "drivetrain": "BEV"
       },
       "description": {
-        "en": "Tesla Cybercab (BEV), announced for December 2026. No further details are known yet.",
-        "de": "Tesla Cybercab (Elektroantrieb (BEV)), angekündigt für December 2026. Weitere Details sind noch nicht bekannt.",
+        "en": "First Tesla Cybercab delivered to a private customer in December 2026. The two-seat electric vehicle has no steering wheel or pedals and is designed to operate without a driver; regulatory approval for conventional use is still outstanding.",
+        "de": "Erster Tesla Cybercab im Dezember 2026 an einen Privatkunden ausgeliefert. Das zweisitzige Elektrofahrzeug hat weder Lenkrad noch Pedale und ist für fahrerlosen Betrieb ausgelegt; die Zulassung für den konventionellen Einsatz steht noch aus.",
         "original": "Tesla Cybercab: carro autônomo da marca chega ao primeiro comprador, mas enfrenta entrave regulatório. Modelo elétrico de dois lugares dispensa volante e pedais e foi desenvolvido para operar sem motorista; investigação nos Estados Unidos questiona a certificação do veículo diante das normas de segurança A Tesla deu mais um passo em sua estratégia de mobilidade autônoma com a entrega do primeiro Cybercab a um comprador particular. O veículo elétrico, desenvolvido para operar sem motorista, chegou à residência do proprietário por conta própria, em um episódio divulgado em dezembro de 2026. Apesar do avanço comercial, o modelo ainda enfrenta questionamentos das autoridades americanas sobre sua adequação às normas de segurança veicular. O primeiro exemplar destinado a um cliente externo foi entregue a Matt Holm, fundador do Tesla Owners Club de Austin, no Texas.",
         "sourceLang": "pt",
-        "method": "template",
-        "attempts": 2
-      }
-    },
-    {
-      "id": "crawl-6dce19015938",
-      "brand": "BYD",
-      "brandCountry": "China",
-      "model": "K90",
-      "releaseDate": {
-        "start": "2026-12-28",
-        "end": "2026-12-28",
-        "precision": "day",
-        "label": "28 December 2026",
-        "originalText": "IT早报 1228：华为何刚透露鸿蒙出海已在布局；腾讯网盘内测；比亚迪发布天神之眼 C 城市领航（视觉版）；REDMI K90 刷入 iOS 26；华为鸿蒙 PC 开放侧载.... “IT早报”时间，大家好，现在是 2026 年 12 月 28 日星期一，今天的重要科技资讯有：  1. 华为何刚透露鸿蒙 HarmonyOS 出海已在布局，“过关”大约需要 3000 万用户  华为董事、终端 BG CEO 何刚近日作为嘉宾出席了脱不花主持的最新一期《长谈》。何刚表示，鸿蒙下一个里程碑之一就是走向海外，希望 HarmonyOS 系统在海外也要有一定量的用户。他认为，在海外能“过关”就是要达到大概 3000 万用户。面对鸿蒙系统在海外“过关”大概需要多长时间这一提问。何刚预测，可能需要五年左右的时间。>>  查看详情   2. 腾讯网盘内测名额开始发放，免费用户提供 5GB 存储空间  腾讯网盘 12 月 27 日起向内测申请用户发放名额，免费提供 5GB 存储空间，升级 Buddy One 会员可享 1TB 容量。主打面向 Agent 统一存储，支持多 AI 应用连接与自定义连接器。>>  查看详情      3. 比亚迪发布天神之眼 C 城市领航（视觉版）：27 日起开启推送，300 万用户可终身免费使用  天神之眼 C 城市领航视觉版正式发布，采用 MoE 模型，投入 500 名路测工程师、累计测试 350 万公里，将分批 OTA 覆盖 300 万用户并终身免费，A、B 平台 2027 年 Q2 迎来重磅升级。>>  查看详情      4. “全太阳系首发 iOS 加屏下指纹”！小米 REDMI K90 刷入 iOS 26 最新解决 Touch ID 难题  B站 UP 主“iiiiol”12 月 26 日晚最新分享了小米 REDMI K90 刷入 iOS 26 系统的进展。该 UP 主直接在标题宣布，这次实现了“全太阳系首发 iOS 加屏下指纹”。从画面可以看到，这台 K90 手机在设置页面能够找到“触控 ID 与密码”设置项，进去后可以添加指纹，并支持用于 iPhone 解锁、App Store 和自动填充密码。>>  查看详情      5. 华为鸿蒙 PC 开放侧载，《光环：战役进化》《魔兽争霸 3》等经典游戏上线开源软件网站  本月早些时候，华为 MateBook Pro、MateBook Fold 非凡大师、MateBook 14 鸿蒙版、MateBook Pro S 等系列电脑推送了鸿蒙 HarmonyOS 7.0.0.136SP7 升级，开放侧载能力。鸿蒙 PC 开源软件网站，现上架了多款经典 PC 游戏，包括《光环：战役进化》《英雄无敌 3》《魔兽争霸 3》《暗黑 1》《暗黑 2》等。>>  查看详情      6. 比亚迪：面向消费者的 L3 有望 2028 年公告上牌  比亚迪智能化发布会 12 月 28 日晚举行，官方预告面向消费者的 L3 有望 2028 年公告上牌。>>  查看详情   7. 华为何刚谈麒麟芯片回归，透露在 2023 年 Mate 60 上市的时间点才有了自主可控的半导体芯片  在脱不花主持的《长谈》最新一期节目中，华为董事、终端 BG CEO 何刚谈及了麒麟芯片的回归。据何刚回忆，华为是 2023 年 Mate 60 上市的那个点上，有了自主可控的半导体芯片，才又有了 Mate 60 的上市。何刚称，“我们用我们自己的半导体器件，做出了新的手机。”>>  查看详情   8. 何刚称华为手机目标重返 2 亿台发货量，历史峰值 2019 年曾超 2.4 亿台  华为董事、终端 BG CEO 何刚在脱不花主持的《长谈》节目中，谈及了自己心目中华为终端的下一个里程碑。他提到，现有业务里"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "IT之家",
-        "url": "https://www.ithome.com/1/048/275.htm"
-      },
-      "sources": [
-        {
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/048/275.htm"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "launch",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "highlights": [
-          "AI"
-        ]
-      },
-      "description": {
-        "en": "BYD K90, announced for 28 December 2026. No further details are known yet.",
-        "de": "BYD K90, angekündigt für 28 December 2026. Weitere Details sind noch nicht bekannt.",
-        "original": "IT早报 1228：华为何刚透露鸿蒙出海已在布局；腾讯网盘内测；比亚迪发布天神之眼 C 城市领航（视觉版）；REDMI K90 刷入 iOS 26；华为鸿蒙 PC 开放侧载.... “IT早报”时间，大家好，现在是 2026 年 12 月 28 日星期一，今天的重要科技资讯有： 1. 华为何刚透露鸿蒙 HarmonyOS 出海已在布局，“过关”大约需要 3000 万用户 华为董事、终端 BG CEO 何刚近日作为嘉宾出席了脱不花主持的最新一期《长谈》。何刚表示，鸿蒙下一个里程碑之一就是走向海外，希望 HarmonyOS 系统在海外也要有一定量的用户。他认为，在海外能“过关”就是要达到大概 3000 万用户。面对鸿蒙系统在海外“过关”大概需要多长时间这一提问。何刚预测，可能需要五年左右的时间。>> 查看详情 2. 腾讯网盘内测名额开始发放，免费用户提供 5GB 存储空间 腾讯网盘 12 月 27 日起向内测申请用户发放名额，免费提供 5GB 存储空间，升级 Buddy One 会员可享 1TB 容量。主打面向 Agent 统一存储，支持多 AI 应用连接与自定义连接器。>> 查看详情 3. 比亚迪发布天神之眼 C 城市领航（视觉版）：27 日起开启推送，300 万用户可终身免费使用 天神之眼 C 城市领航视觉版正式发布，采用 MoE 模型，投入 500 名路测工程师、累计测试 350 万公里，将分批 OTA 覆盖 300 万用户并终身免费，A、B 平台 2027 年 Q2 迎来重磅升级。>> 查看详情 4. “全太阳系首发 iOS 加屏下指纹”！小米 REDMI K90 刷入 iOS 26 最新解决 Touch ID 难题 B站 UP 主“iiiiol”12 月 26 日晚最新分享了小米 REDMI K90 刷入 iOS 26 系统的进展。该 UP 主直接在标题宣布，这次实现了“全太阳系首发 iOS 加屏下指纹”。",
-        "sourceLang": "zh",
-        "method": "template",
-        "attempts": 2
+        "method": "manual"
       }
     },
     {
@@ -592,57 +540,6 @@
       "eventCity": null
     },
     {
-      "id": "crawl-60525888fc71",
-      "brand": "Chevrolet",
-      "brandCountry": "United States",
-      "model": "Silverado",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-12-31",
-        "precision": "year",
-        "label": "2027",
-        "originalText": "Chevy Silverado and GMC Sierra Are Getting a Free AI Assistant. General Motors has announced that its rollout of OnStar’s AI Assistant feature has begun, starting with the  2027 Cadillac LYRIQ  but coming to more mainstream material next year (the  2027 Chevrolet Silverado  and  GMC Sierra  pickups). 2027 is also expected to see the launch of an OnStar mobile app, says GM. So what’s it for, and what’s it cost? The answer to the latter is nothing, because it’s part of OnStar Basics, which is standard on every new GM product. The answer to the former question takes a little longer to expound. \n\n\n OnStar AI Assistant Helps With Day-to-Day Tasks \n\n\n     Cadillac    \n\n\n OnStar’s connected intelligence system is specifically trained for GM’s applications and promises to help with tasks that other assistants can’t, with users being able to use natural language, not necessarily specific phrases, to activate functions related to the climate control (including temperatures, airflow and fan speed, windshield defrosting, and the steering wheel and seats). The system can also control the charge-port door and the camera display, and GM says the system’s “flexible architecture” will allow new tasks to be added. In addition, while communication with the assistant is handled by Google Gemini, which processes what the GM architecture tells it about the vehicle, and users can switch between both Gemini and OnStar assistant interfaces, the underlying system looks for new, more advanced AI agents over time, “each powered by the frontier model best suited to t"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "Autoblog",
-        "url": "https://www.autoblog.com/news/chevy-silverado-and-gmc-sierra-are-getting-a-free-ai-assistant"
-      },
-      "sources": [
-        {
-          "name": "Autoblog",
-          "url": "https://www.autoblog.com/news/chevy-silverado-and-gmc-sierra-are-getting-a-free-ai-assistant"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "unknown",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "vehicleType": "Pickup",
-        "highlights": [
-          "AI"
-        ]
-      },
-      "description": {
-        "en": "Chevy Silverado and GMC Sierra Are Getting a Free AI Assistant. General Motors has announced that its rollout of OnStar’s AI Assistant feature has begun, starting with the 2027 Cadillac LYRIQ but coming to more mainstream material next year (the 2027 Chevrolet Silverado and GMC Sierra pickups). 2027 is also expected to see the launch of an OnStar mobile app, says GM. So what’s it for, and what’s it cost?",
-        "de": "Chevrolet Silverado (Pickup), angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "Chevy Silverado and GMC Sierra Are Getting a Free AI Assistant. General Motors has announced that its rollout of OnStar’s AI Assistant feature has begun, starting with the 2027 Cadillac LYRIQ but coming to more mainstream material next year (the 2027 Chevrolet Silverado and GMC Sierra pickups). 2027 is also expected to see the launch of an OnStar mobile app, says GM. So what’s it for, and what’s it cost? The answer to the latter is nothing, because it’s part of OnStar Basics, which is standard on every new GM product. The answer to the former question takes a little longer to expound.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
       "id": "crawl-78dfcaa375e9",
       "brand": "Freelander",
       "brandCountry": "China",
@@ -910,66 +807,11 @@
         "powerKw": 86
       },
       "description": {
-        "en": "Hyundai Creta And Kia Seltos To Get Strong-Hybrid Engines In 2027. GaadiWaadi - Two of India’s most popular midsize SUVs are preparing for a major powertrain upgrade The next-generation Hyundai Creta and the new Kia Seltos are expected to get strong-hybrid options in 2027, bringing them into direct competition with the Grand Vitara, Victoris and Toyota Hyryder. The third-generation Hyundai Creta is expected to arrive in 2027, and a strong-hybrid powertrain will be one of its biggest additions.",
-        "de": "Hyundai Creta (SUV, Hybridantrieb (HEV) + Verbrenner (ICE)), angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
+        "en": "Next-generation Hyundai Creta expected in India in 2027, reportedly with a strong-hybrid powertrain option alongside petrol and diesel. Details are not yet confirmed.",
+        "de": "Hyundai Creta der nächsten Generation 2027 in Indien erwartet, Berichten zufolge mit Strong-Hybrid-Antrieb neben Benzin und Diesel. Details sind noch nicht bestätigt.",
         "original": "Hyundai Creta And Kia Seltos To Get Strong-Hybrid Engines In 2027. GaadiWaadi - Two of India’s most popular midsize SUVs are preparing for a major powertrain upgrade The next-generation Hyundai Creta and the new Kia Seltos are expected to get strong-hybrid options in 2027, bringing them into direct competition with the Grand Vitara, Victoris and Toyota Hyryder. The third-generation Hyundai Creta is expected to arrive in 2027, and a strong-hybrid powertrain will be one of its biggest additions. The new model, internally codenamed SX3, is expected to make its debut in the second quarter of the year. Hyundai is reportedly working on a hybrid version of its existing 1.5-litre naturally aspirated petrol engine. The current Creta’s engine produces 115hp, but the hybrid version will pair it with an electric motor and battery pack.",
         "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
-      "id": "crawl-86aed679eb2e",
-      "brand": "Lamborghini",
-      "brandCountry": "Italy",
-      "model": "3000",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-12-31",
-        "precision": "year",
-        "label": "2027",
-        "originalText": "曾在朋友圈化缘！百合网联合创始人慕岩住上兰博基尼酒店 又被曝借3000元救急. 快科技12月28日消息， 近日，曾因生活拮据在朋友圈公开化缘的百合网联合创始人慕岩，再次在朋友圈分享了自己的近况。   慕岩透露，尽管自己仍被限制高消费，但在朋友们的帮助下，不仅住上了兰博基尼酒店，还收到了一双H牌皮鞋。  慕岩在朋友圈写道：   “虽然被限高，从北京到上海到杭州，这一路上朋友们给我很多帮助，让我入住了兰博基尼酒店，送了我一双H牌皮鞋，请我喝酒，请我吃饭，感恩所有的朋友们！”   与此同时，慕岩还透露了自己资产被冻结一事的最新进展。   “有关部门通知，明年三月我的所有资产全部解冻！祝福大家新年快乐万事如意心想事成！”   从他晒出的照片来看，慕岩身边还有女性友人相伴。       值得注意的是，近日，网上还流传着一张疑似慕岩发布的朋友圈截图。    截图内容显示：“江湖救急，谁有3000元可借我的？私聊我。一位非常要好的女性朋友抖音直播心态崩了，急需救急。”         而就在两个月前，慕岩在接受媒体采访时还曾表示，向朋友借钱对自己而言是一种“禁忌”。   今年10月，慕岩曾因财产被冻结、生活拮据，在朋友圈公开“化缘”，并直接附上了自己的微信收款码。   据其当时晒出的微信收款记录显示，仅10月23日一天，慕岩就收到了12笔转账，累计金额达5826.61元。  其中，既有老同学留言“老同学挺住”，也有素不相识的网友转账，还有百合网的老用户留言，感谢百合网让自己和丈夫拥有了一个幸福的家庭。       对于自己为何沦落到需要在朋友圈化缘的地步，慕岩当时在接受界面新闻采访时表示，事情还要追溯到12年前的一笔投资。  据慕岩介绍，他曾参股一家公司，持股比例仅为2%。后来，该公司原实际控制人将公司转让给他人，新实控人涉及一起约1000万元的公司债务纠纷。  慕岩称，法院对包括他在内的小股东分别按照1000万元的额度冻结财产，导致其银行卡内的资金只能存入，无法取出。   他还透露，父母曾给予自己一些现金支持，但考虑到自己已经年过五十，不愿再“啃老”，而向朋友借钱对他而言也是一种“禁忌”，因此才选择在朋友圈化缘。   公开资料显示，2005年，慕岩与清华大学校友共同创办百合网，后因参加天津卫视职场招聘节目《非你莫属》被广大观众熟知。  2017年，慕岩向百合网董事会递交辞职报告，此后相继创办“一号媒婆”“脱单大学”等婚恋项目，近年来又将创业方向转向人工智能领域。"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "MyDrivers 快科技",
-        "url": "https://news.mydrivers.com/1/1176/1176405.htm"
-      },
-      "sources": [
-        {
-          "name": "MyDrivers 快科技",
-          "url": "https://news.mydrivers.com/1/1176/1176405.htm"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "launch",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "price": {
-          "amount": 3000,
-          "currency": "CNY"
-        },
-        "highlights": [
-          "AI"
-        ]
-      },
-      "description": {
-        "en": "Lamborghini 3000, announced for 2027. No further details are known yet.",
-        "de": "Lamborghini 3000, angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "曾在朋友圈化缘！百合网联合创始人慕岩住上兰博基尼酒店 又被曝借3000元救急. 快科技12月28日消息， 近日，曾因生活拮据在朋友圈公开化缘的百合网联合创始人慕岩，再次在朋友圈分享了自己的近况。 慕岩透露，尽管自己仍被限制高消费，但在朋友们的帮助下，不仅住上了兰博基尼酒店，还收到了一双H牌皮鞋。 慕岩在朋友圈写道： “虽然被限高，从北京到上海到杭州，这一路上朋友们给我很多帮助，让我入住了兰博基尼酒店，送了我一双H牌皮鞋，请我喝酒，请我吃饭，感恩所有的朋友们！” 与此同时，慕岩还透露了自己资产被冻结一事的最新进展。 “有关部门通知，明年三月我的所有资产全部解冻！祝福大家新年快乐万事如意心想事成！” 从他晒出的照片来看，慕岩身边还有女性友人相伴。 值得注意的是，近日，网上还流传着一张疑似慕岩发布的朋友圈截图。 截图内容显示：“江湖救急，谁有3000元可借我的？私聊我。一位非常要好的女性朋友抖音直播心态崩了，急需救急。” 而就在两个月前，慕岩在接受媒体采访时还曾表示，向朋友借钱对自己而言是一种“禁忌”。 今年10月，慕岩曾因财产被冻结、生活拮据，在朋友圈公开“化缘”，并直接附上了自己的微信收款码。 据其当时晒出的微信收款记录显示，仅10月23日一天，慕岩就收到了12笔转账，累计金额达5826.61元。 其中，既有老同学留言“老同学挺住”，也有素不相识的网友转账，还有百合网的老用户留言，感谢百合网让自己和丈夫拥有了一个幸福的家庭。 对于自己为何沦落到需要在朋友圈化缘的地步，慕岩当时在接受界面新闻采访时表示，事情还要追溯到12年前的一笔投资。 据慕岩介绍，他曾参股一家公司，持股比例仅为2%。后来，该公司原实际控制人将公司转让给他人，新实控人涉及一起约1000万元的公司债务纠纷。 慕岩称，法院对包括他在内的小股东分别按照1000万元的额度冻结财产，导致其银行卡内的资金只能存入，无法取出。 他还透露，父母曾给予自己一些现金支持，但考虑到自己已经年过五十，不愿再“啃老”，而向朋友借钱对他而言也是一种“禁忌”，因此才选择在朋友圈化缘。",
-        "sourceLang": "zh",
-        "method": "template",
-        "attempts": 2
+        "method": "manual"
       }
     },
     {
@@ -1030,10 +872,10 @@
       "model": "X800",
       "releaseDate": {
         "start": "2027-01-01",
-        "end": "2027-12-31",
-        "precision": "year",
-        "label": "2027",
-        "originalText": "消息称鸿蒙智行尊界 X800 旗舰 SUV 分长轴和标轴，V800 也有典藏大观版本. IT之家 12 月 28 日消息，据博主 @电车总裁 透露， 鸿蒙智行尊界 X800 旗舰 SUV 分长轴和标轴 ，V800（MPV）也有典藏大观版本。     尊界是华为与江淮汽车采用鸿蒙智行模式合作推出的豪华汽车品牌。此前有爆料称尊界 SUV 将归“X”序列，以后更容易做好产品矩阵的区分， 尊界首款 SUV 有望于 2027 年年初上市 。  今年 6 月，尊界 S800 Grand Design 典藏大观正式发布，提供增程 / 纯电版本可选，提供 3 种外观颜色、2 种内饰配置可选，官方指导价 138.8 万元起，选配锦绣繁花主题套装 20 万元（老用户优惠 6 万）。     据IT之家此前报道，今年 9 月，华为常务董事、产品投资评审委员会主任、终端 BG 董事长余承东现身合肥鸿蒙智行门店。  在接受门店工作人员提问时，余承东表示， 这台新车“快了”，明年年初可能就要陆续上市，大概在 2、3 月份 。他透露，尊界 SUV 非常高端。新车在外观、内饰、高级感、豪华配置、科技配置都是超乎想象的。"
+        "end": "2027-03-31",
+        "precision": "quarter",
+        "label": "Q1 2027",
+        "originalText": "有望于 2027 年年初上市 (expected early 2027)"
       },
       "imageUrl": null,
       "imageSource": null,
@@ -1069,12 +911,11 @@
         }
       },
       "description": {
-        "en": "Maextro X800 (SUV, BEV + REEV), announced for 2027. No further details are known yet.",
-        "de": "Maextro X800 (SUV, Elektroantrieb (BEV) + Range-Extender-EV (REEV)), angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
+        "en": "Maextro X800 flagship SUV expected to launch in early 2027, reportedly in long- and standard-wheelbase versions. The Huawei/JAC brand positions it above the S800 saloon.",
+        "de": "Maextro X800, Flaggschiff-SUV der Huawei/JAC-Marke, soll Anfang 2027 starten, Berichten zufolge mit langem und normalem Radstand. Er positioniert sich über der Limousine S800.",
         "original": "消息称鸿蒙智行尊界 X800 旗舰 SUV 分长轴和标轴，V800 也有典藏大观版本. IT之家 12 月 28 日消息，据博主 @电车总裁 透露， 鸿蒙智行尊界 X800 旗舰 SUV 分长轴和标轴 ，V800（MPV）也有典藏大观版本。 尊界是华为与江淮汽车采用鸿蒙智行模式合作推出的豪华汽车品牌。此前有爆料称尊界 SUV 将归“X”序列，以后更容易做好产品矩阵的区分， 尊界首款 SUV 有望于 2027 年年初上市 。 今年 6 月，尊界 S800 Grand Design 典藏大观正式发布，提供增程 / 纯电版本可选，提供 3 种外观颜色、2 种内饰配置可选，官方指导价 138.8 万元起，选配锦绣繁花主题套装 20 万元（老用户优惠 6 万）。 据IT之家此前报道，今年 9 月，华为常务董事、产品投资评审委员会主任、终端 BG 董事长余承东现身合肥鸿蒙智行门店。 在接受门店工作人员提问时，余承东表示， 这台新车“快了”，明年年初可能就要陆续上市，大概在 2、3 月份 。他透露，尊界 SUV 非常高端。新车在外观、内饰、高级感、豪华配置、科技配置都是超乎想象的。",
         "sourceLang": "zh",
-        "method": "template",
-        "attempts": 2
+        "method": "manual"
       }
     },
     {
@@ -1282,105 +1123,6 @@
       },
       "eventName": null,
       "eventCity": null
-    },
-    {
-      "id": "crawl-55ded9f21039",
-      "brand": "Toyota",
-      "brandCountry": "Japan",
-      "model": "Planning 3",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-12-31",
-        "precision": "year",
-        "label": "2027",
-        "originalText": "Toyota Planning 3 New SUVs For India Including Next-Gen Fortuner. GaadiWaadi - \n  The Next-gen Fortuner and rugged Land Cruiser FJ will cater to traditional SUV buyers, while an all-new seven-seater based on the Innova Hycross could bring a more family-oriented alternative \n Toyota’s SUV portfolio in India has largely revolved around the Fortuner, with the Urban Cruiser Hyryder and the Innova Hycross catering to different price points and customer requirements. However, the company appears to be looking at a wider spread of products over the next few years. Three upcoming models are expected to strengthen its presence in the premium SUV and three-row family SUV segments. \n 1. Next-generation Toyota Fortuner \n The Fortuner is due for a major generational change, with the new model expected to make its global debut in 2027 before reaching India. Currently being developed under the reported codename 582D, the SUV is expected to retain its ladder-frame construction, possibly with an updated version of Toyota’s IMV platform. Spy images point towards a more upright design, a flatter bonnet, a wider front end and split headlamps. \n   Speculative Rendering Based On Spy Shots  \n The cabin is also expected to receive a substantial technology upgrade, potentially including a larger touchscreen, digital instrument cluster and a 360-degree camera. The familiar 2.7-litre petrol and 2.8-litre diesel engines could continue, with the diesel expected to retain its 48V mild-hybrid assistance. These details are yet to be confirmed for the India-spec model. \n A"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "GaadiWaadi",
-        "url": "https://gaadiwaadi.com/toyota-planning-3-new-suvs-for-india-including-next-gen-fortuner/"
-      },
-      "sources": [
-        {
-          "name": "GaadiWaadi",
-          "url": "https://gaadiwaadi.com/toyota-planning-3-new-suvs-for-india-including-next-gen-fortuner/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "world_premiere",
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "vehicleType": "SUV",
-        "drivetrain": "HEV + ICE",
-        "seats": 7
-      },
-      "description": {
-        "en": "Toyota Planning 3 New SUVs For India Including Next-Gen Fortuner. GaadiWaadi - The Next-gen Fortuner and rugged Land Cruiser FJ will cater to traditional SUV buyers, while an all-new seven-seater based on the Innova Hycross could bring a more family-oriented alternative Toyota’s SUV portfolio in India has largely revolved around the Fortuner, with the Urban Cruiser Hyryder and the Innova Hycross catering to different price points and customer requirements.",
-        "de": "Toyota Planning 3 (SUV, Hybridantrieb (HEV) + Verbrenner (ICE)) – Weltpremiere, angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "Toyota Planning 3 New SUVs For India Including Next-Gen Fortuner. GaadiWaadi - The Next-gen Fortuner and rugged Land Cruiser FJ will cater to traditional SUV buyers, while an all-new seven-seater based on the Innova Hycross could bring a more family-oriented alternative Toyota’s SUV portfolio in India has largely revolved around the Fortuner, with the Urban Cruiser Hyryder and the Innova Hycross catering to different price points and customer requirements. However, the company appears to be looking at a wider spread of products over the next few years. Three upcoming models are expected to strengthen its presence in the premium SUV and three-row family SUV segments. 1. Next-generation Toyota Fortuner The Fortuner is due for a major generational change, with the new model expected to make its global debut in 2027 before reaching India.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
-      "id": "crawl-24bcaf386849",
-      "brand": "Toyota",
-      "brandCountry": "Japan",
-      "model": "its all-solid-state EV batteries",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-12-31",
-        "precision": "year",
-        "label": "2027",
-        "originalText": "Toyota says its all-solid-state EV batteries are coming in 2027 or 2028. Toyota has been talking about its game-changing  solid-state batteries  for years, but the company says development is now on track as it aims to bring the new battery tech to market as soon as next year, which could deliver up to 745 miles of range. \n\n\n\n  more…"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "Electrek",
-        "url": "https://electrek.co/2026/12/22/toyota-says-all-solid-state-ev-batteries-coming-2027-2028/"
-      },
-      "sources": [
-        {
-          "name": "Electrek",
-          "url": "https://electrek.co/2026/12/22/toyota-says-all-solid-state-ev-batteries-coming-2027-2028/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "unknown",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "drivetrain": "BEV",
-        "rangeKm": 1199
-      },
-      "description": {
-        "en": "Toyota says its all-solid-state EV batteries are coming in 2027 or 2028. Toyota has been talking about its game-changing solid-state batteries for years, but the company says development is now on track as it aims to bring the new battery tech to market as soon as next year, which could deliver up to 745 miles of range",
-        "de": "Toyota its all-solid-state EV batteries (Elektroantrieb (BEV)), angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "Toyota says its all-solid-state EV batteries are coming in 2027 or 2028. Toyota has been talking about its game-changing solid-state batteries for years, but the company says development is now on track as it aims to bring the new battery tech to market as soon as next year, which could deliver up to 745 miles of range",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
     },
     {
       "id": "crawl-931f7198bdf1",
@@ -1718,7 +1460,7 @@
       "id": "crawl-2a91d33089c4",
       "brand": "Subaru",
       "brandCountry": "Japan",
-      "model": "Off-Road Wilderness Trim",
+      "model": "Wilderness",
       "releaseDate": {
         "start": "2027-01-05",
         "end": "2027-01-05",
@@ -1748,7 +1490,7 @@
       "eventName": null,
       "eventCity": null,
       "confidence": "likely",
-      "variantKind": null,
+      "variantKind": "derivative",
       "derivativeType": null,
       "createdAt": "2026-12-28",
       "details": {
@@ -1756,11 +1498,11 @@
         "drivetrain": "BEV"
       },
       "description": {
-        "en": "Subaru’s Off-Road Wilderness Trim Is Finally Coming to One of Its EVs. This new Wilderness model debuts on January 5, and it appears to be for the Uncharted electric SUV.",
-        "de": "Subaru Off-Road Wilderness Trim (SUV, Elektroantrieb (BEV)), angekündigt für 5 January 2027. Weitere Details sind noch nicht bekannt.",
+        "en": "Subaru Wilderness off-road trim for an electric SUV debuts on 5 January 2027; reports point to the Uncharted as the base model.",
+        "de": "Subaru Wilderness, Offroad-Version eines Elektro-SUV, debütiert am 5. Januar 2027; Berichten zufolge auf Basis des Uncharted.",
         "original": "Subaru’s Off-Road Wilderness Trim Is Finally Coming to One of Its EVs. This new Wilderness model debuts on January 5, and it appears to be for the Uncharted electric SUV.",
         "sourceLang": "en",
-        "method": "source+template"
+        "method": "manual"
       }
     },
     {
@@ -1985,52 +1727,6 @@
       "eventCity": null
     },
     {
-      "id": "crawl-7f7406a33a11",
-      "brand": "Maserati",
-      "brandCountry": "Italy",
-      "model": "takes center stage",
-      "releaseDate": {
-        "start": "2027-01-08",
-        "end": "2027-01-08",
-        "precision": "day",
-        "label": "8 January 2027",
-        "originalText": "Premiere at Brussels Motor Show (Brussels)"
-      },
-      "imageUrl": "assets/photos/crawl-7f7406a33a11.jpg",
-      "imageSource": "Maserati",
-      "imageCreditUrl": null,
-      "imageOriginalUrl": "https://www.media.stellantis.com/em-en/news/rss/image/13372",
-      "logoUrl": null,
-      "source": {
-        "name": "Maserati Media",
-        "url": "https://www.media.stellantis.com/em-en/maserati/press/maserati-takes-center-stage-at-the-brussels-motor-show-2027-with-global-show-premieres-and-an-exclusive-line-up"
-      },
-      "sources": [
-        {
-          "name": "Maserati Media",
-          "url": "https://www.media.stellantis.com/em-en/maserati/press/maserati-takes-center-stage-at-the-brussels-motor-show-2027-with-global-show-premieres-and-an-exclusive-line-up"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": "Brussels Motor Show",
-      "eventCity": "Brussels",
-      "confidence": "confirmed",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "Maserati takes center stage at the Brussels Motor Show 2027 with global show premieres and an exclusive line-up.",
-        "de": "Maserati takes center stage, angekündigt für 8 January 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "Maserati takes center stage at the Brussels Motor Show 2027 with global show premieres and an exclusive line-up.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
       "id": "crawl-d27f40c1e473",
       "brand": "Zeekr",
       "brandCountry": "China",
@@ -2152,105 +1848,10 @@
       "eventCity": null
     },
     {
-      "id": "crawl-6bc234b4ea2a",
-      "brand": "Mahindra",
-      "brandCountry": "India",
-      "model": "Beacon Teaser",
-      "releaseDate": {
-        "start": "2027-01-11",
-        "end": "2027-01-11",
-        "precision": "day",
-        "label": "11 January 2027",
-        "originalText": "Mahindra Beacon Teaser Reveals Design Details Ahead Of January 11 Debut. Mahindra has released a second teaser of its upcoming electric SUV, the Beacon, revealing more details about its exterior design. The model will serve as the brand’s flagship electric SUV and is scheduled to make its global debut on January 11, 2027. \n The latest teaser follows the earlier announcement confirming the Beacon name and its positioning in Mahindra’s electric vehicle portfolio. The production-spec SUV is expected to retain several styling elements showcased on the BE.07 concept, which was first presented in 2022. \n  Mahindra Beacon teaser: Exterior design details  \n The latest images reveal an upright front fascia featuring large C-shaped daytime running lamps. The main headlamp units are positioned towards the outer edges and connected visually by a gloss-black panel. The lower bumper houses a pair of fog lamps, while an illuminated Mahindra butterfly emblem is positioned centrally. \n A slim black element on the bonnet is also visible in the teaser and could serve as a charging status indicator. \n From the side, the Beacon features a boxy silhouette with a relatively long rear overhang. Mahindra has previously confirmed that the SUV will measure approximately 4.7 metres in length. The extended rear section could help accommodate its expected three-row seating configuration. \n Other visible elements include pop-out door handles, prominent black body cladding and large aerodynamic alloy wheels. \n Interestingly, one of the teaser images shows camera-based outside re"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "MotorBeam",
-        "url": "https://www.motorbeam.com/mahindra-beacon-teaser-design-details-january-11-debut/"
-      },
-      "sources": [
-        {
-          "name": "MotorBeam",
-          "url": "https://www.motorbeam.com/mahindra-beacon-teaser-design-details-january-11-debut/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "world_premiere",
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "vehicleType": "SUV",
-        "drivetrain": "BEV"
-      },
-      "description": {
-        "en": "Mahindra Beacon Teaser Reveals Design Details Ahead Of January 11 Debut. Mahindra has released a second teaser of its upcoming electric SUV, the Beacon, revealing more details about its exterior design. The model will serve as the brand’s flagship electric SUV and is scheduled to make its global debut on January 11, 2027. The latest teaser follows the earlier announcement confirming the Beacon name and its positioning in Mahindra’s electric vehicle portfolio.",
-        "de": "Mahindra Beacon Teaser (SUV, Elektroantrieb (BEV)) – Weltpremiere, angekündigt für 11 January 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "Mahindra Beacon Teaser Reveals Design Details Ahead Of January 11 Debut. Mahindra has released a second teaser of its upcoming electric SUV, the Beacon, revealing more details about its exterior design. The model will serve as the brand’s flagship electric SUV and is scheduled to make its global debut on January 11, 2027. The latest teaser follows the earlier announcement confirming the Beacon name and its positioning in Mahindra’s electric vehicle portfolio. The production-spec SUV is expected to retain several styling elements showcased on the BE.07 concept, which was first presented in 2022. Mahindra Beacon teaser: Exterior design details The latest images reveal an upright front fascia featuring large C-shaped daytime running lamps. The main headlamp units are positioned towards the outer edges and connected visually by a gloss-black panel.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
-      "id": "crawl-cdf4fbf7fc95",
-      "brand": "Chevrolet",
-      "brandCountry": "United States",
-      "model": "Camaro",
-      "releaseDate": {
-        "start": "2027-01-15",
-        "end": "2027-01-15",
-        "precision": "day",
-        "label": "15 January 2027",
-        "originalText": "The Ultimate IROC-Z Chevy Camaro Has Yellow Paint and a Big Wing. It’s Also For Sale. An IROC-Z badge is second only to a mullet as the ultimate accessory for a third-generation Camaro. In the 1980s, the IROC-Z was the symbol of performance in the Camaro lineup (even if there wasn’t much actual performance to be had initially). And this is the car that helped make it happen. Set to cross the block Jan. 15 at  Mecum’s  Kissimmee, Florida, auction, it’s a former SEMA show car that debuted two years before the production IROC-Z. Its wild appearance makes the actual IROC-Z look tame by comparison. \n\n\n\n This Camaro started out as a 1983 Z28 purchased new by Joel Rosen of aftermarket firm Motion Performance from McVeigh Chevrolet in Valley Stream, New York. B&M Transmission commissioned Rosen to convert it into a show car for the 1983 SEMA shindig, and he delivered with an outrageous body kit. According to Mecum, every panel except the roof and nosecone was changed—and I believe it. Extra-wide rear tires underneath modified rear quarter panels incorporating large scoops combine with a custom hood, big wing, and two sets of quad exhaust tips to make this Camaro look like a life-size  Hot Wheels  car. \n\n\n\n \n   \n\n\n\n   \n\n\n\n   \n  Mecum Auctions   \n\n\n\n Those are just the details that pop out at first glance. The front fenders are widened as well (although not as much as the rears), a full-width trim panel connects the taillights for a look similar to the Camaro’s Pontiac Firebird sibling, and the rear hatch lacks the third-gen Camaro’s greenhouse-like rear window. There’s"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "The Drive",
-        "url": "https://www.thedrive.com/news/the-ultimate-iroc-z-chevy-camaro-has-yellow-paint-and-a-big-wing-its-also-for-sale"
-      },
-      "sources": [
-        {
-          "name": "The Drive",
-          "url": "https://www.thedrive.com/news/the-ultimate-iroc-z-chevy-camaro-has-yellow-paint-and-a-big-wing-its-also-for-sale"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "showcar",
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": "SEMA Show",
-      "eventCity": "Las Vegas",
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "The Ultimate IROC-Z Chevy Camaro Has Yellow Paint and a Big Wing. It’s Also For Sale. An IROC-Z badge is second only to a mullet as the ultimate accessory for a third-generation Camaro. In the 1980s, the IROC-Z was the symbol of performance in the Camaro lineup (even if there wasn’t much actual performance to be had initially). And this is the car that helped make it happen. Set to cross the block Jan.",
-        "de": "Chevrolet Camaro – Showcar, angekündigt für 15 January 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "The Ultimate IROC-Z Chevy Camaro Has Yellow Paint and a Big Wing. It’s Also For Sale. An IROC-Z badge is second only to a mullet as the ultimate accessory for a third-generation Camaro. In the 1980s, the IROC-Z was the symbol of performance in the Camaro lineup (even if there wasn’t much actual performance to be had initially). And this is the car that helped make it happen. Set to cross the block Jan. 15 at Mecum’s Kissimmee, Florida, auction, it’s a former SEMA show car that debuted two years before the production IROC-Z. Its wild appearance makes the actual IROC-Z look tame by comparison. This Camaro started out as a 1983 Z28 purchased new by Joel Rosen of aftermarket firm Motion Performance from McVeigh Chevrolet in Valley Stream, New York. B&M Transmission commissioned Rosen to convert it into a show car for the 1983 SEMA shindig, and he delivered with an outrageous body kit.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
       "id": "crawl-b10e19ad9000",
       "brand": "Daihatsu",
       "brandCountry": "Japan",
-      "model": "１人乗り４輪",
+      "model": "1-seat 4-wheel concept",
       "releaseDate": {
         "start": "2027-01-15",
         "end": "2027-01-15",
@@ -2274,9 +1875,9 @@
         }
       ],
       "isDemo": false,
-      "releaseKind": null,
+      "releaseKind": "showcar",
       "market": null,
-      "eventPhase": "unknown",
+      "eventPhase": "premiere",
       "eventName": "Tokyo Auto Salon",
       "eventCity": "Chiba",
       "confidence": "likely",
@@ -2285,12 +1886,11 @@
       "createdAt": "2026-12-28",
       "details": null,
       "description": {
-        "en": "Daihatsu １人乗り４輪, announced for 15 January 2027. No further details are known yet.",
-        "de": "Daihatsu １人乗り４輪, angekündigt für 15 January 2027. Weitere Details sind noch nicht bekannt.",
+        "en": "Daihatsu shows a rugged one-seat four-wheel mobility concept at Tokyo Auto Salon 2027 (from 15 January), far smaller than a kei car and styled like outdoor gear.",
+        "de": "Daihatsu zeigt auf dem Tokyo Auto Salon 2027 (ab 15. Januar) ein robustes Einsitzer-Vierrad-Konzept, deutlich kleiner als ein Kei-Car und im Outdoor-Stil gestaltet.",
         "original": "ダイハツ“免許不要”の超タフ「１人乗り４輪」発表！ ゴツすぎ「カンガルーバー＆専用カーゴ」採用 アウトドアで映える“本格派イースニーカー”とは. ダイハツは「東京オートサロン2027」の出展概要を発表しました。ブースには、アウトドアギアを思わせる無骨なデザインを採用しつつ、軽自動車よりもはるかに小さな「4輪モビリティ」も登場します。",
         "sourceLang": "ja",
-        "method": "template",
-        "attempts": 2
+        "method": "manual"
       }
     },
     {
@@ -2397,7 +1997,7 @@
       "id": "crawl-c6bcd32f9f56",
       "brand": "Mazda",
       "brandCountry": "Japan",
-      "model": "3",
+      "model": "3 Hot Hatch Prototype",
       "releaseDate": {
         "start": "2027-01-15",
         "end": "2027-01-15",
@@ -2431,69 +2031,18 @@
       "eventName": "Tokyo Auto Salon",
       "eventCity": "Chiba",
       "confidence": "likely",
-      "variantKind": null,
+      "variantKind": "derivative",
       "derivativeType": null,
       "createdAt": "2026-12-28",
       "details": {
         "vehicleType": "Hatchback"
       },
       "description": {
-        "en": "Mazda 3 Hot Hatch Prototype Revealed Ahead of Tokyo Auto Salon. The performance-focused version of the brand’s hatchback will likely follow the path set out by the Japan-only Spirit Racing MX-5 Miata from 2025.",
-        "de": "Mazda 3 (Kompaktwagen), angekündigt für 15 January 2027. Weitere Details sind noch nicht bekannt.",
+        "en": "Mazda 3 Hot Hatch Prototype revealed ahead of Tokyo Auto Salon 2027 (from 15 January), a performance-focused version of the compact hatchback.",
+        "de": "Mazda 3 Hot Hatch Prototype vor dem Tokyo Auto Salon 2027 (ab 15. Januar) enthüllt, eine leistungsorientierte Version des Kompaktwagens.",
         "original": "Mazda 3 Hot Hatch Prototype Revealed Ahead of Tokyo Auto Salon. The performance-focused version of the brand’s hatchback will likely follow the path set out by the Japan-only Spirit Racing MX-5 Miata from 2025.",
         "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
-      "id": "crawl-60b0a2c44681",
-      "brand": "Toyota",
-      "brandCountry": "Japan",
-      "model": "Is Finally",
-      "releaseDate": {
-        "start": "2027-01-15",
-        "end": "2027-01-15",
-        "precision": "day",
-        "label": "15 January 2027",
-        "originalText": "Toyota Is Finally Ready to Show Off Its New Celica. The Celica Name Returns to the Spotlight \n\n\n The Celica name is  officially coming back in 2027 , but if you’re hoping to see a road-going sports car, don’t hold your breath just yet. Before this revived legend tears up the rally stages, Toyota is rolling out its latest competition machine for a first public showing at the 2027 Tokyo Auto Salon. \n\n\n Gazoo Racing has confirmed the GR Celica Rally1 will be the star of its booth at Makuhari Messe in Chiba, Japan, from January 15 to 17, 2027. This beast is making its debut before it gets unleashed in the 2027 FIA World Rally Championship under the TOYOTA RACING banner. \n\n\n   \n\n\n What Could the Road-Going GR Celica Become? \n\n\n Toyota is keeping the full specs of the GR Celica Rally1 under wraps for now, and as for a production version, that’s still up in the air. Still, there are some intriguing developments bubbling away in Toyota’s sports car lab. \n\n\n One theory floating around is that the GR Yaris M Concept – a  mid-engine prototype  Toyota’s been tinkering with in the Super Taikyu Series – might be connected. The car got a major body makeover late in development, which has only fueled the rumor mill about a possible GR Celica link. \n\n\n If the rumors are true, the production version could show up as a two-door coupe packing a mid-mounted 2.0-liter engine. Toyota’s been reportedly using the prototype to fine-tune this powerplant, possibly with an eye on putting it into something you can actually buy. \n\n\n\n\n\n Of course, GR is quic"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "Autoblog",
-        "url": "https://www.autoblog.com/news/toyota-is-finally-ready-to-show-off-its-new-celica"
-      },
-      "sources": [
-        {
-          "name": "Autoblog",
-          "url": "https://www.autoblog.com/news/toyota-is-finally-ready-to-show-off-its-new-celica"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "market_premiere",
-      "market": {
-        "code": "JP",
-        "label": "Japan"
-      },
-      "eventPhase": "premiere",
-      "eventName": "Tokyo Auto Salon",
-      "eventCity": "Chiba",
-      "confidence": "rumour",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "vehicleType": "Sports car"
-      },
-      "description": {
-        "en": "Toyota Is Finally Ready to Show Off Its New Celica. The Celica Name Returns to the Spotlight The Celica name is officially coming back in 2027 , but if you’re hoping to see a road-going sports car, don’t hold your breath just yet. Before this revived legend tears up the rally stages, Toyota is rolling out its latest competition machine for a first public showing at the 2027 Tokyo Auto Salon.",
-        "de": "Toyota Is Finally (Sportwagen) – Marktpremiere in Japan, angekündigt für 15 January 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "Toyota Is Finally Ready to Show Off Its New Celica. The Celica Name Returns to the Spotlight The Celica name is officially coming back in 2027 , but if you’re hoping to see a road-going sports car, don’t hold your breath just yet. Before this revived legend tears up the rally stages, Toyota is rolling out its latest competition machine for a first public showing at the 2027 Tokyo Auto Salon. Gazoo Racing has confirmed the GR Celica Rally1 will be the star of its booth at Makuhari Messe in Chiba, Japan, from January 15 to 17, 2027. This beast is making its debut before it gets unleashed in the 2027 FIA World Rally Championship under the TOYOTA RACING banner. What Could the Road-Going GR Celica Become? Toyota is keeping the full specs of the GR Celica Rally1 under wraps for now, and as for a production version, that’s still up in the air.",
-        "sourceLang": "en",
-        "method": "source+template"
+        "method": "manual"
       }
     },
     {
@@ -3140,53 +2689,6 @@
       "eventCity": null
     },
     {
-      "id": "crawl-eb3d802a5c15",
-      "brand": "BYD",
-      "brandCountry": "China",
-      "model": "L3",
-      "releaseDate": {
-        "start": "2027-07-01",
-        "end": "2027-07-01",
-        "precision": "day",
-        "label": "1 July 2027",
-        "originalText": "比亚迪杨冬生：现售L3架构车无法OTA升级至L3. 快科技12月28日消息，昨晚，在比亚迪智能化技术成果发布会上，比亚迪集团高级副总裁、汽车新技术研究院院长杨冬生谈及了备受关注的L3级自动驾驶落地问题。  杨冬生明确表示，  目前市场上销售的L3架构车型尚未获得相关准入公告，未来也不能通过OTA升级获得L3级自动驾驶功能  。  据其介绍，我国强制性国家标准《智能网联汽车 自动驾驶系统安全要求》将于2027年7月1日正式实施，届时车企可以按照相关标准开展产品合规测试。  但从产品测试到正式上路，还涉及车辆准入、上牌、道路交通安全法修订、地方通行法规以及保险体系建设等多个环节。   按照杨冬生的判断，整套制度体系预计要到2028年才能全面准备到位，届时推出的符合相关法规要求的新车，才有望申报L3级自动驾驶产品公告。   事实上，今年以来，国内已有不少车企将L3级自动驾驶架构作为新车的重要卖点。  其中，全新一代问界M9、新款问界M8、新款问界M7，以及享界G9、智界RX的部分或全部版本，以及启境、岚图、猛士等品牌部分车型，均已公开宣布采用面向L3级自动驾驶的整车架构设计。   这类车型通常在感知、计算、制动、转向、供电、通信等关键环节设置冗余系统，确保部分关键部件发生故障时，车辆仍具备必要的安全控制能力。"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "MyDrivers 快科技",
-        "url": "https://news.mydrivers.com/1/1176/1176416.htm"
-      },
-      "sources": [
-        {
-          "name": "MyDrivers 快科技",
-          "url": "https://news.mydrivers.com/1/1176/1176416.htm"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "launch",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "BYD L3, announced for 1 July 2027. No further details are known yet.",
-        "de": "BYD L3, angekündigt für 1 July 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "比亚迪杨冬生：现售L3架构车无法OTA升级至L3. 快科技12月28日消息，昨晚，在比亚迪智能化技术成果发布会上，比亚迪集团高级副总裁、汽车新技术研究院院长杨冬生谈及了备受关注的L3级自动驾驶落地问题。 杨冬生明确表示， 目前市场上销售的L3架构车型尚未获得相关准入公告，未来也不能通过OTA升级获得L3级自动驾驶功能 。 据其介绍，我国强制性国家标准《智能网联汽车 自动驾驶系统安全要求》将于2027年7月1日正式实施，届时车企可以按照相关标准开展产品合规测试。 但从产品测试到正式上路，还涉及车辆准入、上牌、道路交通安全法修订、地方通行法规以及保险体系建设等多个环节。 按照杨冬生的判断，整套制度体系预计要到2028年才能全面准备到位，届时推出的符合相关法规要求的新车，才有望申报L3级自动驾驶产品公告。 事实上，今年以来，国内已有不少车企将L3级自动驾驶架构作为新车的重要卖点。 其中，全新一代问界M9、新款问界M8、新款问界M7，以及享界G9、智界RX的部分或全部版本，以及启境、岚图、猛士等品牌部分车型，均已公开宣布采用面向L3级自动驾驶的整车架构设计。 这类车型通常在感知、计算、制动、转向、供电、通信等关键环节设置冗余系统，确保部分关键部件发生故障时，车辆仍具备必要的安全控制能力。",
-        "sourceLang": "zh",
-        "method": "template",
-        "attempts": 2
-      }
-    },
-    {
       "id": "crawl-e414b33dcd2d",
       "brand": "Geely",
       "brandCountry": "China",
@@ -3287,55 +2789,6 @@
       },
       "eventName": null,
       "eventCity": null
-    },
-    {
-      "id": "crawl-a178d9f9d3d7",
-      "brand": "Maruti Suzuki",
-      "brandCountry": "India",
-      "model": "Maruti",
-      "releaseDate": {
-        "start": "2027-07-01",
-        "end": "2027-12-31",
-        "precision": "half",
-        "label": "H2 2027",
-        "originalText": "Maruti And Tata To Launch 4 New Compact SUVs Under Rs. 10 Lakh. GaadiWaadi - \n  In the coming months, four new compact SUVs, priced below Rs 10 lakh, will be launched in the Indian market from leading brands such as Maruti Suzuki and Tata Motors \n Maruti Suzuki and Tata Motors are preparing four new compact SUVs for India, with expected starting prices below Rs 10 lakh. The line-up includes two updated or next-generation models and two all-new products, targeting buyers looking for more features, fresh styling and affordable SUV options. \n 1. Maruti Suzuki Fronx facelift \n The Fronx is expected to receive its first major update in 2027, roughly four years after its launch. The facelift is likely to bring a revised front grille, an updated rear bumper and minor changes to the tail-lamp detailing, while retaining the familiar overall design. Spy shots also suggest that Maruti could add a radar module for ADAS, front parking sensors and rear disc brakes. \n   Pic Source: fuelburner2.0  \n The cabin is expected to retain its existing layout, although ventilated front seats and an upgraded audio system could be added. A major mechanical change could be the introduction of Maruti’s 1.2-litre, three-cylinder Z12E petrol engine in place of the current 1.2-litre four-cylinder unit. The 1.0-litre turbo-petrol and CNG options are expected to continue. The facelift is tipped to arrive in the second half of 2027, with prices expected to start around Rs 7 lakh. \n 2. Maruti Suzuki Y43 \n The Y43 will be an entirely new entry-level SUV positioned below the"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "GaadiWaadi",
-        "url": "https://gaadiwaadi.com/maruti-and-tata-to-launch-4-new-compact-suvs-under-rs-10-lakh/"
-      },
-      "sources": [
-        {
-          "name": "GaadiWaadi",
-          "url": "https://gaadiwaadi.com/maruti-and-tata-to-launch-4-new-compact-suvs-under-rs-10-lakh/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "launch",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": "derivative",
-      "derivativeType": "facelift",
-      "createdAt": "2026-12-28",
-      "details": {
-        "vehicleType": "SUV",
-        "drivetrain": "ICE"
-      },
-      "description": {
-        "en": "Maruti And Tata To Launch 4 New Compact SUVs Under Rs. 10 Lakh. GaadiWaadi - In the coming months, four new compact SUVs, priced below Rs 10 lakh, will be launched in the Indian market from leading brands such as Maruti Suzuki and Tata Motors Maruti Suzuki and Tata Motors are preparing four new compact SUVs for India, with expected starting prices below Rs 10 lakh.",
-        "de": "Maruti Suzuki Maruti (SUV, Verbrenner (ICE)), angekündigt für H2 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "Maruti And Tata To Launch 4 New Compact SUVs Under Rs. 10 Lakh. GaadiWaadi - In the coming months, four new compact SUVs, priced below Rs 10 lakh, will be launched in the Indian market from leading brands such as Maruti Suzuki and Tata Motors Maruti Suzuki and Tata Motors are preparing four new compact SUVs for India, with expected starting prices below Rs 10 lakh. The line-up includes two updated or next-generation models and two all-new products, targeting buyers looking for more features, fresh styling and affordable SUV options. 1. Maruti Suzuki Fronx facelift The Fronx is expected to receive its first major update in 2027, roughly four years after its launch. The facelift is likely to bring a revised front grille, an updated rear bumper and minor changes to the tail-lamp detailing, while retaining the familiar overall design.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
     },
     {
       "id": "crawl-663553bb5e2a",
@@ -3445,364 +2898,6 @@
       },
       "eventName": null,
       "eventCity": null
-    },
-    {
-      "id": "crawl-dbee7d040e8f",
-      "brand": "Deepal",
-      "brandCountry": "China",
-      "model": "L07",
-      "releaseDate": {
-        "start": "2027-11-19",
-        "end": "2027-11-19",
-        "precision": "day",
-        "label": "19 November 2027",
-        "originalText": "Premiere at Guangzhou Auto Show (Guangzhou)"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "盖世汽车 Gasgoo 新车",
-        "url": "https://auto.gasgoo.com/news/202611/27I70479332C109.shtml"
-      },
-      "sources": [
-        {
-          "name": "盖世汽车 Gasgoo 新车",
-          "url": "https://auto.gasgoo.com/news/202611/27I70479332C109.shtml"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "launch",
-      "eventName": "Guangzhou Auto Show",
-      "eventCity": "Guangzhou",
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "price": {
-          "amount": 159900,
-          "currency": "CNY"
-        },
-        "highlights": [
-          "LiDAR"
-        ]
-      },
-      "description": {
-        "en": "Deepal L07, announced for 19 November 2027. No further details are known yet.",
-        "de": "Deepal L07, angekündigt für 19 November 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "全新深蓝L07&S07广州车展发布，首批搭载华为引望星驰. 盖世汽车获悉，11月27日，第二十四届广州国际车展启幕，深蓝汽车带来全新深蓝L07 AI激光版与全新深蓝S07 AI激光版，两款车为行业首批搭载华为引望星驰辅助驾驶解决方案的车型。 其中，L07 AI激光版正式上市，推出670智臻AI激光版、670智行AI激光版、240智臻AI激光版三款配置，限时权益价14.99万至15.99万元；S07 AI激光版限时权益价14.99万至16.99万元。 图片来源：企业官方 权益方面，L07下订可享至高价值59060元购车权益，S07对应为62060元；两款车另提供“10万5年0息、贴息15000元”金融方案，首付低至4.99万元，日供约56元。 智驾是此轮发布的核心。两车全系标配AI激光智能驾驶辅助系统，基于AI智能体架构与世界行为模型，配备27个传感器、含1颗顶置激光雷达，具备城区、高速、泊车全场景端到端能力，可覆盖环岛通行、无保护左转、智能变道、上下匝道与极窄车位泊车。按官方规划，2027年星驰开通订阅服务时，已售AI激光版车辆将免费OTA升级。 这轮合作也有延续性。2024年双方联合共创华为乾崑ADS SE，首次将华为高速领航带入20万元以内；此次AI激光版进一步把城区领航下放到L07与S07。 座舱搭载行业首批开放域端到端豆包大模型与Claw架构，无需打开APP，一句“你好，深蓝”即可完成闲聊、车控、导航等操作。三电层面，两车采用6C超充、800V高压平台与9分钟极速补能，纯电续航分别为725km和670km，全系标配金钟罩电池与宁德时代电芯，官方称已实现百万辆零过热、零自燃。L07另新增极光绿外饰色与薄荷晨曦内饰色，配备智慧五屏、20扬声器音响、电动遮阳帘及前后排舒享座椅。 深蓝方面表示，随着L07 AI激光版上市，其全系产品已量产搭载激光雷达与城区领航。",
-        "sourceLang": "zh",
-        "method": "template",
-        "attempts": 2
-      }
-    },
-    {
-      "id": "crawl-20befb9c5c53",
-      "brand": "GAC",
-      "brandCountry": "China",
-      "model": "启境",
-      "releaseDate": {
-        "start": "2027-11-19",
-        "end": "2027-11-19",
-        "precision": "day",
-        "label": "19 November 2027",
-        "originalText": "Premiere at Guangzhou Auto Show (Guangzhou)"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "盖世汽车 Gasgoo 新车",
-        "url": "https://auto.gasgoo.com/news/202611/27I70479342C107.shtml"
-      },
-      "sources": [
-        {
-          "name": "盖世汽车 Gasgoo 新车",
-          "url": "https://auto.gasgoo.com/news/202611/27I70479342C107.shtml"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "deliveries",
-      "eventName": "Guangzhou Auto Show",
-      "eventCity": "Guangzhou",
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "vehicleType": "SUV",
-        "drivetrain": "BEV",
-        "price": {
-          "amount": 8000,
-          "currency": "CNY"
-        }
-      },
-      "description": {
-        "en": "GAC 启境 (SUV, BEV), announced for 19 November 2027. No further details are known yet.",
-        "de": "GAC 启境 (SUV, Elektroantrieb (BEV)), angekündigt für 19 November 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "启境发布全新品牌标识，双智能旗舰同台亮相广州车展. 盖世汽车讯 11月27日，启境汽车在广州车展举办品牌发布会，正式发布全新品牌标识，同步推出「卓越服务」体系与三重购车礼遇。启境GT7、GX7两款面向L3级自动驾驶架构打造的车型同台展出。 启境是广汽集团与华为乾崑以“境模式”联合打造的高端智能电动车品牌。新标识采用“境系列”家族化设计语言，以盾形为主体。启境方面称，标识两侧线条源自广汽集团与华为乾崑的握手，顶部弧线凝成盾牌，寓意守护用户每一程。该标识由用户调研筛选与车主共创投票产生。 图片来源：启境 服务方面，启境与全国头部经销商建成百家用户中心，智能看护覆盖120多个用车场景。在2026年度新能源汽车终端销售服务能力榜中，启境位列主流市场品牌第一。 购车礼遇包含8000元购置税补贴、5年贷款前3年免息，以及覆盖三电与双腔空气悬架的整车终身质保。该质保限首任非营运车主，不限时间、里程、次数与金额。 产品层面，启境GX7定位阔五座智能SUV。据10月上险量数据，该车位列30万级面向L3级自动驾驶架构车型销量第一，并于11月8日完成超 4000 台规模交付。启境方面称，GX7购车用户中90%为非首次购车。 启境GT7已取得广州L3测试许可超过半年，测试里程突破45万公里，是当前唯一一款面向L3级自动驾驶架构打造的猎装车。两款车型均搭载八大系统冗余架构。 发布会现场，全球品牌代言人黄景瑜为首批GT7车主交付新车，杨澜在体验智驾后当场下订启境GX7。",
-        "sourceLang": "zh",
-        "method": "template",
-        "attempts": 2
-      }
-    },
-    {
-      "id": "crawl-463ca61b62e3",
-      "brand": "Nissan",
-      "brandCountry": "Japan",
-      "model": "NX7",
-      "releaseDate": {
-        "start": "2027-11-19",
-        "end": "2027-11-19",
-        "precision": "day",
-        "label": "19 November 2027",
-        "originalText": "Premiere at Guangzhou Auto Show (Guangzhou)"
-      },
-      "imageUrl": "assets/photos/crawl-463ca61b62e3.jpg",
-      "imageSource": "Nissan",
-      "imageCreditUrl": "http://global.nissannews.com/en/releases/dongfeng-nissan-launches-the-all-new-nx7-in-china",
-      "imageOriginalUrl": "https://wieck-nissanao-production.s3.us-west-1.amazonaws.com/releaseInlineImages/0a02f5069a0daa532b525f24705615308d857a54",
-      "logoUrl": null,
-      "source": {
-        "name": "Nissan",
-        "url": "http://global.nissannews.com/en/releases/dongfeng-nissan-launches-the-all-new-nx7-in-china"
-      },
-      "sources": [
-        {
-          "name": "Nissan",
-          "url": "http://global.nissannews.com/en/releases/dongfeng-nissan-launches-the-all-new-nx7-in-china"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "market_premiere",
-      "market": {
-        "code": "CN",
-        "label": "China"
-      },
-      "eventPhase": "premiere",
-      "eventName": "Guangzhou Auto Show",
-      "eventCity": "Guangzhou",
-      "confidence": "confirmed",
-      "variantKind": "new_model",
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "vehicleType": "SUV",
-        "drivetrain": "PHEV"
-      },
-      "description": {
-        "en": "Dongfeng Nissan launches the all-new NX7 in China. Dongfeng Nissan Passenger Vehicle Company, the Chinese joint venture of Nissan Motor Co., Ltd., today launched the all-new NX7 at the Guangzhou Auto Show (Guangzhou International Automobile Exhibition). Following the N7 and N6 sedans and the NX8 SUV, the NX7 plug-in hybrid SUV expands the N Series to four models across multiple vehicle types and electrified powertrains.",
-        "de": "Nissan NX7 (SUV, Plug-in-Hybrid (PHEV)) – Marktpremiere in China, angekündigt für 19 November 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "Dongfeng Nissan launches the all-new NX7 in China. Dongfeng Nissan Passenger Vehicle Company, the Chinese joint venture of Nissan Motor Co., Ltd., today launched the all-new NX7 at the Guangzhou Auto Show (Guangzhou International Automobile Exhibition). Following the N7 and N6 sedans and the NX8 SUV, the NX7 plug-in hybrid SUV expands the N Series to four models across multiple vehicle types and electrified powertrains.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
-      "id": "crawl-1fd450d3e18f",
-      "brand": "Xiaomi",
-      "brandCountry": "China",
-      "model": "SU7",
-      "releaseDate": {
-        "start": "2027-11-19",
-        "end": "2027-11-19",
-        "precision": "day",
-        "label": "19 November 2027",
-        "originalText": "Premiere at Guangzhou Auto Show (Guangzhou)"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "盖世汽车 Gasgoo 新车",
-        "url": "https://auto.gasgoo.com/news/202611/26I70479176C107.shtml"
-      },
-      "sources": [
-        {
-          "name": "盖世汽车 Gasgoo 新车",
-          "url": "https://auto.gasgoo.com/news/202611/26I70479176C107.shtml"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "launch",
-      "eventName": "Guangzhou Auto Show",
-      "eventCity": "Guangzhou",
-      "confidence": "likely",
-      "variantKind": "derivative",
-      "derivativeType": "facelift",
-      "createdAt": "2026-12-28",
-      "details": {
-        "drivetrain": "BEV + PHEV + REEV",
-        "seats": 6,
-        "powerPs": 392,
-        "powerKw": 288,
-        "price": {
-          "amount": 300000,
-          "currency": "CNY"
-        }
-      },
-      "description": {
-        "en": "Xiaomi SU7 (BEV + PHEV + REEV), announced for 19 November 2027. No further details are known yet.",
-        "de": "Xiaomi SU7 (Elektroantrieb (BEV) + Plug-in-Hybrid (PHEV) + Range-Extender-EV (REEV)), angekündigt für 19 November 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "新一代小米SU7 Ultra完成申报 工信部第414批放出多款高端新车. 盖世汽车讯 11月25日晚，工信部发布第414批新产品公示，新一代小米SU7 Ultra完成申报。本批共申报汽车产品939个，新能源557个。 小米SU7 Ultra为三电机四驱，前电机288kW、后电机各425kW，综合功率1138kW，与上一代持平。申报最高车速318km/h，低于现款官方口径的350km/h，申报配ZR21轮胎，多家媒体的分析都指向轮胎速度等级。 图片来源：工信部 实质变化在选装。纽北限量版上的赛道套件下放为量产选装，含DRS鹅颈尾翼、宽体套件和碳纤维前铲。车长5086mm至5315mm分多档，轴距3000mm，额定载客5人或2人，新增两座赛道版。 同批高端车型集中在30万元以上。华晨宝马iX5 60L首次国产，轴距3165mm，比全球版加长130mm，双电机183kW与240kW。享界V8顶帐版车长5335mm、6座，车顶带单侧升降顶，仅驻车状态展开，纯电与增程双动力。极氪8X纯电版双电机综合680kW。 合资阵营同步补位。广汽本田雅阁中期改款，停售的PHEV由2.0L油混接替；MG 07T旅行版首次申报，提供纯电与1.5T插混；尚界Z9增程版车长5139mm、轴距3086mm；岚图梦想家8纯电与插混双动力、7座。 广州车展前集中放量，车企把明年的节奏提前了。宝马、极氪、享界都押在30万元以上。",
-        "sourceLang": "zh",
-        "method": "template",
-        "attempts": 2
-      }
-    },
-    {
-      "id": "crawl-c273b5fe7874",
-      "brand": "Honda",
-      "brandCountry": "Japan",
-      "model": "Motor",
-      "releaseDate": {
-        "start": "2026-12-10",
-        "end": "2027-12-10",
-        "precision": "tba",
-        "label": "Date TBA",
-        "originalText": "Honda Motor Co., Ltd. Announces New President"
-      },
-      "imageUrl": "assets/photos/crawl-c273b5fe7874.jpg",
-      "imageSource": "Honda",
-      "imageCreditUrl": "http://hondanews.com/en-US/releases/honda-motor-co-ltd-announces-new-president",
-      "imageOriginalUrl": "https://wieck-honda-production.s3.amazonaws.com/photos/5d447faaa384275f84437d1c5e9f8398d808087b/thumbnail-364x204.jpg",
-      "logoUrl": null,
-      "source": {
-        "name": "Honda",
-        "url": "http://hondanews.com/en-US/releases/honda-motor-co-ltd-announces-new-president"
-      },
-      "sources": [
-        {
-          "name": "Honda",
-          "url": "http://hondanews.com/en-US/releases/honda-motor-co-ltd-announces-new-president"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "unknown",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "confirmed",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "Honda Motor Co., Ltd. Announces New President. Honda Motor Co., Ltd. (Honda) today announced that Mahito Shikama, currently the company’s Director and Executive Officer, will become Director, President and Representative Executive Officer (“Global CEO”), succeeding Toshihiro Mibe.",
-        "de": "Honda Motor, angekündigt für Date TBA. Weitere Details sind noch nicht bekannt.",
-        "original": "Honda Motor Co., Ltd. Announces New President. Honda Motor Co., Ltd. (Honda) today announced that Mahito Shikama, currently the company’s Director and Executive Officer, will become Director, President and Representative Executive Officer (“Global CEO”), succeeding Toshihiro Mibe.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
-      "id": "crawl-13918be003cf",
-      "brand": "Aston Martin",
-      "brandCountry": "United Kingdom",
-      "model": "AMR Dreadnought",
-      "releaseDate": {
-        "start": "2026-12-21",
-        "end": "2027-12-21",
-        "precision": "tba",
-        "label": "Date TBA",
-        "originalText": "Aston Martin AMR Dreadnought First Look: Looking to Rule the Desert"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "MotorTrend",
-        "url": "https://www.motortrend.com/news/first-look-aston-martin-amr-dreadnought-dakar-rally-raid"
-      },
-      "sources": [
-        {
-          "name": "MotorTrend",
-          "url": "https://www.motortrend.com/news/first-look-aston-martin-amr-dreadnought-dakar-rally-raid"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "Aston Martin AMR Dreadnought First Look: Looking to Rule the Desert. After a disastrous 2026 in F1, it’s hoping to open its 2027 motorsport campaign on a high note",
-        "de": "Aston Martin AMR Dreadnought, angekündigt für Date TBA. Weitere Details sind noch nicht bekannt.",
-        "original": "Aston Martin AMR Dreadnought First Look: Looking to Rule the Desert. After a disastrous 2026 in F1, it’s hoping to open its 2027 motorsport campaign on a high note",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
-      "id": "crawl-d0d65b7e86de",
-      "brand": "Skoda",
-      "brandCountry": "Czech Republic",
-      "model": "Announced model",
-      "releaseDate": {
-        "start": "2026-12-22",
-        "end": "2027-12-22",
-        "precision": "tba",
-        "label": "Date TBA",
-        "originalText": "New Model Debuts and Major Journeys. Škoda’s Journey Through 2026"
-      },
-      "imageUrl": "assets/photos/crawl-d0d65b7e86de.jpg",
-      "imageSource": "Skoda",
-      "imageCreditUrl": "https://www.skoda-storyboard.com/en/skoda-world/new-model-debuts-and-major-journeys-skodas-journey-through-2026/",
-      "imageOriginalUrl": "https://cdn.skoda-storyboard.com/2026/12/Navrh-bez-nazvu-217_7726b7c7-1440x810.png",
-      "logoUrl": null,
-      "source": {
-        "name": "Skoda",
-        "url": "https://www.skoda-storyboard.com/en/skoda-world/new-model-debuts-and-major-journeys-skodas-journey-through-2026/"
-      },
-      "sources": [
-        {
-          "name": "Skoda",
-          "url": "https://www.skoda-storyboard.com/en/skoda-world/new-model-debuts-and-major-journeys-skodas-journey-through-2026/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "world_premiere",
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "rumour",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "vehicleType": "SUV",
-        "drivetrain": "BEV"
-      },
-      "description": {
-        "en": "New Model Debuts and Major Journeys. Škoda’s Journey Through 2026. --> Enjoy the best of 2026 on Škoda Storyboard This content is hosted by a third party (www.youtube.com). By accessing and viewing this external content, you acknowledge personal data processing may occur by the relevant external provider and you confirm that you are acquainted with the terms and conditions as well as relevant privacy notice of www.youtube.com.",
-        "de": "Skoda Announced model (SUV, Elektroantrieb (BEV)) – Weltpremiere, angekündigt für Date TBA. Weitere Details sind noch nicht bekannt.",
-        "original": "New Model Debuts and Major Journeys. Škoda’s Journey Through 2026. --> Enjoy the best of 2026 on Škoda Storyboard This content is hosted by a third party (www.youtube.com). By accessing and viewing this external content, you acknowledge personal data processing may occur by the relevant external provider and you confirm that you are acquainted with the terms and conditions as well as relevant privacy notice of www.youtube.com. I acknowledge and confirm The year 2026 was marked by two major world premieres, which traditionally attracted the greatest attention. The first was the affordable urban SUV Epiq , which made its world debut in May, accompanied by the stylish Oooh, that’s Epiq campaign. This content is hosted by a third party (www.youtube.com).",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
     },
     {
       "id": "crawl-8f884d373535",
