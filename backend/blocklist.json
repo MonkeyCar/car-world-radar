@@ -411,6 +411,10 @@
   {
    "id": "crawl-765dfd98cc36",
    "reason": "split into Zeekr 7GT/9X/8X"
+  },
+  {
+   "id": "crawl-2eabfbf99924",
+   "reason": "Duplicate of Zeekr 009 Grand/Guanghui (same refreshed car); merged 2026-12-28."
   }
  ]
 }

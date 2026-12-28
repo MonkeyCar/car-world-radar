@@ -421,8 +421,12 @@ def press_image(source: dict, item: dict) -> str | None:
 #      (news articles often embed the OEM press shot from the OEM CDN;
 #      only the OEM-hosted file is taken, never the outlet's own photo)
 #   3. Wikimedia Commons intitle search "Brand Model" (CC/PD only,
-#      filename must name brand AND model, recent years preferred)
-#   4. Wikipedia infobox image of the "Brand Model" article
+#      filename must name brand AND model; positive model-year
+#      evidence in filename/caption/categories required, taken/
+#      upload dates and generation keywords must not contradict
+#      the release year — see _photo_year_reasons)
+#   4. Wikipedia infobox image of the "Brand Model" article (same
+#      evidence checks on the file's Commons metadata)
 # Motif scoring rejects logo/interior/steering/badge/teaser/silhouette
 # filenames; a suspect existing photo is re-resolved and replaced only
 # when a better candidate is found.
@@ -471,80 +475,348 @@ def _release_year(entry: dict) -> int | None:
     return int(match.group(1)) if match else None
 
 
-def _photo_model_years(text: str) -> list[int]:
-    """Model years stated in a Commons filename/caption (Timo
-    2026-12-28): Commons names carry the model year ("2024 Hyundai
-    Santa Fe", "Hyundai Creta (2026)", "MY2027 ...", "2027 model").
-    Photo-taken dates (20260913, DSC_2532 2025, "April 7, 2025") are
-    NOT model years and are handled separately."""
-    text = re.sub(r"<[^>]+>", " ", text or "")
+_PHOTO_MONTH_WORDS = (
+    "january", "february", "march", "april", "may", "june", "july",
+    "august", "september", "october", "november", "december", "jan",
+    "feb", "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct",
+    "nov", "dec")
+
+
+def _photo_model_years(text: str, brand: str = "",
+                       model: str = "") -> list[int]:
+    """Model years stated in a Commons filename/caption/category
+    (Timo 2026-12-28, strengthened same day): Commons names carry
+    the model year ("2024 Hyundai Santa Fe", "Hyundai Creta
+    (2026)", "MY2027 ...", "2027 model", "Lancia Gamma ... 2026.jpg",
+    category "2026 Toyota Corolla" / "2026 automobiles").
+    Photo-taken/upload dates (20260913, DSC_2532 2025, "April 7,
+    2025", "Apr 2026", "Autoschau 2025") are NOT model years and
+    are handled separately — a 2026-dated photo of the old Corolla
+    generation is not evidence for the 2027 car."""
+    text = urllib.parse.unquote(
+        re.sub(r"<[^>]+>", " ", text or "")).replace("_", " ")
     years = []
-    for pat in (r"(?:^|file:)\s*((?:19|20)\d\d)\b",
+    for pat in (r"(?:^|file:|category:)\s*((?:19|20)\d\d)\b(?![-/]\d)",
                 r"/(?:\d+px-)?((?:19|20)\d\d)[_ ]",
                 r"\(((?:19|20)\d\d)\)",
                 r"\bMY\s?((?:19|20)\d\d)\b",
                 r"\b((?:19|20)\d\d)\s+(?:model|model year)\b",
                 r"\bmodel year\s+((?:19|20)\d\d)\b",
+                r"\b((?:19|20)\d\d)\s*款",
+                r"\b((?:19|20)\d\d)\s+(?:automobiles|cars)\b",
                 r"['\u2019](1[0-9]|2[0-9])\b"):
         years += [int(y) if len(y) == 4 else 2000 + int(y)
                   for y in re.findall(pat, text, re.IGNORECASE)]
+    # Year adjacent to the brand/model name in a caption/category:
+    # "A 2026 Toyota Corolla sedan ...", "2027 Zeekr 7X ...".
+    tokens = [t for t in re.split(r"[^a-z0-9]+",
+                                  f"{brand} {model}".lower())
+              if len(t) >= 2]
+    for token in tokens:
+        years += [int(y) for y in re.findall(
+            rf"\b((?:19|20)\d\d)[_ ]+(?:the[_ ]+)?{re.escape(token)}\b"
+            r"(?![-/]\d)", text, re.IGNORECASE)]
+    # Trailing year in a filename ("..._Integrale_2026.jpg",
+    # "..._view_2026_dllu.jpg", "..._2026_front.jpg") — but not a
+    # month/show year ("..._May_2026.jpg", "Autoschau_2025_DSC...").
+    for pat in (r"[_ ]((?:19|20)\d\d)(?:[_ ][A-Za-z]+)?"
+                r"\.(?:jpe?g|png)\b",
+                r"[_ ]((?:19|20)\d\d)[_ ]"
+                r"(?:front|rear|side|exterior|profile)\b"):
+        for match in re.finditer(pat, text, re.IGNORECASE):
+            before = [w.lower() for w in
+                      re.findall(r"[A-Za-z]+", text[:match.start()])]
+            prev = before[-1] if before else ""
+            # "... Mobility Show Kansai 2025.jpg" is a show year,
+            # not a model year, however many words intervene.
+            if prev not in _PHOTO_MONTH_WORDS and not any(
+                    w in ("show", "salon", "messe", "autoschau",
+                          "iaa", "summit", "expo")
+                    for w in before[-5:]):
+                years.append(int(match.group(1)))
+    return list(dict.fromkeys(years))
+
+
+_ORDINAL_WORDS = {
+    "first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5,
+    "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9, "tenth": 10,
+    "eleventh": 11, "twelfth": 12, "thirteenth": 13,
+    "fourteenth": 14, "fifteenth": 15, "sixteenth": 16,
+    "seventeenth": 17, "eighteenth": 18, "nineteenth": 19,
+    "twentieth": 20,
+    # Spanish generation ordinals seen in source headlines.
+    "undécima": 11, "duodécima": 12, "decimotercera": 13,
+    "decimocuarta": 14, "decimoquinta": 15,
+}
+
+
+def _photo_generation_ordinals(text: str) -> list[int]:
+    """Generation ordinals in filename/caption/category or entry
+    text: "fourteenth generation", "12th generation",
+    "generation 13", "decimotercera generación"."""
+    low = re.sub(r"[_-]+", " ", (text or "").lower())
+    ordinals = [_ORDINAL_WORDS[w] for w in re.findall(
+        r"\b(" + "|".join(map(re.escape, _ORDINAL_WORDS)) + r")\s+"
+        r"(?:generation|generación|generacion)\b", low)]
+    ordinals += [int(n) for n in re.findall(
+        r"\b(\d{1,2})(?:st|nd|rd|th)\s+generation\b", low)]
+    ordinals += [int(n) for n in re.findall(
+        r"\bgeneration\s+(\d{1,2})\b", low)]
+    return ordinals
+
+
+def _photo_generation_ranges(text: str) -> list[tuple[int, int]]:
+    """Closed production/model-year ranges in caption/category:
+    "(2018–2026)", "model years 2021-2025", "produced 2019 to
+    2026". A range that already ended before the release year is
+    the predecessor generation, however the photo is labelled."""
+    text = re.sub(r"<[^>]+>", " ", text or "")
+    ranges = []
+    for start, end in re.findall(
+            r"\b((?:19|20)\d\d)\s*(?:-|–|—|to|bis)\s*"
+            r"((?:19|20)\d\d)\b", text, re.IGNORECASE):
+        if int(start) <= int(end):
+            ranges.append((int(start), int(end)))
+    for start, end in re.findall(
+            r"\b((?:19|20)\d\d)\s*(?:-|–|—)\s*(\d\d)\b(?!\d)", text):
+        full_end = int(start[:2]) * 100 + int(end)
+        if int(start) <= full_end:
+            ranges.append((int(start), full_end))
+    return ranges
+
+
+def _photo_introduced_years(text: str) -> list[int]:
+    """Generation-introduction years from Commons categories /
+    descriptions: "Automobiles introduced in 2018", "production
+    began in 2019", "introduced in 2020"."""
+    text = re.sub(r"<[^>]+>", " ", text or "").replace("_", " ")
+    years = []
+    for pat in (r"\bautomobiles introduced in\s+((?:19|20)\d\d)\b",
+                r"\bintroduced in\s+((?:19|20)\d\d)\b",
+                r"\bproduction (?:began|started|commenced) in\s+"
+                r"((?:19|20)\d\d)\b",
+                r"\bin production since\s+((?:19|20)\d\d)\b"):
+        years += [int(y) for y in re.findall(pat, text,
+                                             re.IGNORECASE)]
     return years
 
 
 def _photo_taken_year(text: str) -> int | None:
-    """Year a photo was taken, from EXIF/caption/filename dates."""
-    text = re.sub(r"<[^>]+>", " ", text or "")
+    """Year a photo was taken/uploaded, from EXIF/caption/filename
+    dates ("2025:04:07", "10th February 2024", "Apr 2026",
+    "Autoschau 2025", German filename date "04122026")."""
+    text = urllib.parse.unquote(
+        re.sub(r"<[^>]+>", " ", text or "")).replace("_", " ")
+    months = "|".join(_PHOTO_MONTH_WORDS)
     for pat in (r"\b((?:19|20)\d\d)[:\-](?:0[1-9]|1[0-2])[:\-]"
                 r"(?:0[1-9]|[12]\d|3[01])\b",
                 r"\b((?:19|20)\d\d)(?:0[1-9]|1[0-2])"
                 r"(?:0[1-9]|[12]\d|3[01])\b",
-                r"(?:january|february|march|april|may|june|july|august|"
-                r"september|october|november|december)\s+\d{1,2},?\s+"
+                rf"(?:{months})\.?\s+\d{{1,2}}(?:st|nd|rd|th)?,?\s+"
                 r"((?:19|20)\d\d)",
+                rf"\b\d{{1,2}}(?:st|nd|rd|th)?\s+(?:{months})\.?\s+"
+                r"((?:19|20)\d\d)",
+                rf"(?:{months})\.?\s+((?:19|20)\d\d)\b",
                 r"\b\d{1,2}[.\-/ ]\d{1,2}[.\-/ ]((?:19|20)\d\d)\b",
                 r"\b(?:iaa|auto show|motorshow|motor show|nyias|"
-                r"frankfurt|geneva|detroit|tokyo|paris|beijing|shanghai)"
-                r"[^0-9]{0,20}((?:19|20)\d\d)\b"):
+                r"mobility show|auto salon|autoschau|auto messe|"
+                r"frankfurt|geneva|detroit|tokyo|paris|beijing|"
+                r"shanghai|munich|münchen|guangzhou|osaka)"
+                r"[^0-9]{0,24}((?:19|20)\d\d)\b",
+                r"\b(?:0[1-9]|[12]\d|3[01])(?:0[1-9]|1[0-2])"
+                r"((?:19|20)\d\d)\b"):
         match = re.search(pat, text, re.IGNORECASE)
         if match:
             return int(match.group(1))
     return None
 
 
-_CONCEPT_PHOTO_TERMS = ("concept", "prototype", "show car", "teaser")
+_CONCEPT_PHOTO_TERMS = ("concept", "prototype", "show car",
+                        "showcar", "teaser")
+_SHOW_PHOTO_TERMS = ("auto show", "motor show", "motorshow",
+                     "mobility show", "auto salon", "autoschau",
+                     "auto messe", "iaa", "nyias", "show")
+
+
+def _photo_release_year(entry: dict) -> int | None:
+    """Release year for photo evidence: an explicit model year in
+    the entry text wins over a TBA start date (Ford F-150 entry
+    starts 2026-12-28 TBA but is the "2027款" Raptor, so a 2025
+    show photo is two years stale, not one)."""
+    start_year = _release_year(entry)
+    brand = entry.get("brand") or ""
+    model_token = re.split(r"[^A-Za-z0-9]+",
+                           entry.get("model") or "")[0]
+    texts = [(entry.get("releaseDate") or {}).get("originalText")
+             or "",
+             entry.get("model") or "",
+             (entry.get("description") or {}).get("en") or "",
+             (entry.get("description") or {}).get("original") or ""]
+    for text in texts:
+        match = re.search(
+            r"\b((?:19|20)\d\d)\s*款"
+            r"|\bMY\s?((?:19|20)\d\d)\b"
+            r"|\b((?:19|20)\d\d)\s+model year\b"
+            r"|\bmodel year\s+((?:19|20)\d\d)\b"
+            r"|\b((?:19|20)\d\d)\s+model\b", text, re.IGNORECASE)
+        if not match and (brand or model_token):
+            match = re.match(
+                rf"\s*((?:19|20)\d\d)\s+(?:{re.escape(brand)}|"
+                rf"{re.escape(model_token)})\b", text, re.IGNORECASE)
+            if match:
+                year = int(match.group(1))
+                if start_year is None or year >= start_year - 1:
+                    return year
+                continue
+        if match:
+            year = int(next(g for g in match.groups() if g))
+            if start_year is None or year >= start_year - 1:
+                return year
+    return start_year
+
+
+def _entry_photo_context(entry: dict) -> dict:
+    """Entry-side context for Wikimedia photo evidence checks."""
+    model = entry.get("model") or ""
+    texts = " ".join([
+        model,
+        (entry.get("releaseDate") or {}).get("originalText") or "",
+        (entry.get("description") or {}).get("en") or ""])
+    low = texts.lower()
+    return {
+        "release_year": _photo_release_year(entry),
+        "concept": (entry.get("releaseKind") == "showcar"
+                    or "concept" in model.lower()
+                    or "prototype" in model.lower()),
+        "expect_new_generation": (
+            entry.get("variantKind") == "new_model"
+            or any(phrase in low for phrase in (
+                "next generation", "next-generation", "all-new",
+                "all new", "new generation", "nueva generación",
+                "neue generation", "全新一代", "新一代"))),
+        "generation_ordinals": _photo_generation_ordinals(texts),
+    }
+
+
+def _photo_year_reasons(release_year: int | None, filename: str,
+                        caption: str = "", taken: str = "",
+                        concept: bool = False,
+                        require_evidence: bool = False,
+                        categories: str = "", uploaded: str = "",
+                        brand: str = "", model: str = "",
+                        expect_new_generation: bool = False,
+                        generation_ordinals=()) -> list[str]:
+    """Why a Wikimedia photo fails the year-evidence checks
+    (empty list = acceptable). Strengthened 2026-12-28 after
+    three stale-generation photos slipped through on taken/upload
+    dates alone: Mazda Spirit Racing 3 (2024 concept photo, no
+    year in filename, for a non-concept 2027 entry), Toyota
+    Corolla (filename/description without a model year, photo
+    dated 2026, old generation for the 2027 car) and Ford F-150
+    (2025 show photo, generation name only, for the 2027 Raptor).
+
+    Non-concept entries need positive model-year evidence in
+    filename, caption/description or Commons categories, within
+    ±1 of the release year; taken/upload dates before
+    release-year-minus-1 contradict it. Concept/showcar entries
+    need a concept/show mention in filename/caption plus year
+    evidence within 4 years. A concept/prototype photo never
+    illustrates a non-concept entry. Generation keywords in
+    categories/description (closed year ranges, generation
+    ordinals, introduction years) contradict a newer release."""
+    if release_year is None:
+        return []
+    reasons = []
+    low = re.sub(r"[_-]+", " ", f"{filename} {caption}".lower())
+    model_years = (_photo_model_years(filename, brand, model)
+                   or _photo_model_years(caption, brand, model)
+                   or _photo_model_years(categories, brand, model))
+    taken_year = (_photo_taken_year(taken)
+                  or _photo_taken_year(filename)
+                  or _photo_taken_year(caption))
+    upload_year = _photo_taken_year(uploaded)
+    concept_mention = any(
+        re.search(rf"\b{re.escape(term)}\b", low)
+        for term in _CONCEPT_PHOTO_TERMS)
+    show_mention = any(
+        re.search(rf"\b{re.escape(term)}\b", low)
+        for term in _SHOW_PHOTO_TERMS)
+    # Generation evidence from categories/description/filename.
+    generation_text = f"{filename} {caption} {categories}"
+    for range_start, range_end in _photo_generation_ranges(
+            generation_text):
+        if range_end < release_year:
+            reasons.append(
+                f"generation-ended:{range_start}-{range_end}"
+                f"<{release_year}")
+    photo_ordinals = _photo_generation_ordinals(generation_text)
+    if generation_ordinals and photo_ordinals and not (
+            set(generation_ordinals) & set(photo_ordinals)):
+        reasons.append(
+            f"generation-ordinal-mismatch:{photo_ordinals}"
+            f"!={list(generation_ordinals)}")
+    introduced = _photo_introduced_years(f"{caption} {categories}")
+    if expect_new_generation and introduced and \
+            max(introduced) <= release_year - 7:
+        reasons.append(
+            f"generation-introduced-too-old:{max(introduced)}"
+            f" for new-generation {release_year}")
+    if concept:
+        if not (concept_mention or show_mention):
+            reasons.append("concept-mention-missing")
+        dated = [y for y in model_years + [taken_year, upload_year]
+                 if y]
+        evidence = sorted({y for y in dated
+                           + _photo_years(filename)
+                           + _photo_years(caption)
+                           + _photo_years(categories)
+                           if y <= release_year + 1})
+        if not evidence:
+            reasons.append("concept-year-evidence-missing")
+        elif not any(release_year - 4 <= y for y in evidence):
+            reasons.append(
+                f"concept-photo-too-old:{max(evidence)}"
+                f"<{release_year - 4}")
+        elif dated and min(dated) < release_year - 4:
+            reasons.append(
+                f"concept-photo-too-old:{min(dated)}"
+                f"<{release_year - 4}")
+        return reasons
+    if concept_mention:
+        reasons.append("concept-photo-for-non-concept-entry")
+        return reasons
+    if model_years:
+        if not any(abs(y - release_year) <= 1 for y in model_years):
+            reasons.append(
+                f"model-year-mismatch:{sorted(set(model_years))}"
+                f"!={release_year}±1")
+    elif require_evidence:
+        reasons.append("no-model-year-evidence")
+    if taken_year is not None and taken_year < release_year - 1:
+        reasons.append(
+            f"taken-before-release:{taken_year}<{release_year - 1}")
+    if upload_year is not None and upload_year < release_year - 1:
+        reasons.append(
+            f"upload-before-release:{upload_year}"
+            f"<{release_year - 1}")
+    return reasons
 
 
 def _photo_year_ok(release_year: int | None, filename: str,
                    caption: str = "", taken: str = "",
                    concept: bool = False,
-                   require_evidence: bool = False) -> bool:
-    """Wikimedia photo vs release year, ±1 (Timo 2026-12-28).
-
-    Priority: stated model year (filename, then caption) must be
-    within ±1 of the release year. Without a model year, a photo
-    taken more than a year before release shows the predecessor —
-    unless it is a concept/show photo (concepts legitimately
-    predate launch by years). Unknown years pass: no evidence."""
-    if release_year is None:
-        return True
-    model_years = _photo_model_years(filename) or \
-        _photo_model_years(caption)
-    if model_years:
-        return any(abs(y - release_year) <= 1 for y in model_years)
-    taken_year = _photo_taken_year(taken) or \
-        _photo_taken_year(filename) or _photo_taken_year(caption)
-    if concept or any(t in (filename + " " + caption).lower()
-                      for t in _CONCEPT_PHOTO_TERMS):
-        # A concept legitimately predates launch, but not by a decade:
-        # "IAA Frankfurt 2015" / C-HR Concept II 2015 for a 2027 release
-        # is the predecessor, however it is labelled (2026-12-28).
-        return taken_year is None or taken_year >= release_year - 4
-    if taken_year is not None:
-        return taken_year >= release_year - 1
-    # Resolver candidates need positive year evidence (an undated
-    # Commons photo is usually the predecessor); existing photos
-    # without any year are not proven wrong and stay.
-    return not require_evidence
+                   require_evidence: bool = False,
+                   categories: str = "", uploaded: str = "",
+                   brand: str = "", model: str = "",
+                   expect_new_generation: bool = False,
+                   generation_ordinals=()) -> bool:
+    """Wikimedia photo vs release year (see _photo_year_reasons)."""
+    return not _photo_year_reasons(
+        release_year, filename, caption, taken, concept=concept,
+        require_evidence=require_evidence, categories=categories,
+        uploaded=uploaded, brand=brand, model=model,
+        expect_new_generation=expect_new_generation,
+        generation_ordinals=generation_ordinals)
 
 
 def _facelift_min_year(entry: dict) -> int | None:
@@ -565,16 +837,38 @@ def _facelift_min_year(entry: dict) -> int | None:
     return int(match.group(1)) - 1 if match else None
 
 
-def _photo_wrong_generation(entry: dict, url: str | None) -> bool:
-    """Existing Commons/Wikipedia photo's model year does not match
-    the release year ±1 (all entries, Timo 2026-12-28; facelift
-    entries keep the stricter pre-facelift rejection)."""
-    if not url or ("wikimedia" not in url and "wikipedia" not in url):
+def _wikimedia_photo_url(entry: dict,
+                         url: str | None = None) -> str | None:
+    """The entry's actual Wikimedia image URL, if the displayed
+    photo is Wikimedia-sourced (a Wikimedia credit URL alone does
+    not make an OEM-hosted original a Wikimedia photo)."""
+    for candidate in (url, entry.get("imageOriginalUrl"),
+                      entry.get("imageUrl")):
+        if candidate and ("wikimedia" in candidate
+                          or "wikipedia" in candidate):
+            return candidate
+    return None
+
+
+def _photo_wrong_generation(entry: dict,
+                            url: str | None = None) -> bool:
+    """Existing Commons/Wikipedia photo fails the year-evidence
+    checks (all entries, Timo 2026-12-28; facelift entries keep
+    the stricter pre-facelift rejection). Filename-only here —
+    caption/category evidence is re-checked by the resolver when
+    it re-resolves the entry, and the photo is only dropped when
+    nothing with positive evidence is found."""
+    chosen = _wikimedia_photo_url(entry, url)
+    if not chosen:
         return False
-    name = urllib.parse.unquote(urllib.parse.urlparse(url).path)
-    concept = (entry.get("releaseKind") == "showcar"
-               or "concept" in (entry.get("model") or "").lower())
-    if not _photo_year_ok(_release_year(entry), name, concept=concept):
+    name = urllib.parse.unquote(urllib.parse.urlparse(chosen).path)
+    ctx = _entry_photo_context(entry)
+    if _photo_year_reasons(
+            ctx["release_year"], name, concept=ctx["concept"],
+            require_evidence=True, brand=entry.get("brand") or "",
+            model=entry.get("model") or "",
+            expect_new_generation=ctx["expect_new_generation"],
+            generation_ordinals=ctx["generation_ordinals"]):
         return True  # explicit old year wins over a "facelift" filename
     min_year = _facelift_min_year(entry)
     if min_year is None:
@@ -585,10 +879,121 @@ def _photo_wrong_generation(entry: dict, url: str | None) -> bool:
                             for t in _FACELIFT_PHOTO_TERMS))
 
 
+def _commons_page_metadata(page: dict, info: dict) -> dict:
+    """Caption/description, categories, taken and upload dates
+    from a Commons API page+imageinfo pair."""
+    meta = info.get("extmetadata") or {}
+    caption = " ".join(
+        (meta.get(k) or {}).get("value") or "" for k in
+        ("ImageDescription", "ObjectName"))
+    categories = " | ".join(
+        [c.get("title") or "" for c in page.get("categories") or []]
+        + [((meta.get("Categories") or {}).get("value") or "")
+           .replace("|", " | ")])
+    return {
+        "caption": caption,
+        "categories": categories,
+        "taken": (meta.get("DateTimeOriginal") or {}).get("value")
+        or "",
+        # imageinfo timestamp = upload time of the current version.
+        "uploaded": info.get("timestamp")
+        or (meta.get("DateTime") or {}).get("value") or "",
+    }
+
+
+def _commons_file_title(entry: dict, image_url: str) -> str:
+    """Commons file title for an entry's Wikimedia photo, from the
+    credit URL if present, else from the image URL basename."""
+    credit = entry.get("imageCreditUrl") or ""
+    match = re.search(r"/wiki/File:(.+)$", credit)
+    if match:
+        return urllib.parse.unquote(match.group(1)).replace("_", " ")
+    name = urllib.parse.unquote(
+        urllib.parse.urlparse(image_url or "").path.rsplit("/", 1)[-1])
+    return re.sub(r"^\d+px-", "", name).replace("_", " ")
+
+
+def _commons_file_metadata(title: str, fetch_json_fn=None) -> dict:
+    """Caption/categories/taken/upload metadata for one Commons
+    file (empty dict when the lookup fails)."""
+    fetch_json_fn = fetch_json_fn or _fetch_json
+    params = {"action": "query", "format": "json",
+              "titles": f"File:{title}",
+              "prop": "imageinfo|categories",
+              "iiprop": "url|size|extmetadata|timestamp",
+              "cllimit": "max", "clshow": "!hidden"}
+    data = fetch_json_fn("https://commons.wikimedia.org/w/api.php?"
+                         + urllib.parse.urlencode(params))
+    pages = ((data or {}).get("query") or {}).get("pages") or {}
+    for page in pages.values():
+        info = (page.get("imageinfo") or [None])[0]
+        if info:
+            return _commons_page_metadata(page, info)
+    return {}
+
+
+def audit_wikimedia_photos(releases: list[dict],
+                           fetch_json_fn=None) -> list[dict]:
+    """Remaining Wikimedia photos failing the year-evidence
+    checks, as [{id, brand, model, releaseYear, image, reasons}].
+
+    Without fetch_json_fn this is an offline, filename-only audit
+    (caption/category evidence is not stored in releases.json, so
+    a flagged photo may still pass once the resolver re-checks
+    its Commons metadata); with fetch_json_fn each file's
+    caption, categories, taken and upload dates are fetched from
+    Commons first. Entries whose displayed photo is OEM-hosted
+    (only the credit points at Commons) are not Wikimedia photos
+    and are skipped."""
+    failing = []
+    for entry in releases:
+        chosen = _wikimedia_photo_url(entry)
+        if not chosen:
+            continue
+        filename = urllib.parse.unquote(
+            urllib.parse.urlparse(chosen).path)
+        metadata = {}
+        if fetch_json_fn is not None:
+            metadata = _commons_file_metadata(
+                _commons_file_title(entry, chosen), fetch_json_fn)
+        ctx = _entry_photo_context(entry)
+        reasons = _photo_year_reasons(
+            ctx["release_year"], filename,
+            caption=metadata.get("caption", ""),
+            taken=metadata.get("taken", ""),
+            concept=ctx["concept"], require_evidence=True,
+            categories=metadata.get("categories", ""),
+            uploaded=metadata.get("uploaded", ""),
+            brand=entry.get("brand") or "",
+            model=entry.get("model") or "",
+            expect_new_generation=ctx["expect_new_generation"],
+            generation_ordinals=ctx["generation_ordinals"])
+        min_year = _facelift_min_year(entry)
+        if min_year is not None:
+            years = _photo_years(filename.lower())
+            if years and max(years) < min_year and not any(
+                    t in filename.lower()
+                    for t in _FACELIFT_PHOTO_TERMS):
+                reasons.append(
+                    f"pre-facelift-photo:{max(years)}<{min_year}")
+        if reasons:
+            failing.append({
+                "id": entry.get("id"),
+                "brand": entry.get("brand"),
+                "model": entry.get("model"),
+                "releaseYear": ctx["release_year"],
+                "image": chosen,
+                "reasons": reasons,
+            })
+    return failing
+
+
 def _commons_photo(brand: str, model: str, fetch_json_fn=None,
                    min_year: int | None = None,
                    release_year: int | None = None,
-                   concept: bool = False):
+                   concept: bool = False,
+                   expect_new_generation: bool = False,
+                   generation_ordinals=()):
     """Best CC/PD Commons photo whose filename names brand AND model.
     Returns (image_url, credit_url, source_label) or None. With
     min_year (facelift entries), photos dated before it are rejected
@@ -610,8 +1015,13 @@ def _commons_photo(brand: str, model: str, fetch_json_fn=None,
         params = {"action": "query", "format": "json",
                   "generator": "search", "gsrsearch": query,
                   "gsrnamespace": 6, "gsrlimit": 20,
-                  "prop": "imageinfo",
-                  "iiprop": "url|size|extmetadata", "iiurlwidth": 1200}
+                  # Categories + upload timestamp feed the
+                  # year-evidence checks (generation keywords,
+                  # upload-vs-release mismatch).
+                  "prop": "imageinfo|categories",
+                  "iiprop": "url|size|extmetadata|timestamp",
+                  "iiurlwidth": 1200,
+                  "cllimit": "max", "clshow": "!hidden"}
         data = fetch_json_fn("https://commons.wikimedia.org/w/api.php?"
                              + urllib.parse.urlencode(params))
         pages.update(((data or {}).get("query") or {}).get("pages")
@@ -665,15 +1075,17 @@ def _commons_photo(brand: str, model: str, fetch_json_fn=None,
         if min_year is not None and years and max(years) < min_year \
                 and not any(t in name for t in _FACELIFT_PHOTO_TERMS):
             continue  # pre-facelift car (Omoda 5 2024 for 2027 facelift)
-        meta = info.get("extmetadata") or {}
-        caption = " ".join(
-            (meta.get(k) or {}).get("value") or "" for k in
-            ("ImageDescription", "ObjectName"))
-        taken = (meta.get("DateTimeOriginal") or {}).get("value") or ""
+        metadata = _commons_page_metadata(page, info)
         if not _photo_year_ok(
-                release_year, title, caption, taken, concept=concept,
-                require_evidence=release_year is not None):
-            continue  # predecessor model year (Timo 2026-12-28)
+                release_year, title, metadata["caption"],
+                metadata["taken"], concept=concept,
+                require_evidence=release_year is not None,
+                categories=metadata["categories"],
+                uploaded=metadata["uploaded"],
+                brand=brand, model=core,
+                expect_new_generation=expect_new_generation,
+                generation_ordinals=generation_ordinals):
+            continue  # predecessor / no year evidence (2026-12-28)
         if years:
             score += max(0, max(years) - 2020) * 8  # current gen wins
         if any(term in name for term in _PHOTO_GOOD_TERMS):
@@ -693,9 +1105,15 @@ def _commons_photo(brand: str, model: str, fetch_json_fn=None,
 def _wikipedia_photo(brand: str, model: str, fetch_json_fn=None,
                      min_year: int | None = None,
                      release_year: int | None = None,
-                     concept: bool = False):
+                     concept: bool = False,
+                     expect_new_generation: bool = False,
+                     generation_ordinals=()):
     """Infobox image of the en.wikipedia "Brand Model" article.
-    The file itself lives on Commons (free licence); credit = article."""
+    The file itself lives on Commons (free licence); credit =
+    article. The file's Commons caption/categories/taken/upload
+    metadata is fetched for the same year-evidence checks as a
+    direct Commons candidate — an infobox filename without a
+    year is not evidence by itself."""
     fetch_json_fn = fetch_json_fn or _fetch_json
     core = re.sub(r"\b(?:prototype|concept|facelift)\b", "", model,
                   flags=re.IGNORECASE).strip(" ()")
@@ -722,14 +1140,22 @@ def _wikipedia_photo(brand: str, model: str, fetch_json_fn=None,
                 and not any(t in (image or "").lower()
                             for t in _FACELIFT_PHOTO_TERMS):
             continue  # infobox still shows the pre-facelift car
-        if image and not _photo_year_ok(
-                release_year,
-                urllib.parse.unquote(
-                    urllib.parse.urlparse(image).path),
-                concept=concept,
-                require_evidence=release_year is not None) and not any(
-                t in image.lower() for t in _FACELIFT_PHOTO_TERMS):
-            continue  # infobox shows predecessor model year
+        if image:
+            filename = urllib.parse.unquote(
+                urllib.parse.urlparse(image).path)
+            metadata = _commons_file_metadata(
+                _commons_file_title({}, image), fetch_json_fn)
+            if not _photo_year_ok(
+                    release_year, filename,
+                    metadata.get("caption", ""),
+                    metadata.get("taken", ""), concept=concept,
+                    require_evidence=release_year is not None,
+                    categories=metadata.get("categories", ""),
+                    uploaded=metadata.get("uploaded", ""),
+                    brand=brand, model=core,
+                    expect_new_generation=expect_new_generation,
+                    generation_ordinals=generation_ordinals):
+                continue  # infobox shows predecessor / no evidence
         if image and not _photo_motif_suspect(image):
             return (image,
                     "https://en.wikipedia.org/wiki/"
@@ -801,20 +1227,21 @@ def resolve_entry_photo(entry: dict, sources: list[dict],
     if found:
         return found
     min_year = _facelift_min_year(entry)
-    concept = (entry.get("releaseKind") == "showcar"
-               or "concept" in (entry.get("model") or "").lower())
-    found = _commons_photo(entry.get("brand") or "",
-                           entry.get("model") or "", fetch_json_fn,
-                           min_year=min_year,
-                           release_year=_release_year(entry),
-                           concept=concept)
+    ctx = _entry_photo_context(entry)
+    found = _commons_photo(
+        entry.get("brand") or "", entry.get("model") or "",
+        fetch_json_fn, min_year=min_year,
+        release_year=ctx["release_year"], concept=ctx["concept"],
+        expect_new_generation=ctx["expect_new_generation"],
+        generation_ordinals=ctx["generation_ordinals"])
     if found:
         return found
-    return _wikipedia_photo(entry.get("brand") or "",
-                            entry.get("model") or "", fetch_json_fn,
-                            min_year=min_year,
-                            release_year=_release_year(entry),
-                            concept=concept)
+    return _wikipedia_photo(
+        entry.get("brand") or "", entry.get("model") or "",
+        fetch_json_fn, min_year=min_year,
+        release_year=ctx["release_year"], concept=ctx["concept"],
+        expect_new_generation=ctx["expect_new_generation"],
+        generation_ordinals=ctx["generation_ordinals"])
 
 
 def backfill_press_photos(releases: list[dict], sources: list[dict],
@@ -949,8 +1376,9 @@ def backfill_press_photos(releases: list[dict], sources: list[dict],
         if not image and _photo_wrong_generation(
                 entry, entry.get("imageOriginalUrl")
                 or entry.get("imageUrl")):
-            # Wrong generation and nothing better found: logo beats
-            # showing the pre-facelift car (Timo 2026-12-28).
+            # Wrong generation / no year evidence and nothing
+            # better found: logo beats showing the predecessor
+            # (Timo 2026-12-28).
             entry["imageUrl"] = None
             entry["imageSource"] = None
             entry["imageCreditUrl"] = None
@@ -4584,7 +5012,11 @@ def gate_violations(entry: dict, sources: list[dict] | None = None,
         detected = detect_brand(original[:160], sources)
         if detected is None:
             violations.append("brand-undetectable")
-        elif detected[0] != entry.get("brand"):
+        elif detected[0] != entry.get("brand") and not (
+                entry.get("brand") in ("Nevo", "Deepal")
+                and detected[0] == "Changan"):
+            # Nevo/Deepal are Changan sub-brands; headlines naming
+            # the parent first are correct attribution.
             violations.append(f"brand-mismatch:{detected[0]}")
     return violations
 

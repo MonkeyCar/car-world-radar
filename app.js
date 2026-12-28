@@ -186,9 +186,11 @@ function dateLabel(label) {
     .replace(/^(Early|Mid|Late|Spring|Summer|Autumn|Fall|Winter)\b/,
       (m) => PERIOD_DE[m]);
 }
-/* Card header row: white logo on the left, brand name right-aligned
-   with the small country flag right after the name (Timo 2026-12-27:
-   flag no taller than the brand text, not beside the logo). */
+/* Card header row: brand name left-aligned with the small country flag
+   right after the name (Timo 2026-12-27: flag no taller than the brand
+   text, not beside the logo) and the parent marker under it; the small
+   brand logo sits at the right end (swapped 2026-12-28). The large
+   logo stage placeholder for missing photos is unaffected. */
 /* Brand classification (assets/brands.json): manufacturer vs official
    (performance) sub-brand vs independent tuner (Timo 2026-12-27, after
    Alpina became BMW Alpina). Cards stay clean: a tiny "↳ Parent" /
@@ -218,11 +220,11 @@ function brandMarker(r) {
   return `<span class="brand-marker brand-marker-${esc(type)}" title="${esc(label)}">${esc(short)}</span>`;
 }
 function brandRow(r) {
-  return `<span class="card-brand">${logoBadge(r)}` +
+  return `<span class="card-brand">` +
     `<span class="brand-name-wrap"><span class="brand-name-row">` +
     `<span class="brand-name">${esc(r.brand)}</span>` +
     `<span class="flag" title="${esc(countryLabel(r.brandCountry))}" aria-label="${esc(countryLabel(r.brandCountry))}">${flagFor(r.brandCountry)}</span>` +
-    `</span>${brandMarker(r)}</span></span>`;
+    `</span>${brandMarker(r)}</span>${logoBadge(r)}</span>`;
 }
 
 /* Release-kind badge: world premiere (globe+NEW), market premiere

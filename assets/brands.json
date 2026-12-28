@@ -2192,6 +2192,17 @@
     "en": "Brand of Bahman Motor.",
     "de": "Marke von Bahman Motor."
    }
+  },
+  "Nevo": {
+   "logo": "assets/logos/changan.svg",
+   "accent": "#005bac",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Changan",
+   "note": {
+    "en": "Official sub-brand of Changan.",
+    "de": "Offizielle Untermarke von Changan."
+   }
   }
  }
 }

@@ -2845,7 +2845,7 @@ class TestCleanupAndPhotoResolver20261228(unittest.TestCase):
         # Model year in filename/caption vs release year +-1.
         self.assertEqual(crawler._photo_model_years(
             "/thumb/4/42/2024_Subaru_Outback.jpg/1280px-2024_Subaru.jpg"),
-            [2024, 2024])
+            [2024])
         self.assertFalse(crawler._photo_year_ok(
             2027, "File:2024 Hyundai Santa Fe.jpg"))
         self.assertTrue(crawler._photo_year_ok(
@@ -2856,15 +2856,19 @@ class TestCleanupAndPhotoResolver20261228(unittest.TestCase):
         self.assertFalse(crawler._photo_year_ok(
             2027, "File:Hyundai Santa Fe.jpg",
             caption="2024 Hyundai Santa Fe"))
-        # Taken date only: older than release-1 = predecessor,
-        # unless concept/show photo.
+        # Taken date only: older than release-1 = predecessor.
         self.assertFalse(crawler._photo_year_ok(
             2027, "File:Xiaomi SU7 Ultra (April 7, 2025).jpg"))
         self.assertTrue(crawler._photo_year_ok(
             2027, "File:Toyota Corolla Concept 2025.jpg",
             concept=True))
+        # No year at all: only passes without an evidence
+        # requirement; resolver/audit candidates need positive
+        # model-year evidence.
         self.assertTrue(crawler._photo_year_ok(
             2027, "File:XPeng GX 002.jpg"))
+        self.assertFalse(crawler._photo_year_ok(
+            2027, "File:XPeng GX 002.jpg", require_evidence=True))
         self.assertEqual(crawler._photo_taken_year(
             "2025:04:07 10:00:00"), 2025)
 
@@ -2953,7 +2957,259 @@ class TestLateCrawl20261228(unittest.TestCase):
         self.assertTrue(crawler._photo_wrong_generation(
             entry, "https://upload.wikimedia.org/wikipedia/commons/"
                    "5/5a/2024_Volkswagen_Virtus_facelift.jpg"))
-        # Recent concept photo still passes.
-        self.assertTrue(crawler._photo_year_ok(
+        # A prototype photo does not illustrate a non-concept
+        # entry, however recent; for a concept entry it passes
+        # with mention + year evidence within 4 years.
+        self.assertFalse(crawler._photo_year_ok(
             2027, "File:Subaru Outback Wilderness Prototype.jpg",
             "", "2025-11-02"))
+        self.assertTrue(crawler._photo_year_ok(
+            2027, "File:Subaru Outback Wilderness Prototype.jpg",
+            "", "2025-11-02", concept=True))
+
+
+class TestWikimediaYearEvidence(unittest.TestCase):
+    """Strengthened Wikimedia year evidence (2026-12-28): Mazda
+    Spirit Racing 3 / Toyota Corolla / Ford F-150 stale photos."""
+
+    def test_mazda_concept_photo_for_non_concept_entry(self):
+        filename = ("File:Mazda BPXXXR Mazda3 (MAZDA SPIRIT RACING "
+                    "3 concept) (Ent No.-) (24021012180).jpg")
+        caption = ("On display at INTEX OSAKA (OSAKA AUTO MESSE), "
+                   "10th February 2024")
+        reasons = crawler._photo_year_reasons(
+            2027, filename, caption, taken="2024-02-10",
+            uploaded="2024-02-26", require_evidence=True,
+            brand="Mazda", model="Spirit Racing 3")
+        self.assertEqual(
+            reasons, ["concept-photo-for-non-concept-entry"])
+        # The same photo is acceptable evidence for an actual
+        # concept entry: mention + 2024 within 4 years of 2027.
+        self.assertTrue(crawler._photo_year_ok(
+            2027, filename, caption, taken="2024-02-10",
+            uploaded="2024-02-26", concept=True))
+
+    def test_corolla_taken_date_is_not_model_year_evidence(self):
+        # Filename/description carry no model year; the Nov 2026
+        # photo/upload date alone must not pass for the 2027 car.
+        reasons = crawler._photo_year_reasons(
+            2027,
+            "File:White Toyota Corolla sedan in San Jose "
+            "California dllu.jpg",
+            "A white Toyota Corolla sedan parked on a residential "
+            "street in San Jose, California",
+            taken="2026-11-14", uploaded="2026-11-15",
+            require_evidence=True, brand="Toyota", model="Corolla",
+            categories="Category:Toyota Corolla (E210) sedans",
+            expect_new_generation=True, generation_ordinals=[13])
+        self.assertEqual(reasons, ["no-model-year-evidence"])
+        # Even a "2026" label does not rescue the old generation
+        # when categories say it was introduced in 2018 and the
+        # entry is the new generation.
+        reasons = crawler._photo_year_reasons(
+            2027, "File:2026 Toyota Corolla.jpg",
+            categories=("Category:2026 Toyota Corolla | "
+                        "Category:Automobiles introduced in 2018"),
+            require_evidence=True, brand="Toyota", model="Corolla",
+            expect_new_generation=True)
+        self.assertTrue(any(r.startswith(
+            "generation-introduced-too-old") for r in reasons))
+        # Without the new-generation expectation the same labelled
+        # photo is fine (facelift/derivative of that generation).
+        self.assertTrue(crawler._photo_year_ok(
+            2027, "File:2026 Toyota Corolla.jpg",
+            categories=("Category:2026 Toyota Corolla | "
+                        "Category:Automobiles introduced in 2018"),
+            require_evidence=True, brand="Toyota", model="Corolla"))
+
+    def test_ford_show_photo_and_model_year_from_entry_text(self):
+        entry = {"brand": "Ford", "model": "F-150",
+                 "releaseDate": {"start": "2026-12-28",
+                                 "originalText":
+                                 "2027 款福特 F-150 猛禽上市发布会"}}
+        self.assertEqual(crawler._photo_release_year(entry), 2027)
+        reasons = crawler._photo_year_reasons(
+            2027,
+            "File:Ford F-150 (fourteenth generation) "
+            "Rutesheimer Autoschau 2025 DSC 9217.jpg",
+            "Ford F-150 (fourteenth generation) at Rutesheimer "
+            "Autoschau 2025",
+            taken="2025-05-25", uploaded="2025-05-26",
+            require_evidence=True, brand="Ford", model="F-150",
+            categories="Category:Ford F-150 (fourteenth generation)")
+        self.assertIn("no-model-year-evidence", reasons)
+        self.assertIn("taken-before-release:2025<2026", reasons)
+        self.assertIn("upload-before-release:2025<2026", reasons)
+
+    def test_category_and_caption_model_year_evidence(self):
+        # Category-only evidence.
+        self.assertTrue(crawler._photo_year_ok(
+            2027, "File:Nevo Q05 front.jpg", require_evidence=True,
+            categories="Category:2026 Nevo Q05",
+            brand="Changan", model="Q05"))
+        # Caption year adjacent to brand/model.
+        self.assertTrue(crawler._photo_year_ok(
+            2027, "File:Toyota Corolla sedan dllu.jpg",
+            "A 2026 Toyota Corolla sedan in San Jose",
+            require_evidence=True, brand="Toyota", model="Corolla"))
+        # Trailing filename year counts; month/show years do not.
+        self.assertEqual(crawler._photo_model_years(
+            "File:Lancia Gamma HF Integrale 2026.jpg"), [2026])
+        self.assertEqual(crawler._photo_model_years(
+            "File:Blue Xiaomi SU7 in Shanghai May 2026.jpg"), [])
+        self.assertEqual(crawler._photo_model_years(
+            "File:Nissan Elgrand at Japan Mobility Show Kansai "
+            "2025.jpg"), [])
+
+    def test_generation_range_and_ordinal_contradictions(self):
+        # Closed generation range ending before the release.
+        reasons = crawler._photo_year_reasons(
+            2027, "File:2026 Toyota Corolla.jpg",
+            "Twelfth generation (2018–2026) Corolla",
+            require_evidence=True, brand="Toyota", model="Corolla",
+            generation_ordinals=[13])
+        self.assertIn("generation-ended:2018-2026<2027", reasons)
+        self.assertTrue(any(r.startswith(
+            "generation-ordinal-mismatch") for r in reasons))
+        # Matching ordinal + open range passes.
+        self.assertTrue(crawler._photo_year_ok(
+            2027, "File:2027 Toyota Corolla.jpg",
+            "Thirteenth generation Corolla, production 2027-",
+            require_evidence=True, brand="Toyota", model="Corolla",
+            generation_ordinals=[13]))
+
+    def test_upload_mismatch_contradicts_model_year_label(self):
+        self.assertFalse(crawler._photo_year_ok(
+            2027, "File:2027 Ford F-150.jpg",
+            uploaded="2024-05-01", require_evidence=True))
+        self.assertTrue(crawler._photo_year_ok(
+            2027, "File:2027 Ford F-150.jpg",
+            uploaded="2026-12-01", require_evidence=True))
+
+    def test_concept_entry_requirements(self):
+        # Mention + year evidence within 4 years required.
+        self.assertFalse(crawler._photo_year_ok(
+            2027, "File:2026 Brand Model front.jpg", concept=True))
+        self.assertFalse(crawler._photo_year_ok(
+            2027, "File:Brand Model Concept.jpg", concept=True))
+        self.assertFalse(crawler._photo_year_ok(
+            2027, "File:Brand Model Concept 2022.jpg",
+            concept=True))
+        self.assertTrue(crawler._photo_year_ok(
+            2027, "File:Brand Model at Japan Mobility Show 2025.jpg",
+            concept=True))
+        self.assertTrue(crawler._photo_year_ok(
+            2027, "File:Brand Model Concept 2026.jpg",
+            concept=True))
+
+    def test_commons_photo_uses_categories_and_upload_date(self):
+        def page(title, url, categories=(), timestamp="2026-11-01"):
+            return {"title": title,
+                    "categories": [{"title": c} for c in categories],
+                    "imageinfo": [{
+                        "width": 4000, "height": 3000,
+                        "thumburl": url, "timestamp": timestamp,
+                        "descriptionurl":
+                        "https://commons.wikimedia.org/wiki/"
+                        + title.replace(" ", "_"),
+                        "extmetadata": {
+                            "LicenseShortName":
+                            {"value": "CC BY-SA 4.0"},
+                            "ImageDescription":
+                            {"value": "A Toyota Corolla sedan"},
+                            "DateTimeOriginal":
+                            {"value": "2026:11:14 14:33:00"}}}]}
+        payload = {"query": {"pages": {
+            # Dated 2026, old-generation category, no model year.
+            "1": page("File:White Toyota Corolla sedan dllu.jpg",
+                      "https://upload.wikimedia.org/corolla_old.jpg",
+                      categories=("Category:Toyota Corolla (E210)",)),
+            # No filename year, but category carries the model year.
+            "2": page("File:Toyota Corolla sedan front.jpg",
+                      "https://upload.wikimedia.org/corolla_new.jpg",
+                      categories=("Category:2026 Toyota Corolla",)),
+        }}}
+        urls = []
+        found = crawler._commons_photo(
+            "Toyota", "Corolla",
+            fetch_json_fn=lambda url: urls.append(url) or payload,
+            release_year=2027)
+        self.assertIsNotNone(found)
+        self.assertIn("corolla_new.jpg", found[0])
+        self.assertTrue(any("categories" in u and "timestamp" in u
+                            for u in urls))
+
+    def test_wikipedia_photo_uses_commons_metadata(self):
+        wiki = {"query": {"pages": {"1": {
+            "title": "BYD Ti7",
+            "thumbnail": {"source":
+                          "https://thumb.wikimedia.org/wikipedia/"
+                          "commons/thumb/b/b2/Fangchengbao_Ti7_004.jpg/"
+                          "1280px-Fangchengbao_Ti7_004.jpg"}}}}}
+        commons = {"query": {"pages": {"2": {
+            "title": "File:Fangchengbao Ti7 004.jpg",
+            "categories": [{"title": "Category:2026 BYD Ti7"}],
+            "imageinfo": [{"timestamp": "2026-10-01T00:00:00Z",
+                           "extmetadata": {}}]}}}}
+
+        def fetch(url):
+            return commons if "commons.wikimedia" in url else wiki
+        found = crawler._wikipedia_photo(
+            "BYD", "Ti7", fetch_json_fn=fetch, release_year=2026)
+        self.assertIsNotNone(found)
+        # Without Commons metadata the year-less infobox filename
+        # is not evidence and the photo is rejected.
+        self.assertIsNone(crawler._wikipedia_photo(
+            "BYD", "Ti7",
+            fetch_json_fn=lambda url: wiki
+            if "en.wikipedia" in url else None,
+            release_year=2026))
+
+    def test_audit_wikimedia_photos(self):
+        releases = [
+            {"id": "mazda", "brand": "Mazda",
+             "model": "Spirit Racing 3",
+             "releaseDate": {"start": "2027-01-15"},
+             "imageOriginalUrl":
+             "https://thumb.wikimedia.org/Mazda_Spirit_Racing_3_"
+             "concept.jpg"},
+            {"id": "corolla", "brand": "Toyota", "model": "Corolla",
+             "releaseDate": {"start": "2027-01-17"},
+             "imageOriginalUrl":
+             "https://thumb.wikimedia.org/White_Toyota_Corolla_"
+             "sedan_dllu.jpg"},
+            {"id": "ford", "brand": "Ford", "model": "F-150",
+             "releaseDate": {"start": "2026-12-28",
+                             "originalText": "2027 款福特 F-150 猛禽"},
+             "imageOriginalUrl":
+             "https://thumb.wikimedia.org/Ford_F-150_"
+             "(fourteenth_generation)_Autoschau_2025.jpg"},
+            {"id": "good", "brand": "Omoda", "model": "4 EV",
+             "releaseDate": {"start": "2027-01-17"},
+             "imageOriginalUrl":
+             "https://thumb.wikimedia.org/2026_Omoda_4_EV.jpg"},
+            # OEM-hosted original with only a Commons credit is
+            # not a Wikimedia photo and is not audited.
+            {"id": "oem", "brand": "Buick", "model": "GL8",
+             "releaseDate": {"start": "2026-11-25"},
+             "imageOriginalUrl": "https://cdn.example.com/gl8.jpg",
+             "imageCreditUrl":
+             "https://commons.wikimedia.org/wiki/File:BUICK_GL8.jpg"},
+        ]
+        audit = crawler.audit_wikimedia_photos(releases)
+        self.assertEqual([a["id"] for a in audit],
+                         ["mazda", "corolla", "ford"])
+        self.assertEqual(audit[0]["reasons"],
+                         ["concept-photo-for-non-concept-entry"])
+        self.assertEqual(audit[2]["releaseYear"], 2027)
+        # With Commons metadata fetched, category evidence can
+        # rescue a filename that carries no year.
+        def fetch(url):
+            return {"query": {"pages": {"1": {
+                "categories": [{"title":
+                                "Category:2026 Toyota Corolla"}],
+                "imageinfo": [{"timestamp": "2026-11-15T00:00:00Z",
+                               "extmetadata": {}}]}}}}
+        audit = crawler.audit_wikimedia_photos(
+            [releases[1]], fetch_json_fn=fetch)
+        self.assertEqual(audit, [])
