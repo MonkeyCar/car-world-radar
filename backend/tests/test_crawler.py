@@ -2169,3 +2169,93 @@ class TestHealthcheck(unittest.TestCase):
             self.assertTrue(any("feeds failed" in f for f in failures))
             self.assertTrue(any("Toyota" in w for w in warnings))
             self.assertTrue(any("JLR" in w for w in warnings))
+
+
+class TestPressAdapters(unittest.TestCase):
+    """HTML/JSON press adapters (2026-12-28): OEM/JV pages without RSS."""
+
+    def test_html_adapter_date_after_anchor_and_strip(self):
+        page = ('<ul><li><a href="/CN/4/41/3590.html">全新长轴距GLE SUV正式下线</a>'
+                '<span class="news_date">2026-08-31</span></li>'
+                '<li><a href="/CN/4/41/3585.html">公司新闻标题二</a>'
+                '<span class="news_date">2026-08-07</span></li>'
+                '<li><a href="/other">Navigation link here</a></li></ul>')
+        items = crawler.parse_adapter_items(page.encode(), {
+            "kind": "html", "url": "https://bbac.com.cn/CN/4/41/default.html",
+            "linkPattern": r"/CN/4/41/\d+\.html",
+            "datePattern": r"\d{4}-\d{2}-\d{2}"})
+        self.assertEqual(len(items), 2)
+        self.assertEqual(items[0]["published"], "2026-08-31")
+        self.assertEqual(items[1]["published"], "2026-08-07")
+        self.assertEqual(items[0]["link"],
+                         "https://bbac.com.cn/CN/4/41/3590.html")
+
+    def test_html_adapter_date_in_title_stripped(self):
+        page = ('<a href="/article/abc-123">Affalterbach, December 15, 2026 '
+                'The all-new electric Mercedes-AMG GLC 53 26 Pictures</a>')
+        items = crawler.parse_adapter_items(page.encode(), {
+            "kind": "html", "url": "https://media.mercedes-benz.com/en",
+            "linkPattern": r"^/article/[a-z0-9-]+$",
+            "datePattern": r"[A-Z][a-z]+ \d{1,2}, \d{4}",
+            "titleStripPattern":
+                r"^[^,]+,\s*[A-Z][a-z]+ \d{1,2}, \d{4}\s+"
+                r"|\s*\d+\s+Pictures\b.*$"})
+        self.assertEqual(items[0]["published"], "2026-12-15")
+        self.assertEqual(items[0]["title"],
+                         "The all-new electric Mercedes-AMG GLC 53")
+
+    def test_json_adapter_fields_and_link_template(self):
+        payload = b'{"rows":[{"id":86,"nTitle":"ID. AURA L5\xe4\xb8\x8a\xe5\xb8\x82",' \
+                  b'"releaseStartTime":"2026-12-17 00:00:00"}]}'
+        items = crawler.parse_adapter_items(payload, {
+            "kind": "json", "url": "https://vw.faw-vw.com/api/news",
+            "itemsPath": "rows", "titleField": "nTitle",
+            "dateField": "releaseStartTime",
+            "linkTemplate": "https://vw.faw-vw.com/NewsDetails?id={id}"})
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["published"], "2026-12-17")
+        self.assertEqual(items[0]["link"],
+                         "https://vw.faw-vw.com/NewsDetails?id=86")
+
+    def test_adapter_date_formats(self):
+        self.assertEqual(crawler._adapter_date("2026年11月19日"),
+                         "2026-11-19")
+        self.assertEqual(crawler._adapter_date("24/11/2026"), "2026-11-24")
+        self.assertEqual(crawler._adapter_date("December 15, 2026"),
+                         "2026-12-15")
+        self.assertIsNone(crawler._adapter_date("no date"))
+
+    def test_robots_disallow_and_allow(self):
+        import urllib.request
+        orig = urllib.request.urlopen
+
+        class Resp:
+            def __init__(self, text):
+                self._text = text.encode()
+
+            def read(self, _n=-1):
+                return self._text
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        try:
+            urllib.request.urlopen = lambda req, timeout=15: Resp(
+                "User-agent: *\nDisallow: /press/\nCrawl-delay: 5\n")
+            allowed, delay = crawler._robots_for(
+                "https://example.com/press/list", {})
+            self.assertFalse(allowed)
+            self.assertEqual(delay, 5.0)
+            allowed, _ = crawler._robots_for(
+                "https://example.com/news/list", {})
+            self.assertTrue(allowed)
+        finally:
+            urllib.request.urlopen = orig
+
+    def test_motorsport_driver_lineup_rejected(self):
+        item = {"title": "Mercedes-AMG Motorsport unveils 2027 driver "
+                         "line-up", "summary": "", "link": "https://x"}
+        self.assertEqual(crawler.rejection_reason(item), "motorsport")

@@ -4,7 +4,11 @@
 Design goals (see README):
 - Runs at most once a day (GitHub Actions cron) — never triggered by users.
 - Only fetches sources in sources.json that are enabled AND have a verified
-  feedUrl (RSS/Atom). Everything else is just a curated registry entry.
+  feedUrl (RSS/Atom) or a verified HTML/JSON press adapter (see
+  parse_adapter_items; Timo approved 2026-12-28 for OEM/JV press pages
+  without RSS). Adapters read headlines/links/dates only, once a day,
+  honour robots.txt, and never bypass bot walls or logins. Everything
+  else is just a curated registry entry.
 - Conditional requests (ETag / If-Modified-Since) + content-hash dedupe:
   unchanged feeds/items cost no parsing, no LLM tokens, nothing.
 - Polite: identifiable User-Agent, >=2s between requests, one pass, no retries
@@ -527,23 +531,190 @@ def parse_feed(xml_bytes: bytes) -> list[dict]:
     return [i for i in items if i["title"] and i["link"]]
 
 
-def fetch(url: str, cache_entry: dict) -> tuple[bytes | None, dict]:
-    """Conditional GET. Returns (body or None if 304, updated cache entry)."""
-    headers = {"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml"}
+def fetch(url: str, cache_entry: dict, method: str = "GET",
+          body: dict | None = None,
+          accept: str = "application/rss+xml, application/atom+xml, "
+                        "application/xml, text/xml"
+          ) -> tuple[bytes | None, dict]:
+    """Conditional GET (or one JSON POST for press adapters whose public
+    list endpoint needs a page body). Returns (body or None if 304 /
+    unchanged content hash, updated cache entry)."""
+    headers = {"User-Agent": USER_AGENT, "Accept": accept}
     if cache_entry.get("etag"):
         headers["If-None-Match"] = cache_entry["etag"]
     if cache_entry.get("lastModified"):
         headers["If-Modified-Since"] = cache_entry["lastModified"]
-    req = urllib.request.Request(url, headers=headers)
+    data = None
+    if body is not None:
+        data = json.dumps(body).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, headers=headers, data=data,
+                                 method=method)
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
-            body = resp.read()
-            return body, {"etag": resp.headers.get("ETag"),
-                          "lastModified": resp.headers.get("Last-Modified")}
+            payload = resp.read()
+            entry = {"etag": resp.headers.get("ETag"),
+                     "lastModified": resp.headers.get("Last-Modified"),
+                     "contentHash": hashlib.sha256(payload).hexdigest()}
+            if cache_entry.get("contentHash") == entry["contentHash"]:
+                return None, entry  # unchanged page: no parsing, no cost
+            return payload, entry
     except urllib.error.HTTPError as e:
         if e.code == 304:
             return None, cache_entry
         raise
+
+
+# --- HTML/JSON press adapters (Timo, 2026-12-28) ---------------------------
+# OEM/JV press pages without RSS (China JVs, Mercedes/Porsche press):
+# a source may carry an "adapter" instead of a feedUrl:
+#   {"kind": "html", "url": <list page>, "linkPattern": <regex on href>,
+#    "datePattern": <regex searched around the anchor>,
+#    "titleStripPattern": <optional regex removed from the title>}
+#   {"kind": "json", "url": <public list endpoint the page itself calls>,
+#    "method": "GET"|"POST", "body": {...}, "itemsPath": "rows",
+#    "titleField": "nTitle", "dateField": "releaseStartTime",
+#    "linkTemplate": "https://…/NewsDetails?id={id}"}
+# Headlines/links/dates only — no article bodies, no login, no bot-wall
+# bypass; a blocked or JS-only page stays a registry entry with a note.
+# robots.txt is fetched once per origin per run (cached in state) and a
+# disallowed adapter URL is skipped, recorded as "robots_blocked" in the
+# feed health so it surfaces like a chronic empty feed.
+
+def _robots_for(url: str, cache: dict):
+    """(allowed, crawl_delay) for url per the origin's robots.txt."""
+    from urllib.robotparser import RobotFileParser
+    parts = urllib.parse.urlsplit(url)
+    origin = f"{parts.scheme}://{parts.netloc}"
+    if origin not in cache:
+        parser = RobotFileParser()
+        try:
+            req = urllib.request.Request(
+                origin + "/robots.txt",
+                headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                text = resp.read(200_000).decode("utf-8", "ignore")
+            parser.parse(text.splitlines())
+        except urllib.error.HTTPError as e:
+            # 401/403 on robots.txt = stay out; other 4xx (404 etc.)
+            # means no restrictions (RFC 9309).
+            parser.parse(["User-agent: *",
+                          "Disallow: /" if e.code in (401, 403)
+                          else "Allow: /"])
+        except Exception:
+            parser.parse(["User-agent: *", "Allow: /"])
+        cache[origin] = parser
+    parser = cache[origin]
+    delay = parser.crawl_delay("CarWorldRadar") or \
+        parser.crawl_delay("*") or 0
+    return parser.can_fetch("CarWorldRadar", url), float(delay)
+
+
+def _adapter_date(raw: str | None) -> str | None:
+    """Adapter date text -> ISO date string (published), or None.
+    Handles ISO, 2026年11月19日, 24/11/2026 and 'December 15, 2026'."""
+    if not raw:
+        return None
+    raw = raw.strip()
+    m = re.search(r"(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})", raw) or \
+        re.search(r"(\d{4})年(\d{1,2})月(\d{1,2})日", raw)
+    if m:
+        return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    m = re.search(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", raw)  # dd/mm/yyyy
+    if m:
+        return f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
+    parsed = parse_published(raw)
+    if parsed:
+        return parsed.isoformat()
+    for fmt in ("%B %d, %Y", "%d %B %Y", "%b %d, %Y"):
+        try:
+            return datetime.strptime(raw, fmt).date().isoformat()
+        except ValueError:
+            continue
+    return None
+
+
+_ANCHOR_RE = re.compile(
+    r"<a\b[^>]*?href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>", re.S | re.I)
+
+
+def _parse_html_adapter(html_text: str, adapter: dict,
+                        base_url: str) -> list[dict]:
+    link_re = re.compile(adapter["linkPattern"])
+    date_re = re.compile(adapter["datePattern"]) \
+        if adapter.get("datePattern") else None
+    strip_re = re.compile(adapter["titleStripPattern"]) \
+        if adapter.get("titleStripPattern") else None
+    items, seen_links = [], set()
+    for m in _ANCHOR_RE.finditer(html_text):
+        href = html.unescape(m.group(1)).strip()
+        if not link_re.search(href):
+            continue
+        link = urllib.parse.urljoin(base_url, href)
+        if link in seen_links:
+            continue
+        title = re.sub(r"\s+", " ", strip_html(m.group(2))).strip()
+        published = None
+        if date_re:
+            # Date usually sits in the card around the anchor: inside
+            # it (Mercedes/BMW APAC), right after it (Beijing Benz
+            # news_date span) or just before it (Porsche teaser-date).
+            # Take the closest one, not the first in a wide window —
+            # a list page's first date belongs to another item.
+            dm = date_re.search(title)
+            if not dm:
+                after = strip_html(html_text[m.end():m.end() + 300])
+                dm = date_re.search(after)
+            if not dm:
+                before = strip_html(
+                    html_text[max(0, m.start() - 800):m.start()])
+                matches = list(date_re.finditer(before))
+                dm = matches[-1] if matches else None
+            if dm:
+                published = _adapter_date(dm.group(0))
+        if strip_re:
+            title = re.sub(r"\s+", " ",
+                           strip_re.sub(" ", title)).strip(" |-·")
+        if len(title) < 6:
+            continue
+        seen_links.add(link)
+        items.append({"title": title, "link": link, "summary": "",
+                      "published": published or "", "image": None})
+    return items[:60]
+
+
+def _parse_json_adapter(payload: bytes, adapter: dict) -> list[dict]:
+    data = json.loads(payload.decode("utf-8", "ignore"))
+    node = data
+    for key in (adapter.get("itemsPath") or "").split("."):
+        if key:
+            node = node[key] if isinstance(node, dict) else []
+    items = []
+    for row in node if isinstance(node, list) else []:
+        if not isinstance(row, dict):
+            continue
+        title = re.sub(r"\s+", " ", strip_html(
+            str(row.get(adapter["titleField"]) or ""))).strip()
+        try:
+            link = adapter["linkTemplate"].format(**row)
+        except (KeyError, IndexError):
+            continue
+        if len(title) < 6 or not link.startswith(("http://", "https://")):
+            continue
+        items.append({
+            "title": title, "link": link, "summary": "",
+            "published": _adapter_date(
+                str(row.get(adapter.get("dateField")) or "")) or "",
+            "image": None})
+    return items[:60]
+
+
+def parse_adapter_items(payload: bytes, adapter: dict) -> list[dict]:
+    """Press-adapter payload -> feed-shaped items (title/link/date)."""
+    if adapter.get("kind") == "json":
+        return _parse_json_adapter(payload, adapter)
+    return _parse_html_adapter(
+        payload.decode("utf-8", "ignore"), adapter, adapter["url"])
 
 
 # Strong release language: enough on its own in a title, or in the summary
@@ -630,7 +801,8 @@ def _contains_price_marker(text: str) -> bool:
 # reason string so tests and logs can name why an item was dropped.
 _MOTORSPORT_TITLE_TERMS = [
     "formula 1", "formula-1", "formula one", "formel 1", "formel-1",
-    "formula e", "formel e",
+    "formula e", "formel e", "motorsport", "driver line-up",
+    "driver lineup",
     "rally", "rallye", "race car", "racecar", "racing car", "rennwagen",
     "voiture de course", "coche de carreras", "auto da corsa",
     "carro de corrida", "raceauto", "samochód wyścigowy",
@@ -2740,47 +2912,70 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
     health: dict = {}
     new_entries = []
     article_fetches = 0  # budget for article-body date rescue (below)
-    enabled = [s for s in sources if s.get("enabled") and s.get("feedUrl")]
-    print(f"{len(enabled)} enabled source(s) with verified feeds "
+    enabled = [s for s in sources if s.get("enabled")
+               and (s.get("feedUrl") or s.get("adapter"))]
+    print(f"{len(enabled)} enabled source(s) with verified feeds/adapters "
           f"({len(sources)} registered in total).")
+    robots_cache: dict = {}
     today_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     def record(label, url, status, items=None, error=None):
         prev = prev_health.get(url, {})
         failed = status in ("fetch_failed", "parse_failed")
+        # An adapter yielding 0 items (layout change) or blocked by
+        # robots.txt counts towards the empty streak, so the health
+        # check warns after 7 runs like for a chronically empty feed.
+        emptyish = status in ("empty", "robots_blocked")
         health[url] = {
             "label": label, "status": status, "items": items,
             "error": (str(error)[:160] if error else None),
             "consecutiveFailures":
                 prev.get("consecutiveFailures", 0) + 1 if failed else 0,
             "consecutiveEmpty":
-                prev.get("consecutiveEmpty", 0) + 1
-                if status == "empty" else 0,
-            "lastOkAt": prev.get("lastOkAt") if failed
-                        or status == "empty" else today_iso,
+                prev.get("consecutiveEmpty", 0) + 1 if emptyish else 0,
+            "lastOkAt": prev.get("lastOkAt") if failed or emptyish
+                        else today_iso,
         }
 
     for i, source in enumerate(enabled):
         label = source.get("name") or source["brand"]
         if i:
             time.sleep(delay)  # polite pacing between hosts/requests
-        url = source["feedUrl"]
+        adapter = source.get("adapter")
+        url = adapter["url"] if adapter else source["feedUrl"]
+        if adapter:
+            allowed, crawl_delay = _robots_for(url, robots_cache)
+            if not allowed:
+                print(f"  ! {label}: robots.txt disallows {url}; skipping")
+                record(label, url, "robots_blocked",
+                       error="robots.txt disallows adapter URL")
+                continue
+            if crawl_delay > delay:
+                time.sleep(min(crawl_delay, 30))
         try:
-            body, cache_entry = fetch(url, feed_cache.get(url, {}))
+            if adapter:
+                body, cache_entry = fetch(
+                    url, feed_cache.get(url, {}),
+                    method=adapter.get("method", "GET"),
+                    body=adapter.get("body"),
+                    accept="text/html, application/json")
+            else:
+                body, cache_entry = fetch(url, feed_cache.get(url, {}))
         except Exception as e:  # one bad source must not kill the run
             print(f"  ! {label}: fetch failed ({e}); skipping")
             record(label, url, "fetch_failed", error=e)
             continue
         feed_cache[url] = cache_entry
         if body is None:
-            print(f"  = {label}: unchanged (304)")
+            print(f"  = {label}: unchanged (304/hash)")
             record(label, url, "unchanged")
             continue
         try:
             # Cap per feed: some press feeds carry 1000+ archive items;
             # feeds are newest-first, daily runs only need the head.
-            items = parse_feed(body)[:60]
-        except ET.ParseError as e:
+            items = parse_adapter_items(body, adapter) if adapter \
+                else parse_feed(body)[:60]
+        except (ET.ParseError, ValueError, KeyError, re.error) as e:
             print(f"  ! {label}: feed parse failed ({e}); skipping")
             record(label, url, "parse_failed", error=e)
             continue
@@ -2932,7 +3127,8 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
         print(f"  + {label}: {len(items)} items, {fresh} new release candidate(s)")
     failed = [h for h in health.values()
               if h["status"] in ("fetch_failed", "parse_failed")]
-    empty = [h for h in health.values() if h["status"] == "empty"]
+    empty = [h for h in health.values()
+             if h["status"] in ("empty", "robots_blocked")]
     print(f"Feed health: {len(health) - len(failed) - len(empty)} ok/"
           f"unchanged, {len(empty)} empty, {len(failed)} failed "
           f"of {len(health)} enabled feeds.")
@@ -3499,7 +3695,8 @@ def main() -> int:
     empty = [{"label": h["label"],
               "consecutiveEmpty": h["consecutiveEmpty"],
               "lastOkAt": h["lastOkAt"]}
-             for h in health.values() if h["status"] == "empty"]
+             for h in health.values()
+             if h["status"] in ("empty", "robots_blocked")]
     status = {
         "lastRunAt": merged["generatedAt"],
         "entries": len(merged["releases"]),

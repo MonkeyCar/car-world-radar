@@ -10,8 +10,10 @@ India, Iran, Malaysia, UAE, …).
 > EN/DE description, confidence level and event phase. The former demo
 > entries were removed on 2026-12-26 and survive only as a test fixture
 > (`backend/tests/fixtures/demo_releases.json`). > Coverage: **176 verified
-> feeds** enabled (33 OEM press portals, 62 official YouTube channels,
-> 81 multilingual news sources incl. Gasgoo 盖世汽车 zh) and **179 OEM
+> feeds + 8 HTML/JSON press adapters** enabled (33 OEM press portals,
+> 62 official YouTube channels, 81 multilingual news sources incl.
+> Gasgoo 盖世汽车 zh; adapters: FAW-VW, BMW Brilliance, Beijing Benz,
+> GAC Toyota, Dongfeng Honda, SAIC-GM, Mercedes-Benz, Porsche press) and **179 OEM
 > brands** in the registry.
 > Features: release-kind badges (world/market premiere, show car),
 > confidence (confirmed/likely/rumour), event phase
@@ -266,9 +268,22 @@ No build step, no dependencies: plain HTML/CSS/JS + Python 3 stdlib.
 
 ## Sources: global radar (verified 2026-12-25, expanded 2026-12-26/27)
 
-`backend/sources.json` holds 353 registered sources; **176 feeds are enabled**
-— every one fetched and verified (HTTP 200, parses as RSS/Atom, recent
-items) before enabling. Feed URLs are never guessed. Coverage:
+`backend/sources.json` holds 353 registered sources; **176 feeds and
+8 HTML/JSON press adapters are enabled** — every one fetched and verified
+(HTTP 200, parses, recent items) before enabling. Feed URLs are never
+guessed. Press adapters (2026-12-28, Timo-approved) cover OEM/JV press
+pages without RSS: a source carries an `adapter` (list-page URL +
+link/date/title patterns, or the public JSON list endpoint the page
+itself calls); the crawler reads headlines/links/dates only, once a
+day, honours robots.txt (incl. crawl-delay), uses conditional
+requests/content hash, and records adapter health like feed health
+(0 items or robots-blocked counts towards the chronic-empty warning).
+No bot-wall or login bypass: SAIC-VW (signed CMS API), Dongfeng Nissan
+(JS app, news column id not discoverable) and Ferrari (403 bot wall)
+stay registry-only with a note. Working adapters: FAW-VW, BMW
+Brilliance (via the BMW Group APAC Chinese newsroom it links),
+Beijing Benz, GAC Toyota, Dongfeng Honda, SAIC-GM, Mercedes-Benz
+Media, Porsche Newsroom. Coverage:
 
 | Tier | Enabled | What |
 | --- | ---: | --- |

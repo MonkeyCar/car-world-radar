@@ -1,5 +1,5 @@
 {
-  "note": "Curated source registry. Only enabled sources with a verified feedUrl are fetched (once per daily run, conditional requests, 2s pacing). Verified 2026-12-25: OEM press feeds, official OEM YouTube channels (social), and non-English news feeds across many languages; see README 'Sources' for coverage and gaps. News-type: brand/country detected from headline. Social/oem: brand is the source brand. Do not guess RSS URLs.",
+  "note": "Curated source registry. Only enabled sources with a verified feedUrl or a verified HTML/JSON press adapter (adapter field, headlines/links/dates only, robots.txt honoured, no bot-wall/login bypass; added 2026-12-28) are fetched (once per daily run, conditional requests/content hash, 2s pacing). Verified 2026-12-25: OEM press feeds, official OEM YouTube channels (social), and non-English news feeds across many languages; see README 'Sources' for coverage and gaps. News-type: brand/country detected from headline. Social/oem: brand is the source brand. Do not guess RSS URLs.",
   "sources": [
     {
       "brand": "BYD",
@@ -121,7 +121,17 @@
       "type": "oem",
       "homepageUrl": "https://media.mercedes-benz.com",
       "feedUrl": null,
-      "enabled": false
+      "enabled": true,
+      "language": "en",
+      "adapter": {
+        "kind": "html",
+        "url": "https://media.mercedes-benz.com/en",
+        "linkPattern": "^/article/[0-9a-f-]+$",
+        "datePattern": "[A-Z][a-z]+ \\d{1,2}, \\d{4}",
+        "titleStripPattern": "^(Press information\\s+)?[^,]+,\\s*[A-Z][a-z]+ \\d{1,2}, \\d{4}\\s+|\\s*\\d+\\s+Pictures\\b.*$|\\s*\\d+\\s+Documents?\\b.*$"
+      },
+      "verifiedAt": "2026-12-28",
+      "note": "HTML press adapter verified 2026-12-28: Mercedes-Benz Media list, server-rendered; robots.txt Allow:/."
     },
     {
       "brand": "Audi",
@@ -138,7 +148,16 @@
       "type": "oem",
       "homepageUrl": "https://newsroom.porsche.com",
       "feedUrl": null,
-      "enabled": false
+      "enabled": true,
+      "language": "en",
+      "adapter": {
+        "kind": "html",
+        "url": "https://newsroom.porsche.com/en/press-releases.html",
+        "linkPattern": "/en/\\d{4}/[^\\\"']+\\.html$",
+        "datePattern": "\\d{2}/\\d{2}/\\d{4}"
+      },
+      "verifiedAt": "2026-12-28",
+      "note": "HTML press adapter verified 2026-12-28: Porsche Newsroom press-release list, server-rendered teasers; robots.txt allow:/."
     },
     {
       "brand": "Opel",
@@ -317,7 +336,8 @@
       "type": "oem",
       "homepageUrl": "https://www.ferrari.com",
       "feedUrl": null,
-      "enabled": false
+      "enabled": false,
+      "note": "No RSS. HTML adapter probed 2026-12-28: ferrari.com answers 403 (bot wall) to the crawler user-agent — not bypassed. Covered via news/YouTube sources."
     },
     {
       "brand": "Lamborghini",
@@ -3013,9 +3033,18 @@
       "type": "oem",
       "homepageUrl": "https://vw.faw-vw.com/",
       "feedUrl": null,
-      "enabled": false,
+      "enabled": true,
       "language": "zh",
-      "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
+      "note": "HTML/JSON press adapter verified 2026-12-28: public news-list endpoint the official site itself calls (GET, no auth). Headlines/links/dates only.",
+      "adapter": {
+        "kind": "json",
+        "url": "https://vw.faw-vw.com/api/business/home/news/page?pageNum=1&pageSize=20",
+        "itemsPath": "rows",
+        "titleField": "nTitle",
+        "dateField": "releaseStartTime",
+        "linkTemplate": "https://vw.faw-vw.com/NewsDetails?id={id}"
+      },
+      "verifiedAt": "2026-12-28"
     },
     {
       "brand": "Volkswagen",
@@ -3026,7 +3055,7 @@
       "feedUrl": null,
       "enabled": false,
       "language": "zh",
-      "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
+      "note": "No RSS. HTML adapter probed 2026-12-28: news centre is JS-rendered and its CMS API requires signed request headers (embedded secret) — not bypassed. Covered via CnEVPost JV categories + Gasgoo."
     },
     {
       "brand": "Audi",
@@ -3046,9 +3075,17 @@
       "type": "oem",
       "homepageUrl": "https://www.bmw-brilliance.cn/",
       "feedUrl": null,
-      "enabled": false,
+      "enabled": true,
       "language": "zh",
-      "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
+      "note": "HTML press adapter verified 2026-12-28: BMW Brilliance site has no news list; it links the BMW Group APAC Chinese newsroom, server-rendered. robots.txt Allow:/, Crawl-delay 5 honoured.",
+      "adapter": {
+        "kind": "html",
+        "url": "https://newsroom.bmwgroup.com/apac/zh-chs",
+        "linkPattern": "/apac/zh-chs/[^?#]+/$",
+        "datePattern": "\\d{4}年\\s*\\d{1,2}月\\s*\\d{1,2}日",
+        "titleStripPattern": "\\d{4}年\\s*\\d{1,2}月\\s*\\d{1,2}日.*$"
+      },
+      "verifiedAt": "2026-12-28"
     },
     {
       "brand": "Mercedes-Benz",
@@ -3057,9 +3094,17 @@
       "type": "oem",
       "homepageUrl": "https://bbac.com.cn/",
       "feedUrl": null,
-      "enabled": false,
+      "enabled": true,
       "language": "zh",
-      "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
+      "note": "HTML press adapter verified 2026-12-28: official news list, server-rendered (only latest items shown).",
+      "adapter": {
+        "kind": "html",
+        "url": "https://bbac.com.cn/CN/4/41/default.html",
+        "linkPattern": "/CN/4/41/\\d+\\.html",
+        "datePattern": "\\d{4}-\\d{2}-\\d{2}",
+        "titleStripPattern": "^(Press information\\s+)?[^,]+,\\s*[A-Z][a-z]+ \\d{1,2}, \\d{4}\\s+|\\s*\\d+\\s+Pictures\\b.*$|\\s*\\d+\\s+Documents?\\b.*$"
+      },
+      "verifiedAt": "2026-12-28"
     },
     {
       "brand": "Toyota",
@@ -3068,9 +3113,24 @@
       "type": "oem",
       "homepageUrl": "https://www.gac-toyota.com.cn/",
       "feedUrl": null,
-      "enabled": false,
+      "enabled": true,
       "language": "zh",
-      "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
+      "note": "HTML/JSON press adapter verified 2026-12-28: public announcement-list endpoint the official site itself calls (POST, no auth).",
+      "adapter": {
+        "kind": "json",
+        "url": "https://www.gac-toyota.com.cn/bff/front/open/announcement/list",
+        "method": "POST",
+        "body": {
+          "pageNum": 1,
+          "pageSize": 20,
+          "sortType": 1
+        },
+        "itemsPath": "body.records",
+        "titleField": "title",
+        "dateField": "publishDate",
+        "linkTemplate": "https://www.gac-toyota.com.cn/news/{announcementId}"
+      },
+      "verifiedAt": "2026-12-28"
     },
     {
       "brand": "Toyota",
@@ -3101,9 +3161,17 @@
       "type": "oem",
       "homepageUrl": "https://www.dongfeng-honda.com/",
       "feedUrl": null,
-      "enabled": false,
+      "enabled": true,
       "language": "zh",
-      "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
+      "note": "HTML press adapter verified 2026-12-28: official company-news list, server-rendered.",
+      "adapter": {
+        "kind": "html",
+        "url": "https://www.dongfeng-honda.com/news_company.shtml",
+        "linkPattern": "news_company_into2\\.shtml\\?where=\\d+",
+        "datePattern": "\\d{4}-\\d{2}-\\d{2}",
+        "titleStripPattern": "\\s*\\d{4}-\\d{2}-\\d{2}\\s*$"
+      },
+      "verifiedAt": "2026-12-28"
     },
     {
       "brand": "Nissan",
@@ -3114,7 +3182,7 @@
       "feedUrl": null,
       "enabled": false,
       "language": "zh",
-      "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
+      "note": "No RSS. HTML adapter probed 2026-12-28: site is a JS app; public content API exists (/nissan/api/content/columns/<id>/articles) but the brand-news column id is not discoverable without rendering the page. Covered via CnEVPost JV categories + Gasgoo."
     },
     {
       "brand": "General Motors",
@@ -3123,9 +3191,29 @@
       "type": "oem",
       "homepageUrl": "https://www.saic-gm.com/",
       "feedUrl": null,
-      "enabled": false,
+      "enabled": true,
       "language": "zh",
-      "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
+      "note": "HTML/JSON press adapter verified 2026-12-28: public CMS news-list endpoint the official site itself calls (POST, no auth). Brand via sub-brand in headline (Buick/Cadillac/Chevrolet).",
+      "adapter": {
+        "kind": "json",
+        "url": "https://www.saic-gm.com/www/sgmcom/cmsBaseApi/newsListPage",
+        "method": "POST",
+        "body": {
+          "sys.statusCode": 1,
+          "skip": "0",
+          "limit": "20",
+          "sys.order": {
+            "sort": {
+              "release_date": -1
+            }
+          }
+        },
+        "itemsPath": "data.items",
+        "titleField": "title",
+        "dateField": "release_date",
+        "linkTemplate": "https://www.saic-gm.com/www/#/enterprise-detail?_id={_id}"
+      },
+      "verifiedAt": "2026-12-28"
     },
     {
       "brand": "Ford",
