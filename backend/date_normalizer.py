@@ -2,8 +2,12 @@
 
 Languages: EN + DE (original), ES/FR/IT/PT/NL/PL/TR month, season,
 quarter, half-year and early/mid/late phrases, ZH/JA/KO numeric dates
-(2027年9月15日, 2027년 9월), and basic VI/ID/TH dates. Accentless
-spellings are accepted where unambiguous (feeds often strip diacritics).
+(2027年9月15日, 2027년 9월), basic VI/ID/TH dates, and AR/FA dates
+(Arabic + Levantine Gregorian month names, Persian Jalali months/years
+1405 = 2026/27, Hijri months/years 1448 = 2026/27, ar/fa seasons,
+quarters and halves; Arabic-Indic/Persian digits normalised).
+Accentless spellings are accepted where unambiguous (feeds often strip
+diacritics).
 
 Zero-cost, zero-token first line of defence: vague statements such as
 "Sommer 2026", "September 2027", "Q3 2027" or "Ende 2027" are turned into a
@@ -20,7 +24,7 @@ from __future__ import annotations
 
 import calendar
 import re
-from datetime import date
+from datetime import date, timedelta
 
 MONTHS = {
     # EN + DE (original)
@@ -76,6 +80,15 @@ MONTHS = {
     # ID (januari/februari/april/mei/juni/juli/agustus/september/oktober/
     # november already above via NL/EN)
     "maret": 3, "desember": 12,
+    # AR Gregorian month names (keys in normalised script: ي->ی, ك->ک,
+    # أ/إ/آ->ا, ة->ه — see _normalize_arabic_script) + Levantine names
+    # (كانون الثاني = January ... كانون الأول = December).
+    "ینایر": 1, "فبرایر": 2, "مارس": 3, "ابریل": 4, "مایو": 5,
+    "یونیو": 6, "یولیو": 7, "اغسطس": 8, "سبتمبر": 9, "اکتوبر": 10,
+    "نوفمبر": 11, "دیسمبر": 12,
+    "کانون الثانی": 1, "شباط": 2, "اذار": 3, "نیسان": 4, "ایار": 5,
+    "حزیران": 6, "تموز": 7, "اب": 8, "ایلول": 9, "تشرین الاول": 10,
+    "تشرین الثانی": 11, "کانون الاول": 12,
 }
 MONTH_NAMES_EN = ["", "January", "February", "March", "April", "May", "June",
                   "July", "August", "September", "October", "November", "December"]
@@ -113,6 +126,13 @@ SEASONS = {
     "musim gugur": ("Autumn", 9, 11), "musim dingin": ("Winter", 12, 2),
     "mùa xuân": ("Spring", 3, 5), "mùa hè": ("Summer", 6, 8),
     "mùa thu": ("Autumn", 9, 11), "mùa đông": ("Winter", 12, 2),
+    # AR (normalised script) / FA seasons
+    "الربیع": ("Spring", 3, 5), "الصیف": ("Summer", 6, 8),
+    "الخریف": ("Autumn", 9, 11), "الشتاء": ("Winter", 12, 2),
+    "ربیع": ("Spring", 3, 5), "صیف": ("Summer", 6, 8),
+    "خریف": ("Autumn", 9, 11), "شتاء": ("Winter", 12, 2),
+    "بهار": ("Spring", 3, 5), "تابستان": ("Summer", 6, 8),
+    "پاییز": ("Autumn", 9, 11), "زمستان": ("Winter", 12, 2),
 }
 ORDINALS = {"first": 1, "second": 2, "third": 3, "fourth": 4,
             "erste": 1, "ersten": 1, "erstes": 1, "erstem": 1,
@@ -184,6 +204,199 @@ def _cn_number(text: str) -> int | None:
         tens, _, ones = text.partition("十")
         return (_CN_DIGITS.get(tens, 1) if tens else 1) * 10 \
             + (_CN_DIGITS.get(ones, 0) if ones else 0)
+    return None
+
+
+# Arabic-script normalisation: Saudi/Egyptian feeds write ي/ك/ة, Persian
+# feeds ی/ک/ه, both mix Arabic-Indic (٢٠٢٧) and Persian (۲۰۲۷) digits,
+# ZWNJ (فولکس‌واگن) and optional diacritics. Fold everything to one form
+# (Persian ی/ک, ه, bare ا, Latin digits, ZWNJ -> space) so one keyword /
+# alias / month table serves ar and fa. crawler.py has the same fold.
+_ARABIC_FOLD = str.maketrans({
+    "ي": "ی", "ك": "ک", "ة": "ه", "ى": "ی", "ؤ": "و", "ئ": "ی",
+    "أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا",
+    "‌": " ", "ـ": "",  # ZWNJ -> space, tatweel dropped
+    **{chr(0x660 + i): str(i) for i in range(10)},   # ٠١٢٣٤٥٦٧٨٩
+    **{chr(0x6F0 + i): str(i) for i in range(10)},   # ۰۱۲۳۴۵۶۷۸۹
+})
+_ARABIC_DIACRITICS = re.compile(r"[ً-ٰٟ]")
+
+
+def normalize_arabic_script(text: str) -> str:
+    return _ARABIC_DIACRITICS.sub("", (text or "").translate(_ARABIC_FOLD))
+
+
+# Persian Jalali months (فروردین = month 1, starts ~21 March). Iranian
+# headlines date launches in Jalali years: آذر ۱۴۰۵ = Nov/Dec 2026,
+# نیمه دوم ۱۴۰۶ = second half of 1406 SH (Sep 2027 - Mar 2028).
+_JALALI_MONTHS = {"فروردین": 1, "اردیبهشت": 2, "خرداد": 3, "تیر": 4,
+                  "مرداد": 5, "شهریور": 6, "مهر": 7, "ابان": 8,
+                  "اذر": 9, "دی": 10, "بهمن": 11, "اسفند": 12}
+# Hijri months (محرم = month 1); Saudi official dates may be Hijri:
+# رجب ١٤٤٨ ≈ Dec 2026/Jan 2027. Tabular conversion, month precision.
+_HIJRI_MONTHS = {"محرم": 1, "صفر": 2, "ربیع الاول": 3, "ربیع الاخر": 4,
+                 "ربیع الثانی": 4, "جمادی الاولی": 5, "جمادی الاخره": 6,
+                 "جمادی الثانیه": 6, "رجب": 7, "شعبان": 8, "رمضان": 9,
+                 "شوال": 10, "ذو القعده": 11, "ذو الحجه": 12}
+_AR_FA_ORDINALS = {"الاول": 1, "الاولی": 1, "اول": 1, "الثانی": 2,
+                   "الثانیه": 2, "دوم": 2, "الثالث": 3, "الثالثه": 3,
+                   "سوم": 3, "الرابع": 4, "الرابعه": 4, "چهارم": 4}
+_AR_FA_ORD_RE = "(" + "|".join(sorted(_AR_FA_ORDINALS, key=len,
+                                      reverse=True)) + ")"
+
+
+# Jalali leap-year breakpoints (standard arithmetic Persian calendar).
+_JALALI_BREAKS = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210,
+                  1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178]
+
+
+def _jalali_to_gregorian(jy: int, jm: int, jd: int) -> date:
+    """Jalali (Persian) date -> Gregorian via Julian day number.
+    1 Farvardin 1405 = 21 March 2026, 1 Azar 1405 = 22 November 2026."""
+    def div(a: int, b: int) -> int:
+        return int(a / b) if a * b >= 0 else -int(-a / b)
+
+    def mod(a: int, b: int) -> int:
+        return a - div(a, b) * b
+
+    gy = jy + 621
+    leap_j = -14
+    jp = _JALALI_BREAKS[0]
+    jump = 0
+    for jm_break in _JALALI_BREAKS[1:]:
+        jump = jm_break - jp
+        if jy < jm_break:
+            break
+        leap_j += div(jump, 33) * 8 + div(mod(jump, 33), 4)
+        jp = jm_break
+    n = jy - jp
+    leap_j += div(n, 33) * 8 + div(mod(n, 33) + 3, 4)
+    if mod(jump, 33) == 4 and jump - n == 4:
+        leap_j += 1
+    leap_g = div(gy, 4) - div((div(gy, 100) + 1) * 3, 4) - 150
+    march = 20 + leap_j - leap_g  # Farvardin 1 = March `march` of gy
+
+    def g2d(y: int, m: int, d: int) -> int:  # Gregorian -> Julian day no.
+        return (div((y + div(m - 8, 6) + 100100) * 1461, 4)
+                + div(153 * mod(m + 9, 12) + 2, 5) + d - 34840408
+                - div(div(y + 100100 + div(m - 8, 6), 100) * 3, 4) + 752)
+
+    jdn = (g2d(gy, 3, march) + (jm - 1) * 31
+           - div(jm, 7) * (jm - 7) + jd - 1)
+    return date.fromordinal(jdn - 1721425)
+
+
+def _jalali_month_range(jy: int, jm: int) -> tuple[date, date]:
+    start = _jalali_to_gregorian(jy, jm, 1)
+    nxt = _jalali_to_gregorian(jy + (jm == 12), jm % 12 + 1, 1)
+    return start, nxt - _ONE_DAY
+
+
+def _hijri_month_range(hy: int, hm: int) -> tuple[date, date]:
+    """Tabular Islamic calendar month -> Gregorian range (±1 day vs the
+    observed calendar; entries carry month precision)."""
+    def jd(y: int, m: int) -> int:
+        return (1 + (59 * (m - 1) + 1) // 2 + (y - 1) * 354
+                + (3 + 11 * y) // 30 + 1948439)
+    start = date.fromordinal(jd(hy, hm) - 1721425)
+    end = date.fromordinal(jd(hy + (hm == 12), hm % 12 + 1) - 1721426)
+    return start, end
+
+
+_ONE_DAY = timedelta(days=1)
+
+
+def _arabic_persian_date(s: str, original: str) -> dict | None:
+    """AR/FA period phrases on normalised text: Jalali/Hijri month+year,
+    ar/fa quarters and halves (Gregorian or Jalali year), early/mid/late.
+    Gregorian Arabic month names live in MONTHS and parse generically."""
+    # Jalali month: آذر ۱۴۰۵ / در مهر ماه ۱۴۰۶ (ماه = month, optional)
+    jalali = "(" + "|".join(sorted(_JALALI_MONTHS, key=len,
+                                   reverse=True)) + ")"
+    m = re.search(rf"(?<![\w]){jalali}\s+(?:ماه\s+)?(14\d{{2}})(?!\d)", s)
+    if m:
+        start, end = _jalali_month_range(int(m.group(2)),
+                                         _JALALI_MONTHS[m.group(1)])
+        return _result(start, end, "month",
+                       f"{MONTH_NAMES_EN[start.month]} {start.year}",
+                       original)
+    # Hijri month: رجب ١٤٤٨ هـ / رمضان 1448
+    hijri = "(" + "|".join(sorted(_HIJRI_MONTHS, key=len,
+                                  reverse=True)) + ")"
+    m = re.search(rf"(?<![\w]){hijri}\s+(14[3-9]\d)(?!\d)", s)
+    if m:
+        start, end = _hijri_month_range(int(m.group(2)),
+                                        _HIJRI_MONTHS[m.group(1)])
+        return _result(start, end, "month",
+                       f"{MONTH_NAMES_EN[start.month]} {start.year}",
+                       original)
+    # Quarter: الربع الأول من عام 2027 (ar, Gregorian) /
+    # سه ماهه سوم ۱۴۰۶ (fa, Jalali year -> converted quarter range)
+    m = re.search(rf"الربع\s+{_AR_FA_ORD_RE}\s+(?:من\s+(?:عام\s+)?)?"
+                  rf"{_YEAR}(?!\d)", s)
+    if m:
+        q, y = _AR_FA_ORDINALS[m.group(1)], int(m.group(2))
+        return _period(y, (q - 1) * 3 + 1, q * 3, "quarter",
+                       f"Q{q} {y}", original)
+    m = re.search(rf"سه\s*ماهه\s+{_AR_FA_ORD_RE}\s+(?:سال\s+)?(14\d{{2}})"
+                  rf"(?!\d)", s)
+    if m:
+        q, jy = _AR_FA_ORDINALS[m.group(1)], int(m.group(2))
+        start, _ = _jalali_month_range(jy, (q - 1) * 3 + 1)
+        _, end = _jalali_month_range(jy, q * 3)
+        return _result(start, end, "quarter",
+                       f"Q{q} {start.year}", original)
+    # Half: النصف الثاني من 2027 (ar) / نیمه دوم سال ۱۴۰۶ (fa, Jalali)
+    m = re.search(rf"النصف\s+{_AR_FA_ORD_RE}\s+(?:من\s+(?:عام\s+)?)?"
+                  rf"{_YEAR}(?!\d)", s)
+    if m and _AR_FA_ORDINALS[m.group(1)] in (1, 2):
+        h, y = _AR_FA_ORDINALS[m.group(1)], int(m.group(2))
+        return _period(y, 1 if h == 1 else 7, 6 if h == 1 else 12,
+                       "half", f"H{h} {y}", original)
+    m = re.search(rf"نیمه\s+{_AR_FA_ORD_RE}\s+(?:سال\s+)?(14\d{{2}})(?!\d)",
+                  s)
+    if m and _AR_FA_ORDINALS[m.group(1)] in (1, 2):
+        h, jy = _AR_FA_ORDINALS[m.group(1)], int(m.group(2))
+        start, _ = _jalali_month_range(jy, 1 if h == 1 else 7)
+        _, end = _jalali_month_range(jy, 6 if h == 1 else 12)
+        return _result(start, end, "half", f"H{h} {start.year}", original)
+    # Early/mid/late: بداية/منتصف/نهاية عام 2027 (ar),
+    # ابتدای/اواسط/پایان سال ۱۴۰۶ (fa, Jalali year -> Gregorian range)
+    parts = {"بدایه": ("Early", 1, 3), "اوایل": ("Early", 1, 3),
+             "منتصف": ("Mid", 5, 8), "اواسط": ("Mid", 5, 8),
+             "نهایه": ("Late", 10, 12), "اواخر": ("Late", 10, 12)}
+    part_re = "(" + "|".join(sorted(parts, key=len, reverse=True)) + ")"
+    m = re.search(rf"(?<![\w]){part_re}\s+(?:عام\s+)?{_YEAR}(?!\d)", s)
+    if m:
+        label, first_m, last_m = parts[m.group(1)]
+        y = int(m.group(2))
+        return _period(y, first_m, last_m, "part_of_year",
+                       f"{label} {y}", original)
+    fa_parts = {"ابتدای": ("Early", 1, 3), "اوایل": ("Early", 1, 3),
+                "اواسط": ("Mid", 5, 8), "پایان": ("Late", 10, 12),
+                "اواخر": ("Late", 10, 12)}
+    fa_part_re = "(" + "|".join(sorted(fa_parts, key=len,
+                                       reverse=True)) + ")"
+    m = re.search(rf"(?<![\w]){fa_part_re}\s+(?:سال\s+)?(14\d{{2}})(?!\d)",
+                  s)
+    if m:
+        label, first_m, last_m = fa_parts[m.group(1)]
+        jy = int(m.group(2))
+        start, _ = _jalali_month_range(jy, first_m)
+        _, end = _jalali_month_range(jy, last_m)
+        return _result(start, end, "part_of_year",
+                       f"{label} {start.year}", original)
+    # Bare Jalali year in launch context: عرضه در سال ۱۴۰۶ / تا پایان ۱۴۰۶
+    # handled above; "در سال ۱۴۰۶ عرضه می شود" -> Jalali year range.
+    m = re.search(r"(?:عرضه|رونمایی|معرفی|تحویل)[^.]{0,40}?"
+                  r"(?:سال\s+)?(14\d{2})(?!\d)", s) or \
+        re.search(r"(?:سال\s+)(14\d{2})(?!\d)[^.]{0,40}?"
+                  r"(?:عرضه|رونمایی|معرفی|تحویل)", s)
+    if m:
+        jy = int(m.group(1))
+        start, _ = _jalali_month_range(jy, 1)
+        _, end = _jalali_month_range(jy, 12)
+        return _result(start, end, "year", str(start.year), original)
     return None
 
 
@@ -329,7 +542,7 @@ def normalize_date(text: str, reference: date | None = None) -> dict | None:
     if not text:
         return None
     original = text.strip()
-    s = " " + original.lower() + " "
+    s = " " + normalize_arabic_script(original.lower()) + " "
     ref = reference or date.today()
 
     # ISO date: 2027-09-15
@@ -346,6 +559,12 @@ def normalize_date(text: str, reference: date | None = None) -> dict | None:
     asian = _asian_date(s, original)
     if asian:
         return asian
+
+    # AR/FA Jalali/Hijri months, ar/fa quarters/halves/parts (distinct
+    # script and year ranges, no clash with the Gregorian patterns).
+    arabic_persian = _arabic_persian_date(s, original)
+    if arabic_persian:
+        return arabic_persian
 
     # Exact: 15 September 2027 / 15. September 2027 / September 15, 2027 /
     # 15.09.2027 / 15 de septiembre de 2027 / 15 września 2027
@@ -586,7 +805,8 @@ def normalize_date(text: str, reference: date | None = None) -> dict | None:
                  r"el próximo año|el proximo año|l'année prochaine|"
                  r"il prossimo anno|no próximo ano|no proximo ano|"
                  r"volgend jaar|w przyszłym roku|gelecek yıl|"
-                 r"năm sau|tahun depan|ปีหน้า|明年|내년|来年|明年|明年", s):
+                 r"năm sau|tahun depan|ปีหน้า|明年|내년|来年|明年|明年|"
+                 r"العام المقبل|العام القادم|سال اینده", s):
         y = ref.year + 1
         return _result(date(y, 1, 1), date(y, 12, 31), "year", str(y),
                        original)
@@ -601,7 +821,9 @@ def normalize_date(text: str, reference: date | None = None) -> dict | None:
     # Bare year in launch context inside a snippet: "ahead of 2027 launch",
     # "2027年上市", "2027년 출시", "launches in 2027", "coming in 2027".
     # "2027 model year" deliberately does not match (not a release date).
-    m = re.search(rf"\b{_YEAR}\s*(?:launch|debut|premiere|上市|发布|首发|"
+    m = re.search(rf"(?:اطلاق|تدشین|طرح|عرضه|رونمایی|معرفی)[^.]{{0,30}}?"
+                  rf"{_YEAR}(?!\d)", s) or \
+        re.search(rf"{_YEAR}\s*(?:launch|debut|premiere|上市|发布|首发|"
                   rf"출시|発売|登場|tanıtım|lansman)\b", s) or \
         re.search(rf"\b(?:launch(?:es|ing)?|debut(?:s|ing)?|premiere|"
                   rf"coming|arrives?|arriving|on sale|goes on sale|"

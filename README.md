@@ -268,8 +268,8 @@ No build step, no dependencies: plain HTML/CSS/JS + Python 3 stdlib.
 
 ## Sources: global radar (verified 2026-12-25, expanded 2026-12-26/27)
 
-`backend/sources.json` holds 376 registered sources; **187 feeds and
-16 HTML/JSON press adapters are enabled (203 total)** — every one fetched and verified
+`backend/sources.json` holds 395 registered sources; **192 feeds and
+16 HTML/JSON press adapters are enabled (208 total)** — every one fetched and verified
 (HTTP 200, parses, recent items) before enabling. Feed URLs are never
 guessed. Press adapters (2026-12-28, Timo-approved) cover OEM/JV press
 pages without RSS: a source carries an `adapter` (list-page URL +
@@ -291,13 +291,17 @@ Togg Media Center and Bugatti Newsroom. Coverage:
 | --- | ---: | --- |
 | OEM press portals (`oem`) | 49 | BMW Group, Volkswagen, Audi, Toyota, Honda, Nissan, Hyundai, Rivian, Subaru, Skoda, Rolls-Royce, Smart, Daihatsu, Stellantis brands (Peugeot/Citroën/Opel/Fiat/Alfa/Maserati/DS/Lancia/Jeep/Vauxhall/Abarth + Stellantis NA), GM brands (Chevrolet/Cadillac/GMC + GM), Aston Martin, Morgan, JLR (feeds currently empty upstream) + 16 press adapters (above) |
 | Official social (`social`) | 62 | Official OEM **YouTube** channels via YouTube RSS (VW, BMW, Mercedes-Benz, Audi, Porsche, Toyota, Hyundai, Kia, Ford, Tesla, BYD, NIO, XPeng, Geely, Chery, VinFast, Tata, Renault, Volvo, Nissan, Honda, Peugeot, Stellantis, MG, Xiaomi, Rivian, Lucid, Skoda, Dacia, Mahindra, Proton, Togg) |
-| News (`news`) | 92 | CarNewsChina, CnEVPost, Electrek, Gasgoo 盖世汽车 (zh new-cars/NEV/OEM), InsideChinaAuto, InsideEVs, CleanTechnica, RushLane/MotorBeam/AutoX (IN), DetikOto (ID), CarGuide.ph (PH), Kuruma News (JP), AutoTribune/AutoDaily/CarTVNews (KR), Autolife Thailand, Engear (MY), WhichCar (AU), Stuff Motoring (NZ), The Citizen Motoring (ZA), AutoPapo (BR) + more across languages/regions |
+| News (`news`) | 97 | CarNewsChina, CnEVPost, Electrek, Gasgoo 盖世汽车 (zh new-cars/NEV/OEM), InsideChinaAuto, InsideEVs, CleanTechnica, RushLane/MotorBeam/AutoX (IN), DetikOto (ID), CarGuide.ph (PH), Kuruma News (JP), AutoTribune/AutoDaily/CarTVNews (KR), Autolife Thailand, Engear (MY), WhichCar (AU), Stuff Motoring (NZ), The Citizen Motoring (ZA), AutoPapo (BR) + more across languages/regions |
 
-Enabled-feed languages: en 123, es 7, ja 5, ko 5, zh 5, fr 4, it 4, tr 4,
-de 3, pt 3, nl/vi 2 each, cs/el/id/pl/ro/ru/sv/th 1 each. Keyword filter and
-date parser cover EN/DE/ES/FR/IT/PT/NL/PL/TR/JA/KO/ZH/VI/ID/TH plus
+Enabled-source languages: en 141, zh 11, es 7, ko 6, ja 5, tr/fr/it/pt 4,
+de/fa 3, ar/nl/pl/th/vi 2, cs/el/id/ro/ru/sv 1. Keyword filter and
+date parser cover EN/DE/ES/FR/IT/PT/NL/PL/TR/JA/KO/ZH/VI/ID/TH/AR/FA plus
 CS/EL/RO/RU/SV release terms; brand detection includes native-script
-aliases (比亚迪=BYD, トヨタ=Toyota, 현대=Hyundai, …). Dates also resolve
+aliases (比亚迪=BYD, トヨタ=Toyota, 현대=Hyundai, هيونداي=Hyundai,
+ایران خودرو=Iran Khodro, …). Arabic-script matching folds ي/ك vs ی/ک,
+Arabic-Indic/Persian digits and ZWNJ; dates resolve Arabic + Levantine
+Gregorian months, Persian Jalali months/years (آذر ۱۴۰۵ = Nov/Dec 2026)
+and Hijri months (رجب ١٤٤٨ ≈ Dec 2026/Jan 2027, tabular, month precision). Dates also resolve
 relative/bare-year phrasing ("January 8", "2027 launch", "next year",
 明年上市) against the item's publication date, and announced-but-undated
 future releases (pre-sale/teaser/official images) are kept as
@@ -333,22 +337,33 @@ Bentley, Rimac, Mazda, Togg, Bugatti; news feeds Autolife Thailand
 (th), Engear (MY, en), WhichCar (AU), Stuff Motoring (NZ), The Citizen
 Motoring (ZA — first African source), AutoPapo (BR, pt), CarTVNews
 (KR, ko). Registry-only additions: SAIPA, Pars Khodro, Innoson (NG),
-Kantanka (GH), Wallyscar (TN), Laraki (MA), Mureza (ZW), and Saudi Auto
-(ar feed verified but **not enabled**: the crawler has no Arabic/Persian
-release keywords or brand aliases yet).
+Kantanka (GH), Wallyscar (TN), Laraki (MA), Mureza (ZW).
 
-Remaining gaps, ranked: (1) ar/fa keyword+alias support, then enable
-Saudi Auto and probe Iranian/Arabic outlets (IKCO/SAIPA unreachable from
-the research network); (2) JS-rendered OEM newsrooms with no SSR anchors
+Arabic/Persian support (2026-12-28, Timo-approved): ar/fa release
+keywords, rejection junk (recalls/fines/sales schemes), brand + model
+aliases, Jalali/Hijri date parsing (above). Enabled after fetch+parse
+verification: Saudi Auto + Almuraba (ar, Saudi Arabia), Akharin Khodro,
+KhodroDaily and Pedal (fa, Iran) — first Middle East sources. Dry-run
+over the five new feeds: 104 items, 0 candidates in the holiday window
+(reviews/prices/recalls correctly filtered; brand/model extraction
+verified on real headlines). Registry-only: Ceer (SA, no RSS),
+Kerman/Bahman/Zamyad/Modiran/Haima/Lamari/Fidelity/Dignity (IR brand
+detection), ArabGT (JS, no RSS), YallaMotor/DriveArabia/ContactCars EG
+(403), Moteur.ma (no RSS), Khodrobank (no RSS), Asbe Bokhar (418).
+IKCO/SAIPA press sites unreachable from the research network
+(connection closed) — covered via the Iranian news feeds, retest from
+Actions. Egypt/Morocco still have no enabled source.
+
+Remaining gaps, ranked: (1) JS-rendered OEM newsrooms with no SSR anchors
 (Kia, Mitsubishi, Maruti Suzuki, Proton, Lotus, Genesis) and custom-XML
 Suzuki — needs a JSON-endpoint adapter per site or editorial entries;
-(3) bot-walled press sites (Ferrari, Lada, Ford, Volvo, McLaren,
+(2) bot-walled press sites (Ferrari, Lada, Ford, Volvo, McLaren,
 Lamborghini redirect) — retest once from GitHub Actions, never bypass;
-(4) Tata PV press (post-demerger filings only), VinFast (headline
+(3) Tata PV press (post-demerger filings only), VinFast (headline
 outside anchor), Koenigsegg/Cision (quote anchors) — editorial + news
-coverage; (5) Mexico/LATAM-es and Russia/CIS news (Motor1 MX/BR,
+coverage; (4) Mexico/LATAM-es and Russia/CIS news (Motor1 MX/BR,
 Autocosmos, Drom, AutoNews.ru blocked/disconnected from the research
-network — retest from Actions); (6) China volume still under-covered
+network — retest from Actions); (5) China volume still under-covered
 relative to >100 launches/year — Gasgoo/CnEVPost remain the firehose.
 
 Honest gaps:

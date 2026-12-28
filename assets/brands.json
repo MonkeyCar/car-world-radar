@@ -2071,6 +2071,127 @@
     "en": "Independent manufacturer.",
     "de": "Eigenständiger Hersteller."
    }
+  },
+  "SAIPA": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Iranian manufacturer.",
+    "de": "Iranischer Hersteller."
+   }
+  },
+  "Pars Khodro": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "SAIPA",
+   "note": {
+    "en": "Official sub-brand of SAIPA.",
+    "de": "Offizielle Sub-Marke von SAIPA."
+   }
+  },
+  "Zamyad": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "SAIPA",
+   "note": {
+    "en": "Pickup subsidiary of SAIPA.",
+    "de": "Pickup-Tochter von SAIPA."
+   }
+  },
+  "Ceer": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Saudi EV manufacturer (PIF).",
+    "de": "Saudischer E-Auto-Hersteller (PIF)."
+   }
+  },
+  "Kerman Motor": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Iranian manufacturer/assembler.",
+    "de": "Iranischer Hersteller/Assembler."
+   }
+  },
+  "Bahman Motor": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Iranian manufacturer/assembler.",
+    "de": "Iranischer Hersteller/Assembler."
+   }
+  },
+  "Modiran": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Iranian manufacturer/assembler (Chery models).",
+    "de": "Iranischer Hersteller/Assembler (Chery-Modelle)."
+   }
+  },
+  "Haima": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Chinese manufacturer; models assembled by Iran Khodro.",
+    "de": "Chinesischer Hersteller; Modelle bei Iran Khodro montiert."
+   }
+  },
+  "Lamari": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Dongfeng",
+   "note": {
+    "en": "Iranian brand based on Dongfeng models.",
+    "de": "Iranische Marke auf Dongfeng-Basis."
+   }
+  },
+  "Fidelity": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Bahman Motor",
+   "note": {
+    "en": "Brand of Bahman Motor.",
+    "de": "Marke von Bahman Motor."
+   }
+  },
+  "Dignity": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Bahman Motor",
+   "note": {
+    "en": "Brand of Bahman Motor.",
+    "de": "Marke von Bahman Motor."
+   }
   }
  }
 }

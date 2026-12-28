@@ -1,3 +1,4 @@
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -2576,3 +2577,113 @@ class TestUpdateDelayBadges(unittest.TestCase):
         self.assertFalse(crawler._is_delay(
             d("2027-01-01", "2027-12-31", "tba"),
             d("2028-01-01", "2028-01-31")))
+
+
+class TestArabicPersian(unittest.TestCase):
+    """ar/fa support (2026-12-28): real Saudi/Iran headlines from the
+    Saudi Auto, Almuraba, Akharin Khodro, KhodroDaily and Pedal feeds."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.sources = json.loads(
+            (Path(__file__).resolve().parent.parent / "sources.json")
+            .read_text(encoding="utf-8"))["sources"]
+
+    def item(self, title, summary=""):
+        return {"title": title, "summary": summary}
+
+    def test_arabic_launch_headlines_pass(self):
+        for title in [
+            # Changan Saudi launch press release, 24 Dec 2026
+            "Changan تطلق سيارة EADO PLUS 2027 في السعودية",
+            "إطلاق هيونداي النترا 2027 في السعودية في سبتمبر 2027",
+            "تدشين كاديلاك إسكاليد 2027 في الخليج",
+            "الكشف عن تويوتا لاندكروزر الجديد في الربع الأول من عام 2027",
+        ]:
+            with self.subTest(title=title):
+                self.assertTrue(crawler.looks_like_release(self.item(title)))
+
+    def test_persian_launch_headlines_pass(self):
+        for title in [
+            "سایپا آریانو معرفی شد؛ فیس‌لیفت پلاگین هیبرید کراس‌اوور ملی",
+            "نیسان قشقایی با یک طراحی داخلی جدید، به بازار آمد",
+            "رونمایی از ایران خودرو دنا پلاس جدید در آذر ۱۴۰۶",
+            "معرفی چری QQ5، هاچ‌بک برقی جدید",
+        ]:
+            with self.subTest(title=title):
+                self.assertTrue(crawler.looks_like_release(self.item(title)))
+
+    def test_arabic_persian_junk_rejected(self):
+        for title in [
+            # recall / fine / alternatives listicle / sales scheme
+            "الصين تستدعي 10.8 مليون سيارة في 2026 وأكثر من نصفهم تيسلا!",
+            "وزارة التجارة تغرم 24 وكيل سيارات بأكثر من 5.8 مليون ريال",
+            "بدائل تويوتا لاندكروزر تجمع 6 خيارات بقوة تصل إلى 405 أحصنة",
+            "اتحاد السيارات يحتفي بأبطال 2026 ويدشن مرحلة جديدة من التطوير",
+            "قیمت خودرو",
+            "فروش چانگان Uni-T وارداتی با تخفیف ۶۷۵ میلیون تومانی",
+            "آغاز فروش نقدی و اقساطی میتسوبیشی اکلیپس کراس مدل ۲۰۲۶",
+            "تحویل پارت ششم تویوتا فرانتلندر و کرولا الیت ۲۰۲۶ آغاز شد",
+            # price-only, no launch language
+            "هيونداي النترا 2027 بسعر يبدأ من 90,850 ريال سعودي",
+        ]:
+            with self.subTest(title=title):
+                self.assertFalse(crawler.looks_like_release(
+                    self.item(title)))
+
+    def test_brand_detection_ar_fa(self):
+        cases = [
+            ("إطلاق هيونداي النترا 2027 في السعودية", "Hyundai"),
+            ("وهيونداي تطلق النترا الجديدة", "Hyundai"),  # و prefix
+            ("سایپا آریانو معرفی شد", "SAIPA"),
+            ("رونمایی از ایران خودرو دنا پلاس", "Iran Khodro"),
+            ("مقایسه ولوو EX30 با فولکس واگن ID.UNYX", "Volvo"),
+            ("نمایش خودروی مخفی عجیب بی‌ام‌و", "BMW"),
+        ]
+        for title, brand in cases:
+            with self.subTest(title=title):
+                self.assertEqual(
+                    crawler.detect_brand(title, self.sources)[0], brand)
+
+    def test_arabic_alias_not_inside_words(self):
+        # رام in ترامپ, جیب in عجیب, فاو in تفاوت, رنو in سرنوشت
+        for title in ["مرز مبهم تردد در شهر فرودگاهی",
+                      "نمایش خودروی مخفی عجیب",
+                      "هندسه‌ی فرمان آکرمن چیست",
+                      "سرنوشت تلخ الدزمبیل کاتلاس"]:
+            with self.subTest(title=title):
+                self.assertIsNone(
+                    crawler.detect_brand(title, self.sources))
+
+    def test_model_extraction_ar_fa(self):
+        self.assertEqual(crawler.model_from_title(
+            "Changan تطلق سيارة EADO PLUS 2027 في السعودية", "Changan"),
+            "EADO PLUS")
+        self.assertEqual(crawler.model_from_title(
+            "إطلاق هيونداي النترا 2027 في السعودية", "Hyundai"), "Elantra")
+        # آریانو (Aryano) must beat its prefix آریا (Aria)
+        self.assertEqual(crawler.model_from_title(
+            "سایپا آریانو معرفی شد", "SAIPA"), "Aryano")
+        self.assertEqual(crawler.model_from_title(
+            "نیسان قشقایی با طراحی جدید به بازار آمد", "Nissan"),
+            "Qashqai")
+
+    def test_market_classification_ar_fa(self):
+        kind, market = crawler.classify_release(
+            "إطلاق هيونداي النترا 2027 في السعودية")
+        self.assertEqual((kind, market["code"]),
+                         ("market_premiere", "SA"))
+        kind, market = crawler.classify_release(
+            "تدشين كاديلاك إسكاليد 2027 في الخليج")
+        self.assertEqual((kind, market["code"]),
+                         ("market_premiere", "ME"))
+        kind, market = crawler.classify_release(
+            "رونمایی از ایران خودرو دنا پلاس جدید در ایران")
+        self.assertEqual((kind, market["code"]),
+                         ("market_premiere", "IR"))
+
+    def test_ar_fa_sources_enabled(self):
+        enabled = {s.get("name") for s in self.sources if s.get("enabled")}
+        for name in ("Saudi Auto", "Almuraba", "Akharin Khodro",
+                     "KhodroDaily", "Pedal"):
+            self.assertIn(name, enabled)

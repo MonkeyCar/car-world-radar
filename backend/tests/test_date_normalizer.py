@@ -290,3 +290,57 @@ class TestMonthDayWithoutYearSanity(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestArabicPersianDates(unittest.TestCase):
+    def check(self, text, start, end, precision):
+        r = normalize_date(text)
+        self.assertIsNotNone(r, text)
+        self.assertEqual((r["start"], r["end"], r["precision"]),
+                         (start, end, precision), text)
+
+    def test_arabic_gregorian_months(self):
+        self.check("إطلاق السيارة في سبتمبر 2027",
+                   "2027-09-01", "2027-09-30", "month")
+        self.check("15 يناير 2027", "2027-01-15", "2027-01-15", "day")
+        # Levantine month names
+        self.check("يُطرح في كانون الثاني 2027",
+                   "2027-01-01", "2027-01-31", "month")
+        self.check("في تشرين الأول 2027",
+                   "2027-10-01", "2027-10-31", "month")
+
+    def test_arabic_periods(self):
+        self.check("الربع الأول من عام 2027",
+                   "2027-01-01", "2027-03-31", "quarter")
+        self.check("النصف الثاني من عام 2027",
+                   "2027-07-01", "2027-12-31", "half")
+        self.check("بداية عام 2027", "2027-01-01", "2027-03-31",
+                   "part_of_year")
+        self.check("صيف 2027", "2027-06-01", "2027-08-31", "season")
+        self.check("في ربيع 2027", "2027-03-01", "2027-05-31", "season")
+
+    def test_hijri_months(self):
+        # Tabular conversion, month precision (±1 day vs observed)
+        self.check("رجب ١٤٤٨ هـ", "2026-12-11", "2027-01-09", "month")
+        self.check("رمضان 1448", "2027-02-08", "2027-03-09", "month")
+
+    def test_jalali_months_and_years(self):
+        # آذر ۱۴۰۵ = 22 Nov - 21 Dec 2026; فروردین ۱۴۰۶ starts 21 Mar 2027
+        self.check("آذر ۱۴۰۵", "2026-11-22", "2026-12-21", "month")
+        self.check("در مهر ماه ۱۴۰۶", "2027-09-23", "2027-10-22", "month")
+        self.check("فروردین ۱۴۰۶", "2027-03-21", "2027-04-20", "month")
+        self.check("نیمه دوم سال ۱۴۰۶", "2027-09-23", "2028-03-19",
+                   "half")
+        self.check("سه‌ماهه سوم ۱۴۰۶", "2027-09-23", "2027-12-21",
+                   "quarter")
+        self.check("پایان سال ۱۴۰۵", "2026-12-22", "2027-03-20",
+                   "part_of_year")
+        self.check("عرضه در سال ۱۴۰۶", "2027-03-21", "2028-03-19",
+                   "year")
+
+    def test_persian_season_and_relative(self):
+        self.check("تابستان 2027", "2027-06-01", "2027-08-31", "season")
+        r = normalize_date("العام المقبل")
+        self.assertEqual(r["precision"], "year")
+        r = normalize_date("سال آینده")
+        self.assertEqual(r["precision"], "year")

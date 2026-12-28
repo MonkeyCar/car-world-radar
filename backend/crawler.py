@@ -14,7 +14,7 @@ Design goals (see README):
 - Polite: identifiable User-Agent, >=2s between requests, one pass, no retries
   hammering (single attempt per source per run).
 - Keyword filter for release/premiere/launch language (EN/DE/ES/FR/IT/PT/
-  NL/PL/TR/JA/KO/ZH/VI/ID/TH) before any date parsing; date parsing is
+  NL/PL/TR/JA/KO/ZH/VI/ID/TH/AR/FA) before any date parsing; date parsing is
   rule-based (date_normalizer.py).
   The optional LLM fallback is off by default and only sees unresolvable
   snippets, with on-disk caching (llm_fallback.py).
@@ -43,7 +43,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from date_normalizer import normalize_date  # noqa: E402
+from date_normalizer import normalize_arabic_script, normalize_date  # noqa: E402
 import llm_fallback  # noqa: E402
 import translate  # noqa: E402
 
@@ -114,6 +114,20 @@ KEYWORDS = [
     "新车上市", "将于", "官图发布", "实车曝光", "谍照",
     # JA/KO upcoming phrasing
     "発売予定", "登場予定", "출시 예정", "공개 예정", "사전 공개",
+    # Arabic (Saudi/Gulf/Egypt/Maghreb; script variants folded by
+    # normalize_arabic_script, so ي/ك and ی/ک spellings both match)
+    "إطلاق", "تطلق", "يطلق", "أطلقت", "تدشين", "تدشن", "يدشن",
+    "الكشف عن", "كشفت عن", "كشف النقاب", "إزاحة الستار",
+    "الظهور الأول", "عرض لأول مرة", "طرح", "يُطرح", "تُطرح",
+    "تقديم", "تصل إلى الأسواق", "قادمة", "تدخل السوق", "بدء البيع",
+    "فتح باب الحجز", "الحجز المسبق", "بدء التسليم", "تسليم العملاء",
+    "وصلت إلى الأسواق", "إطلاق رسمي", "تدشين رسمي",
+    # Persian (Iran; ZWNJ folded to space, so پیش‌فروش = پیش فروش)
+    "رونمایی", "پرده برداری", "عرضه", "معرفی شد", "معرفی می شود",
+    "به بازار آمد", "به بازار می آید", "ورود به بازار", "آغاز فروش",
+    "پیش فروش", "تحویل به مشتریان", "آغاز تحویل", "عرضه به بازار",
+    "تحویل خودرو", "تحویل مشتریان",
+    "رونمایی از", "معرفی خودرو", "معرفی",
 ]
 TAG_RE = re.compile(r"<[^>]+>")
 
@@ -925,6 +939,12 @@ STRONG_KEYWORDS = [
     "lanseras", "säljstart", "nouveautés", "novità", "novedades",
     "即将上市", "即将发布", "即将亮相", "开启预售", "官图发布",
     "発売予定", "登場予定", "출시 예정", "공개 예정",
+    # AR / FA strong release language (generic تقديم/معرفی/عرضه alone
+    # stay in KEYWORDS: "معرفی شد" is the launch announcement shape)
+    "إطلاق", "تدشين", "الكشف عن", "كشف النقاب", "الظهور الأول",
+    "بدء البيع", "فتح باب الحجز", "الحجز المسبق", "بدء التسليم",
+    "رونمایی", "پرده برداری", "معرفی شد", "به بازار آمد",
+    "آغاز فروش", "پیش فروش", "آغاز تحویل",
 ]
 # Title words that make a story price/waiting-time news rather than a release.
 PRICE_MARKERS = ["now costs", "costs $", "costs €", "price", "prices",
@@ -932,16 +952,22 @@ PRICE_MARKERS = ["now costs", "costs $", "costs €", "price", "prices",
                  "precio", "precios", "prix", "prezzo", "prezzi",
                  "preço", "preços", "preco", "prijs", "prijzen",
                  "cena", "ceny", "cenę", "cenie", "fiyat", "fiyatı", "fiyatlar",
-                 "価格", "가격", "价格", "售价", "giá", "harga", "ราคา"]
+                 "価格", "가격", "价格", "售价", "giá", "harga", "ราคา",
+                 # AR/FA: سعر/أسعار/ريال/درهم, قیمت/تومان
+                 "سعر", "أسعار", "ريال", "درهم", "قیمت", "تومان"]
 
 
 def _contains_any(text: str, terms: list[str]) -> bool:
     """Any term in text? Latin-script terms must start at a word boundary
     (prefix match, so "launch" still hits "launches"), which keeps IT
     "bilancio" (balance sheet) from matching "lancio" and ES "escena"
-    from matching PL "cena". CJK/Thai/Hangul terms match as substrings,
-    since those scripts do not delimit words with spaces."""
+    from matching PL "cena". CJK/Thai/Hangul/Arabic-script terms match
+    as substrings (Arabic prefixes و/ال attach to the word: وإطلاق).
+    Arabic script is folded first (ي/ك vs ی/ک, digits, ZWNJ), so one
+    term list serves ar and fa feeds."""
+    text = normalize_arabic_script(text)
     for term in terms:
+        term = normalize_arabic_script(term)
         if term[0].isascii() or ord(term[0]) < 0x250:  # Latin script
             if re.search(r"(?<!\w)" + re.escape(term), text):
                 return True
@@ -952,8 +978,11 @@ def _contains_any(text: str, terms: list[str]) -> bool:
 
 def _contains_price_marker(text: str) -> bool:
     """Price markers as whole words, so "priceless" is not price news and
-    ES "escena" does not trip PL "cena". Symbols/CJK match as substrings."""
+    ES "escena" does not trip PL "cena". Symbols/CJK/Arabic match as
+    substrings (أسعار contains سعر after folding only via its own term)."""
+    text = normalize_arabic_script(text)
     for term in PRICE_MARKERS:
+        term = normalize_arabic_script(term)
         if term[0].isalpha() and ord(term[0]) < 0x250:
             if re.search(r"(?<!\w)" + re.escape(term) + r"(?!\w)", text):
                 return True
@@ -973,6 +1002,7 @@ _MOTORSPORT_TITLE_TERMS = [
     "driver lineup",
     "rally", "rallye", "race car", "racecar", "racing car", "rennwagen",
     "voiture de course", "coche de carreras", "auto da corsa",
+    "فورمولا", "فرمول یک", "سيارة سباق", "خودروی مسابقه", "رالي", "رالی",
     "carro de corrida", "raceauto", "samochód wyścigowy",
     "yarış otomobili", "レーシングカー", "경주차", "赛车",
 ]
@@ -983,6 +1013,7 @@ _AUCTION_TITLE_TERMS = [
     "auction", "versteigerung", "versteigert", "auktion", "subasta",
     "enchères", "encheres", "asta", "leilão", "leilao", "veiling",
     "aukcja", "aukcji", "açık artırma", "オークション", "경매", "拍卖",
+    "مزاد", "مزایده",
     "đấu giá", "lelang", "ประมูล",
 ]
 _MOTORCYCLE_TITLE_TERMS = [
@@ -990,6 +1021,7 @@ _MOTORCYCLE_TITLE_TERMS = [
     "kleinkraftrad", "motocicleta", "motocyclette", "motocicletta",
     "motorfiets", "motocykl", "motosiklet", "オートバイ", "スクーター", "오토바이",
     "스쿠터", "摩托车", "踏板车", "xe máy", "sepeda motor",
+    "دراجة نارية", "موتورسیکلت", "اسکوتر",
     "รถจักรยานยนต์", "สกู๊ตเตอร์",
 ]
 # German "Roller" (scooter) as a whole word only, never "rollercoaster".
@@ -999,6 +1031,7 @@ _USED_CAR_TITLE_TERMS = [
     "coche usado", "coches usados", "voiture d'occasion", "auto usata",
     "carro usado", "tweedehands auto", "samochód używany", "ikinci el",
     "xe cũ", "mobil bekas", "รถมือสอง",
+    "سيارات مستعملة", "خودروی دست دوم", "کارکرده",
 ]
 # Tech/developer conferences are events, not vehicles (Hyundai Pleos 27).
 _CONFERENCE_STRONG_TERMS = [
@@ -1026,7 +1059,7 @@ _ROAD_SALE_TERMS = [
     "order books", "pre-order", "preorder", "vorbestell", "a la venta",
     "mise en vente", "in vendita", "à venda", "in de verkoop",
     "w sprzedaży", "satışa sunulacak", "発売", "출시", "上市", "预售",
-    "mở bán", "发布", "推出",
+    "mở bán", "发布", "推出", "بدء البيع", "آغاز فروش", "پیش فروش",
 ]
 
 
@@ -1040,6 +1073,7 @@ _INFRA_TITLE_TERMS = [
     "charging station", "charging stations", "charging network",
     "ladestation", "ladenetz", "闪充站", "闪充高速站", "充电站", "充电网络", "换电站",
     "estación de carga", "station de recharge", "충전소", "充電ステーション",
+    "محطة شحن", "ایستگاه شارژ",
 ]
 _SUPPLIER_TECH_TERMS = ["mobis", "technologies at ces", "tecnologias de mobilidade",
                         "mobility technologies", "robotics technologies"]
@@ -1055,6 +1089,7 @@ _SOFTWARE_TITLE_TERMS = [
     "ota推送", "ota update", "over-the-air update", "software update",
     "天神之眼", "城市领航", "자율주행", "sistema v2l", "v2l function",
     "bidirectional charging function", "función v2l",
+    "تحديث برمجي", "به روزرسانی نرم افزاری",
 ]
 # Supplier component news (2026-12-28: Tokai Rika illuminated emblem
 # for the Lexus TZ became a "Lexus TZ" release).
@@ -1159,11 +1194,11 @@ def looks_like_release(item: dict) -> bool:
     """
     if rejection_reason(item):
         return False
-    title = item["title"].lower()
-    summary = item.get("summary", "").lower()
+    title = normalize_arabic_script(item["title"].lower())
+    summary = normalize_arabic_script(item.get("summary", "").lower())
     # Corporate/lifestyle press noise (appointments, golf, Christmas, art):
     # OEM press feeds mix these in; they are never vehicle releases.
-    if any(w in title for w in (
+    if any(normalize_arabic_script(w) in title for w in (
             "appointment", "appoints", "leadership", "regional director",
             "christmas", "golf tournament", "golf club", "handmade", "paper cutting", "art exhibition",
             "sponsorship", "partnership with", "financial results",
@@ -1204,7 +1239,16 @@ def looks_like_release(item: dict) -> bool:
             "takes center stage", "takes centre stage",
             "journey through", "早报", "酒店",
             "로봇", "ロボット", "个月卖", "同场验证", "安全验证",
-            "验证 “安全", "corridas gt", "carro oficial da")):
+            "验证 “安全", "corridas gt", "carro oficial da",
+            # AR/FA feed noise (2026-12-28 Saudi/Iran probe): recalls,
+            # fines, accidents/repairs, sales stats, price lists, sales
+            # schemes/lotteries, import policy, plates, petrol prices.
+            "استدعاء", "تستدعي", "غرامة", "تغرم", "حادث", "إصلاح",
+            "صيانة", "مبيعات", "أسعار السيارات", "قیمت خودرو",
+            "قیمت بنزین", "شرایط فروش", "ثبت نام", "قرعه کشی",
+            "واردات خودرو", "پلاک", "تخفیف", "فروش فوری",
+            "أخبار السيارات في أسبوع", "بدائل", "تحویل پارت",
+            "يدشن مرحلة", "فروش اقساطی", "فروش نقدی")):
         return False
     title_strong = _contains_any(title, STRONG_KEYWORDS)
     if _contains_price_marker(title) and not title_strong:
@@ -1281,6 +1325,50 @@ BRAND_ALIASES = {
     "메르세데스": "Mercedes-Benz", "벤츠": "Mercedes-Benz",
     "볼보": "Volvo", "르노": "Renault", "푸조": "Peugeot",
     "샤오펑": "XPeng", "니오": "NIO", "샤오미": "Xiaomi",
+    # Arabic/Persian brand names (2026-12-28; script variants folded by
+    # normalize_arabic_script in detect_brand, so Saudi هيونداي and
+    # Persian هیوندای are the same alias). Only brands with an OEM/social
+    # registry entry can be detected; Ceer/Kerman/Bahman/Zamyad/Modiran
+    # registry entries were added with this block.
+    "تويوتا": "Toyota", "هيونداي": "Hyundai", "كيا": "Kia",
+    "نيسان": "Nissan", "هوندا": "Honda", "مازدا": "Mazda",
+    "سوزوكي": "Suzuki", "ميتسوبيشي": "Mitsubishi", "سوبارو": "Subaru",
+    "لكزس": "Lexus", "إنفينيتي": "Infiniti", "جينيسيس": "Genesis",
+    "فورد": "Ford", "شيفروليه": "Chevrolet", "جي إم سي": "GMC",
+    "كاديلاك": "Cadillac", "بيوك": "Buick", "جيب": "Jeep",
+    "دودج": "Dodge", "رام": "Ram", "كرايسلر": "Chrysler",
+    "تسلا": "Tesla", "تيسلا": "Tesla", "ريفيان": "Rivian",
+    "لوسيد": "Lucid",
+    "فولكس واجن": "Volkswagen", "فولكس فاجن": "Volkswagen",
+    "أودي": "Audi", "بي إم دبليو": "BMW", "بی ام و": "BMW",
+    "مرسيدس بنز": "Mercedes-Benz", "مرسدس": "Mercedes-Benz",
+    "مرسيدس": "Mercedes-Benz", "بورش": "Porsche",
+    "لاند روفر": "Land Rover", "رنج روفر": "Land Rover",
+    "جاكوار": "Jaguar", "فولفو": "Volvo", "بيجو": "Peugeot",
+    "سيتروين": "Citroën", "رينو": "Renault", "فيات": "Fiat",
+    "ألفا روميو": "Alfa Romeo", "مازيراتي": "Maserati",
+    "فيراري": "Ferrari", "لامبورغيني": "Lamborghini",
+    "بنتلي": "Bentley", "رولز رويس": "Rolls-Royce",
+    "أستون مارتن": "Aston Martin", "مكلارين": "McLaren",
+    "سكودا": "Skoda", "داسيا": "Dacia", "أوبل": "Opel",
+    "بي واي دي": "BYD", "جيلي": "Geely", "شيري": "Chery",
+    "شانجان": "Changan", "هافال": "Haval", "جريت وول": "Great Wall",
+    "إم جي": "MG", "جيتور": "Jetour", "إكسيد": "Exeed",
+    "هونغتشي": "Hongqi", "زيكر": "Zeekr", "شاومي": "Xiaomi",
+    "إكس بنغ": "XPeng", "دونغ فنغ": "Dongfeng", "بايك": "BAIC",
+    "سايك": "SAIC", "ماكسوس": "Maxus", "فاو": "FAW",
+    "أيتو": "AITO", "توغ": "Togg",
+    # Persian spellings / Iran + Saudi regional brands
+    "ایران خودرو": "Iran Khodro", "سایپا": "SAIPA",
+    "پارس خودرو": "Pars Khodro", "کرمان موتور": "Kerman Motor",
+    "بهمن موتور": "Bahman Motor", "زامیاد": "Zamyad",
+    "مدیران خودرو": "Modiran", "سیر موتورز": "Ceer",
+    "چانگان": "Changan", "چری": "Chery", "جیلی": "Geely",
+    "فولکس واگن": "Volkswagen", "آئودی": "Audi",
+    "مرسدس بنز": "Mercedes-Benz", "پژو": "Peugeot",
+    "رنو": "Renault", "ولوو": "Volvo", "بایک": "BAIC",
+    "هایما": "Haima", "لاماری": "Lamari", "فیدلیتی": "Fidelity",
+    "دیگنیتی": "Dignity",
     # China joint ventures (2026-12-28): the compound JV name must win
     # over the Chinese parent alone — earliest-mention matching otherwise
     # attributes "FAW-VW ID. AURA L5" to FAW, "GAC Toyota bZ3X" to GAC and
@@ -1339,6 +1427,17 @@ _JV_COMPOUND_ALIASES = {
     "上汽通用五菱", "上汽通用凯迪拉克", "上汽通用别克",
     "上汽通用雪佛兰", "一汽红旗", "一汽奔腾", "一汽捷达", "东风启辰",
 }
+# Alias lookup on folded Arabic script (هيونداي in a Saudi headline,
+# هیوندای in the alias table — same brand after folding).
+_BRAND_ALIASES_FOLDED = {normalize_arabic_script(k.lower()): v
+                         for k, v in BRAND_ALIASES.items()}
+
+
+def _alias_canonical_brand(alias: str) -> str:
+    return _BRAND_ALIASES_FOLDED.get(
+        normalize_arabic_script(alias.lower()), alias)
+
+
 # Brand names that are also ordinary words: only count them when written
 # like a brand (not lowercase) and followed by a model-ish token, so
 # "smart SUV" / "mini hatchback" / "tank capacity" are not brand mentions.
@@ -1501,6 +1600,7 @@ def detect_brand(text: str, sources: list[dict]) -> tuple[str, str] | None:
     special = _special_brand(text)
     if special:
         return special
+    text = normalize_arabic_script(text)
     # Ambiguous JV parents (SAIC-GM 上汽通用 builds Cadillac/Buick/
     # Chevrolet, DPCA 神龙汽车 builds Peugeot/Citroën): blank the bare
     # compound so the named sub-brand decides instead of the parent.
@@ -1521,12 +1621,21 @@ def detect_brand(text: str, sources: list[dict]) -> tuple[str, str] | None:
         aliases += [a for a, canon in BRAND_ALIASES.items()
                     if normalize_brand_name(canon) in canonical]
         for alias in aliases:
+            alias = normalize_arabic_script(alias)
             # Trailing digits allowed (MG4-style model names). A native
             # alias glued to a Latin model code is the normal CJK headline
             # shape (宝马i3, 红旗EHS4), so it gets no trailing-letter block.
             trailing = r"(?![A-Za-z])" if alias.isascii() else ""
-            m = re.search(r"(?<![A-Za-z0-9-])" + re.escape(alias) + trailing,
-                          text, re.IGNORECASE)
+            if re.search(r"[؀-ۿ]", alias):
+                # Arabic alias must not match inside a longer word
+                # (رام in ترامپ, جیب in عجیب, فاو in تفاوت); the
+                # attached prefixes و/ال (وهيونداي, الهيونداي) are ok.
+                pattern = (r"(?<![A-Za-z0-9\-؀-ۿ])(?:و|ال)?"
+                           + re.escape(alias) + r"(?![؀-ۿ])")
+            else:
+                pattern = (r"(?<![A-Za-z0-9-])" + re.escape(alias)
+                           + trailing)
+            m = re.search(pattern, text, re.IGNORECASE)
             if not m:
                 continue
             if alias.lower() == "seat" and not m.group(0).isupper():
@@ -1537,8 +1646,7 @@ def detect_brand(text: str, sources: list[dict]) -> tuple[str, str] | None:
                     continue
                 if m.group(0).islower() and not (rest[0].isdigit() or rest[0] == "#"):
                     continue
-            brand = normalize_brand_name(
-                BRAND_ALIASES.get(alias.lower(), alias))
+            brand = normalize_brand_name(_alias_canonical_brand(alias))
             cand = (m.start(), -len(alias), brand, source["country"],
                     m.end())
             if best is None or cand[:2] < best[:2]:
@@ -1618,6 +1726,8 @@ _MODEL_PATTERNS = [
     # VW China JV series: "ID. AURA L5" (FAW-VW), "ID. ERA 9X"
     # (SAIC-VW), "ID. UNYX 08" (VW Anhui) — series + code, not just "L5".
     (re.compile(r"(?<![A-Za-z0-9])ID\.\s?(?:AURA|ERA|UNYX|EVO)\s?[A-Z0-9]{1,3}(?![A-Za-z0-9])"), 97),
+    # ALL-CAPS name + trim word: "EADO PLUS" (Changan Saudi launch)
+    (re.compile(r"\b[A-Z]{3,}\s+(?:PLUS|PRO|MAX|ULTRA)\b"), 88),
     # Hyphen codes: "CX-6e" (Changan Mazda), "CR-V", "NX7" style suffixes.
     (re.compile(r"\b[A-Z]{1,3}-\d[A-Za-z]?\b|\b[A-Z]{2}-[A-Z]\b"), 84),
     # Named + number (+ suffix): "Tank 700 GF", "Freelander 8", "Ti 7",
@@ -1694,6 +1804,29 @@ _NATIVE_MODEL_ALIASES = {
     "英仕派": "Inspire",     # Dongfeng Honda Inspire (2027款英仕派)
     "セリカ": "Celica",       # Toyota GR Celica (GRセリカ)
     "レヴエルト": "Revuelto",  # Lamborghini Revuelto (レヴエルト SV)
+    # Arabic/Persian transliterated model names (Saudi/Iran headlines
+    # name the model in Arabic script: بدائل تويوتا لاندكروزر, سایپا آریانو)
+    "لاندكروزر": "Land Cruiser", "لندكروزر": "Land Cruiser",
+    "هايلوكس": "Hilux", "كامري": "Camry", "كورولا": "Corolla",
+    "النترا": "Elantra", "سوناتا": "Sonata", "توسان": "Tucson",
+    "سانتافيه": "Santa Fe", "فينيو": "Venue", "أكسنت": "Accent",
+    "سبورتاج": "Sportage", "سورينتو": "Sorento", "باترول": "Patrol",
+    "صني": "Sunny", "قشقايي": "Qashqai", "إكستريل": "X-Trail",
+    "موستانج": "Mustang", "كورفيت": "Corvette",
+    "إسكاليد": "Escalade", "سيلفرادو": "Silverado", "تاهو": "Tahoe",
+    "يوكن": "Yukon", "رانجلر": "Wrangler", "ديفندر": "Defender",
+    "جولف": "Golf", "باسات": "Passat", "تيغوان": "Tiguan",
+    "أوكتافيا": "Octavia", "داستر": "Duster", "بيجستر": "Bigster",
+    "تونالي": "Tonale", "ستلفيو": "Stelvio", "جوليا": "Giulia",
+    "كايين": "Cayenne", "ماكان": "Macan", "باناميرا": "Panamera",
+    "تايكان": "Taycan", "إمجراند": "Emgrand", "داشينج": "Dashing",
+    "ديزاير": "Dzire", "السفن": "Alsvin",
+    # Iranian domestic models (fa)
+    "دنا": "Dena", "تارا": "Tara", "شاهین": "Shahin",
+    "آریا": "Aria", "آریانو": "Aryano", "کوییک": "Quick",
+    "ساینا": "Saina", "تیبا": "Tiba", "ری را": "Rira",
+    "سفیر": "Safir", "سورن": "Soren", "رانا": "Rana",
+    "فرانتلندر": "Frontlander", "کرولا": "Corolla",
 }
 # Words that mark a string as a headline fragment, not a model name:
 # launch verbs, roundup vocabulary and generic descriptors in the feed
@@ -1714,15 +1847,17 @@ _HEADLINE_WORDS = {
 # "Denza Z", "ORA 5 HEV", "Freelander 8", "Tank 700 GF". Other brand
 # prefixes are stripped ("Zeekr 009" -> "009", "Honda CR-V" -> "CR-V").
 _KEEP_BRAND_PREFIX = {"denza", "ora", "freelander", "tank"}
-_NATIVE_RE = re.compile(r"[぀-ヿ㐀-鿿가-힯]")
+_NATIVE_RE = re.compile(r"[぀-ヿ㐀-鿿가-힯؀-ۿ]")
 
 
 def _native_alias_model(text: str) -> str | None:
     """Known native model alias in text -> Latin model, keeping an adjacent
     Latin prefix/suffix code: GRセリカ -> GR Celica, 神行者8 -> Freelander 8,
     レヴエルト SV -> Revuelto SV, 海鲸全球首秀 -> Haijing."""
-    for native, latin in _NATIVE_MODEL_ALIASES.items():
-        m = re.search(re.escape(native), text)
+    text = normalize_arabic_script(text)
+    for native, latin in sorted(_NATIVE_MODEL_ALIASES.items(),
+                                key=lambda kv: -len(kv[0])):
+        m = re.search(re.escape(normalize_arabic_script(native)), text)
         if not m:
             continue
         prefix = re.search(r"([A-Z]{1,3})\s*$", text[:m.start()])
@@ -1885,7 +2020,7 @@ def model_from_title(title: str, brand: str, summary: str = "") -> str:
     """Extract a clean model name from a headline, or "" when the headline
     names no clean model (roundup, quoted slogan, generic announcement).
     Callers must not invent a model from the headline fragment."""
-    t = re.sub(r"\s+", " ", title).strip()
+    t = normalize_arabic_script(re.sub(r"\s+", " ", title).strip())
     # Drop a "Brand: ... " / "Brand – ..." prefix segment.
     for sep in (":", " – ", " - ", " | "):
         if sep in t:
@@ -2010,6 +2145,7 @@ _SHOWCAR_TERMS = [
     "design study", "designstudie", "studie", "konzeptfahrzeug", "konzeptauto",
     "コンセプトモデル", "コンセプトカー", "概念车", "콘셉트카", "콘셉트 모델",
     "voiture concept", "coche concepto", "auto concetto", "carro conceito",
+    "سيارة اختبارية", "نموذج اختباري", "خودروی مفهومی", "کانسپت",
     "conceptauto", "samochód koncepcyjny", "konsept otomobil", "xe ý tưởng",
     "mobil konsep", "รถต้นแบบ",
 ]
@@ -2019,6 +2155,7 @@ _WORLD_PREMIERE_TERMS = [
     "estreno mundial", "anteprima mondiale", "estreia mundial",
     "wereldpremière", "światowa premiera", "dünya prömiyeri",
     "世界首发", "全球首发", "全球首秀", "世界初公開", "세계 최초 공개",
+    "الظهور العالمي الأول", "التدشين العالمي", "رونمایی جهانی",
     "월드 프리미어", "ra mắt toàn cầu", "debut global", "เปิดตัวระดับโลก",
 ]
 # (aliases, code, label) — aliases matched case-insensitively.
@@ -2063,7 +2200,19 @@ _MARKETS = [
     (["singapore", "singapur"], "SG", "Singapore"),
     (["new zealand", "neuseeland"], "NZ", "New Zealand"),
     (["south africa", "südafrika"], "ZA", "South Africa"),
-    (["saudi arabia"], "SA", "Saudi Arabia"),
+    (["saudi arabia", "السعودية", "المملكة العربية السعودية"],
+     "SA", "Saudi Arabia"),
+    (["qatar", "قطر"], "QA", "Qatar"),
+    (["kuwait", "الكويت"], "KW", "Kuwait"),
+    (["oman", "عمان", "سلطنة عمان"], "OM", "Oman"),
+    (["bahrain", "البحرين"], "BH", "Bahrain"),
+    (["egypt", "مصر"], "EG", "Egypt"),
+    (["morocco", "المغرب"], "MA", "Morocco"),
+    (["iran", "إيران", "ایران"], "IR", "Iran"),
+    (["iraq", "العراق"], "IQ", "Iraq"),
+    (["jordan", "الأردن"], "JO", "Jordan"),
+    (["lebanon", "لبنان"], "LB", "Lebanon"),
+    (["الخليج", "الشرق الأوسط"], "ME", "Middle East"),
     (["united arab emirates", "uae", "dubai"], "AE", "United Arab Emirates"),
     (["austria", "österreich"], "AT", "Austria"),
     (["switzerland", "schweiz"], "CH", "Switzerland"),
@@ -2086,6 +2235,8 @@ _LAUNCH_NEAR = [
     "上市", "発売", "初公開", "ra mắt", "meluncur", "diluncurkan",
     "peluncuran", "เปิดตัว", "tanıtım", "introductie", "wprowadzenie",
     "llega a", "chega a", "introduction in",
+    "إطلاق", "تطلق", "يطلق", "تدشين", "تدشن", "طرح", "عرضه",
+    "رونمایی", "معرفی",
 ]
 
 
@@ -2098,7 +2249,7 @@ def classify_release(title: str, summary: str = "",
     country mention ("lawsuit in Australia blocks the launch" far away,
     brand home country in a dateline) does not invent a market premiere.
     """
-    text = f"{title}. {summary}"
+    text = normalize_arabic_script(f"{title}. {summary}")
     low = text.lower()
     if _contains_any(low, _SHOWCAR_TERMS):
         return "showcar", None
@@ -2116,13 +2267,16 @@ def classify_release(title: str, summary: str = "",
     best = None  # (distance launch<->market, code, label)
     for aliases, code, label in _MARKETS:
         for alias in aliases:
+            alias = normalize_arabic_script(alias)
             for m in re.finditer(re.escape(alias), low):
                 if alias[0].isascii() and (
                         (m.start() > 0 and (low[m.start() - 1].isalnum()))
                         or (m.end() < len(low) and low[m.end()].isalpha())):
                     continue  # part of a longer word, not the market name
                 window = low[max(0, m.start() - 70):m.end() + 70]
-                hits = [abs(window.find(t) - 70) for t in _LAUNCH_NEAR if t in window]
+                hits = [abs(window.find(normalize_arabic_script(t)) - 70)
+                        for t in _LAUNCH_NEAR
+                        if normalize_arabic_script(t) in window]
                 if hits and (best is None or min(hits) < best[0]):
                     best = (min(hits), code, label)
     if best:
@@ -2178,6 +2332,8 @@ _DELIVERIES_TERMS = [
     "bàn giao bắt đầu", "giao xe cho khách", "bắt đầu bàn giao",
     "pengiriman dimulai", "mulai dikirim", "penyerahan ke konsumen",
     "เริ่มส่งมอบ", "ส่งมอบคันแรก",
+    # AR / FA deliveries
+    "بدء التسليم", "تسليم العملاء", "آغاز تحویل", "تحویل به مشتریان",
 ]
 _DELIVERIES_RE = re.compile(
     r"deliveries\b[^.]{0,80}\b(?:begin|begins|start|starts|commence|commences)\b"
@@ -2214,6 +2370,9 @@ _LAUNCH_TERMS = [
     # VI / ID / TH
     "mở bán", "发布", "推出", "diluncurkan", "peluncuran", "meluncur", "mulai dijual",
     "วางจำหน่าย", "เปิดขาย",
+    # AR / FA market launch
+    "إطلاق", "بدء البيع", "طرح في الأسواق", "آغاز فروش", "پیش فروش",
+    "به بازار آمد", "عرضه به بازار",
 ]
 _PREMIERE_TERMS = [
     "unveil", "unveiling", "premiere", "debut", "reveal", "first look",
@@ -2233,6 +2392,8 @@ _PREMIERE_TERMS = [
     "ra mắt", "trình làng", "giới thiệu",
     "diperkenalkan", "perkenalan",
     "เปิดตัว",
+    # AR / FA unveiling
+    "تدشين", "الكشف عن", "الظهور الأول", "رونمایی", "پرده برداری",
 ]
 EVENT_PHASES = ("premiere", "launch", "deliveries", "unknown")
 
@@ -3016,6 +3177,9 @@ _RECENT_LAUNCH_TERMS = [
     "officially launched", "has launched", "launched today",
     "now on sale", "goes on sale", "market launch", "launches in",
     "jetzt erhältlich", "ab sofort erhältlich", "marktstart",
+    # AR/FA launch-day wording (official press only, see caller)
+    "إطلاق رسمي", "تدشين", "وصلت إلى الأسواق", "به بازار آمد",
+    "عرضه شد", "آغاز فروش",
 ]
 _RECENT_LAUNCH_FUTURE = ["即将", "预售", "盲订", "pre-sale", "presale",
                          "will launch", "to launch", "ahead of launch",

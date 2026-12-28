@@ -518,7 +518,7 @@
    "homepageUrl": "https://www.ikco.ir",
    "feedUrl": null,
    "enabled": false,
-   "note": "Probed 2026-12-28: ikco.ir unreachable from research network; fa keyword/brand-alias support missing in crawler. Registry only."
+   "note": "Probed 2026-12-28: ikco.ir unreachable from research network (connection closed), no feed/adapter; fa support present, covered via Iranian news feeds (Akharin Khodro, KhodroDaily, Pedal). Registry only, retest from Actions."
   },
   {
    "brand": "Lada / AvtoVAZ",
@@ -3573,9 +3573,9 @@
    "type": "news",
    "homepageUrl": "https://saudiauto.com.sa/",
    "feedUrl": "https://saudiauto.com.sa/feed/",
-   "enabled": false,
+   "enabled": true,
    "language": "ar",
-   "note": "Feed verified 2026-12-28 (fetched+parsed, recent items) but NOT enabled: crawler has no Arabic release keywords/brand aliases yet, so it would yield ~0 entries. Enable after ar/fa keyword support."
+   "note": "Feed verified 2026-12-28 (fetched+parsed, recent items); enabled same day after ar/fa keyword+alias support landed."
   },
   {
    "brand": "SAIPA",
@@ -3584,7 +3584,7 @@
    "homepageUrl": "https://www.saipacorp.com",
    "feedUrl": null,
    "enabled": false,
-   "note": "Registry only: site unreachable from research network 2026-12-28, fa support missing."
+   "note": "Probed 2026-12-28: saipacorp.com unreachable from research network (connection closed), no feed/adapter; fa support present, covered via Iranian news feeds. Registry only, retest from Actions."
   },
   {
    "brand": "Pars Khodro",
@@ -3593,7 +3593,7 @@
    "homepageUrl": null,
    "feedUrl": null,
    "enabled": false,
-   "note": "SAIPA subsidiary; registry only (see SAIPA)."
+   "note": "SAIPA subsidiary; registry only (see SAIPA), covered via Iranian news feeds."
   },
   {
    "brand": "Innoson",
@@ -3639,6 +3639,199 @@
    "feedUrl": null,
    "enabled": false,
    "note": "Registry only: no verified feed/adapter probed 2026-12-28."
+  },
+  {
+   "brand": "Almuraba",
+   "name": "Almuraba",
+   "country": "Saudi Arabia",
+   "type": "news",
+   "homepageUrl": "https://www.almuraba.net/",
+   "feedUrl": "https://www.almuraba.net/feed/",
+   "enabled": true,
+   "language": "ar",
+   "note": "Saudi auto news (المربع نت); feed verified 2026-12-28 (fetched+parsed, recent items)."
+  },
+  {
+   "brand": "Akharin Khodro",
+   "name": "Akharin Khodro",
+   "country": "Iran",
+   "type": "news",
+   "homepageUrl": "https://akharinkhodro.ir/",
+   "feedUrl": "https://akharinkhodro.ir/feed/",
+   "enabled": true,
+   "language": "fa",
+   "note": "Iranian auto news (آخرین خودرو); feed verified 2026-12-28 (fetched+parsed, recent items)."
+  },
+  {
+   "brand": "KhodroDaily",
+   "name": "KhodroDaily",
+   "country": "Iran",
+   "type": "news",
+   "homepageUrl": "https://khodrodaily.ir/",
+   "feedUrl": "https://khodrodaily.ir/feed/",
+   "enabled": true,
+   "language": "fa",
+   "note": "Iranian auto news (خودرودیلی); feed verified 2026-12-28 (fetched+parsed, recent items)."
+  },
+  {
+   "brand": "Pedal",
+   "name": "Pedal",
+   "country": "Iran",
+   "type": "news",
+   "homepageUrl": "https://pedal.ir/",
+   "feedUrl": "https://pedal.ir/feed/",
+   "enabled": true,
+   "language": "fa",
+   "note": "Iranian auto news (پدال); feed verified 2026-12-28 (fetched+parsed, 150 items, some advertorial noise filtered by relevance rules)."
+  },
+  {
+   "brand": "Ceer",
+   "country": "Saudi Arabia",
+   "type": "oem",
+   "homepageUrl": "https://ceermotors.com/",
+   "feedUrl": null,
+   "enabled": false,
+   "note": "Saudi EV brand (PIF); probed 2026-12-28: no RSS (404), marketing site only. Registry only, covered via Saudi news feeds."
+  },
+  {
+   "brand": "Kerman Motor",
+   "country": "Iran",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false,
+   "note": "Iranian assembler (JAC/Chery models); registry only 2026-12-28, covered via Iranian news feeds."
+  },
+  {
+   "brand": "Bahman Motor",
+   "country": "Iran",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false,
+   "note": "Iranian assembler; registry only 2026-12-28, covered via Iranian news feeds."
+  },
+  {
+   "brand": "Zamyad",
+   "country": "Iran",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false,
+   "note": "SAIPA pickup subsidiary; registry only 2026-12-28, covered via Iranian news feeds."
+  },
+  {
+   "brand": "Modiran",
+   "country": "Iran",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false,
+   "note": "Modiran Vehicle Manufacturing (Chery assembler, MVM/Fownix); registry only 2026-12-28, covered via Iranian news feeds."
+  },
+  {
+   "brand": "Lamari",
+   "country": "Iran",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false,
+   "note": "Iranian brand (Dongfeng-based, Arian Motor); registry only 2026-12-28."
+  },
+  {
+   "brand": "Fidelity",
+   "country": "Iran",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false,
+   "note": "Bahman Motor brand (Jetour-based); registry only 2026-12-28."
+  },
+  {
+   "brand": "Dignity",
+   "country": "Iran",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false,
+   "note": "Bahman Motor brand (Dongfeng-based); registry only 2026-12-28."
+  },
+  {
+   "brand": "ArabGT",
+   "name": "ArabGT",
+   "country": "United Arab Emirates",
+   "type": "news",
+   "homepageUrl": "https://www.arabgt.com/",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "ar",
+   "note": "Probed 2026-12-28: JS site, /feed/ returns HTML, no RSS. Registry only."
+  },
+  {
+   "brand": "YallaMotor",
+   "name": "YallaMotor",
+   "country": "United Arab Emirates",
+   "type": "news",
+   "homepageUrl": "https://www.yallamotor.com/",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "ar",
+   "note": "Probed 2026-12-28: 403 for crawler UA. Registry only, retest from Actions."
+  },
+  {
+   "brand": "DriveArabia",
+   "name": "DriveArabia",
+   "country": "United Arab Emirates",
+   "type": "news",
+   "homepageUrl": "https://www.drivearabia.com/",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "en",
+   "note": "Probed 2026-12-28: 403 for crawler UA. Registry only, retest from Actions."
+  },
+  {
+   "brand": "ContactCars",
+   "name": "ContactCars",
+   "country": "Egypt",
+   "type": "news",
+   "homepageUrl": "https://www.contactcars.com/",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "ar",
+   "note": "Egyptian auto portal; probed 2026-12-28: 403 for crawler UA. Registry only, retest from Actions."
+  },
+  {
+   "brand": "Moteur.ma",
+   "name": "Moteur.ma",
+   "country": "Morocco",
+   "type": "news",
+   "homepageUrl": "https://www.moteur.ma/",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "fr",
+   "note": "Moroccan auto portal (fr); probed 2026-12-28: no RSS (/feed/ returns HTML). Registry only."
+  },
+  {
+   "brand": "Khodrobank",
+   "name": "Khodrobank",
+   "country": "Iran",
+   "type": "news",
+   "homepageUrl": "https://www.khodrobank.com/",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "fa",
+   "note": "Iranian auto news; probed 2026-12-28: no RSS (404). Registry only."
+  },
+  {
+   "brand": "Asbe Bokhar",
+   "name": "Asbe Bokhar",
+   "country": "Iran",
+   "type": "news",
+   "homepageUrl": "https://asbe-bokhar.com/",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "fa",
+   "note": "Iranian auto news; probed 2026-12-28: 418 reauthentication required for crawler UA. Registry only."
   }
  ]
 }
