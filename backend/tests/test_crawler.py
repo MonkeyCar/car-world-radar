@@ -782,6 +782,67 @@ class TestRejection(unittest.TestCase):
         ids = {r["id"] for r in out["releases"]}
         self.assertEqual(ids, {"d", "e"})
 
+    def test_sanitation_aligned_with_gate(self):
+        # 2026-12-28 run 52294721732: gate failed on per-entry junk
+        # sanitation did not check. Every gate violation class must
+        # now be sanitation-droppable (or repaired) in merge().
+        def entry(eid, brand, model, original, **kw):
+            e = {"id": eid, "brand": brand, "model": model,
+                 "isDemo": False, "releaseKind": None, "market": None,
+                 "eventPhase": "launch", "eventName": None,
+                 "eventCity": None, "createdAt": "2026-12-28",
+                 "details": None, "imageUrl": None, "imageSource": None,
+                 "imageCreditUrl": None, "imageOriginalUrl": None,
+                 "confidence": "likely",
+                 "source": {"name": "News", "url": "https://x.example/a"},
+                 "sources": [{"name": "News",
+                              "url": "https://x.example/a"}],
+                 "releaseDate": {"start": "2027-01-01",
+                                 "end": "2027-01-31",
+                                 "precision": "month",
+                                 "label": "January 2027"},
+                 "description": {"original": original, "en": "x",
+                                 "de": "x", "method": "auto"}}
+            e.update(kw)
+            return e
+        sources = [{"brand": "Honda", "country": "Japan", "type": "oem",
+                    "name": "Honda", "enabled": True},
+                   {"brand": "Volkswagen", "country": "Germany",
+                    "type": "oem", "name": "VW", "enabled": True}]
+        existing = {"releases": [
+            # brand undetectable in headline (Honda best-5 listicle)
+            entry("a", "Honda", "2026年のベスト5",
+                  "自動車評論家が厳選する5台!! 2026年のベスト5"),
+            # photo without credit: repaired from source, kept
+            entry("b", "Honda", "Vezel", "Honda Vezel launches in 2027",
+                  imageUrl="https://x.example/p.jpg", imageSource="Honda"),
+            # details unioned from a merged twin: extra specs kept
+            entry("c", "Honda", "Vezel RS", "Honda Vezel RS SUV 2027",
+                  details={"vehicleType": "SUV", "powerPs": 186}),
+            # details contradicting the original: repaired, kept
+            entry("d", "Honda", "Vezel X",
+                  "Honda Vezel X SUV with 150 PS in 2027",
+                  details={"vehicleType": "SUV", "powerPs": 999}),
+            # ID. Cross: brand via ID. prefix, kept
+            entry("e", "Volkswagen", "ID. Cross",
+                  "The new ID. Cross will be launched in autumn 2027"),
+            # manual entry with photo/no credit: kept + repaired
+            entry("f", "Honda", "Vezel M", "Honda Vezel M 2027",
+                  imageUrl="https://x.example/p.jpg", imageSource="Honda",
+                  description={"original": "Honda Vezel M 2027",
+                               "en": "x", "de": "x", "method": "manual"}),
+        ]}
+        out = crawler.merge(existing, [], sources=sources)
+        by_id = {r["id"]: r for r in out["releases"]}
+        self.assertEqual(set(by_id), {"b", "c", "d", "e", "f"})
+        self.assertEqual(by_id["d"]["details"]["powerPs"], 150)
+        self.assertEqual(by_id["b"]["imageCreditUrl"],
+                         "https://x.example/a")
+        self.assertEqual(by_id["f"]["imageCreditUrl"],
+                         "https://x.example/a")
+        for r in out["releases"]:
+            self.assertEqual(crawler.gate_violations(r, sources), [])
+
     def test_rejection_multilingual(self):
         for title, reason in [
                 ("Formel-1-Auto feiert Premiere", "motorsport"),
@@ -1234,80 +1295,36 @@ class TestCurrentDataQualityGate(unittest.TestCase):
             self.assertIsNone(r["confidence"])
             self.assertEqual(r["eventPhase"], "unknown")
 
-    def test_confidence_and_sources_backfilled(self):
+    def test_per_entry_gate_violations_none(self):
+        # Single source of truth: crawler.gate_violations() is what
+        # merge() sanitation drops on, so per-entry junk can never
+        # again pass sanitation and then fail this gate (2026-12-28:
+        # details unioned from a merged twin, feed-declared photos
+        # without credit URL, brand-undetectable headlines).
         for r in self.releases:
-            self.assertIn(r["confidence"],
-                          ("confirmed", "likely", "rumour"))
-            self.assertEqual(r["sources"][0], r["source"])
-            self.assertTrue(r["source"]["url"].startswith("http"))
-
-    def test_event_phase_backfilled(self):
-        for r in self.releases:
-            self.assertIn(r["eventPhase"], crawler.EVENT_PHASES)
-            if r["releaseKind"] in ("world_premiere", "showcar"):
-                self.assertEqual(r["eventPhase"], "premiere")
-            if r["releaseKind"] == "market_premiere":
-                self.assertIn(r["eventPhase"],
-                              ("premiere", "launch", "deliveries"))
+            with self.subTest(entry=f"{r['brand']} {r['model']}"):
+                self.assertEqual(
+                    crawler.gate_violations(r, self.sources), [])
         nuvolari = next(r for r in self.releases
                         if r["brand"] == "Audi" and r["model"] == "Nuvolari")
         self.assertIsNone(nuvolari["releaseKind"])
         self.assertEqual(nuvolari["eventPhase"], "deliveries")
-
-    def test_details_and_image_source_backfilled(self):
-        for r in self.releases:
-            with self.subTest(entry=f"{r['brand']} {r['model']}"):
-                # Details come from the stored original; editorially
-                # corrected entries (manual descriptions) may refine them.
-                if r["description"].get("method") != "manual":
-                    # Highlights may be unioned in from a merged
-                    # duplicate report, so they need not be derivable
-                    # from the primary original alone; every other
-                    # detail field must match extraction exactly.
-                    stored = dict(r["details"] or {})
-                    highlights = stored.pop("highlights", [])
-                    self.assertIsInstance(highlights, list)
-                    extracted = dict(crawler.extract_details(
-                        r["description"]["original"]) or {})
-                    extracted.pop("highlights", None)
-                    self.assertEqual(stored or None, extracted or None)
-                self.assertIn("imageSource", r)
-                self.assertEqual(r["imageUrl"] is None,
-                                 r["imageSource"] is None)
-                # Photo attribution travels with the photo.
-                self.assertIn("imageCreditUrl", r)
-                if r["imageUrl"]:
-                    self.assertTrue(r["imageCreditUrl"].startswith("http"))
-                # Description in both UI languages (step: translations).
-                self.assertTrue(r["description"]["en"])
-                self.assertTrue(r["description"]["de"])
-        audi = next(r for r in self.releases
-                    if r["brand"] == "Audi" and r["model"] == "Nuvolari")
-        self.assertEqual(audi["details"]["powerPs"], 1001)
+        self.assertEqual(nuvolari["details"]["powerPs"], 1001)
         # Official Audi press photo (og:image of the press release,
         # backfilled 2026-12-26; crawler fetches it for new OEM entries).
-        self.assertTrue("uploads.audi.com" in audi["imageUrl"]
-                            or audi["imageUrl"].startswith("assets/photos/"))
-        self.assertEqual(audi["imageSource"], "Audi")
-        self.assertIn("audi.com/en/media-releases", audi["imageCreditUrl"])
+        self.assertTrue("uploads.audi.com" in nuvolari["imageUrl"]
+                        or nuvolari["imageUrl"].startswith("assets/photos/"))
+        self.assertEqual(nuvolari["imageSource"], "Audi")
+        self.assertIn("audi.com/en/media-releases",
+                      nuvolari["imageCreditUrl"])
 
     def test_no_duplicates_in_current_data(self):
         _deduped, merged = crawler.dedupe_releases(self.releases)
         self.assertEqual(merged, 0)
 
-    def test_real_entries_pass_new_filters(self):
-        for r in self.releases:
-            original = r["description"]["original"]
-            title = original[:160]
-            with self.subTest(entry=f"{r['brand']} {r['model']}"):
-                self.assertIsNone(crawler.rejection_reason(
-                    {"title": title, "summary": original}))
-                detected = crawler.detect_brand(title, self.sources)
-                if r["brand"] == "EMTA":
-                    continue  # brand not named in source headline;
-                    # editorially identified (Chery-backed EMT venture)
-                self.assertIsNotNone(detected)
-                self.assertEqual(detected[0], r["brand"])
+    def test_no_duplicate_ids_in_current_data(self):
+        ids = [r["id"] for r in self.releases]
+        self.assertEqual(len(ids), len(set(ids)))
 
 class TestClassifyVariant(unittest.TestCase):
     def variant(self, title, summary="", model=""):

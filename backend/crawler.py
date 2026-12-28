@@ -1587,6 +1587,54 @@ def _special_brand(text: str) -> tuple[str, str] | None:
     return (best[1], best[2]) if best else None
 
 
+
+_BRAND_ALIAS_CACHE: dict = {}
+
+
+def _brand_alias_patterns(sources: list[dict]):
+    """Compiled (regex, alias, brand, country) for every OEM/social
+    brand alias, cached per sources list. detect_brand() runs per
+    feed item and now per entry in merge sanitation; rebuilding the
+    alias regexes each call made that minutes-slow."""
+    key = id(sources)
+    cached = _BRAND_ALIAS_CACHE.get(key)
+    if cached is not None and cached[0] is sources:
+        return cached[1]
+    patterns = []
+    for source in sources:
+        # OEM press feeds and official social channels (e.g. YouTube)
+        # both register their brand; news outlets never do.
+        if source.get("type") not in ("oem", "social"):
+            continue
+        aliases = [a.strip() for a in source["brand"].split(" / ")]
+        canonical = {normalize_brand_name(a) for a in aliases}
+        canonical.add(normalize_brand_name(source["brand"]))
+        aliases += [a for a, canon in BRAND_ALIASES.items()
+                    if normalize_brand_name(canon) in canonical]
+        for alias in aliases:
+            alias = normalize_arabic_script(alias)
+            # Trailing digits allowed (MG4-style model names). A native
+            # alias glued to a Latin model code is the normal CJK
+            # headline shape (宝马i3, 红旗EHS4), so no trailing block.
+            trailing = r"(?![A-Za-z])" if alias.isascii() else ""
+            if re.search(r"[؀-ۿ]", alias):
+                # Arabic alias must not match inside a longer word
+                # (رام in ترامپ, جیب in عجیب, فاو in تفاوت); the
+                # attached prefixes و/ال (وهيونداي, الهيونداي) are ok.
+                pattern = (r"(?<![A-Za-z0-9\-؀-ۿ])(?:و|ال)?"
+                           + re.escape(alias) + r"(?![؀-ۿ])")
+            else:
+                pattern = (r"(?<![A-Za-z0-9-])" + re.escape(alias)
+                           + trailing)
+            patterns.append((re.compile(pattern, re.IGNORECASE), alias,
+                             normalize_brand_name(
+                                 _alias_canonical_brand(alias)),
+                             source["country"]))
+    _BRAND_ALIAS_CACHE.clear()
+    _BRAND_ALIAS_CACHE[key] = (sources, patterns)
+    return patterns
+
+
 def detect_brand(text: str, sources: list[dict]) -> tuple[str, str] | None:
     """Find a known OEM brand in a news headline/summary.
 
@@ -1610,49 +1658,23 @@ def detect_brand(text: str, sources: list[dict]) -> tuple[str, str] | None:
                   r"神龙汽车|(?<![A-Za-z])DPCA(?![A-Za-z])",
                   lambda m: " " * len(m.group(0)), text, flags=re.IGNORECASE)
     best = None  # (position, -len(alias), brand, country, end)
-    for source in sources:
-        # OEM press feeds and official social channels (e.g. YouTube) both
-        # register their brand; news outlets never do.
-        if source.get("type") not in ("oem", "social"):
+    for regex, alias, brand, country in _brand_alias_patterns(sources):
+        m = regex.search(text)
+        if not m:
             continue
-        aliases = [a.strip() for a in source["brand"].split(" / ")]
-        canonical = {normalize_brand_name(a) for a in aliases}
-        canonical.add(normalize_brand_name(source["brand"]))
-        aliases += [a for a, canon in BRAND_ALIASES.items()
-                    if normalize_brand_name(canon) in canonical]
-        for alias in aliases:
-            alias = normalize_arabic_script(alias)
-            # Trailing digits allowed (MG4-style model names). A native
-            # alias glued to a Latin model code is the normal CJK headline
-            # shape (宝马i3, 红旗EHS4), so it gets no trailing-letter block.
-            trailing = r"(?![A-Za-z])" if alias.isascii() else ""
-            if re.search(r"[؀-ۿ]", alias):
-                # Arabic alias must not match inside a longer word
-                # (رام in ترامپ, جیب in عجیب, فاو in تفاوت); the
-                # attached prefixes و/ال (وهيونداي, الهيونداي) are ok.
-                pattern = (r"(?<![A-Za-z0-9\-؀-ۿ])(?:و|ال)?"
-                           + re.escape(alias) + r"(?![؀-ۿ])")
-            else:
-                pattern = (r"(?<![A-Za-z0-9-])" + re.escape(alias)
-                           + trailing)
-            m = re.search(pattern, text, re.IGNORECASE)
-            if not m:
+        if alias.lower() == "seat" and not m.group(0).isupper():
+            continue  # "six-seat" etc. is not the Spanish brand
+        if alias.lower() in _GENERIC_BRAND_WORDS:
+            rest = text[m.end():].lstrip()
+            if not rest or not (rest[0].isupper() or rest[0].isdigit() or rest[0] == "#"):
                 continue
-            if alias.lower() == "seat" and not m.group(0).isupper():
-                continue  # "six-seat" etc. is not the Spanish brand
-            if alias.lower() in _GENERIC_BRAND_WORDS:
-                rest = text[m.end():].lstrip()
-                if not rest or not (rest[0].isupper() or rest[0].isdigit() or rest[0] == "#"):
-                    continue
-                if m.group(0).islower() and not (rest[0].isdigit() or rest[0] == "#"):
-                    continue
-            brand = normalize_brand_name(_alias_canonical_brand(alias))
-            cand = (m.start(), -len(alias), brand, source["country"],
-                    m.end())
-            if best is None or cand[:2] < best[:2]:
-                best = cand
+            if m.group(0).islower() and not (rest[0].isdigit() or rest[0] == "#"):
+                continue
+        cand = (m.start(), -len(alias), brand, country, m.end())
+        if best is None or cand[:2] < best[:2]:
+            best = cand
     if best is None:
-        if re.search(r"\bID\.[A-Za-z0-9]", text):
+        if re.search(r"\bID\.\s?[A-Za-z0-9]", text):
             return ("Volkswagen", "Germany")
         return None
     return (_sub_brand_override(text, best[2], best[4], sources)
@@ -3493,7 +3515,9 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
                 confidence = "rumour"
             fresh += 1
             image_url = press_image(source, item)
-            image_credit_url = None
+            # Attribution always travels with the photo (gate requires
+            # it); feed-declared images credit the article itself.
+            image_credit_url = item["link"] if image_url else None
             if not image_url and og_image_fn is not None:
                 # Feed declared no image (typical for OEM press feeds):
                 # one polite fetch of the official press page for its
@@ -3516,7 +3540,7 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
                 "imageSource": (source.get("brand") or label)
                                if image_url else None,
                 # Official press page the photo came from (attribution
-                # link in the detail view); None for feed-declared images.
+                # link in the detail view).
                 "imageCreditUrl": image_credit_url,
                 # Remote original once the photo is localised/resized
                 # into assets/photos/ (localize_images); None until then.
@@ -3936,8 +3960,89 @@ def dedupe_releases(releases: list[dict],
     return kept, merged
 
 
+
+def gate_violations(entry: dict, sources: list[dict] | None = None,
+                    for_sanitation: bool = False) -> list[str]:
+    """Per-entry data-quality-gate checks (single source of truth).
+
+    The workflow gate (TestCurrentDataQualityGate) and merge()
+    sanitation both use this, so any per-entry junk the gate would
+    reject is dropped+logged by sanitation instead of failing the
+    whole crawl run (2026-12-28, twice). Structural corruption
+    (demo entries, duplicate ids/entries, stale note) stays gate-only.
+    for_sanitation skips description en/de: enrich_descriptions()
+    fills those after merge(), before the gate runs.
+    """
+    violations = []
+    desc = entry.get("description") or {}
+    original = desc.get("original", "")
+    if entry.get("confidence") not in ("confirmed", "likely", "rumour"):
+        violations.append("confidence")
+    sources_list = entry.get("sources") or []
+    source = entry.get("source") or {}
+    if not sources_list or sources_list[0] != source:
+        violations.append("sources-mismatch")
+    if not str(source.get("url") or "").startswith("http"):
+        violations.append("source-url")
+    if entry.get("eventPhase") not in EVENT_PHASES:
+        violations.append("eventPhase")
+    if entry.get("releaseKind") in ("world_premiere", "showcar") \
+            and entry.get("eventPhase") != "premiere":
+        violations.append("premiere-phase")
+    if entry.get("releaseKind") == "market_premiere" \
+            and entry.get("eventPhase") not in ("premiere", "launch",
+                                                "deliveries"):
+        violations.append("market-premiere-phase")
+    # Details: a merged duplicate twin may legitimately contribute
+    # specs the primary original does not state (union), so extra
+    # fields are fine — contradicting the primary original is not.
+    if desc.get("method") != "manual":
+        stored = dict(entry.get("details") or {})
+        stored.pop("highlights", None)
+        extracted = dict(extract_details(original) or {})
+        extracted.pop("highlights", None)
+        for key, value in extracted.items():
+            if key not in stored or stored[key] == value:
+                continue
+            if key == "drivetrain" and isinstance(stored[key], str) \
+                    and set(value.split(" + ")) <= set(
+                        stored[key].split(" + ")):
+                continue  # twin added a drivetrain variant
+            if key == "price" and isinstance(stored[key], dict) \
+                    and stored[key].get("amount") == value.get("amount") \
+                    and stored[key].get("currency") == value.get("currency"):
+                continue  # approx/range enrichment
+            violations.append(f"details-contradiction:{key}")
+    if bool(entry.get("imageUrl")) != bool(entry.get("imageSource")):
+        violations.append("image-source-mismatch")
+    if entry.get("imageUrl") and not str(
+            entry.get("imageCreditUrl") or "").startswith("http"):
+        violations.append("image-credit")
+    if not for_sanitation and not (desc.get("en") and desc.get("de")):
+        violations.append("description-languages")
+    reason = rejection_reason({"title": original[:160],
+                               "summary": original})
+    if reason:
+        violations.append(f"rejected:{reason}")
+    model = (entry.get("model") or "").strip()
+    if model.lower() == (entry.get("brand") or "").lower():
+        violations.append("model-is-brand")
+    if re.search(r"\b(jutaan|million|millones)\b", model, re.IGNORECASE):
+        violations.append("price-as-model")
+    if sources is not None and entry.get("brand") != "EMTA":
+        # EMTA: brand not named in source headline; editorially
+        # identified (Chery-backed EMT venture).
+        detected = detect_brand(original[:160], sources)
+        if detected is None:
+            violations.append("brand-undetectable")
+        elif detected[0] != entry.get("brand"):
+            violations.append(f"brand-mismatch:{detected[0]}")
+    return violations
+
+
 def merge(existing: dict, new_entries: list[dict],
-          blocked_ids: set[str] | None = None) -> dict:
+          blocked_ids: set[str] | None = None,
+          sources: list[dict] | None = None) -> dict:
     blocked = blocked_ids or set()
     by_id = {r["id"]: r for r in existing.get("releases", [])
              if r["id"] not in blocked}
@@ -4100,6 +4205,53 @@ def merge(existing: dict, new_entries: list[dict],
         kept_entries,
         existing_ids={r["id"] for r in existing.get("releases", [])},
         new_ids={e["id"] for e in new_entries}, today=today)
+    # Dedupe until stable so the gate's no-duplicates check can never
+    # find a pair merge() itself left behind.
+    for _ in range(3):
+        deduped, extra = dedupe_releases(deduped, today=today)
+        if not extra:
+            break
+        merged_count += extra
+    # Final sanitation, aligned with the workflow quality gate via
+    # gate_violations(): repair what is repairable (photo credit =
+    # source article), drop+log per-entry junk. Manual/demo entries
+    # are exempt from dropping — a human put them there — but still
+    # get the credit repair. This is what keeps a junk candidate
+    # from failing the whole run at the gate (2026-12-28 x2).
+    # Only on a real crawl run (sources given, as main() does): unit
+    # merges with minimal fixtures keep the legacy behaviour above.
+    final_entries = []
+    for entry in deduped if sources is not None else []:
+        if entry.get("imageUrl") and not str(
+                entry.get("imageCreditUrl") or "").startswith("http"):
+            entry["imageCreditUrl"] = (entry.get("source") or {}).get("url")
+        desc = entry.get("description") or {}
+        if entry.get("isDemo") or desc.get("method") == "manual":
+            final_entries.append(entry)
+            continue
+        violations = gate_violations(entry, sources, for_sanitation=True)
+        if violations and all(v.startswith("details-contradiction")
+                              for v in violations):
+            # A merged twin's specs contradicting the primary original
+            # (e.g. a different price): repair to the primary's own
+            # extraction instead of dropping a real entry.
+            highlights = (entry.get("details") or {}).get("highlights")
+            entry["details"] = extract_details(
+                desc.get("original", ""))
+            if highlights:
+                entry["details"] = {**(entry["details"] or {}),
+                                    "highlights": highlights}
+            print(f"  - sanitation repair {entry.get('brand')} "
+                  f"{entry.get('model')}: {', '.join(violations)}")
+            violations = gate_violations(entry, sources,
+                                         for_sanitation=True)
+        if violations:
+            print(f"  - sanitation drop {entry.get('brand')} "
+                  f"{entry.get('model')}: {', '.join(violations)}")
+            continue
+        final_entries.append(entry)
+    if sources is not None:
+        deduped = final_entries
     if merged_count:
         print(f"Duplicate merging: {merged_count} entr"
               f"{'y' if merged_count == 1 else 'ies'} merged into existing "
@@ -4193,7 +4345,8 @@ def main() -> int:
     output_path = Path(args.output)
     existing = json.loads(output_path.read_text(encoding="utf-8")) if output_path.exists() \
         else {"schemaVersion": 1, "releases": []}
-    merged = merge(existing, new_entries, load_blocklist(Path(args.blocklist)))
+    merged = merge(existing, new_entries,
+                   load_blocklist(Path(args.blocklist)), sources=sources)
     if not args.dry_run:
         # Backfill/retry descriptions for older entries (cached in the
         # data file; template fallbacks get a few retries across runs).
