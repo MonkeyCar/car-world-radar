@@ -245,6 +245,21 @@
    "id": "crawl-2a91d33089c4",
    "reason": "Duplicate of Subaru Uncharted Wilderness (crawl-4cb83faeb82f): Wilderness trim of the Uncharted EV, same 5 Jan 2027 debut (Car and Driver); merged 2026-12-28",
    "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-fadebac93d1b",
+   "reason": "Duplicate of Mazda 3 Hot Hatch Prototype (same Tokyo Auto Salon car)",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-d57572257217",
+   "reason": "Topy Industries wheel launch, Suzuki Jimny Nomad demo car only - supplier junk",
+   "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-476cf3cc32fa",
+   "reason": "Hyundai Pleos 27 developer conference, no vehicle release",
+   "removedAt": "2026-12-28"
   }
  ]
 }

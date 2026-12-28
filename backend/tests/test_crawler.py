@@ -2312,3 +2312,32 @@ class TestPressAdapters(unittest.TestCase):
         item = {"title": "Mercedes-AMG Motorsport unveils 2027 driver "
                          "line-up", "summary": "", "link": "https://x"}
         self.assertEqual(crawler.rejection_reason(item), "motorsport")
+
+    def test_recent_official_jv_launch_kept(self):
+        from datetime import date
+        item = {"title": "10.99万起！一汽-大众ID. AURA L5上市",
+                "summary": "", "published": "2026-12-17"}
+        d = crawler.recent_launch_date(item, True, today=date(2026, 12, 28))
+        self.assertEqual(d["start"], "2026-12-17")
+        # old adapter backlog and news sources stay out
+        old = dict(item, published="2026-09-20")
+        self.assertIsNone(crawler.recent_launch_date(
+            old, True, today=date(2026, 12, 28)))
+        self.assertIsNone(crawler.recent_launch_date(
+            item, False, today=date(2026, 12, 28)))
+        self.assertEqual(
+            crawler.model_from_title(item["title"], "Volkswagen"),
+            "ID. AURA L5")
+        self.assertEqual(crawler.model_from_title(
+            "有面有派，2027款英仕派焕新上市", "Honda"), "Inspire")
+
+    def test_supplier_wheels_and_mazda_duplicate(self):
+        item = {"title": "トピー実業、来春発売の新作ホイールを先行披露へ",
+                "summary": "新作デモカー『ジムニーノマド』", "link": "https://x"}
+        self.assertEqual(crawler.rejection_reason(item),
+                         "supplier-component")
+        a = {"brand": "Mazda", "model": "3",
+             "releaseDate": {"start": "2027-01-15", "end": "2027-01-15"}}
+        b = {"brand": "Mazda", "model": "3 Hot Hatch Prototype",
+             "releaseDate": {"start": "2027-01-15", "end": "2027-01-15"}}
+        self.assertTrue(crawler.is_duplicate(a, b))

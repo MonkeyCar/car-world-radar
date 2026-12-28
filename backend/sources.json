@@ -1,3307 +1,3310 @@
 {
-  "note": "Curated source registry. Only enabled sources with a verified feedUrl or a verified HTML/JSON press adapter (adapter field, headlines/links/dates only, robots.txt honoured, no bot-wall/login bypass; added 2026-12-28) are fetched (once per daily run, conditional requests/content hash, 2s pacing). Verified 2026-12-25: OEM press feeds, official OEM YouTube channels (social), and non-English news feeds across many languages; see README 'Sources' for coverage and gaps. News-type: brand/country detected from headline. Social/oem: brand is the source brand. Do not guess RSS URLs.",
-  "sources": [
-    {
-      "brand": "BYD",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": "https://www.byd.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "NIO",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": "https://www.nio.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "XPeng",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": "https://www.xpeng.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Li Auto",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": "https://www.lixiang.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Geely",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": "https://www.geely.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Zeekr",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": "https://www.zeekrlife.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "SAIC / MG",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": "https://www.saicmotor.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Great Wall / Haval",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": "https://www.gwm.com.cn",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Changan",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": "https://www.changan.com.cn",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Chery / Omoda / Jaecoo",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": "https://www.cheryinternational.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Leapmotor",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": "https://www.leapmotor.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Xiaomi Auto",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": "https://www.xiaomiev.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Volkswagen",
-      "country": "Germany",
-      "type": "oem",
-      "homepageUrl": "https://www.volkswagen-newsroom.com/en",
-      "feedUrl": "https://www.volkswagen-newsroom.com/en/feeds/press-releases",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "BMW",
-      "country": "Germany",
-      "type": "oem",
-      "homepageUrl": "https://newsroom.bmwgroup.com/global/",
-      "feedUrl": "https://newsroom.bmwgroup.com/feed/",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Mercedes-Benz",
-      "country": "Germany",
-      "type": "oem",
-      "homepageUrl": "https://media.mercedes-benz.com",
-      "feedUrl": null,
-      "enabled": true,
-      "language": "en",
-      "adapter": {
-        "kind": "html",
-        "url": "https://media.mercedes-benz.com/en",
-        "linkPattern": "^/article/[0-9a-f-]+$",
-        "datePattern": "[A-Z][a-z]+ \\d{1,2}, \\d{4}",
-        "titleStripPattern": "^(Press information\\s+)?[^,]+,\\s*[A-Z][a-z]+ \\d{1,2}, \\d{4}\\s+|\\s*\\d+\\s+Pictures\\b.*$|\\s*\\d+\\s+Documents?\\b.*$"
-      },
-      "verifiedAt": "2026-12-28",
-      "note": "HTML press adapter verified 2026-12-28: Mercedes-Benz Media list, server-rendered; robots.txt Allow:/."
-    },
-    {
-      "brand": "Audi",
-      "country": "Germany",
-      "type": "oem",
-      "homepageUrl": "https://www.audi-mediacenter.com/en",
-      "feedUrl": "https://www.audi.com/en/feeds/media-releases",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Porsche",
-      "country": "Germany",
-      "type": "oem",
-      "homepageUrl": "https://newsroom.porsche.com",
-      "feedUrl": null,
-      "enabled": true,
-      "language": "en",
-      "adapter": {
-        "kind": "html",
-        "url": "https://newsroom.porsche.com/en/press-releases.html",
-        "linkPattern": "/en/\\d{4}/[^\\\"']+\\.html$",
-        "datePattern": "\\d{2}/\\d{2}/\\d{4}"
-      },
-      "verifiedAt": "2026-12-28",
-      "note": "HTML press adapter verified 2026-12-28: Porsche Newsroom press-release list, server-rendered teasers; robots.txt allow:/."
-    },
-    {
-      "brand": "Opel",
-      "country": "Germany",
-      "type": "oem",
-      "homepageUrl": "https://www.media.stellantis.com/em-en/opel",
-      "feedUrl": "https://www.media.stellantis.com/em-en/opel/rss",
-      "enabled": true,
-      "name": "Opel Media",
-      "language": "en"
-    },
-    {
-      "brand": "Toyota",
-      "country": "Japan",
-      "type": "oem",
-      "homepageUrl": "https://global.toyota/en/newsroom/",
-      "feedUrl": "https://global.toyota/export/en/allnews_rss.xml",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Honda",
-      "country": "Japan",
-      "type": "oem",
-      "homepageUrl": "https://hondanews.com/en-US/",
-      "feedUrl": "https://hondanews.com/en-US/rss",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Nissan",
-      "country": "Japan",
-      "type": "oem",
-      "homepageUrl": "https://global.nissannews.com/en/",
-      "feedUrl": "https://global.nissannews.com/en/rss",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Mazda",
-      "country": "Japan",
-      "type": "oem",
-      "homepageUrl": "https://www.mazda.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Subaru",
-      "country": "Japan",
-      "type": "oem",
-      "homepageUrl": "https://media.subaru.com/homepage.do",
-      "feedUrl": "https://media.subaru.com/rss.do",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Suzuki",
-      "country": "Japan",
-      "type": "oem",
-      "homepageUrl": "https://www.globalsuzuki.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Hyundai",
-      "country": "South Korea",
-      "type": "oem",
-      "homepageUrl": "https://www.hyundai.com/worldwide/en/newsroom",
-      "feedUrl": "https://www.hyundai.com/wsvc/ww/rss/newsroom.newsroom.do",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Kia",
-      "country": "South Korea",
-      "type": "oem",
-      "homepageUrl": "https://www.kia.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Genesis",
-      "country": "South Korea",
-      "type": "oem",
-      "homepageUrl": "https://www.genesisnewsusa.com/",
-      "feedUrl": "https://www.genesisnewsusa.com/rss",
-      "enabled": false,
-      "language": "en"
-    },
-    {
-      "brand": "KG Mobility",
-      "country": "South Korea",
-      "type": "oem",
-      "homepageUrl": "https://www.kg-mobility.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Tesla",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": "https://www.tesla.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Ford",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": "https://media.ford.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "General Motors",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": "https://news.gm.com/",
-      "feedUrl": "https://media.gm.com/content/media/us/en/gm/home/jcr:content/righttabsocialmedia/rss.newsrss.html",
-      "enabled": true,
-      "name": "GM Newsroom",
-      "language": "en"
-    },
-    {
-      "brand": "Rivian",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": "https://rivian.com/newsroom",
-      "feedUrl": "https://rivian.com/stories/feed.rss",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Lucid",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": "https://www.lucidmotors.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Jeep / Stellantis US",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": "https://www.media.stellantis.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Renault",
-      "country": "France",
-      "type": "oem",
-      "homepageUrl": "https://media.renaultgroup.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Peugeot / Citroën",
-      "country": "France",
-      "type": "oem",
-      "homepageUrl": "https://www.media.stellantis.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Fiat / Alfa Romeo",
-      "country": "Italy",
-      "type": "oem",
-      "homepageUrl": "https://www.media.stellantis.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Ferrari",
-      "country": "Italy",
-      "type": "oem",
-      "homepageUrl": "https://www.ferrari.com",
-      "feedUrl": null,
-      "enabled": false,
-      "note": "No RSS. HTML adapter probed 2026-12-28: ferrari.com answers 403 (bot wall) to the crawler user-agent — not bypassed. Covered via news/YouTube sources."
-    },
-    {
-      "brand": "Lamborghini",
-      "country": "Italy",
-      "type": "oem",
-      "homepageUrl": "https://www.lamborghini.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Volvo",
-      "country": "Sweden",
-      "type": "oem",
-      "homepageUrl": "https://www.media.volvocars.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Polestar",
-      "country": "Sweden",
-      "type": "oem",
-      "homepageUrl": "https://media.polestar.com/?lang=ww_WW",
-      "feedUrl": "https://media.polestar.com/rss",
-      "enabled": false,
-      "language": "en"
-    },
-    {
-      "brand": "Skoda",
-      "country": "Czech Republic",
-      "type": "oem",
-      "homepageUrl": "https://www.skoda-storyboard.com/en/",
-      "feedUrl": "https://www.skoda-storyboard.com/en/feed/",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "SEAT / Cupra",
-      "country": "Spain",
-      "type": "oem",
-      "homepageUrl": "https://www.seat.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Dacia",
-      "country": "Romania",
-      "type": "oem",
-      "homepageUrl": "https://media.renaultgroup.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Land Rover / Jaguar",
-      "country": "United Kingdom",
-      "type": "oem",
-      "homepageUrl": "https://media.jaguarlandrover.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Aston Martin",
-      "country": "United Kingdom",
-      "type": "oem",
-      "homepageUrl": "https://media.astonmartin.com/",
-      "feedUrl": "https://media.astonmartin.com/section/press-releases/feed/?lang=eng",
-      "enabled": true,
-      "name": "Aston Martin Media",
-      "language": "en"
-    },
-    {
-      "brand": "VinFast",
-      "country": "Vietnam",
-      "type": "oem",
-      "homepageUrl": "https://vinfastauto.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Togg",
-      "country": "Turkey",
-      "type": "oem",
-      "homepageUrl": "https://www.togg.com.tr",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Tata Motors",
-      "country": "India",
-      "type": "oem",
-      "homepageUrl": "https://www.tatamotors.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Mahindra",
-      "country": "India",
-      "type": "oem",
-      "homepageUrl": "https://www.mahindra.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Proton",
-      "country": "Malaysia",
-      "type": "oem",
-      "homepageUrl": "https://www.proton.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Perodua",
-      "country": "Malaysia",
-      "type": "oem",
-      "homepageUrl": "https://www.perodua.com.my",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Iran Khodro",
-      "country": "Iran",
-      "type": "oem",
-      "homepageUrl": "https://www.ikco.ir",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Lada / AvtoVAZ",
-      "country": "Russia",
-      "type": "oem",
-      "homepageUrl": "https://www.lada.ru",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "W Motors",
-      "country": "United Arab Emirates",
-      "type": "oem",
-      "homepageUrl": "https://www.wmotors.ae",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Rimac",
-      "country": "Croatia",
-      "type": "oem",
-      "homepageUrl": "https://www.rimac-automobili.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "CarNewsChina",
-      "country": "China",
-      "type": "news",
-      "homepageUrl": "https://carnewschina.com",
-      "feedUrl": "https://carnewschina.com/feed/",
-      "enabled": true,
-      "verifiedAt": "2026-12-24",
-      "language": "en"
-    },
-    {
-      "brand": "CnEVPost",
-      "country": "China",
-      "type": "news",
-      "homepageUrl": "https://cnevpost.com",
-      "feedUrl": "https://cnevpost.com/feed/",
-      "enabled": true,
-      "verifiedAt": "2026-12-24",
-      "language": "en"
-    },
-    {
-      "brand": "ArenaEV",
-      "country": "International",
-      "type": "news",
-      "homepageUrl": "https://www.arenaev.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Carscoops",
-      "country": "International",
-      "type": "news",
-      "homepageUrl": "https://www.carscoops.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Motor1",
-      "country": "International",
-      "type": "news",
-      "homepageUrl": "https://www.motor1.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Autocar",
-      "country": "United Kingdom",
-      "type": "news",
-      "homepageUrl": "https://www.autocar.co.uk/car-news",
-      "feedUrl": "https://www.autocar.co.uk/rss",
-      "enabled": true,
-      "name": "Autocar",
-      "language": "en"
-    },
-    {
-      "brand": "Electrek",
-      "country": "United States",
-      "type": "news",
-      "homepageUrl": "https://electrek.co",
-      "feedUrl": "https://electrek.co/feed/",
-      "enabled": true,
-      "verifiedAt": "2026-12-24",
-      "language": "en"
-    },
-    {
-      "brand": "InsideEVs",
-      "country": "International",
-      "type": "news",
-      "homepageUrl": "https://insideevs.com",
-      "feedUrl": "https://insideevs.com/rss/news/all/",
-      "enabled": true,
-      "verifiedAt": "2026-12-26",
-      "language": "en"
-    },
-    {
-      "brand": "Aiways",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Arcfox",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "BAIC",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": "https://www.baicgroup.com.cn/",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Denza",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Yangwang",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Fangchengbao",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Avatr",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Deepal",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Exeed",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "iCar",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Jetour",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Luxeed",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Soueast",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Dongfeng",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": "https://www.dfmc.com.cn/",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Voyah",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Venucia",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "M-Hero",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Bestune",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Hongqi",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": "https://hongqi.faw.com.cn/",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Lynk & Co",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Ora",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Tank",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Wey",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Aion",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Trumpchi",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Hyptec",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "GAC",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": "https://www.gacgroup.com/",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "JAC",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Jetta",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Baojun",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "IM Motors",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Maxus",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Roewe",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Wuling",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "AITO",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Seres",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Onvo",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Firefly",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Stelato",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Maextro",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Freelander",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Geely Galaxy",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Changan Nevo",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "FAW",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": "https://www.faw.com.cn/",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Haima",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Jiangling",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Lifan",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "DFSK",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Fengon",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Kaiyi",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Livan",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Neta",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Human Horizons",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Techrules",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "ZX Auto",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Lexus",
-      "country": "Japan",
-      "type": "oem",
-      "homepageUrl": "https://www.lexus.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Acura",
-      "country": "Japan",
-      "type": "oem",
-      "homepageUrl": "https://www.acura.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Infiniti",
-      "country": "Japan",
-      "type": "oem",
-      "homepageUrl": "https://www.infinitiusa.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Mitsubishi",
-      "country": "Japan",
-      "type": "oem",
-      "homepageUrl": "https://www.mitsubishi-motors.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Daihatsu",
-      "country": "Japan",
-      "type": "oem",
-      "homepageUrl": "https://www.daihatsu.com/news/",
-      "feedUrl": "https://www.daihatsu.com/rss.xml",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Isuzu",
-      "country": "Japan",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Afeela",
-      "country": "Japan",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Mitsuoka",
-      "country": "Japan",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Luxgen",
-      "country": "Taiwan",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "CMC",
-      "country": "Taiwan",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Buick",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": "https://www.buick.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Cadillac",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": "https://news.cadillac.com/newsroom.html",
-      "feedUrl": "https://pressroom.cadillac.com/media/us/en/cadillac/home/jcr:content/righttabsocialmedia/rss.newsrss.html",
-      "enabled": true,
-      "name": "Cadillac Pressroom",
-      "language": "en"
-    },
-    {
-      "brand": "Chevrolet",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": "https://news.chevrolet.com/newsroom.html",
-      "feedUrl": "https://pressroom.chevrolet.com/media/us/en/chevrolet/home/jcr:content/righttabsocialmedia/rss.newsrss.html",
-      "enabled": true,
-      "name": "Chevrolet Pressroom",
-      "language": "en"
-    },
-    {
-      "brand": "Chrysler",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": "https://www.chrysler.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Dodge",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": "https://www.dodge.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "GMC",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": "https://news.gmc.com/newsroom.html",
-      "feedUrl": "https://pressroom.gmc.com/media/us/en/gmc/home/jcr:content/righttabsocialmedia/rss.newsrss.html",
-      "enabled": true,
-      "name": "GMC Pressroom",
-      "language": "en"
-    },
-    {
-      "brand": "Lincoln",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Ram",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Karma",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Faraday Future",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Bollinger",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Czinger",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "SSC",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "DeLorean",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Abarth",
-      "country": "Italy",
-      "type": "oem",
-      "homepageUrl": "https://www.media.stellantis.com/em-en/abarth",
-      "feedUrl": "https://www.media.stellantis.com/em-en/abarth/rss",
-      "enabled": true,
-      "name": "Abarth Media",
-      "language": "en"
-    },
-    {
-      "brand": "Alpine",
-      "country": "France",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Bugatti",
-      "country": "France",
-      "type": "oem",
-      "homepageUrl": "https://www.bugatti.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "DS",
-      "country": "France",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Lancia",
-      "country": "Italy",
-      "type": "oem",
-      "homepageUrl": "https://www.media.stellantis.com/em-en/lancia",
-      "feedUrl": "https://www.media.stellantis.com/em-en/lancia/rss",
-      "enabled": true,
-      "name": "Lancia Media",
-      "language": "en"
-    },
-    {
-      "brand": "Maserati",
-      "country": "Italy",
-      "type": "oem",
-      "homepageUrl": "https://www.media.stellantis.com/em-en/maserati",
-      "feedUrl": "https://www.media.stellantis.com/em-en/maserati/rss",
-      "enabled": true,
-      "name": "Maserati Media",
-      "language": "en"
-    },
-    {
-      "brand": "Pagani",
-      "country": "Italy",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Smart",
-      "country": "Germany",
-      "type": "oem",
-      "homepageUrl": "https://media.smart.com/en-INT/",
-      "feedUrl": "https://media.smart.com/en-INT/press_releases.atom",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Bentley",
-      "country": "United Kingdom",
-      "type": "oem",
-      "homepageUrl": "https://www.bentleymotors.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Lotus",
-      "country": "United Kingdom",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Mini",
-      "country": "United Kingdom",
-      "type": "oem",
-      "homepageUrl": "https://www.mini.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "McLaren",
-      "country": "United Kingdom",
-      "type": "oem",
-      "homepageUrl": "https://www.mclaren.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Morgan",
-      "country": "United Kingdom",
-      "type": "oem",
-      "homepageUrl": "https://morgan-motor.com/news/",
-      "feedUrl": "https://morgan-motor.com/feed/",
-      "enabled": true,
-      "name": "Morgan Motor Company",
-      "language": "en"
-    },
-    {
-      "brand": "Rolls-Royce",
-      "country": "United Kingdom",
-      "type": "oem",
-      "homepageUrl": "https://newsroom.rolls-roycemotorcars.com/",
-      "feedUrl": "https://newsroom.rolls-roycemotorcars.com/feed/",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Vauxhall",
-      "country": "United Kingdom",
-      "type": "oem",
-      "homepageUrl": "https://www.media.stellantis.com/uk-en/vauxhall",
-      "feedUrl": "https://www.media.stellantis.com/uk-en/vauxhall/rss",
-      "enabled": true,
-      "name": "Vauxhall Media",
-      "language": "en"
-    },
-    {
-      "brand": "Koenigsegg",
-      "country": "Sweden",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Ineos",
-      "country": "United Kingdom",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Caterham",
-      "country": "United Kingdom",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Zenvo",
-      "country": "Denmark",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Donkervoort",
-      "country": "Netherlands",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Spyker",
-      "country": "Netherlands",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "KTM",
-      "country": "Austria",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Tatra",
-      "country": "Czech Republic",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Aixam",
-      "country": "France",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Ligier",
-      "country": "France",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Maybach",
-      "country": "Germany",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "BMW Alpina",
-      "country": "Germany",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "De Tomaso",
-      "country": "Italy",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Gordon Murray Automotive",
-      "country": "United Kingdom",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "TVR",
-      "country": "United Kingdom",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Maruti Suzuki",
-      "country": "India",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Force Motors",
-      "country": "India",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Ashok Leyland",
-      "country": "India",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Aurus",
-      "country": "Russia",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "GAZ",
-      "country": "Russia",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Moskvich",
-      "country": "Russia",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "UAZ",
-      "country": "Russia",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "BelGee",
-      "country": "Belarus",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "THACO",
-      "country": "Vietnam",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Zanella",
-      "country": "Argentina",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Volkswagen",
-      "name": "Volkswagen (YouTube)",
-      "country": "Germany",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@Volkswagen",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0US_GEXVmwMH04OMcNuhpQ",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "BMW",
-      "name": "BMW (YouTube)",
-      "country": "Germany",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@BMW",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCYwrS5QvBY_JbSdbINLey6Q",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Mercedes-Benz",
-      "name": "Mercedes-Benz (YouTube)",
-      "country": "Germany",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@MercedesBenz",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCn8XUnc3bw9-Wv5tjwCxtZQ",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Audi",
-      "name": "Audi (YouTube)",
-      "country": "Germany",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@Audi",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNpLPsSmanPaD83VtTgMb3g",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Porsche",
-      "name": "Porsche (YouTube)",
-      "country": "Germany",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@Porsche",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_BaxRhNREI_V0DVXjXDALA",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Toyota",
-      "name": "Toyota (YouTube)",
-      "country": "Japan",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@ToyotaGlobal",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCu2Nnh9SBz5ax3NQFEnInyg",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Hyundai",
-      "name": "Hyundai (YouTube)",
-      "country": "South Korea",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@HyundaiWorldwide",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCkGHfaOvdHxoqftxHTCEsqg",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Kia",
-      "name": "Kia (YouTube)",
-      "country": "South Korea",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@KiaWorldwideOfficial",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCTEwncUv0QzKsbhPCKf5laA",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Ford",
-      "name": "Ford (YouTube)",
-      "country": "United States",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@ford",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKA96UxTdgFBwGZMGZ-135w",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Tesla",
-      "name": "Tesla (YouTube)",
-      "country": "United States",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@tesla",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPofmqo9Vb7mOHabOwpKaYA",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "BYD",
-      "name": "BYD (YouTube)",
-      "country": "China",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@BYDGlobal",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC5T2CarA3VHbF6buuvcWPXA",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "NIO",
-      "name": "NIO (YouTube)",
-      "country": "China",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@NIODeutschland",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKS0tJydbBb6mfQTGP9I_lA",
-      "enabled": true,
-      "language": "de"
-    },
-    {
-      "brand": "XPeng",
-      "name": "XPeng (YouTube)",
-      "country": "China",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@xpeng_global",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCDw84qg11Stw6RgH7JkG6xQ",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Geely",
-      "name": "Geely (YouTube)",
-      "country": "China",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@GeelyAutoGlobal",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCRsMLB4NqJQeMe1oTOzbYoQ",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Chery",
-      "name": "Chery (YouTube)",
-      "country": "CN",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@cheryinternational_official",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCFytPFIqnnTtVYuBM_r5Cqw",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "VinFast",
-      "name": "VinFast (YouTube)",
-      "country": "Vietnam",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@vinfastauto.official",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCA5OijDHvvWJ3vy5iVdWcAQ",
-      "enabled": true,
-      "language": "vi"
-    },
-    {
-      "brand": "Tata Motors",
-      "name": "Tata Motors (YouTube)",
-      "country": "India",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@tatamotors",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCGk_EOyEtbl-XdbVHRPwnfQ",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Renault",
-      "name": "Renault (YouTube)",
-      "country": "France",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@RenaultGroup",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjpe-FourUgOLzzPu9qV4qg",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Volvo",
-      "name": "Volvo (YouTube)",
-      "country": "Sweden",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@VolvoCars",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCaY-4ndPCRKp60qXF7zBJ0w",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Nissan",
-      "name": "Nissan (YouTube)",
-      "country": "Japan",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@Nissan",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCW47Uio6Y_pC_0No0Reak-g",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Honda",
-      "name": "Honda (YouTube)",
-      "country": "Japan",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@Honda",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxl79GCsb6-xhrdQuPgnuJA",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Peugeot",
-      "name": "Peugeot (YouTube)",
-      "country": "FR",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@Peugeot",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC4KPBiJ0knW45Gk3coy6Y8w",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Stellantis",
-      "name": "Stellantis North America (YouTube)",
-      "country": "United States",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@StellantisNA",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsxsyssioAZGzMHGeFxM7lw",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "MG",
-      "name": "MG (YouTube)",
-      "country": "CN",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@MGMotorIndia",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiGk78dvOUUegStMPZ8y6Ag",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Xiaomi Auto",
-      "name": "Xiaomi Auto (YouTube)",
-      "country": "China",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@Xiaomi",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCCspJ6mFfCwOV4qFjZWi2wg",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Rivian",
-      "name": "Rivian (YouTube)",
-      "country": "United States",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@Rivian",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPMdVVKDEUrbp3nH46sTZmg",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Lucid",
-      "name": "Lucid (YouTube)",
-      "country": "United States",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@LucidMotors",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxBheRQeJNTBYAsPAHhaBhA",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Skoda",
-      "name": "Skoda (YouTube)",
-      "country": "Czech Republic",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@skoda",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLlOraEPH3CwOb-Erlg9wtA",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Dacia",
-      "name": "Dacia (YouTube)",
-      "country": "Romania",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@daciaromania",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC5ku_Or6P3VqW6WkaVePrYA",
-      "enabled": true,
-      "language": "ro"
-    },
-    {
-      "brand": "Mahindra",
-      "name": "Mahindra (YouTube)",
-      "country": "India",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@MahindraAutomotive",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmQMyhzqClFysWtd7jhQYIg",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Proton",
-      "name": "Proton (YouTube)",
-      "country": "Malaysia",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@ProtonInteractive",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCw2hfUst3Alk1HnDJwGvQLw",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Togg",
-      "name": "Togg (YouTube)",
-      "country": "Turkey",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@togg",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmIXsCA94eNcgcGVjDFFwJA",
-      "enabled": true,
-      "language": "tr"
-    },
-    {
-      "brand": "Autoforum.cz",
-      "country": "Czechia",
-      "type": "news",
-      "homepageUrl": "https://www.autoforum.cz/",
-      "feedUrl": "https://www.autoforum.cz/rss/",
-      "enabled": true,
-      "language": "cs"
-    },
-    {
-      "brand": "electrive",
-      "country": "Germany",
-      "type": "news",
-      "homepageUrl": "https://www.electrive.net/",
-      "feedUrl": "https://www.electrive.net/feed/",
-      "enabled": true,
-      "language": "de"
-    },
-    {
-      "brand": "GoingElectric",
-      "country": "Germany",
-      "type": "news",
-      "homepageUrl": "https://www.goingelectric.de/",
-      "feedUrl": "https://www.goingelectric.de/feed/",
-      "enabled": true,
-      "language": "de"
-    },
-    {
-      "brand": "Drive Greece",
-      "country": "GR",
-      "type": "news",
-      "homepageUrl": "https://www.drive.gr/",
-      "feedUrl": "https://www.drive.gr/rss",
-      "enabled": true,
-      "language": "el"
-    },
-    {
-      "brand": "CarExpert",
-      "country": "Australia",
-      "type": "news",
-      "homepageUrl": "https://www.carexpert.com.au/",
-      "feedUrl": "https://www.carexpert.com.au/feed",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "GaadiWaadi",
-      "country": "India",
-      "type": "news",
-      "homepageUrl": "https://gaadiwaadi.com/",
-      "feedUrl": "https://gaadiwaadi.com/feed/",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Paultan.org",
-      "country": "Malaysia",
-      "type": "news",
-      "homepageUrl": "https://paultan.org/",
-      "feedUrl": "https://paultan.org/feed/",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "The Driven",
-      "country": "Australia",
-      "type": "news",
-      "homepageUrl": "https://thedriven.io/",
-      "feedUrl": "https://thedriven.io/feed/",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Autoblog Argentina",
-      "country": "Argentina",
-      "type": "news",
-      "homepageUrl": "https://autoblog.com.ar/",
-      "feedUrl": "https://autoblog.com.ar/feed/",
-      "enabled": false,
-      "language": "es"
-    },
-    {
-      "brand": "Car and Driver España",
-      "country": "Spain",
-      "type": "news",
-      "homepageUrl": "https://www.caranddriver.com/es/",
-      "feedUrl": "https://www.caranddriver.com/es/rss/default.xml",
-      "enabled": true,
-      "language": "es"
-    },
-    {
-      "brand": "Foro Coches Eléctricos",
-      "country": "Spain",
-      "type": "news",
-      "homepageUrl": "https://forococheselectricos.com/",
-      "feedUrl": "https://forococheselectricos.com/feed",
-      "enabled": true,
-      "language": "es",
-      "verifiedAt": "2026-12-28"
-    },
-    {
-      "brand": "Híbridos y Eléctricos",
-      "country": "Spain",
-      "type": "news",
-      "homepageUrl": "https://www.hibridosyelectricos.com/",
-      "feedUrl": "https://www.hibridosyelectricos.com/uploads/feeds/feed_hibridos-y-electricos_es.xml",
-      "enabled": true,
-      "language": "es"
-    },
-    {
-      "brand": "Motor1 España",
-      "country": "Spain",
-      "type": "news",
-      "homepageUrl": "https://es.motor1.com/",
-      "feedUrl": "https://es.motor1.com/rss/news/all/",
-      "enabled": true,
-      "language": "es"
-    },
-    {
-      "brand": "Revista Turbo Colombia",
-      "country": "Colombia",
-      "type": "news",
-      "homepageUrl": "https://www.revistaturbo.com/",
-      "feedUrl": "https://www.revistaturbo.com/feed/",
-      "enabled": true,
-      "language": "es"
-    },
-    {
-      "brand": "Somos Eléctricos",
-      "country": "Spain",
-      "type": "news",
-      "homepageUrl": "https://somoselectricos.com/",
-      "feedUrl": "https://www.somoselectricos.com/rss/",
-      "enabled": true,
-      "language": "es"
-    },
-    {
-      "brand": "Le Blog Auto",
-      "country": "France",
-      "type": "news",
-      "homepageUrl": "https://www.leblogauto.com/",
-      "feedUrl": "https://www.leblogauto.com/feed/",
-      "enabled": true,
-      "language": "fr"
-    },
-    {
-      "brand": "Motor1 France",
-      "country": "France",
-      "type": "news",
-      "homepageUrl": "https://fr.motor1.com/",
-      "feedUrl": "https://fr.motor1.com/rss/news/all/",
-      "enabled": true,
-      "language": "fr"
-    },
-    {
-      "brand": "AlVolante",
-      "country": "Italy",
-      "type": "news",
-      "homepageUrl": "https://www.alvolante.it/",
-      "feedUrl": "https://www.alvolante.it/rss.xml",
-      "enabled": true,
-      "language": "it"
-    },
-    {
-      "brand": "Motor1 Italia",
-      "country": "Italy",
-      "type": "news",
-      "homepageUrl": "https://it.motor1.com/",
-      "feedUrl": "https://it.motor1.com/rss/news/all/",
-      "enabled": true,
-      "language": "it"
-    },
-    {
-      "brand": "MotorBox",
-      "country": "Italy",
-      "type": "news",
-      "homepageUrl": "https://www.motorbox.com/",
-      "feedUrl": "https://www.motorbox.com/rss.xml",
-      "enabled": true,
-      "language": "it"
-    },
-    {
-      "brand": "Best Car Web",
-      "country": "Japan",
-      "type": "news",
-      "homepageUrl": "https://bestcarweb.jp/",
-      "feedUrl": "https://bestcarweb.jp/feed",
-      "enabled": true,
-      "language": "ja"
-    },
-    {
-      "brand": "Car Watch",
-      "country": "Japan",
-      "type": "news",
-      "homepageUrl": "https://car.watch.impress.co.jp/",
-      "feedUrl": "https://car.watch.impress.co.jp/data/rss/1.0/car/feed.rdf",
-      "enabled": true,
-      "language": "ja"
-    },
-    {
-      "brand": "Motor-Fan",
-      "country": "Japan",
-      "type": "news",
-      "homepageUrl": "https://motor-fan.jp/",
-      "feedUrl": "https://motor-fan.jp/feed/",
-      "enabled": true,
-      "language": "ja"
-    },
-    {
-      "brand": "Response.jp",
-      "country": "Japan",
-      "type": "news",
-      "homepageUrl": "https://response.jp/",
-      "feedUrl": "https://response.jp/rss20/index.rdf",
-      "enabled": true,
-      "language": "ja"
-    },
-    {
-      "brand": "CarGuy Korea",
-      "country": "South Korea",
-      "type": "news",
-      "homepageUrl": "https://www.carguy.kr/",
-      "feedUrl": "https://cdn.carguy.kr/rss/gn_rss_allArticle.xml",
-      "enabled": true,
-      "language": "ko"
-    },
-    {
-      "brand": "ETNews",
-      "country": "South Korea",
-      "type": "news",
-      "homepageUrl": "https://www.etnews.com/",
-      "feedUrl": "https://rss.etnews.com/Section901.xml",
-      "enabled": true,
-      "language": "ko"
-    },
-    {
-      "brand": "Motorgraph",
-      "country": "South Korea",
-      "type": "news",
-      "homepageUrl": "https://www.motorgraph.com/",
-      "feedUrl": "https://cdn.motorgraph.com/rss/allArticle.xml",
-      "enabled": true,
-      "language": "ko"
-    },
-    {
-      "brand": "Autoblog.nl",
-      "country": "Netherlands",
-      "type": "news",
-      "homepageUrl": "https://www.autoblog.nl/",
-      "feedUrl": "https://www.autoblog.nl/feed/news.xml",
-      "enabled": true,
-      "language": "nl"
-    },
-    {
-      "brand": "AutoRAI.nl",
-      "country": "Netherlands",
-      "type": "news",
-      "homepageUrl": "https://www.autorai.nl/",
-      "feedUrl": "https://autorai.nl/feed/",
-      "enabled": true,
-      "language": "nl"
-    },
-    {
-      "brand": "Autogaleria.pl",
-      "country": "Poland",
-      "type": "news",
-      "homepageUrl": "https://autogaleria.pl/",
-      "feedUrl": "https://autogaleria.pl/feed",
-      "enabled": true,
-      "language": "pl"
-    },
-    {
-      "brand": "Elektrowóz",
-      "country": "Poland",
-      "type": "news",
-      "homepageUrl": "https://elektrowoz.pl/",
-      "feedUrl": "https://elektrowoz.pl/feed/",
-      "enabled": true,
-      "language": "pl"
-    },
-    {
-      "brand": "FlatOut Brasil",
-      "country": "Brazil",
-      "type": "news",
-      "homepageUrl": "https://flatout.com.br/",
-      "feedUrl": "https://flatout.com.br/feed/",
-      "enabled": true,
-      "language": "pt"
-    },
-    {
-      "brand": "Notícias Automotivas",
-      "country": "Brazil",
-      "type": "news",
-      "homepageUrl": "https://www.noticiasautomotivas.com.br/",
-      "feedUrl": "https://www.noticiasautomotivas.com.br/feed/",
-      "enabled": true,
-      "language": "pt"
-    },
-    {
-      "brand": "Kolesa.ru",
-      "country": "Russia",
-      "type": "news",
-      "homepageUrl": "https://www.kolesa.ru/",
-      "feedUrl": "https://www.kolesa.ru/export/rss.xml",
-      "enabled": true,
-      "language": "ru"
-    },
-    {
-      "brand": "Allt om Elbil",
-      "country": "Sweden",
-      "type": "news",
-      "homepageUrl": "https://alltomelbil.se/",
-      "feedUrl": "https://alltomelbil.se/feed/",
-      "enabled": true,
-      "language": "sv"
-    },
-    {
-      "brand": "HeadLight Magazine",
-      "country": "Thailand",
-      "type": "news",
-      "homepageUrl": "https://www.headlightmag.com/",
-      "feedUrl": "https://www.headlightmag.com/feed/",
-      "enabled": true,
-      "language": "th"
-    },
-    {
-      "brand": "DonanımHaber",
-      "country": "Turkey",
-      "type": "news",
-      "homepageUrl": "https://www.donanimhaber.com/",
-      "feedUrl": "https://www.donanimhaber.com/rss/tum/",
-      "enabled": true,
-      "language": "tr"
-    },
-    {
-      "brand": "Motor1 Türkiye",
-      "country": "Turkey",
-      "type": "news",
-      "homepageUrl": "https://tr.motor1.com/",
-      "feedUrl": "https://tr.motor1.com/rss/news/all/",
-      "enabled": true,
-      "language": "tr"
-    },
-    {
-      "brand": "Otoajanda",
-      "country": "Turkey",
-      "type": "news",
-      "homepageUrl": "https://www.otoajanda.com/",
-      "feedUrl": "https://www.otoajanda.com/feed/",
-      "enabled": true,
-      "language": "tr"
-    },
-    {
-      "brand": "VnExpress Xe",
-      "country": "Vietnam",
-      "type": "news",
-      "homepageUrl": "https://vnexpress.net/oto-xe-may",
-      "feedUrl": "https://vnexpress.net/rss/oto-xe-may.rss",
-      "enabled": true,
-      "language": "vi"
-    },
-    {
-      "brand": "IT之家",
-      "country": "China",
-      "type": "news",
-      "homepageUrl": "https://www.ithome.com/",
-      "feedUrl": "https://www.ithome.com/rss/",
-      "enabled": true,
-      "language": "zh"
-    },
-    {
-      "brand": "MyDrivers 快科技",
-      "country": "China",
-      "type": "news",
-      "homepageUrl": "https://www.mydrivers.com/",
-      "feedUrl": "https://rss.mydrivers.com/rss.aspx?Tid=1",
-      "enabled": true,
-      "language": "zh"
-    },
-    {
-      "brand": "盖世汽车 Gasgoo 新车",
-      "name": "盖世汽车 Gasgoo 新车",
-      "country": "China",
-      "type": "news",
-      "homepageUrl": "https://auto.gasgoo.com",
-      "feedUrl": "https://auto.gasgoo.com/Rss/ClassRss.aspx?ClassId=107",
-      "enabled": true,
-      "verifiedAt": "2026-12-26",
-      "language": "zh"
-    },
-    {
-      "brand": "盖世汽车 Gasgoo 新能源",
-      "name": "盖世汽车 Gasgoo 新能源",
-      "country": "China",
-      "type": "news",
-      "homepageUrl": "https://auto.gasgoo.com",
-      "feedUrl": "https://auto.gasgoo.com/Rss/ClassRss.aspx?ClassId=501",
-      "enabled": true,
-      "verifiedAt": "2026-12-26",
-      "language": "zh"
-    },
-    {
-      "brand": "盖世汽车 Gasgoo 车企",
-      "name": "盖世汽车 Gasgoo 车企",
-      "country": "China",
-      "type": "news",
-      "homepageUrl": "https://auto.gasgoo.com",
-      "feedUrl": "https://auto.gasgoo.com/Rss/ClassRss.aspx?ClassId=109",
-      "enabled": true,
-      "verifiedAt": "2026-12-26",
-      "language": "zh"
-    },
-    {
-      "brand": "InsideChinaAuto",
-      "name": "InsideChinaAuto",
-      "country": "China",
-      "type": "news",
-      "homepageUrl": "https://insidechinaauto.com",
-      "feedUrl": "https://insidechinaauto.com/feed/",
-      "enabled": true,
-      "verifiedAt": "2026-12-26",
-      "language": "en"
-    },
-    {
-      "brand": "Automotive World",
-      "name": "Automotive World",
-      "country": "International",
-      "type": "news",
-      "homepageUrl": "https://www.automotiveworld.com",
-      "feedUrl": "https://www.automotiveworld.com/feed/",
-      "enabled": true,
-      "verifiedAt": "2026-12-26",
-      "language": "en"
-    },
-    {
-      "brand": "RushLane",
-      "name": "RushLane",
-      "country": "India",
-      "type": "news",
-      "homepageUrl": "https://www.rushlane.com",
-      "feedUrl": "https://www.rushlane.com/feed",
-      "enabled": true,
-      "verifiedAt": "2026-12-26",
-      "language": "en"
-    },
-    {
-      "brand": "MotorBeam",
-      "name": "MotorBeam",
-      "country": "India",
-      "type": "news",
-      "homepageUrl": "https://www.motorbeam.com",
-      "feedUrl": "https://www.motorbeam.com/feed/",
-      "enabled": true,
-      "verifiedAt": "2026-12-26",
-      "language": "en"
-    },
-    {
-      "brand": "AutoX",
-      "name": "AutoX",
-      "country": "India",
-      "type": "news",
-      "homepageUrl": "https://www.autox.com",
-      "feedUrl": "https://www.autox.com/feed/",
-      "enabled": true,
-      "verifiedAt": "2026-12-26",
-      "language": "en"
-    },
-    {
-      "brand": "DetikOto",
-      "name": "DetikOto",
-      "country": "Indonesia",
-      "type": "news",
-      "homepageUrl": "https://oto.detik.com",
-      "feedUrl": "https://oto.detik.com/rss",
-      "enabled": true,
-      "verifiedAt": "2026-12-26",
-      "language": "id"
-    },
-    {
-      "brand": "CarGuide.ph",
-      "name": "CarGuide.ph",
-      "country": "Philippines",
-      "type": "news",
-      "homepageUrl": "https://www.carguide.ph",
-      "feedUrl": "https://www.carguide.ph/feeds/posts/default",
-      "enabled": true,
-      "verifiedAt": "2026-12-26",
-      "language": "en"
-    },
-    {
-      "brand": "くるまのニュース Kuruma News",
-      "name": "くるまのニュース Kuruma News",
-      "country": "Japan",
-      "type": "news",
-      "homepageUrl": "https://kuruma-news.jp",
-      "feedUrl": "https://kuruma-news.jp/feed",
-      "enabled": true,
-      "verifiedAt": "2026-12-26",
-      "language": "ja"
-    },
-    {
-      "brand": "오토트리뷴 AutoTribune",
-      "name": "오토트리뷴 AutoTribune",
-      "country": "South Korea",
-      "type": "news",
-      "homepageUrl": "https://www.autotribune.co.kr",
-      "feedUrl": "https://www.autotribune.co.kr/rss/allArticle.xml",
-      "enabled": true,
-      "verifiedAt": "2026-12-26",
-      "language": "ko"
-    },
-    {
-      "brand": "오토데일리 AutoDaily",
-      "name": "오토데일리 AutoDaily",
-      "country": "South Korea",
-      "type": "news",
-      "homepageUrl": "https://www.autodaily.co.kr",
-      "feedUrl": "https://www.autodaily.co.kr/rss/allArticle.xml",
-      "enabled": true,
-      "verifiedAt": "2026-12-26",
-      "language": "ko"
-    },
-    {
-      "brand": "CleanTechnica",
-      "name": "CleanTechnica",
-      "country": "United States",
-      "type": "news",
-      "homepageUrl": "https://cleantechnica.com",
-      "feedUrl": "https://cleantechnica.com/feed/",
-      "enabled": true,
-      "verifiedAt": "2026-12-26",
-      "language": "en"
-    },
-    {
-      "brand": "Autos Segredos",
-      "name": "Autos Segredos",
-      "country": "Brazil",
-      "type": "news",
-      "homepageUrl": "https://www.autossegredos.com.br",
-      "feedUrl": "https://www.autossegredos.com.br/feed/",
-      "enabled": true,
-      "verifiedAt": "2026-12-26",
-      "language": "pt"
-    },
-    {
-      "brand": "16 Válvulas",
-      "name": "16 Válvulas",
-      "country": "Argentina",
-      "type": "news",
-      "homepageUrl": "https://www.16valvulas.com.ar",
-      "feedUrl": "https://www.16valvulas.com.ar/feed",
-      "enabled": true,
-      "verifiedAt": "2026-12-26",
-      "language": "es"
-    },
-    {
-      "brand": "AIVA",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "EMTA",
-      "country": "Japan",
-      "type": "oem",
-      "homepageUrl": "https://www.emtacar.com",
-      "feedUrl": null,
-      "enabled": false
-    },
-    {
-      "brand": "Peugeot",
-      "name": "Peugeot Media",
-      "country": "France",
-      "type": "oem",
-      "homepageUrl": "https://www.media.stellantis.com/em-en/peugeot",
-      "feedUrl": "https://www.media.stellantis.com/em-en/peugeot/rss",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Citroën",
-      "name": "Citroën Media",
-      "country": "France",
-      "type": "oem",
-      "homepageUrl": "https://www.media.stellantis.com/fr-fr/citroen",
-      "feedUrl": "https://www.media.stellantis.com/fr-fr/citroen/rss",
-      "enabled": true,
-      "language": "fr"
-    },
-    {
-      "brand": "Fiat",
-      "name": "Fiat Media",
-      "country": "Italy",
-      "type": "oem",
-      "homepageUrl": "https://www.media.stellantis.com/em-en/fiat",
-      "feedUrl": "https://www.media.stellantis.com/em-en/fiat/rss",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Alfa Romeo",
-      "name": "Alfa Romeo Media",
-      "country": "Italy",
-      "type": "oem",
-      "homepageUrl": "https://www.media.stellantis.com/em-en/alfa-romeo",
-      "feedUrl": "https://www.media.stellantis.com/em-en/alfa-romeo/rss",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "DS Automobiles",
-      "name": "DS Media",
-      "country": "France",
-      "type": "oem",
-      "homepageUrl": "https://www.media.stellantis.com/em-en/ds",
-      "feedUrl": "https://www.media.stellantis.com/em-en/ds/rss",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Jeep",
-      "name": "Jeep Media (Europe)",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": "https://www.media.stellantis.com/em-en/jeep",
-      "feedUrl": "https://www.media.stellantis.com/em-en/jeep/rss",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Stellantis",
-      "name": "Stellantis North America Media",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": "https://media.stellantisnorthamerica.com/",
-      "feedUrl": "https://media.stellantisnorthamerica.com/rss.do",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Land Rover",
-      "name": "JLR Media (Land Rover)",
-      "country": "United Kingdom",
-      "type": "oem",
-      "homepageUrl": "https://media.jlr.com/landrover/",
-      "feedUrl": "https://media.jlr.com/corporate/en/feed/news/landrover",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Jaguar",
-      "name": "JLR Media (Jaguar)",
-      "country": "United Kingdom",
-      "type": "oem",
-      "homepageUrl": "https://media.jlr.com/jaguar/",
-      "feedUrl": "https://media.jlr.com/corporate/en/feed/news/jaguar",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Auto Express",
-      "name": "Auto Express",
-      "country": "United Kingdom",
-      "type": "news",
-      "homepageUrl": "https://www.autoexpress.co.uk/car-news",
-      "feedUrl": "https://www.autoexpress.co.uk/car-news/feed",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Car and Driver",
-      "name": "Car and Driver",
-      "country": "United States",
-      "type": "news",
-      "homepageUrl": "https://www.caranddriver.com/news",
-      "feedUrl": "https://www.caranddriver.com/rss/news.xml",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "MotorTrend",
-      "name": "MotorTrend",
-      "country": "United States",
-      "type": "news",
-      "homepageUrl": "https://www.motortrend.com/",
-      "feedUrl": "https://www.motortrend.com/rss/all.xml",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Autoblog",
-      "name": "Autoblog",
-      "country": "United States",
-      "type": "news",
-      "homepageUrl": "https://www.autoblog.com/",
-      "feedUrl": "https://www.autoblog.com/.rss/feed/3d70fbb5-ef5e-44f3-a547-e60939496e82.xml",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "The Drive",
-      "name": "The Drive",
-      "country": "United States",
-      "type": "news",
-      "homepageUrl": "https://www.thedrive.com/",
-      "feedUrl": "https://www.thedrive.com/category/news/feed",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Jalopnik",
-      "name": "Jalopnik",
-      "country": "United States",
-      "type": "news",
-      "homepageUrl": "https://jalopnik.com/",
-      "feedUrl": "https://jalopnik.com/feed",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Citroën",
-      "name": "Citroën France (YouTube)",
-      "country": "France",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@CitroenFrance",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLf9Uuyli2HDBv2Jrsm_d-Q",
-      "enabled": true,
-      "language": "fr"
-    },
-    {
-      "brand": "Opel",
-      "name": "Opel (YouTube)",
-      "country": "Germany",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@Opel",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSr5PuKiJ5Zi00zfsiT-7jA",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Fiat",
-      "name": "Fiat (YouTube)",
-      "country": "Italy",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@Fiat",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_nBvBIV0K6P5C3tA27Hwrg",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Alfa Romeo",
-      "name": "Alfa Romeo (YouTube)",
-      "country": "Italy",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@AlfaRomeo",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZ0KUEiciMan-aG7e1mr4uA",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Maserati",
-      "name": "Maserati (YouTube)",
-      "country": "Italy",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@Maserati",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrragB5FbqfGKWyXoD-UAEg",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "DS Automobiles",
-      "name": "DS Automobiles (YouTube)",
-      "country": "France",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/channel/UC0zQWkc80-Eu_K4iCV52xvw",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0zQWkc80-Eu_K4iCV52xvw",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Lancia",
-      "name": "Lancia (YouTube)",
-      "country": "Italy",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@Lancia",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCliErx9UUryiCq1rr45gyQg",
-      "enabled": true,
-      "language": "it"
-    },
-    {
-      "brand": "Jeep",
-      "name": "Jeep (YouTube)",
-      "country": "United States",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@jeep",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMWLdSdAyDcCy_OVzONKm0w",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Ram",
-      "name": "Ram Trucks (YouTube)",
-      "country": "United States",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@RamTrucks",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNfZNOb3jq-iWdL0d9OMf9Q",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Dodge",
-      "name": "Dodge (YouTube)",
-      "country": "United States",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@dodge",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6NMqrESrKioKr9axv_YM7w",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Chrysler",
-      "name": "Chrysler (YouTube)",
-      "country": "United States",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@chrysler",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCTrYqPWfAOku2Wkdxer4DRQ",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Vauxhall",
-      "name": "Vauxhall (YouTube)",
-      "country": "United Kingdom",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@Vauxhall",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCvmTykFfCkGnJ2HKWYqw5fw",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Abarth",
-      "name": "Abarth (YouTube)",
-      "country": "Italy",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@Abarth",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC4EqmFhQgB8T-amTwrlI3HA",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Jaguar",
-      "name": "Jaguar (YouTube)",
-      "country": "United Kingdom",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@Jaguar",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCU3MVTYYP82UKA9I_WDpRGw",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Land Rover",
-      "name": "Range Rover (YouTube)",
-      "country": "United Kingdom",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@RangeRover",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZANLEnWKjMbuIkCtDUOqlA",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Land Rover",
-      "name": "Defender (YouTube)",
-      "country": "United Kingdom",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@Defender",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSX22m92Fb8T8UqyFbUw3hQ",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Aston Martin",
-      "name": "Aston Martin (YouTube)",
-      "country": "United Kingdom",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@AstonMartin",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCYi_2iWdjuktf9GzwCMIjtw",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Bentley",
-      "name": "Bentley Motors (YouTube)",
-      "country": "United Kingdom",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@BentleyMotors",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0KPOSoAX5aOjtIGGoA0UFg",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Mini",
-      "name": "MINI (YouTube)",
-      "country": "United Kingdom",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@MINI",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCuCQXqQLAQuTObCGlTYDE3w",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "McLaren",
-      "name": "McLaren Automotive (YouTube)",
-      "country": "United Kingdom",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@McLarenAutomotiveTV",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiWQ5eQPkw2BX2L4jeHKEVQ",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Lotus",
-      "name": "Lotus Cars (YouTube)",
-      "country": "United Kingdom",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@grouplotus",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9MkdpqU8D6xT1Z9A7dBlKg",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Morgan",
-      "name": "Morgan Motor Company (YouTube)",
-      "country": "United Kingdom",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@MorganMotorCompany",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCQ3miVWSbZpbrbKrV1JSjGg",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Ineos",
-      "name": "INEOS Grenadier (YouTube)",
-      "country": "United Kingdom",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@INEOSGrenadier",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCkUPNBqPbOYuanFuh1RDfLw",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Rolls-Royce",
-      "name": "Rolls-Royce Motor Cars (YouTube)",
-      "country": "United Kingdom",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@RollsRoyceCars",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXXYoChpS5hLeZrTaI2I2Mw",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Chevrolet",
-      "name": "Chevrolet (YouTube)",
-      "country": "United States",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@chevrolet",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSVpCNZzOeMekuMiFze3fnQ",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Cadillac",
-      "name": "Cadillac (YouTube)",
-      "country": "United States",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@cadillac",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMMTsbfETvrSwwcvB7VE-iw",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "GMC",
-      "name": "GMC (YouTube)",
-      "country": "United States",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@gmc",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCVcZB2_5HBDVtw8B9c4tIHw",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Buick",
-      "name": "Buick (YouTube)",
-      "country": "United States",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@buick",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZmCWjcFeojrg_s3bN2Ek4w",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Lincoln",
-      "name": "Lincoln (YouTube)",
-      "country": "United States",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@lincoln",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZ_rMh5GlBHjjw3vLh1Xqvg",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "General Motors",
-      "name": "General Motors (YouTube)",
-      "country": "United States",
-      "type": "social",
-      "homepageUrl": "https://www.youtube.com/@GeneralMotors",
-      "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxN-Csvy_9sveql5HJviDjA",
-      "enabled": true,
-      "language": "en"
-    },
-    {
-      "brand": "Motor1",
-      "name": "Motor1",
-      "country": "United States",
-      "type": "news",
-      "homepageUrl": "https://www.motor1.com/",
-      "feedUrl": "https://www.motor1.com/rss/news/all/",
-      "enabled": true,
-      "verifiedAt": "2026-12-27",
-      "language": "en"
-    },
-    {
-      "brand": "Carscoops",
-      "name": "Carscoops",
-      "country": "United States",
-      "type": "news",
-      "homepageUrl": "https://www.carscoops.com/",
-      "feedUrl": "https://www.carscoops.com/feed/",
-      "enabled": true,
-      "verifiedAt": "2026-12-27",
-      "language": "en"
-    },
-    {
-      "brand": "electrive",
-      "name": "electrive (EN)",
-      "country": "Germany",
-      "type": "news",
-      "homepageUrl": "https://www.electrive.com/",
-      "feedUrl": "https://www.electrive.com/feed/",
-      "enabled": true,
-      "verifiedAt": "2026-12-27",
-      "language": "en"
-    },
-    {
-      "brand": "Autocar India",
-      "name": "Autocar India",
-      "country": "India",
-      "type": "news",
-      "homepageUrl": "https://www.autocarindia.com/",
-      "feedUrl": null,
-      "enabled": false,
-      "language": "en"
-    },
-    {
-      "brand": "CnEVPost",
-      "name": "CnEVPost German Auto (VW/Audi/BMW/Mercedes JV)",
-      "country": "China",
-      "type": "news",
-      "homepageUrl": "https://cnevpost.com/german-auto/",
-      "feedUrl": "https://cnevpost.com/german-auto/feed/",
-      "enabled": true,
-      "verifiedAt": "2026-12-28",
-      "language": "en"
-    },
-    {
-      "brand": "CnEVPost",
-      "name": "CnEVPost Japanese Auto (Toyota/Honda/Nissan JV)",
-      "country": "China",
-      "type": "news",
-      "homepageUrl": "https://cnevpost.com/japanese-auto/",
-      "feedUrl": "https://cnevpost.com/japanese-auto/feed/",
-      "enabled": true,
-      "verifiedAt": "2026-12-28",
-      "language": "en"
-    },
-    {
-      "brand": "CnEVPost",
-      "name": "CnEVPost Korean Auto (Hyundai/Kia JV)",
-      "country": "China",
-      "type": "news",
-      "homepageUrl": "https://cnevpost.com/korean-auto/",
-      "feedUrl": "https://cnevpost.com/korean-auto/feed/",
-      "enabled": true,
-      "verifiedAt": "2026-12-28",
-      "language": "en"
-    },
-    {
-      "brand": "CnEVPost",
-      "name": "CnEVPost American Auto (SAIC-GM/Ford JV)",
-      "country": "China",
-      "type": "news",
-      "homepageUrl": "https://cnevpost.com/american-auto/",
-      "feedUrl": "https://cnevpost.com/american-auto/feed/",
-      "enabled": true,
-      "verifiedAt": "2026-12-28",
-      "language": "en"
-    },
-    {
-      "brand": "CnEVPost",
-      "name": "CnEVPost FAW （一汽）",
-      "country": "China",
-      "type": "news",
-      "homepageUrl": "https://cnevpost.com/faw/",
-      "feedUrl": "https://cnevpost.com/faw/feed/",
-      "enabled": true,
-      "verifiedAt": "2026-12-28",
-      "language": "en"
-    },
-    {
-      "brand": "CnEVPost",
-      "name": "CnEVPost SAIC （上汽）",
-      "country": "China",
-      "type": "news",
-      "homepageUrl": "https://cnevpost.com/saic/",
-      "feedUrl": "https://cnevpost.com/saic/feed/",
-      "enabled": true,
-      "verifiedAt": "2026-12-28",
-      "language": "en"
-    },
-    {
-      "brand": "CnEVPost",
-      "name": "CnEVPost Dongfeng （东风）",
-      "country": "China",
-      "type": "news",
-      "homepageUrl": "https://cnevpost.com/dongfeng/",
-      "feedUrl": "https://cnevpost.com/dongfeng/feed/",
-      "enabled": true,
-      "verifiedAt": "2026-12-28",
-      "language": "en"
-    },
-    {
-      "brand": "CnEVPost",
-      "name": "CnEVPost GAC （广汽）",
-      "country": "China",
-      "type": "news",
-      "homepageUrl": "https://cnevpost.com/gac/",
-      "feedUrl": "https://cnevpost.com/gac/feed/",
-      "enabled": true,
-      "verifiedAt": "2026-12-28",
-      "language": "en"
-    },
-    {
-      "brand": "CnEVPost",
-      "name": "CnEVPost BAIC （北汽）",
-      "country": "China",
-      "type": "news",
-      "homepageUrl": "https://cnevpost.com/baic/",
-      "feedUrl": "https://cnevpost.com/baic/feed/",
-      "enabled": true,
-      "verifiedAt": "2026-12-28",
-      "language": "en"
-    },
-    {
-      "brand": "CnEVPost",
-      "name": "CnEVPost Changan （长安）",
-      "country": "China",
-      "type": "news",
-      "homepageUrl": "https://cnevpost.com/changan/",
-      "feedUrl": "https://cnevpost.com/changan/feed/",
-      "enabled": true,
-      "verifiedAt": "2026-12-28",
-      "language": "en"
-    },
-    {
-      "brand": "Volkswagen",
-      "name": "FAW-Volkswagen 一汽-大众",
-      "country": "Germany",
-      "type": "oem",
-      "homepageUrl": "https://vw.faw-vw.com/",
-      "feedUrl": null,
-      "enabled": true,
-      "language": "zh",
-      "note": "HTML/JSON press adapter verified 2026-12-28: public news-list endpoint the official site itself calls (GET, no auth). Headlines/links/dates only.",
-      "adapter": {
-        "kind": "json",
-        "url": "https://vw.faw-vw.com/api/business/home/news/page?pageNum=1&pageSize=20",
-        "itemsPath": "rows",
-        "titleField": "nTitle",
-        "dateField": "releaseStartTime",
-        "linkTemplate": "https://vw.faw-vw.com/NewsDetails?id={id}"
-      },
-      "verifiedAt": "2026-12-28"
-    },
-    {
-      "brand": "Volkswagen",
-      "name": "SAIC Volkswagen 上汽大众",
-      "country": "Germany",
-      "type": "oem",
-      "homepageUrl": "https://www.svw-volkswagen.com/",
-      "feedUrl": null,
-      "enabled": false,
-      "language": "zh",
-      "note": "No RSS. HTML adapter probed 2026-12-28: news centre is JS-rendered and its CMS API requires signed request headers (embedded secret) — not bypassed. Covered via CnEVPost JV categories + Gasgoo."
-    },
-    {
-      "brand": "Audi",
-      "name": "FAW Audi 一汽奥迪",
-      "country": "Germany",
-      "type": "oem",
-      "homepageUrl": "https://www.audi.cn/",
-      "feedUrl": null,
-      "enabled": false,
-      "language": "zh",
-      "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
-    },
-    {
-      "brand": "BMW",
-      "name": "BMW Brilliance 华晨宝马",
-      "country": "Germany",
-      "type": "oem",
-      "homepageUrl": "https://www.bmw-brilliance.cn/",
-      "feedUrl": null,
-      "enabled": true,
-      "language": "zh",
-      "note": "HTML press adapter verified 2026-12-28: BMW Brilliance site has no news list; it links the BMW Group APAC Chinese newsroom, server-rendered. robots.txt Allow:/, Crawl-delay 5 honoured.",
-      "adapter": {
-        "kind": "html",
-        "url": "https://newsroom.bmwgroup.com/apac/zh-chs",
-        "linkPattern": "/apac/zh-chs/[^?#]+/$",
-        "datePattern": "\\d{4}年\\s*\\d{1,2}月\\s*\\d{1,2}日",
-        "titleStripPattern": "\\d{4}年\\s*\\d{1,2}月\\s*\\d{1,2}日.*$"
-      },
-      "verifiedAt": "2026-12-28"
-    },
-    {
-      "brand": "Mercedes-Benz",
-      "name": "Beijing Benz 北京奔驰",
-      "country": "Germany",
-      "type": "oem",
-      "homepageUrl": "https://bbac.com.cn/",
-      "feedUrl": null,
-      "enabled": true,
-      "language": "zh",
-      "note": "HTML press adapter verified 2026-12-28: official news list, server-rendered (only latest items shown).",
-      "adapter": {
-        "kind": "html",
-        "url": "https://bbac.com.cn/CN/4/41/default.html",
-        "linkPattern": "/CN/4/41/\\d+\\.html",
-        "datePattern": "\\d{4}-\\d{2}-\\d{2}",
-        "titleStripPattern": "^(Press information\\s+)?[^,]+,\\s*[A-Z][a-z]+ \\d{1,2}, \\d{4}\\s+|\\s*\\d+\\s+Pictures\\b.*$|\\s*\\d+\\s+Documents?\\b.*$"
-      },
-      "verifiedAt": "2026-12-28"
-    },
-    {
-      "brand": "Toyota",
-      "name": "GAC Toyota 广汽丰田",
-      "country": "Japan",
-      "type": "oem",
-      "homepageUrl": "https://www.gac-toyota.com.cn/",
-      "feedUrl": null,
-      "enabled": true,
-      "language": "zh",
-      "note": "HTML/JSON press adapter verified 2026-12-28: public announcement-list endpoint the official site itself calls (POST, no auth).",
-      "adapter": {
-        "kind": "json",
-        "url": "https://www.gac-toyota.com.cn/bff/front/open/announcement/list",
-        "method": "POST",
-        "body": {
-          "pageNum": 1,
-          "pageSize": 20,
-          "sortType": 1
-        },
-        "itemsPath": "body.records",
-        "titleField": "title",
-        "dateField": "publishDate",
-        "linkTemplate": "https://www.gac-toyota.com.cn/news/{announcementId}"
-      },
-      "verifiedAt": "2026-12-28"
-    },
-    {
-      "brand": "Toyota",
-      "name": "FAW Toyota 一汽丰田",
-      "country": "Japan",
-      "type": "oem",
-      "homepageUrl": "https://www.faw-toyota.com.cn/",
-      "feedUrl": null,
-      "enabled": false,
-      "language": "zh",
-      "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
-    },
-    {
-      "brand": "Honda",
-      "name": "GAC Honda 广汽本田",
-      "country": "Japan",
-      "type": "oem",
-      "homepageUrl": "https://www.gac-honda.com/",
-      "feedUrl": null,
-      "enabled": false,
-      "language": "zh",
-      "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
-    },
-    {
-      "brand": "Honda",
-      "name": "Dongfeng Honda 东风本田",
-      "country": "Japan",
-      "type": "oem",
-      "homepageUrl": "https://www.dongfeng-honda.com/",
-      "feedUrl": null,
-      "enabled": true,
-      "language": "zh",
-      "note": "HTML press adapter verified 2026-12-28: official company-news list, server-rendered.",
-      "adapter": {
-        "kind": "html",
-        "url": "https://www.dongfeng-honda.com/news_company.shtml",
-        "linkPattern": "news_company_into2\\.shtml\\?where=\\d+",
-        "datePattern": "\\d{4}-\\d{2}-\\d{2}",
-        "titleStripPattern": "\\s*\\d{4}-\\d{2}-\\d{2}\\s*$"
-      },
-      "verifiedAt": "2026-12-28"
-    },
-    {
-      "brand": "Nissan",
-      "name": "Dongfeng Nissan 东风日产",
-      "country": "Japan",
-      "type": "oem",
-      "homepageUrl": "https://www.dongfeng-nissan.com.cn/",
-      "feedUrl": null,
-      "enabled": false,
-      "language": "zh",
-      "note": "No RSS. HTML adapter probed 2026-12-28: site is a JS app; public content API exists (/nissan/api/content/columns/<id>/articles) but the brand-news column id is not discoverable without rendering the page. Covered via CnEVPost JV categories + Gasgoo."
-    },
-    {
-      "brand": "General Motors",
-      "name": "SAIC-GM 上汽通用 (Cadillac/Buick/Chevrolet)",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": "https://www.saic-gm.com/",
-      "feedUrl": null,
-      "enabled": true,
-      "language": "zh",
-      "note": "HTML/JSON press adapter verified 2026-12-28: public CMS news-list endpoint the official site itself calls (POST, no auth). Brand via sub-brand in headline (Buick/Cadillac/Chevrolet).",
-      "adapter": {
-        "kind": "json",
-        "url": "https://www.saic-gm.com/www/sgmcom/cmsBaseApi/newsListPage",
-        "method": "POST",
-        "body": {
-          "sys.statusCode": 1,
-          "skip": "0",
-          "limit": "20",
-          "sys.order": {
-            "sort": {
-              "release_date": -1
-            }
-          }
-        },
-        "itemsPath": "data.items",
-        "titleField": "title",
-        "dateField": "release_date",
-        "linkTemplate": "https://www.saic-gm.com/www/#/enterprise-detail?_id={_id}"
-      },
-      "verifiedAt": "2026-12-28"
-    },
-    {
-      "brand": "Ford",
-      "name": "Changan Ford 长安福特",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": "https://www.changan-ford.com/",
-      "feedUrl": null,
-      "enabled": false,
-      "language": "zh",
-      "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
-    },
-    {
-      "brand": "Mazda",
-      "name": "Changan Mazda 长安马自达",
-      "country": "Japan",
-      "type": "oem",
-      "homepageUrl": "https://www.changan-mazda.com/",
-      "feedUrl": null,
-      "enabled": false,
-      "language": "zh",
-      "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
-    },
-    {
-      "brand": "Peugeot / Citroën",
-      "name": "Dongfeng Peugeot-Citroën 神龙汽车 (DPCA)",
-      "country": "France",
-      "type": "oem",
-      "homepageUrl": "https://www.dpca.com.cn/",
-      "feedUrl": null,
-      "enabled": false,
-      "language": "zh",
-      "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
-    },
-    {
-      "brand": "Hyundai",
-      "name": "Beijing Hyundai 北京现代",
-      "country": "South Korea",
-      "type": "oem",
-      "homepageUrl": "https://www.beijing-hyundai.com.cn/",
-      "feedUrl": null,
-      "enabled": false,
-      "language": "zh",
-      "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
-    },
-    {
-      "brand": "Kia",
-      "name": "Yueda Kia 悦达起亚 (ex-Dongfeng Kia)",
-      "country": "South Korea",
-      "type": "oem",
-      "homepageUrl": "https://www.kia.com.cn/",
-      "feedUrl": null,
-      "enabled": false,
-      "language": "zh",
-      "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
-    },
-    {
-      "brand": "Mitsubishi",
-      "name": "GAC Mitsubishi 广汽三菱 (JV dissolved 2023)",
-      "country": "Japan",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false,
-      "language": "zh",
-      "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
-    },
-    {
-      "brand": "Jeep",
-      "name": "GAC FCA 广汽菲克 (JV dissolved 2022)",
-      "country": "United States",
-      "type": "oem",
-      "homepageUrl": null,
-      "feedUrl": null,
-      "enabled": false,
-      "language": "zh",
-      "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
-    },
-    {
-      "brand": "Brilliance",
-      "name": "Brilliance 华晨 (Jinbei 金杯)",
-      "country": "China",
-      "type": "oem",
-      "homepageUrl": "https://www.brilliance-auto.com/",
-      "feedUrl": null,
-      "enabled": false,
-      "language": "zh",
-      "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
-    }
-  ]
+ "note": "Curated source registry. Only enabled sources with a verified feedUrl or a verified HTML/JSON press adapter (adapter field, headlines/links/dates only, robots.txt honoured, no bot-wall/login bypass; added 2026-12-28) are fetched (once per daily run, conditional requests/content hash, 2s pacing). Verified 2026-12-25: OEM press feeds, official OEM YouTube channels (social), and non-English news feeds across many languages; see README 'Sources' for coverage and gaps. News-type: brand/country detected from headline. Social/oem: brand is the source brand. Do not guess RSS URLs.",
+ "sources": [
+  {
+   "brand": "BYD",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": "https://www.byd.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "NIO",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": "https://www.nio.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "XPeng",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": "https://www.xpeng.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Li Auto",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": "https://www.lixiang.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Geely",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": "https://www.geely.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Zeekr",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": "https://www.zeekrlife.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "SAIC / MG",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": "https://www.saicmotor.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Great Wall / Haval",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": "https://www.gwm.com.cn",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Changan",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": "https://www.changan.com.cn",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Chery / Omoda / Jaecoo",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": "https://www.cheryinternational.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Leapmotor",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": "https://www.leapmotor.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Xiaomi Auto",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": "https://www.xiaomiev.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Volkswagen",
+   "country": "Germany",
+   "type": "oem",
+   "homepageUrl": "https://www.volkswagen-newsroom.com/en",
+   "feedUrl": "https://www.volkswagen-newsroom.com/en/feeds/press-releases",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "BMW",
+   "country": "Germany",
+   "type": "oem",
+   "homepageUrl": "https://newsroom.bmwgroup.com/global/",
+   "feedUrl": "https://newsroom.bmwgroup.com/feed/",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Mercedes-Benz",
+   "country": "Germany",
+   "type": "oem",
+   "homepageUrl": "https://media.mercedes-benz.com",
+   "feedUrl": null,
+   "enabled": true,
+   "language": "en",
+   "adapter": {
+    "kind": "html",
+    "url": "https://media.mercedes-benz.com/en",
+    "linkPattern": "^/article/[0-9a-f-]+$",
+    "datePattern": "[A-Z][a-z]+ \\d{1,2}, \\d{4}",
+    "titleStripPattern": "^(Press information\\s+)?[^,]+,\\s*[A-Z][a-z]+ \\d{1,2}, \\d{4}\\s+|\\s*\\d+\\s+Pictures\\b.*$|\\s*\\d+\\s+Documents?\\b.*$"
+   },
+   "verifiedAt": "2026-12-28",
+   "note": "HTML press adapter verified 2026-12-28: Mercedes-Benz Media list, server-rendered; robots.txt Allow:/."
+  },
+  {
+   "brand": "Audi",
+   "country": "Germany",
+   "type": "oem",
+   "homepageUrl": "https://www.audi-mediacenter.com/en",
+   "feedUrl": "https://www.audi.com/en/feeds/media-releases",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Porsche",
+   "country": "Germany",
+   "type": "oem",
+   "homepageUrl": "https://newsroom.porsche.com",
+   "feedUrl": null,
+   "enabled": true,
+   "language": "en",
+   "adapter": {
+    "kind": "html",
+    "url": "https://newsroom.porsche.com/en/press-releases.html",
+    "linkPattern": "/en/\\d{4}/[^\\\"']+\\.html$",
+    "datePattern": "\\d{2}/\\d{2}/\\d{4}"
+   },
+   "verifiedAt": "2026-12-28",
+   "note": "HTML press adapter verified 2026-12-28: Porsche Newsroom press-release list, server-rendered teasers; robots.txt allow:/."
+  },
+  {
+   "brand": "Opel",
+   "country": "Germany",
+   "type": "oem",
+   "homepageUrl": "https://www.media.stellantis.com/em-en/opel",
+   "feedUrl": "https://www.media.stellantis.com/em-en/opel/rss",
+   "enabled": true,
+   "name": "Opel Media",
+   "language": "en"
+  },
+  {
+   "brand": "Toyota",
+   "country": "Japan",
+   "type": "oem",
+   "homepageUrl": "https://global.toyota/en/newsroom/",
+   "feedUrl": "https://global.toyota/export/en/allnews_rss.xml",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Honda",
+   "country": "Japan",
+   "type": "oem",
+   "homepageUrl": "https://hondanews.com/en-US/",
+   "feedUrl": "https://hondanews.com/en-US/rss",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Nissan",
+   "country": "Japan",
+   "type": "oem",
+   "homepageUrl": "https://global.nissannews.com/en/",
+   "feedUrl": "https://global.nissannews.com/en/rss",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Mazda",
+   "country": "Japan",
+   "type": "oem",
+   "homepageUrl": "https://www.mazda.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Subaru",
+   "country": "Japan",
+   "type": "oem",
+   "homepageUrl": "https://media.subaru.com/homepage.do",
+   "feedUrl": "https://media.subaru.com/rss.do",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Suzuki",
+   "country": "Japan",
+   "type": "oem",
+   "homepageUrl": "https://www.globalsuzuki.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Hyundai",
+   "country": "South Korea",
+   "type": "oem",
+   "homepageUrl": "https://www.hyundai.com/worldwide/en/newsroom",
+   "feedUrl": "https://www.hyundai.com/wsvc/ww/rss/newsroom.newsroom.do",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Kia",
+   "country": "South Korea",
+   "type": "oem",
+   "homepageUrl": "https://www.kia.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Genesis",
+   "country": "South Korea",
+   "type": "oem",
+   "homepageUrl": "https://www.genesisnewsusa.com/",
+   "feedUrl": "https://www.genesisnewsusa.com/rss",
+   "enabled": false,
+   "language": "en"
+  },
+  {
+   "brand": "KG Mobility",
+   "country": "South Korea",
+   "type": "oem",
+   "homepageUrl": "https://www.kg-mobility.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Tesla",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": "https://www.tesla.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Ford",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": "https://media.ford.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "General Motors",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": "https://news.gm.com/",
+   "feedUrl": "https://media.gm.com/content/media/us/en/gm/home/jcr:content/righttabsocialmedia/rss.newsrss.html",
+   "enabled": true,
+   "name": "GM Newsroom",
+   "language": "en"
+  },
+  {
+   "brand": "Rivian",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": "https://rivian.com/newsroom",
+   "feedUrl": "https://rivian.com/stories/feed.rss",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Lucid",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": "https://www.lucidmotors.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Jeep / Stellantis US",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": "https://www.media.stellantis.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Renault",
+   "country": "France",
+   "type": "oem",
+   "homepageUrl": "https://media.renaultgroup.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Peugeot / Citroën",
+   "country": "France",
+   "type": "oem",
+   "homepageUrl": "https://www.media.stellantis.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Fiat / Alfa Romeo",
+   "country": "Italy",
+   "type": "oem",
+   "homepageUrl": "https://www.media.stellantis.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Ferrari",
+   "country": "Italy",
+   "type": "oem",
+   "homepageUrl": "https://www.ferrari.com",
+   "feedUrl": null,
+   "enabled": false,
+   "note": "No RSS. HTML adapter probed 2026-12-28: ferrari.com answers 403 (bot wall) to the crawler user-agent — not bypassed. Covered via news/YouTube sources."
+  },
+  {
+   "brand": "Lamborghini",
+   "country": "Italy",
+   "type": "oem",
+   "homepageUrl": "https://www.lamborghini.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Volvo",
+   "country": "Sweden",
+   "type": "oem",
+   "homepageUrl": "https://www.media.volvocars.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Polestar",
+   "country": "Sweden",
+   "type": "oem",
+   "homepageUrl": "https://media.polestar.com/?lang=ww_WW",
+   "feedUrl": "https://media.polestar.com/rss",
+   "enabled": false,
+   "language": "en"
+  },
+  {
+   "brand": "Skoda",
+   "country": "Czech Republic",
+   "type": "oem",
+   "homepageUrl": "https://www.skoda-storyboard.com/en/",
+   "feedUrl": "https://www.skoda-storyboard.com/en/feed/",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "SEAT / Cupra",
+   "country": "Spain",
+   "type": "oem",
+   "homepageUrl": "https://www.seat.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Dacia",
+   "country": "Romania",
+   "type": "oem",
+   "homepageUrl": "https://media.renaultgroup.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Land Rover / Jaguar",
+   "country": "United Kingdom",
+   "type": "oem",
+   "homepageUrl": "https://media.jaguarlandrover.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Aston Martin",
+   "country": "United Kingdom",
+   "type": "oem",
+   "homepageUrl": "https://media.astonmartin.com/",
+   "feedUrl": "https://media.astonmartin.com/section/press-releases/feed/?lang=eng",
+   "enabled": true,
+   "name": "Aston Martin Media",
+   "language": "en"
+  },
+  {
+   "brand": "VinFast",
+   "country": "Vietnam",
+   "type": "oem",
+   "homepageUrl": "https://vinfastauto.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Togg",
+   "country": "Turkey",
+   "type": "oem",
+   "homepageUrl": "https://www.togg.com.tr",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Tata Motors",
+   "country": "India",
+   "type": "oem",
+   "homepageUrl": "https://www.tatamotors.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Mahindra",
+   "country": "India",
+   "type": "oem",
+   "homepageUrl": "https://www.mahindra.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Proton",
+   "country": "Malaysia",
+   "type": "oem",
+   "homepageUrl": "https://www.proton.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Perodua",
+   "country": "Malaysia",
+   "type": "oem",
+   "homepageUrl": "https://www.perodua.com.my",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Iran Khodro",
+   "country": "Iran",
+   "type": "oem",
+   "homepageUrl": "https://www.ikco.ir",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Lada / AvtoVAZ",
+   "country": "Russia",
+   "type": "oem",
+   "homepageUrl": "https://www.lada.ru",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "W Motors",
+   "country": "United Arab Emirates",
+   "type": "oem",
+   "homepageUrl": "https://www.wmotors.ae",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Rimac",
+   "country": "Croatia",
+   "type": "oem",
+   "homepageUrl": "https://www.rimac-automobili.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "CarNewsChina",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://carnewschina.com",
+   "feedUrl": "https://carnewschina.com/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-24",
+   "language": "en"
+  },
+  {
+   "brand": "CnEVPost",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com",
+   "feedUrl": "https://cnevpost.com/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-24",
+   "language": "en"
+  },
+  {
+   "brand": "ArenaEV",
+   "country": "International",
+   "type": "news",
+   "homepageUrl": "https://www.arenaev.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Carscoops",
+   "country": "International",
+   "type": "news",
+   "homepageUrl": "https://www.carscoops.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Motor1",
+   "country": "International",
+   "type": "news",
+   "homepageUrl": "https://www.motor1.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Autocar",
+   "country": "United Kingdom",
+   "type": "news",
+   "homepageUrl": "https://www.autocar.co.uk/car-news",
+   "feedUrl": "https://www.autocar.co.uk/rss",
+   "enabled": true,
+   "name": "Autocar",
+   "language": "en"
+  },
+  {
+   "brand": "Electrek",
+   "country": "United States",
+   "type": "news",
+   "homepageUrl": "https://electrek.co",
+   "feedUrl": "https://electrek.co/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-24",
+   "language": "en"
+  },
+  {
+   "brand": "InsideEVs",
+   "country": "International",
+   "type": "news",
+   "homepageUrl": "https://insideevs.com",
+   "feedUrl": "https://insideevs.com/rss/news/all/",
+   "enabled": true,
+   "verifiedAt": "2026-12-26",
+   "language": "en"
+  },
+  {
+   "brand": "Aiways",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Arcfox",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "BAIC",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": "https://www.baicgroup.com.cn/",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Denza",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Yangwang",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Fangchengbao",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Avatr",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Deepal",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Exeed",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "iCar",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Jetour",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Luxeed",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Soueast",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Dongfeng",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": "https://www.dfmc.com.cn/",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Voyah",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Venucia",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "M-Hero",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Bestune",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Hongqi",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": "https://hongqi.faw.com.cn/",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Lynk & Co",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Ora",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Tank",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Wey",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Aion",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Trumpchi",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Hyptec",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "GAC",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": "https://www.gacgroup.com/",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "JAC",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Jetta",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Baojun",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "IM Motors",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Maxus",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Roewe",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Wuling",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "AITO",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Seres",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Onvo",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Firefly",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Stelato",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Maextro",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Freelander",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Geely Galaxy",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Changan Nevo",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "FAW",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": "https://www.faw.com.cn/",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Haima",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Jiangling",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Lifan",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "DFSK",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Fengon",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Kaiyi",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Livan",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Neta",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Human Horizons",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Techrules",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "ZX Auto",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Lexus",
+   "country": "Japan",
+   "type": "oem",
+   "homepageUrl": "https://www.lexus.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Acura",
+   "country": "Japan",
+   "type": "oem",
+   "homepageUrl": "https://www.acura.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Infiniti",
+   "country": "Japan",
+   "type": "oem",
+   "homepageUrl": "https://www.infinitiusa.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Mitsubishi",
+   "country": "Japan",
+   "type": "oem",
+   "homepageUrl": "https://www.mitsubishi-motors.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Daihatsu",
+   "country": "Japan",
+   "type": "oem",
+   "homepageUrl": "https://www.daihatsu.com/news/",
+   "feedUrl": "https://www.daihatsu.com/rss.xml",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Isuzu",
+   "country": "Japan",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Afeela",
+   "country": "Japan",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Mitsuoka",
+   "country": "Japan",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Luxgen",
+   "country": "Taiwan",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "CMC",
+   "country": "Taiwan",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Buick",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": "https://www.buick.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Cadillac",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": "https://news.cadillac.com/newsroom.html",
+   "feedUrl": "https://pressroom.cadillac.com/media/us/en/cadillac/home/jcr:content/righttabsocialmedia/rss.newsrss.html",
+   "enabled": true,
+   "name": "Cadillac Pressroom",
+   "language": "en"
+  },
+  {
+   "brand": "Chevrolet",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": "https://news.chevrolet.com/newsroom.html",
+   "feedUrl": "https://pressroom.chevrolet.com/media/us/en/chevrolet/home/jcr:content/righttabsocialmedia/rss.newsrss.html",
+   "enabled": true,
+   "name": "Chevrolet Pressroom",
+   "language": "en"
+  },
+  {
+   "brand": "Chrysler",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": "https://www.chrysler.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Dodge",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": "https://www.dodge.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "GMC",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": "https://news.gmc.com/newsroom.html",
+   "feedUrl": "https://pressroom.gmc.com/media/us/en/gmc/home/jcr:content/righttabsocialmedia/rss.newsrss.html",
+   "enabled": true,
+   "name": "GMC Pressroom",
+   "language": "en"
+  },
+  {
+   "brand": "Lincoln",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Ram",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Karma",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Faraday Future",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Bollinger",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Czinger",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "SSC",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "DeLorean",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Abarth",
+   "country": "Italy",
+   "type": "oem",
+   "homepageUrl": "https://www.media.stellantis.com/em-en/abarth",
+   "feedUrl": "https://www.media.stellantis.com/em-en/abarth/rss",
+   "enabled": true,
+   "name": "Abarth Media",
+   "language": "en"
+  },
+  {
+   "brand": "Alpine",
+   "country": "France",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Bugatti",
+   "country": "France",
+   "type": "oem",
+   "homepageUrl": "https://www.bugatti.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "DS",
+   "country": "France",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Lancia",
+   "country": "Italy",
+   "type": "oem",
+   "homepageUrl": "https://www.media.stellantis.com/em-en/lancia",
+   "feedUrl": "https://www.media.stellantis.com/em-en/lancia/rss",
+   "enabled": true,
+   "name": "Lancia Media",
+   "language": "en"
+  },
+  {
+   "brand": "Maserati",
+   "country": "Italy",
+   "type": "oem",
+   "homepageUrl": "https://www.media.stellantis.com/em-en/maserati",
+   "feedUrl": "https://www.media.stellantis.com/em-en/maserati/rss",
+   "enabled": true,
+   "name": "Maserati Media",
+   "language": "en"
+  },
+  {
+   "brand": "Pagani",
+   "country": "Italy",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Smart",
+   "country": "Germany",
+   "type": "oem",
+   "homepageUrl": "https://media.smart.com/en-INT/",
+   "feedUrl": "https://media.smart.com/en-INT/press_releases.atom",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Bentley",
+   "country": "United Kingdom",
+   "type": "oem",
+   "homepageUrl": "https://www.bentleymotors.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Lotus",
+   "country": "United Kingdom",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Mini",
+   "country": "United Kingdom",
+   "type": "oem",
+   "homepageUrl": "https://www.mini.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "McLaren",
+   "country": "United Kingdom",
+   "type": "oem",
+   "homepageUrl": "https://www.mclaren.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Morgan",
+   "country": "United Kingdom",
+   "type": "oem",
+   "homepageUrl": "https://morgan-motor.com/news/",
+   "feedUrl": "https://morgan-motor.com/feed/",
+   "enabled": true,
+   "name": "Morgan Motor Company",
+   "language": "en"
+  },
+  {
+   "brand": "Rolls-Royce",
+   "country": "United Kingdom",
+   "type": "oem",
+   "homepageUrl": "https://newsroom.rolls-roycemotorcars.com/",
+   "feedUrl": "https://newsroom.rolls-roycemotorcars.com/feed/",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Vauxhall",
+   "country": "United Kingdom",
+   "type": "oem",
+   "homepageUrl": "https://www.media.stellantis.com/uk-en/vauxhall",
+   "feedUrl": "https://www.media.stellantis.com/uk-en/vauxhall/rss",
+   "enabled": true,
+   "name": "Vauxhall Media",
+   "language": "en"
+  },
+  {
+   "brand": "Koenigsegg",
+   "country": "Sweden",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Ineos",
+   "country": "United Kingdom",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Caterham",
+   "country": "United Kingdom",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Zenvo",
+   "country": "Denmark",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Donkervoort",
+   "country": "Netherlands",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Spyker",
+   "country": "Netherlands",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "KTM",
+   "country": "Austria",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Tatra",
+   "country": "Czech Republic",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Aixam",
+   "country": "France",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Ligier",
+   "country": "France",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Maybach",
+   "country": "Germany",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "BMW Alpina",
+   "country": "Germany",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "De Tomaso",
+   "country": "Italy",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Gordon Murray Automotive",
+   "country": "United Kingdom",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "TVR",
+   "country": "United Kingdom",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Maruti Suzuki",
+   "country": "India",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Force Motors",
+   "country": "India",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Ashok Leyland",
+   "country": "India",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Aurus",
+   "country": "Russia",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "GAZ",
+   "country": "Russia",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Moskvich",
+   "country": "Russia",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "UAZ",
+   "country": "Russia",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "BelGee",
+   "country": "Belarus",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "THACO",
+   "country": "Vietnam",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Zanella",
+   "country": "Argentina",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Volkswagen",
+   "name": "Volkswagen (YouTube)",
+   "country": "Germany",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@Volkswagen",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0US_GEXVmwMH04OMcNuhpQ",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "BMW",
+   "name": "BMW (YouTube)",
+   "country": "Germany",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@BMW",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCYwrS5QvBY_JbSdbINLey6Q",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Mercedes-Benz",
+   "name": "Mercedes-Benz (YouTube)",
+   "country": "Germany",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@MercedesBenz",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCn8XUnc3bw9-Wv5tjwCxtZQ",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Audi",
+   "name": "Audi (YouTube)",
+   "country": "Germany",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@Audi",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNpLPsSmanPaD83VtTgMb3g",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Porsche",
+   "name": "Porsche (YouTube)",
+   "country": "Germany",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@Porsche",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_BaxRhNREI_V0DVXjXDALA",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Toyota",
+   "name": "Toyota (YouTube)",
+   "country": "Japan",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@ToyotaGlobal",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCu2Nnh9SBz5ax3NQFEnInyg",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Hyundai",
+   "name": "Hyundai (YouTube)",
+   "country": "South Korea",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@HyundaiWorldwide",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCkGHfaOvdHxoqftxHTCEsqg",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Kia",
+   "name": "Kia (YouTube)",
+   "country": "South Korea",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@KiaWorldwideOfficial",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCTEwncUv0QzKsbhPCKf5laA",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Ford",
+   "name": "Ford (YouTube)",
+   "country": "United States",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@ford",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKA96UxTdgFBwGZMGZ-135w",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Tesla",
+   "name": "Tesla (YouTube)",
+   "country": "United States",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@tesla",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPofmqo9Vb7mOHabOwpKaYA",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "BYD",
+   "name": "BYD (YouTube)",
+   "country": "China",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@BYDGlobal",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC5T2CarA3VHbF6buuvcWPXA",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "NIO",
+   "name": "NIO (YouTube)",
+   "country": "China",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@NIODeutschland",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKS0tJydbBb6mfQTGP9I_lA",
+   "enabled": true,
+   "language": "de"
+  },
+  {
+   "brand": "XPeng",
+   "name": "XPeng (YouTube)",
+   "country": "China",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@xpeng_global",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCDw84qg11Stw6RgH7JkG6xQ",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Geely",
+   "name": "Geely (YouTube)",
+   "country": "China",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@GeelyAutoGlobal",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCRsMLB4NqJQeMe1oTOzbYoQ",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Chery",
+   "name": "Chery (YouTube)",
+   "country": "CN",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@cheryinternational_official",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCFytPFIqnnTtVYuBM_r5Cqw",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "VinFast",
+   "name": "VinFast (YouTube)",
+   "country": "Vietnam",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@vinfastauto.official",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCA5OijDHvvWJ3vy5iVdWcAQ",
+   "enabled": true,
+   "language": "vi"
+  },
+  {
+   "brand": "Tata Motors",
+   "name": "Tata Motors (YouTube)",
+   "country": "India",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@tatamotors",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCGk_EOyEtbl-XdbVHRPwnfQ",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Renault",
+   "name": "Renault (YouTube)",
+   "country": "France",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@RenaultGroup",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjpe-FourUgOLzzPu9qV4qg",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Volvo",
+   "name": "Volvo (YouTube)",
+   "country": "Sweden",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@VolvoCars",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCaY-4ndPCRKp60qXF7zBJ0w",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Nissan",
+   "name": "Nissan (YouTube)",
+   "country": "Japan",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@Nissan",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCW47Uio6Y_pC_0No0Reak-g",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Honda",
+   "name": "Honda (YouTube)",
+   "country": "Japan",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@Honda",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxl79GCsb6-xhrdQuPgnuJA",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Peugeot",
+   "name": "Peugeot (YouTube)",
+   "country": "FR",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@Peugeot",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC4KPBiJ0knW45Gk3coy6Y8w",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Stellantis",
+   "name": "Stellantis North America (YouTube)",
+   "country": "United States",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@StellantisNA",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsxsyssioAZGzMHGeFxM7lw",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "MG",
+   "name": "MG (YouTube)",
+   "country": "CN",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@MGMotorIndia",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiGk78dvOUUegStMPZ8y6Ag",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Xiaomi Auto",
+   "name": "Xiaomi Auto (YouTube)",
+   "country": "China",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@Xiaomi",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCCspJ6mFfCwOV4qFjZWi2wg",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Rivian",
+   "name": "Rivian (YouTube)",
+   "country": "United States",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@Rivian",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPMdVVKDEUrbp3nH46sTZmg",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Lucid",
+   "name": "Lucid (YouTube)",
+   "country": "United States",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@LucidMotors",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxBheRQeJNTBYAsPAHhaBhA",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Skoda",
+   "name": "Skoda (YouTube)",
+   "country": "Czech Republic",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@skoda",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLlOraEPH3CwOb-Erlg9wtA",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Dacia",
+   "name": "Dacia (YouTube)",
+   "country": "Romania",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@daciaromania",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC5ku_Or6P3VqW6WkaVePrYA",
+   "enabled": true,
+   "language": "ro"
+  },
+  {
+   "brand": "Mahindra",
+   "name": "Mahindra (YouTube)",
+   "country": "India",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@MahindraAutomotive",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmQMyhzqClFysWtd7jhQYIg",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Proton",
+   "name": "Proton (YouTube)",
+   "country": "Malaysia",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@ProtonInteractive",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCw2hfUst3Alk1HnDJwGvQLw",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Togg",
+   "name": "Togg (YouTube)",
+   "country": "Turkey",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@togg",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmIXsCA94eNcgcGVjDFFwJA",
+   "enabled": true,
+   "language": "tr"
+  },
+  {
+   "brand": "Autoforum.cz",
+   "country": "Czechia",
+   "type": "news",
+   "homepageUrl": "https://www.autoforum.cz/",
+   "feedUrl": "https://www.autoforum.cz/rss/",
+   "enabled": true,
+   "language": "cs"
+  },
+  {
+   "brand": "electrive",
+   "country": "Germany",
+   "type": "news",
+   "homepageUrl": "https://www.electrive.net/",
+   "feedUrl": "https://www.electrive.net/feed/",
+   "enabled": true,
+   "language": "de"
+  },
+  {
+   "brand": "GoingElectric",
+   "country": "Germany",
+   "type": "news",
+   "homepageUrl": "https://www.goingelectric.de/",
+   "feedUrl": "https://www.goingelectric.de/feed/",
+   "enabled": true,
+   "language": "de"
+  },
+  {
+   "brand": "Drive Greece",
+   "country": "GR",
+   "type": "news",
+   "homepageUrl": "https://www.drive.gr/",
+   "feedUrl": "https://www.drive.gr/rss",
+   "enabled": true,
+   "language": "el"
+  },
+  {
+   "brand": "CarExpert",
+   "country": "Australia",
+   "type": "news",
+   "homepageUrl": "https://www.carexpert.com.au/",
+   "feedUrl": "https://www.carexpert.com.au/feed",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "GaadiWaadi",
+   "country": "India",
+   "type": "news",
+   "homepageUrl": "https://gaadiwaadi.com/",
+   "feedUrl": "https://gaadiwaadi.com/feed/",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Paultan.org",
+   "country": "Malaysia",
+   "type": "news",
+   "homepageUrl": "https://paultan.org/",
+   "feedUrl": "https://paultan.org/feed/",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "The Driven",
+   "country": "Australia",
+   "type": "news",
+   "homepageUrl": "https://thedriven.io/",
+   "feedUrl": "https://thedriven.io/feed/",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Autoblog Argentina",
+   "country": "Argentina",
+   "type": "news",
+   "homepageUrl": "https://autoblog.com.ar/",
+   "feedUrl": "https://autoblog.com.ar/feed/",
+   "enabled": false,
+   "language": "es"
+  },
+  {
+   "brand": "Car and Driver España",
+   "country": "Spain",
+   "type": "news",
+   "homepageUrl": "https://www.caranddriver.com/es/",
+   "feedUrl": "https://www.caranddriver.com/es/rss/default.xml",
+   "enabled": true,
+   "language": "es"
+  },
+  {
+   "brand": "Foro Coches Eléctricos",
+   "country": "Spain",
+   "type": "news",
+   "homepageUrl": "https://forococheselectricos.com/",
+   "feedUrl": "https://forococheselectricos.com/feed",
+   "enabled": true,
+   "language": "es",
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "brand": "Híbridos y Eléctricos",
+   "country": "Spain",
+   "type": "news",
+   "homepageUrl": "https://www.hibridosyelectricos.com/",
+   "feedUrl": "https://www.hibridosyelectricos.com/uploads/feeds/feed_hibridos-y-electricos_es.xml",
+   "enabled": true,
+   "language": "es"
+  },
+  {
+   "brand": "Motor1 España",
+   "country": "Spain",
+   "type": "news",
+   "homepageUrl": "https://es.motor1.com/",
+   "feedUrl": "https://es.motor1.com/rss/news/all/",
+   "enabled": true,
+   "language": "es"
+  },
+  {
+   "brand": "Revista Turbo Colombia",
+   "country": "Colombia",
+   "type": "news",
+   "homepageUrl": "https://www.revistaturbo.com/",
+   "feedUrl": "https://www.revistaturbo.com/feed/",
+   "enabled": true,
+   "language": "es"
+  },
+  {
+   "brand": "Somos Eléctricos",
+   "country": "Spain",
+   "type": "news",
+   "homepageUrl": "https://somoselectricos.com/",
+   "feedUrl": "https://www.somoselectricos.com/rss/",
+   "enabled": true,
+   "language": "es"
+  },
+  {
+   "brand": "Le Blog Auto",
+   "country": "France",
+   "type": "news",
+   "homepageUrl": "https://www.leblogauto.com/",
+   "feedUrl": "https://www.leblogauto.com/feed/",
+   "enabled": true,
+   "language": "fr"
+  },
+  {
+   "brand": "Motor1 France",
+   "country": "France",
+   "type": "news",
+   "homepageUrl": "https://fr.motor1.com/",
+   "feedUrl": "https://fr.motor1.com/rss/news/all/",
+   "enabled": true,
+   "language": "fr"
+  },
+  {
+   "brand": "AlVolante",
+   "country": "Italy",
+   "type": "news",
+   "homepageUrl": "https://www.alvolante.it/",
+   "feedUrl": "https://www.alvolante.it/rss.xml",
+   "enabled": true,
+   "language": "it"
+  },
+  {
+   "brand": "Motor1 Italia",
+   "country": "Italy",
+   "type": "news",
+   "homepageUrl": "https://it.motor1.com/",
+   "feedUrl": "https://it.motor1.com/rss/news/all/",
+   "enabled": true,
+   "language": "it"
+  },
+  {
+   "brand": "MotorBox",
+   "country": "Italy",
+   "type": "news",
+   "homepageUrl": "https://www.motorbox.com/",
+   "feedUrl": "https://www.motorbox.com/rss.xml",
+   "enabled": true,
+   "language": "it"
+  },
+  {
+   "brand": "Best Car Web",
+   "country": "Japan",
+   "type": "news",
+   "homepageUrl": "https://bestcarweb.jp/",
+   "feedUrl": "https://bestcarweb.jp/feed",
+   "enabled": true,
+   "language": "ja"
+  },
+  {
+   "brand": "Car Watch",
+   "country": "Japan",
+   "type": "news",
+   "homepageUrl": "https://car.watch.impress.co.jp/",
+   "feedUrl": "https://car.watch.impress.co.jp/data/rss/1.0/car/feed.rdf",
+   "enabled": true,
+   "language": "ja"
+  },
+  {
+   "brand": "Motor-Fan",
+   "country": "Japan",
+   "type": "news",
+   "homepageUrl": "https://motor-fan.jp/",
+   "feedUrl": "https://motor-fan.jp/feed/",
+   "enabled": true,
+   "language": "ja"
+  },
+  {
+   "brand": "Response.jp",
+   "country": "Japan",
+   "type": "news",
+   "homepageUrl": "https://response.jp/",
+   "feedUrl": "https://response.jp/rss20/index.rdf",
+   "enabled": true,
+   "language": "ja"
+  },
+  {
+   "brand": "CarGuy Korea",
+   "country": "South Korea",
+   "type": "news",
+   "homepageUrl": "https://www.carguy.kr/",
+   "feedUrl": "https://cdn.carguy.kr/rss/gn_rss_allArticle.xml",
+   "enabled": true,
+   "language": "ko"
+  },
+  {
+   "brand": "ETNews",
+   "country": "South Korea",
+   "type": "news",
+   "homepageUrl": "https://www.etnews.com/",
+   "feedUrl": "https://rss.etnews.com/Section901.xml",
+   "enabled": true,
+   "language": "ko"
+  },
+  {
+   "brand": "Motorgraph",
+   "country": "South Korea",
+   "type": "news",
+   "homepageUrl": "https://www.motorgraph.com/",
+   "feedUrl": "https://cdn.motorgraph.com/rss/allArticle.xml",
+   "enabled": true,
+   "language": "ko"
+  },
+  {
+   "brand": "Autoblog.nl",
+   "country": "Netherlands",
+   "type": "news",
+   "homepageUrl": "https://www.autoblog.nl/",
+   "feedUrl": "https://www.autoblog.nl/feed/news.xml",
+   "enabled": true,
+   "language": "nl"
+  },
+  {
+   "brand": "AutoRAI.nl",
+   "country": "Netherlands",
+   "type": "news",
+   "homepageUrl": "https://www.autorai.nl/",
+   "feedUrl": "https://autorai.nl/feed/",
+   "enabled": true,
+   "language": "nl"
+  },
+  {
+   "brand": "Autogaleria.pl",
+   "country": "Poland",
+   "type": "news",
+   "homepageUrl": "https://autogaleria.pl/",
+   "feedUrl": "https://autogaleria.pl/feed",
+   "enabled": true,
+   "language": "pl"
+  },
+  {
+   "brand": "Elektrowóz",
+   "country": "Poland",
+   "type": "news",
+   "homepageUrl": "https://elektrowoz.pl/",
+   "feedUrl": "https://elektrowoz.pl/feed/",
+   "enabled": true,
+   "language": "pl"
+  },
+  {
+   "brand": "FlatOut Brasil",
+   "country": "Brazil",
+   "type": "news",
+   "homepageUrl": "https://flatout.com.br/",
+   "feedUrl": "https://flatout.com.br/feed/",
+   "enabled": true,
+   "language": "pt"
+  },
+  {
+   "brand": "Notícias Automotivas",
+   "country": "Brazil",
+   "type": "news",
+   "homepageUrl": "https://www.noticiasautomotivas.com.br/",
+   "feedUrl": "https://www.noticiasautomotivas.com.br/feed/",
+   "enabled": true,
+   "language": "pt"
+  },
+  {
+   "brand": "Kolesa.ru",
+   "country": "Russia",
+   "type": "news",
+   "homepageUrl": "https://www.kolesa.ru/",
+   "feedUrl": "https://www.kolesa.ru/export/rss.xml",
+   "enabled": true,
+   "language": "ru"
+  },
+  {
+   "brand": "Allt om Elbil",
+   "country": "Sweden",
+   "type": "news",
+   "homepageUrl": "https://alltomelbil.se/",
+   "feedUrl": "https://alltomelbil.se/feed/",
+   "enabled": true,
+   "language": "sv"
+  },
+  {
+   "brand": "HeadLight Magazine",
+   "country": "Thailand",
+   "type": "news",
+   "homepageUrl": "https://www.headlightmag.com/",
+   "feedUrl": "https://www.headlightmag.com/feed/",
+   "enabled": true,
+   "language": "th"
+  },
+  {
+   "brand": "DonanımHaber",
+   "country": "Turkey",
+   "type": "news",
+   "homepageUrl": "https://www.donanimhaber.com/",
+   "feedUrl": "https://www.donanimhaber.com/rss/tum/",
+   "enabled": true,
+   "language": "tr"
+  },
+  {
+   "brand": "Motor1 Türkiye",
+   "country": "Turkey",
+   "type": "news",
+   "homepageUrl": "https://tr.motor1.com/",
+   "feedUrl": "https://tr.motor1.com/rss/news/all/",
+   "enabled": true,
+   "language": "tr"
+  },
+  {
+   "brand": "Otoajanda",
+   "country": "Turkey",
+   "type": "news",
+   "homepageUrl": "https://www.otoajanda.com/",
+   "feedUrl": "https://www.otoajanda.com/feed/",
+   "enabled": true,
+   "language": "tr"
+  },
+  {
+   "brand": "VnExpress Xe",
+   "country": "Vietnam",
+   "type": "news",
+   "homepageUrl": "https://vnexpress.net/oto-xe-may",
+   "feedUrl": "https://vnexpress.net/rss/oto-xe-may.rss",
+   "enabled": true,
+   "language": "vi"
+  },
+  {
+   "brand": "IT之家",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://www.ithome.com/",
+   "feedUrl": "https://www.ithome.com/rss/",
+   "enabled": true,
+   "language": "zh"
+  },
+  {
+   "brand": "MyDrivers 快科技",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://www.mydrivers.com/",
+   "feedUrl": "https://rss.mydrivers.com/rss.aspx?Tid=1",
+   "enabled": true,
+   "language": "zh"
+  },
+  {
+   "brand": "盖世汽车 Gasgoo 新车",
+   "name": "盖世汽车 Gasgoo 新车",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://auto.gasgoo.com",
+   "feedUrl": "https://auto.gasgoo.com/Rss/ClassRss.aspx?ClassId=107",
+   "enabled": true,
+   "verifiedAt": "2026-12-26",
+   "language": "zh"
+  },
+  {
+   "brand": "盖世汽车 Gasgoo 新能源",
+   "name": "盖世汽车 Gasgoo 新能源",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://auto.gasgoo.com",
+   "feedUrl": "https://auto.gasgoo.com/Rss/ClassRss.aspx?ClassId=501",
+   "enabled": true,
+   "verifiedAt": "2026-12-26",
+   "language": "zh"
+  },
+  {
+   "brand": "盖世汽车 Gasgoo 车企",
+   "name": "盖世汽车 Gasgoo 车企",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://auto.gasgoo.com",
+   "feedUrl": "https://auto.gasgoo.com/Rss/ClassRss.aspx?ClassId=109",
+   "enabled": true,
+   "verifiedAt": "2026-12-26",
+   "language": "zh"
+  },
+  {
+   "brand": "InsideChinaAuto",
+   "name": "InsideChinaAuto",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://insidechinaauto.com",
+   "feedUrl": "https://insidechinaauto.com/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-26",
+   "language": "en"
+  },
+  {
+   "brand": "Automotive World",
+   "name": "Automotive World",
+   "country": "International",
+   "type": "news",
+   "homepageUrl": "https://www.automotiveworld.com",
+   "feedUrl": "https://www.automotiveworld.com/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-26",
+   "language": "en"
+  },
+  {
+   "brand": "RushLane",
+   "name": "RushLane",
+   "country": "India",
+   "type": "news",
+   "homepageUrl": "https://www.rushlane.com",
+   "feedUrl": "https://www.rushlane.com/feed",
+   "enabled": true,
+   "verifiedAt": "2026-12-26",
+   "language": "en"
+  },
+  {
+   "brand": "MotorBeam",
+   "name": "MotorBeam",
+   "country": "India",
+   "type": "news",
+   "homepageUrl": "https://www.motorbeam.com",
+   "feedUrl": "https://www.motorbeam.com/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-26",
+   "language": "en"
+  },
+  {
+   "brand": "AutoX",
+   "name": "AutoX",
+   "country": "India",
+   "type": "news",
+   "homepageUrl": "https://www.autox.com",
+   "feedUrl": "https://www.autox.com/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-26",
+   "language": "en"
+  },
+  {
+   "brand": "DetikOto",
+   "name": "DetikOto",
+   "country": "Indonesia",
+   "type": "news",
+   "homepageUrl": "https://oto.detik.com",
+   "feedUrl": "https://oto.detik.com/rss",
+   "enabled": true,
+   "verifiedAt": "2026-12-26",
+   "language": "id"
+  },
+  {
+   "brand": "CarGuide.ph",
+   "name": "CarGuide.ph",
+   "country": "Philippines",
+   "type": "news",
+   "homepageUrl": "https://www.carguide.ph",
+   "feedUrl": "https://www.carguide.ph/feeds/posts/default",
+   "enabled": true,
+   "verifiedAt": "2026-12-26",
+   "language": "en"
+  },
+  {
+   "brand": "くるまのニュース Kuruma News",
+   "name": "くるまのニュース Kuruma News",
+   "country": "Japan",
+   "type": "news",
+   "homepageUrl": "https://kuruma-news.jp",
+   "feedUrl": "https://kuruma-news.jp/feed",
+   "enabled": true,
+   "verifiedAt": "2026-12-26",
+   "language": "ja"
+  },
+  {
+   "brand": "오토트리뷴 AutoTribune",
+   "name": "오토트리뷴 AutoTribune",
+   "country": "South Korea",
+   "type": "news",
+   "homepageUrl": "https://www.autotribune.co.kr",
+   "feedUrl": "https://www.autotribune.co.kr/rss/allArticle.xml",
+   "enabled": true,
+   "verifiedAt": "2026-12-26",
+   "language": "ko"
+  },
+  {
+   "brand": "오토데일리 AutoDaily",
+   "name": "오토데일리 AutoDaily",
+   "country": "South Korea",
+   "type": "news",
+   "homepageUrl": "https://www.autodaily.co.kr",
+   "feedUrl": "https://www.autodaily.co.kr/rss/allArticle.xml",
+   "enabled": true,
+   "verifiedAt": "2026-12-26",
+   "language": "ko"
+  },
+  {
+   "brand": "CleanTechnica",
+   "name": "CleanTechnica",
+   "country": "United States",
+   "type": "news",
+   "homepageUrl": "https://cleantechnica.com",
+   "feedUrl": "https://cleantechnica.com/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-26",
+   "language": "en"
+  },
+  {
+   "brand": "Autos Segredos",
+   "name": "Autos Segredos",
+   "country": "Brazil",
+   "type": "news",
+   "homepageUrl": "https://www.autossegredos.com.br",
+   "feedUrl": "https://www.autossegredos.com.br/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-26",
+   "language": "pt"
+  },
+  {
+   "brand": "16 Válvulas",
+   "name": "16 Válvulas",
+   "country": "Argentina",
+   "type": "news",
+   "homepageUrl": "https://www.16valvulas.com.ar",
+   "feedUrl": "https://www.16valvulas.com.ar/feed",
+   "enabled": true,
+   "verifiedAt": "2026-12-26",
+   "language": "es"
+  },
+  {
+   "brand": "AIVA",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "EMTA",
+   "country": "Japan",
+   "type": "oem",
+   "homepageUrl": "https://www.emtacar.com",
+   "feedUrl": null,
+   "enabled": false
+  },
+  {
+   "brand": "Peugeot",
+   "name": "Peugeot Media",
+   "country": "France",
+   "type": "oem",
+   "homepageUrl": "https://www.media.stellantis.com/em-en/peugeot",
+   "feedUrl": "https://www.media.stellantis.com/em-en/peugeot/rss",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Citroën",
+   "name": "Citroën Media",
+   "country": "France",
+   "type": "oem",
+   "homepageUrl": "https://www.media.stellantis.com/fr-fr/citroen",
+   "feedUrl": "https://www.media.stellantis.com/fr-fr/citroen/rss",
+   "enabled": true,
+   "language": "fr"
+  },
+  {
+   "brand": "Fiat",
+   "name": "Fiat Media",
+   "country": "Italy",
+   "type": "oem",
+   "homepageUrl": "https://www.media.stellantis.com/em-en/fiat",
+   "feedUrl": "https://www.media.stellantis.com/em-en/fiat/rss",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Alfa Romeo",
+   "name": "Alfa Romeo Media",
+   "country": "Italy",
+   "type": "oem",
+   "homepageUrl": "https://www.media.stellantis.com/em-en/alfa-romeo",
+   "feedUrl": "https://www.media.stellantis.com/em-en/alfa-romeo/rss",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "DS Automobiles",
+   "name": "DS Media",
+   "country": "France",
+   "type": "oem",
+   "homepageUrl": "https://www.media.stellantis.com/em-en/ds",
+   "feedUrl": "https://www.media.stellantis.com/em-en/ds/rss",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Jeep",
+   "name": "Jeep Media (Europe)",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": "https://www.media.stellantis.com/em-en/jeep",
+   "feedUrl": "https://www.media.stellantis.com/em-en/jeep/rss",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Stellantis",
+   "name": "Stellantis North America Media",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": "https://media.stellantisnorthamerica.com/",
+   "feedUrl": "https://media.stellantisnorthamerica.com/rss.do",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Land Rover",
+   "name": "JLR Media (Land Rover)",
+   "country": "United Kingdom",
+   "type": "oem",
+   "homepageUrl": "https://media.jlr.com/landrover/",
+   "feedUrl": "https://media.jlr.com/corporate/en/feed/news/landrover",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Jaguar",
+   "name": "JLR Media (Jaguar)",
+   "country": "United Kingdom",
+   "type": "oem",
+   "homepageUrl": "https://media.jlr.com/jaguar/",
+   "feedUrl": "https://media.jlr.com/corporate/en/feed/news/jaguar",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Auto Express",
+   "name": "Auto Express",
+   "country": "United Kingdom",
+   "type": "news",
+   "homepageUrl": "https://www.autoexpress.co.uk/car-news",
+   "feedUrl": "https://www.autoexpress.co.uk/car-news/feed",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Car and Driver",
+   "name": "Car and Driver",
+   "country": "United States",
+   "type": "news",
+   "homepageUrl": "https://www.caranddriver.com/news",
+   "feedUrl": "https://www.caranddriver.com/rss/news.xml",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "MotorTrend",
+   "name": "MotorTrend",
+   "country": "United States",
+   "type": "news",
+   "homepageUrl": "https://www.motortrend.com/",
+   "feedUrl": "https://www.motortrend.com/rss/all.xml",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Autoblog",
+   "name": "Autoblog",
+   "country": "United States",
+   "type": "news",
+   "homepageUrl": "https://www.autoblog.com/",
+   "feedUrl": "https://www.autoblog.com/.rss/feed/3d70fbb5-ef5e-44f3-a547-e60939496e82.xml",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "The Drive",
+   "name": "The Drive",
+   "country": "United States",
+   "type": "news",
+   "homepageUrl": "https://www.thedrive.com/",
+   "feedUrl": "https://www.thedrive.com/category/news/feed",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Jalopnik",
+   "name": "Jalopnik",
+   "country": "United States",
+   "type": "news",
+   "homepageUrl": "https://jalopnik.com/",
+   "feedUrl": "https://jalopnik.com/feed",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Citroën",
+   "name": "Citroën France (YouTube)",
+   "country": "France",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@CitroenFrance",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLf9Uuyli2HDBv2Jrsm_d-Q",
+   "enabled": true,
+   "language": "fr"
+  },
+  {
+   "brand": "Opel",
+   "name": "Opel (YouTube)",
+   "country": "Germany",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@Opel",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSr5PuKiJ5Zi00zfsiT-7jA",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Fiat",
+   "name": "Fiat (YouTube)",
+   "country": "Italy",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@Fiat",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_nBvBIV0K6P5C3tA27Hwrg",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Alfa Romeo",
+   "name": "Alfa Romeo (YouTube)",
+   "country": "Italy",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@AlfaRomeo",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZ0KUEiciMan-aG7e1mr4uA",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Maserati",
+   "name": "Maserati (YouTube)",
+   "country": "Italy",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@Maserati",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrragB5FbqfGKWyXoD-UAEg",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "DS Automobiles",
+   "name": "DS Automobiles (YouTube)",
+   "country": "France",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/channel/UC0zQWkc80-Eu_K4iCV52xvw",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0zQWkc80-Eu_K4iCV52xvw",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Lancia",
+   "name": "Lancia (YouTube)",
+   "country": "Italy",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@Lancia",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCliErx9UUryiCq1rr45gyQg",
+   "enabled": true,
+   "language": "it"
+  },
+  {
+   "brand": "Jeep",
+   "name": "Jeep (YouTube)",
+   "country": "United States",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@jeep",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMWLdSdAyDcCy_OVzONKm0w",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Ram",
+   "name": "Ram Trucks (YouTube)",
+   "country": "United States",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@RamTrucks",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNfZNOb3jq-iWdL0d9OMf9Q",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Dodge",
+   "name": "Dodge (YouTube)",
+   "country": "United States",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@dodge",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6NMqrESrKioKr9axv_YM7w",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Chrysler",
+   "name": "Chrysler (YouTube)",
+   "country": "United States",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@chrysler",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCTrYqPWfAOku2Wkdxer4DRQ",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Vauxhall",
+   "name": "Vauxhall (YouTube)",
+   "country": "United Kingdom",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@Vauxhall",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCvmTykFfCkGnJ2HKWYqw5fw",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Abarth",
+   "name": "Abarth (YouTube)",
+   "country": "Italy",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@Abarth",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC4EqmFhQgB8T-amTwrlI3HA",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Jaguar",
+   "name": "Jaguar (YouTube)",
+   "country": "United Kingdom",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@Jaguar",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCU3MVTYYP82UKA9I_WDpRGw",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Land Rover",
+   "name": "Range Rover (YouTube)",
+   "country": "United Kingdom",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@RangeRover",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZANLEnWKjMbuIkCtDUOqlA",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Land Rover",
+   "name": "Defender (YouTube)",
+   "country": "United Kingdom",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@Defender",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSX22m92Fb8T8UqyFbUw3hQ",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Aston Martin",
+   "name": "Aston Martin (YouTube)",
+   "country": "United Kingdom",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@AstonMartin",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCYi_2iWdjuktf9GzwCMIjtw",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Bentley",
+   "name": "Bentley Motors (YouTube)",
+   "country": "United Kingdom",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@BentleyMotors",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0KPOSoAX5aOjtIGGoA0UFg",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Mini",
+   "name": "MINI (YouTube)",
+   "country": "United Kingdom",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@MINI",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCuCQXqQLAQuTObCGlTYDE3w",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "McLaren",
+   "name": "McLaren Automotive (YouTube)",
+   "country": "United Kingdom",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@McLarenAutomotiveTV",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiWQ5eQPkw2BX2L4jeHKEVQ",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Lotus",
+   "name": "Lotus Cars (YouTube)",
+   "country": "United Kingdom",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@grouplotus",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9MkdpqU8D6xT1Z9A7dBlKg",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Morgan",
+   "name": "Morgan Motor Company (YouTube)",
+   "country": "United Kingdom",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@MorganMotorCompany",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCQ3miVWSbZpbrbKrV1JSjGg",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Ineos",
+   "name": "INEOS Grenadier (YouTube)",
+   "country": "United Kingdom",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@INEOSGrenadier",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCkUPNBqPbOYuanFuh1RDfLw",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Rolls-Royce",
+   "name": "Rolls-Royce Motor Cars (YouTube)",
+   "country": "United Kingdom",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@RollsRoyceCars",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXXYoChpS5hLeZrTaI2I2Mw",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Chevrolet",
+   "name": "Chevrolet (YouTube)",
+   "country": "United States",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@chevrolet",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSVpCNZzOeMekuMiFze3fnQ",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Cadillac",
+   "name": "Cadillac (YouTube)",
+   "country": "United States",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@cadillac",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMMTsbfETvrSwwcvB7VE-iw",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "GMC",
+   "name": "GMC (YouTube)",
+   "country": "United States",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@gmc",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCVcZB2_5HBDVtw8B9c4tIHw",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Buick",
+   "name": "Buick (YouTube)",
+   "country": "United States",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@buick",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZmCWjcFeojrg_s3bN2Ek4w",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Lincoln",
+   "name": "Lincoln (YouTube)",
+   "country": "United States",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@lincoln",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZ_rMh5GlBHjjw3vLh1Xqvg",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "General Motors",
+   "name": "General Motors (YouTube)",
+   "country": "United States",
+   "type": "social",
+   "homepageUrl": "https://www.youtube.com/@GeneralMotors",
+   "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxN-Csvy_9sveql5HJviDjA",
+   "enabled": true,
+   "language": "en"
+  },
+  {
+   "brand": "Motor1",
+   "name": "Motor1",
+   "country": "United States",
+   "type": "news",
+   "homepageUrl": "https://www.motor1.com/",
+   "feedUrl": "https://www.motor1.com/rss/news/all/",
+   "enabled": true,
+   "verifiedAt": "2026-12-27",
+   "language": "en"
+  },
+  {
+   "brand": "Carscoops",
+   "name": "Carscoops",
+   "country": "United States",
+   "type": "news",
+   "homepageUrl": "https://www.carscoops.com/",
+   "feedUrl": "https://www.carscoops.com/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-27",
+   "language": "en"
+  },
+  {
+   "brand": "electrive",
+   "name": "electrive (EN)",
+   "country": "Germany",
+   "type": "news",
+   "homepageUrl": "https://www.electrive.com/",
+   "feedUrl": "https://www.electrive.com/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-27",
+   "language": "en"
+  },
+  {
+   "brand": "Autocar India",
+   "name": "Autocar India",
+   "country": "India",
+   "type": "news",
+   "homepageUrl": "https://www.autocarindia.com/",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "en"
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost German Auto (VW/Audi/BMW/Mercedes JV)",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/german-auto/",
+   "feedUrl": "https://cnevpost.com/german-auto/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en"
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost Japanese Auto (Toyota/Honda/Nissan JV)",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/japanese-auto/",
+   "feedUrl": "https://cnevpost.com/japanese-auto/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en"
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost Korean Auto (Hyundai/Kia JV)",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/korean-auto/",
+   "feedUrl": "https://cnevpost.com/korean-auto/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en"
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost American Auto (SAIC-GM/Ford JV)",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/american-auto/",
+   "feedUrl": "https://cnevpost.com/american-auto/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en"
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost FAW （一汽）",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/faw/",
+   "feedUrl": "https://cnevpost.com/faw/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en"
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost SAIC （上汽）",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/saic/",
+   "feedUrl": "https://cnevpost.com/saic/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en"
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost Dongfeng （东风）",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/dongfeng/",
+   "feedUrl": "https://cnevpost.com/dongfeng/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en"
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost GAC （广汽）",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/gac/",
+   "feedUrl": "https://cnevpost.com/gac/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en"
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost BAIC （北汽）",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/baic/",
+   "feedUrl": "https://cnevpost.com/baic/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en"
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost Changan （长安）",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/changan/",
+   "feedUrl": "https://cnevpost.com/changan/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en"
+  },
+  {
+   "brand": "Volkswagen",
+   "name": "FAW-Volkswagen 一汽-大众",
+   "country": "Germany",
+   "type": "oem",
+   "homepageUrl": "https://vw.faw-vw.com/",
+   "feedUrl": null,
+   "enabled": true,
+   "language": "zh",
+   "note": "HTML/JSON press adapter verified 2026-12-28: public news-list endpoint the official site itself calls (GET, no auth). Headlines/links/dates only.",
+   "adapter": {
+    "kind": "json",
+    "url": "https://vw.faw-vw.com/api/business/home/news/page?pageNum=1&pageSize=20",
+    "itemsPath": "rows",
+    "titleField": "nTitle",
+    "dateField": "releaseStartTime",
+    "linkTemplate": "https://vw.faw-vw.com/NewsDetails?id={id}",
+    "dateFields": [
+     "createTime"
+    ]
+   },
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "brand": "Volkswagen",
+   "name": "SAIC Volkswagen 上汽大众",
+   "country": "Germany",
+   "type": "oem",
+   "homepageUrl": "https://www.svw-volkswagen.com/",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "zh",
+   "note": "No RSS. HTML adapter probed 2026-12-28: news centre is JS-rendered and its CMS API requires signed request headers (embedded secret) — not bypassed. Covered via CnEVPost JV categories + Gasgoo."
+  },
+  {
+   "brand": "Audi",
+   "name": "FAW Audi 一汽奥迪",
+   "country": "Germany",
+   "type": "oem",
+   "homepageUrl": "https://www.audi.cn/",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "zh",
+   "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
+  },
+  {
+   "brand": "BMW",
+   "name": "BMW Brilliance 华晨宝马",
+   "country": "Germany",
+   "type": "oem",
+   "homepageUrl": "https://www.bmw-brilliance.cn/",
+   "feedUrl": null,
+   "enabled": true,
+   "language": "zh",
+   "note": "HTML press adapter verified 2026-12-28: BMW Brilliance site has no news list; it links the BMW Group APAC Chinese newsroom, server-rendered. robots.txt Allow:/, Crawl-delay 5 honoured.",
+   "adapter": {
+    "kind": "html",
+    "url": "https://newsroom.bmwgroup.com/apac/zh-chs",
+    "linkPattern": "/apac/zh-chs/[^?#]+/$",
+    "datePattern": "\\d{4}年\\s*\\d{1,2}月\\s*\\d{1,2}日",
+    "titleStripPattern": "\\d{4}年\\s*\\d{1,2}月\\s*\\d{1,2}日.*$"
+   },
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "brand": "Mercedes-Benz",
+   "name": "Beijing Benz 北京奔驰",
+   "country": "Germany",
+   "type": "oem",
+   "homepageUrl": "https://bbac.com.cn/",
+   "feedUrl": null,
+   "enabled": true,
+   "language": "zh",
+   "note": "HTML press adapter verified 2026-12-28: official news list, server-rendered (only latest items shown).",
+   "adapter": {
+    "kind": "html",
+    "url": "https://bbac.com.cn/CN/4/41/default.html",
+    "linkPattern": "/CN/4/41/\\d+\\.html",
+    "datePattern": "\\d{4}-\\d{2}-\\d{2}",
+    "titleStripPattern": "^(Press information\\s+)?[^,]+,\\s*[A-Z][a-z]+ \\d{1,2}, \\d{4}\\s+|\\s*\\d+\\s+Pictures\\b.*$|\\s*\\d+\\s+Documents?\\b.*$"
+   },
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "brand": "Toyota",
+   "name": "GAC Toyota 广汽丰田",
+   "country": "Japan",
+   "type": "oem",
+   "homepageUrl": "https://www.gac-toyota.com.cn/",
+   "feedUrl": null,
+   "enabled": true,
+   "language": "zh",
+   "note": "HTML/JSON press adapter verified 2026-12-28: public announcement-list endpoint the official site itself calls (POST, no auth).",
+   "adapter": {
+    "kind": "json",
+    "url": "https://www.gac-toyota.com.cn/bff/front/open/announcement/list",
+    "method": "POST",
+    "body": {
+     "pageNum": 1,
+     "pageSize": 20,
+     "sortType": 1
+    },
+    "itemsPath": "body.records",
+    "titleField": "title",
+    "dateField": "publishDate",
+    "linkTemplate": "https://www.gac-toyota.com.cn/news/{announcementId}"
+   },
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "brand": "Toyota",
+   "name": "FAW Toyota 一汽丰田",
+   "country": "Japan",
+   "type": "oem",
+   "homepageUrl": "https://www.faw-toyota.com.cn/",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "zh",
+   "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
+  },
+  {
+   "brand": "Honda",
+   "name": "GAC Honda 广汽本田",
+   "country": "Japan",
+   "type": "oem",
+   "homepageUrl": "https://www.gac-honda.com/",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "zh",
+   "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
+  },
+  {
+   "brand": "Honda",
+   "name": "Dongfeng Honda 东风本田",
+   "country": "Japan",
+   "type": "oem",
+   "homepageUrl": "https://www.dongfeng-honda.com/",
+   "feedUrl": null,
+   "enabled": true,
+   "language": "zh",
+   "note": "HTML press adapter verified 2026-12-28: official company-news list, server-rendered.",
+   "adapter": {
+    "kind": "html",
+    "url": "https://www.dongfeng-honda.com/news_company.shtml",
+    "linkPattern": "news_company_into2\\.shtml\\?where=\\d+",
+    "datePattern": "\\d{4}-\\d{2}-\\d{2}",
+    "titleStripPattern": "\\s*\\d{4}-\\d{2}-\\d{2}\\s*$"
+   },
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "brand": "Nissan",
+   "name": "Dongfeng Nissan 东风日产",
+   "country": "Japan",
+   "type": "oem",
+   "homepageUrl": "https://www.dongfeng-nissan.com.cn/",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "zh",
+   "note": "No RSS. HTML adapter probed 2026-12-28: site is a JS app; public content API exists (/nissan/api/content/columns/<id>/articles) but the brand-news column id is not discoverable without rendering the page. Covered via CnEVPost JV categories + Gasgoo."
+  },
+  {
+   "brand": "General Motors",
+   "name": "SAIC-GM 上汽通用 (Cadillac/Buick/Chevrolet)",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": "https://www.saic-gm.com/",
+   "feedUrl": null,
+   "enabled": true,
+   "language": "zh",
+   "note": "HTML/JSON press adapter verified 2026-12-28: public CMS news-list endpoint the official site itself calls (POST, no auth). Brand via sub-brand in headline (Buick/Cadillac/Chevrolet).",
+   "adapter": {
+    "kind": "json",
+    "url": "https://www.saic-gm.com/www/sgmcom/cmsBaseApi/newsListPage",
+    "method": "POST",
+    "body": {
+     "sys.statusCode": 1,
+     "skip": "0",
+     "limit": "20",
+     "sys.order": {
+      "sort": {
+       "release_date": -1
+      }
+     }
+    },
+    "itemsPath": "data.items",
+    "titleField": "title",
+    "dateField": "release_date",
+    "linkTemplate": "https://www.saic-gm.com/www/#/enterprise-detail?_id={_id}"
+   },
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "brand": "Ford",
+   "name": "Changan Ford 长安福特",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": "https://www.changan-ford.com/",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "zh",
+   "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
+  },
+  {
+   "brand": "Mazda",
+   "name": "Changan Mazda 长安马自达",
+   "country": "Japan",
+   "type": "oem",
+   "homepageUrl": "https://www.changan-mazda.com/",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "zh",
+   "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
+  },
+  {
+   "brand": "Peugeot / Citroën",
+   "name": "Dongfeng Peugeot-Citroën 神龙汽车 (DPCA)",
+   "country": "France",
+   "type": "oem",
+   "homepageUrl": "https://www.dpca.com.cn/",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "zh",
+   "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
+  },
+  {
+   "brand": "Hyundai",
+   "name": "Beijing Hyundai 北京现代",
+   "country": "South Korea",
+   "type": "oem",
+   "homepageUrl": "https://www.beijing-hyundai.com.cn/",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "zh",
+   "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
+  },
+  {
+   "brand": "Kia",
+   "name": "Yueda Kia 悦达起亚 (ex-Dongfeng Kia)",
+   "country": "South Korea",
+   "type": "oem",
+   "homepageUrl": "https://www.kia.com.cn/",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "zh",
+   "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
+  },
+  {
+   "brand": "Mitsubishi",
+   "name": "GAC Mitsubishi 广汽三菱 (JV dissolved 2023)",
+   "country": "Japan",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false,
+   "language": "zh",
+   "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
+  },
+  {
+   "brand": "Jeep",
+   "name": "GAC FCA 广汽菲克 (JV dissolved 2022)",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false,
+   "language": "zh",
+   "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
+  },
+  {
+   "brand": "Brilliance",
+   "name": "Brilliance 华晨 (Jinbei 金杯)",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": "https://www.brilliance-auto.com/",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "zh",
+   "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
+  }
+ ]
 }

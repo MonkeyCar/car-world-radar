@@ -703,8 +703,10 @@ def _parse_json_adapter(payload: bytes, adapter: dict) -> list[dict]:
             continue
         items.append({
             "title": title, "link": link, "summary": "",
-            "published": _adapter_date(
-                str(row.get(adapter.get("dateField")) or "")) or "",
+            "published": _adapter_date(next(
+                (str(row[f]) for f in
+                 [adapter.get("dateField")] + adapter.get("dateFields", [])
+                 if f and row.get(f)), "")) or "",
             "image": None})
     return items[:60]
 
@@ -835,6 +837,7 @@ _USED_CAR_TITLE_TERMS = [
 # Tech/developer conferences are events, not vehicles (Hyundai Pleos 27).
 _CONFERENCE_STRONG_TERMS = [
     "developer conference", "tech conference", "technology conference",
+    "conférence consacrée aux logiciels", "développeurs",
     "software conference", "ai conference", "keynote",
     "entwicklerkonferenz", "technologiekonferenz", "softwarekonferenz",
     "开发者大会", "技术大会", "개발자 컨퍼런스", "테크 컨퍼런스",
@@ -891,6 +894,9 @@ _SOFTWARE_TITLE_TERMS = [
 # for the Lexus TZ became a "Lexus TZ" release).
 _SUPPLIER_COMPONENT_TERMS = [
     "东海理化", "発光エンブレム", "illuminated emblem",
+    # Topy Industries wheel launch misread as Suzuki model (2026-12-28):
+    "新作ホイール", "ドレスアップホイール", "トピー実業", "全新车色",
+    "alloy wheels", "new wheels",
 ]
 
 
@@ -1068,7 +1074,7 @@ BRAND_ALIASES = {
     "长城": "Great Wall", "哈弗": "Haval", "坦克": "Tank", "蔚来": "NIO",
     "小鹏": "XPeng", "理想": "Li Auto", "小米": "Xiaomi",
     "特斯拉": "Tesla", "大众": "Volkswagen", "宝马": "BMW", "奔驰": "Mercedes-Benz",
-    "奥迪": "Audi", "保时捷": "Porsche", "丰田": "Toyota", "本田": "Honda",
+    "奥迪": "Audi", "英仕派": "Honda", "gl8": "Buick", "保时捷": "Porsche", "丰田": "Toyota", "本田": "Honda",
     "日产": "Nissan", "现代": "Hyundai", "起亚": "Kia", "极氪": "Zeekr",
     "领克": "Lynk & Co", "红旗": "Hongqi", "东风": "Dongfeng", "岚图": "Voyah",
     "腾势": "Denza", "方程豹": "Fangchengbao", "仰望": "Yangwang",
@@ -1229,10 +1235,10 @@ _SUB_BRAND_PATTERNS = {
     "Lancia": re.compile(r"\bLancia\s+(?=[A-Za-z0-9])"),
     "Vauxhall": re.compile(r"\bVauxhall\s+(?=[A-Za-z0-9])"),
     "DS Automobiles": re.compile(r"\bDS\s+(?=\d)"),
-    "Chevrolet": re.compile(r"\bChevrolet\s+(?=[A-Za-z0-9])"),
-    "Cadillac": re.compile(r"\bCadillac\s+(?=[A-Za-z0-9])"),
+    "Chevrolet": re.compile(r"\bChevrolet\s+(?=[A-Za-z0-9])|雪佛兰\s*(?=[A-Za-z0-9])"),
+    "Cadillac": re.compile(r"\bCadillac\s+(?=[A-Za-z0-9])|凯迪拉克\s*(?=[A-Za-z0-9])"),
     "GMC": re.compile(r"\bGMC\s+(?=[A-Za-z0-9])"),
-    "Buick": re.compile(r"\bBuick\s+(?=[A-Za-z0-9])"),
+    "Buick": re.compile(r"\bBuick\s+(?=[A-Za-z0-9])|别克\s*(?=[A-Za-z0-9])|(?<![A-Za-z0-9])GL8(?![A-Za-z0-9])"),
     "Lincoln": re.compile(r"\bLincoln\s+(?=[A-Za-z0-9])"),
 }
 
@@ -1441,10 +1447,10 @@ _MODEL_PATTERNS = [
     # Tesla-style: "Model Y L", "Model 3"
     (re.compile(r"\bModel\s+[A-Z0-9](?:\s+[A-Z])?\b"), 100),
     # VW-style: "ID. Buzz", "ID.4", "ID. Golf"
-    (re.compile(r"\bID\.\s?[A-Z][a-z]+|\bID\.\d\b"), 95),
+    (re.compile(r"(?<![A-Za-z0-9])ID\.\s?[A-Z][a-z]+|(?<![A-Za-z0-9])ID\.\d\b"), 95),
     # VW China JV series: "ID. AURA L5" (FAW-VW), "ID. ERA 9X"
     # (SAIC-VW), "ID. UNYX 08" (VW Anhui) — series + code, not just "L5".
-    (re.compile(r"\bID\.\s?(?:AURA|ERA|UNYX|EVO)\s?[A-Z0-9]{1,3}\b"), 97),
+    (re.compile(r"(?<![A-Za-z0-9])ID\.\s?(?:AURA|ERA|UNYX|EVO)\s?[A-Z0-9]{1,3}(?![A-Za-z0-9])"), 97),
     # Hyphen codes: "CX-6e" (Changan Mazda), "CR-V", "NX7" style suffixes.
     (re.compile(r"\b[A-Z]{1,3}-\d[A-Za-z]?\b|\b[A-Z]{2}-[A-Z]\b"), 84),
     # Named + number (+ suffix): "Tank 700 GF", "Freelander 8", "Ti 7",
@@ -1484,7 +1490,7 @@ def _model_candidates(text: str) -> list[tuple[int, int, str]]:
             if re.match(r"-(?:seater|seat|door|speed|inch|litre|liter)\b",
                         text[m.end():m.end() + 10], re.IGNORECASE):
                 continue  # "Beacon 7-Seater": seat count, not "Beacon 7"
-            if re.match(r"\s*(?:%|CV\b|cv\b|PS\b|hp\b|kW\b|km\b|万元|万辆|台\b)",
+            if re.match(r"\s*(?:%|CV\b|cv\b|PS\b|hp\b|kW\b|km\b|万元|万辆|万|台\b)",
                         text[m.end():m.end() + 8]):
                 continue  # "100% hybrid", "476 CV" are specs, not models
             if re.fullmatch(r"V\d{1,2}|\dL|\d\.\dL", cand) \
@@ -1518,6 +1524,7 @@ _NATIVE_MODEL_ALIASES = {
     "蓝山": "Lanshan",        # Wey Lanshan (二代蓝山 = 2nd-gen Lanshan)
     "海鲸": "Haijing",        # BYD Haijing flagship MPV
     "汉兰达": "Highlander",  # GAC Toyota Highlander (汉兰达9X)
+    "英仕派": "Inspire",     # Dongfeng Honda Inspire (2027款英仕派)
     "セリカ": "Celica",       # Toyota GR Celica (GRセリカ)
     "レヴエルト": "Revuelto",  # Lamborghini Revuelto (レヴエルト SV)
 }
@@ -1607,6 +1614,9 @@ def _clean_model(model: str, brand: str = "") -> str:
     s = re.split(r"\s+and\s+", s, flags=re.IGNORECASE)[0]  # "Silverado and GMC"
     if s.lower() in {"racing", "strategic", "bespoke strategic"}:
         return ""
+    if _NATIVE_RE.search(s) and brand and \
+            normalize_brand_name(brand).lower() in s.lower():
+        return ""  # "东风Honda" is the JV name, not a model
     s = re.sub(r"\s+(?:electric\s+)?(?:suv|suvs)$", "", s,
                flags=re.IGNORECASE)
     s = re.sub(r"^([A-Z]+\d+)s$", r"\1", s)  # plural code: E5s -> E5
@@ -2823,6 +2833,55 @@ def resolve_show_date(explicit: dict | None, show: dict | None,
     return anchor or explicit
 
 
+
+# --- Recent official launches (archive seeding, Timo 2026-12-28) -------
+# JV/OEM press pages announce launch day itself ("ID. AURA L5上市",
+# 17.12.) with no future date in the headline, so the future-date gate
+# dropped them and no VW/Audi JV model ever appeared. An official
+# (oem/social) launch item published in the current or previous month
+# is a real release: date = publication day. It shows in the Timeline
+# while its month is current and moves to the Archive afterwards
+# (Timo's archive concept; no retroactive old-release crawling --
+# older adapter items stay out).
+_RECENT_LAUNCH_TERMS = [
+    "正式上市", "焕新上市", "重磅上市", "上市", "正式发布并上市",
+    "本日発売", "発売開始", "正式発売", "출시",
+    "officially launched", "has launched", "launched today",
+    "now on sale", "goes on sale", "market launch", "launches in",
+    "jetzt erhältlich", "ab sofort erhältlich", "marktstart",
+]
+_RECENT_LAUNCH_FUTURE = ["即将", "预售", "盲订", "pre-sale", "presale",
+                         "will launch", "to launch", "ahead of launch",
+                         "発売予定", "출시 예정"]
+
+
+def recent_launch_date(item: dict, official: bool, today=None) -> dict | None:
+    """Publication day as release date for a just-launched official
+    announcement, or None. Only current/previous month, so first-run
+    adapter backlogs (Sep/Oct launches) do not flood the archive."""
+    if not official:
+        return None
+    text = f"{item['title']}. {item.get('summary', '')}"
+    low = text.lower()
+    if _contains_any(low, _RECENT_LAUNCH_FUTURE):
+        return None
+    if not _contains_any(low, _RECENT_LAUNCH_TERMS):
+        return None
+    today = today or datetime.now(timezone.utc).date()
+    published = parse_published(item.get("published"))
+    if published is None or published > today:
+        return None
+    # current or previous calendar month only
+    first_this = today.replace(day=1)
+    prev_last = first_this.fromordinal(first_this.toordinal() - 1)
+    if published < prev_last.replace(day=1):
+        return None
+    return {"start": published.isoformat(), "end": published.isoformat(),
+            "precision": "day",
+            "label": f"{published.day} {published.strftime('%B %Y')}",
+            "originalText": item["title"][:80]}
+
+
 def tba_release_date(item: dict, today=None, official: bool = False) -> dict | None:
     """Synthetic TBA period for an announced-but-undated release, or None
     when the item is not clearly future-facing/recent enough.
@@ -3059,11 +3118,25 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
                 # model entirely — the biggest funnel loss found in
                 # the 2026-12-26 diagnosis.
                 release_date = tba_release_date(item, official=source.get("type") in ("oem", "social"))
+            if not release_date or release_date["precision"] == "year":
+                # Just-launched official announcement (JV press pages
+                # announce launch day, no future date): keep with the
+                # publication day; Timeline this month, Archive after.
+                recent = recent_launch_date(
+                    item, official=source.get("type") in ("oem", "social"))
+                if recent:
+                    release_date = recent
             if not release_date:
                 continue  # no date and not a clear future announcement
             today = datetime.now(timezone.utc).date()
             if release_date["end"] < today.isoformat():
-                continue  # app shows upcoming releases only
+                # Past dates only as recent official launches (above),
+                # which land in the Archive once their month is over.
+                first_this = today.replace(day=1)
+                prev_first = first_this.fromordinal(
+                    first_this.toordinal() - 1).replace(day=1)
+                if release_date["end"] < prev_first.isoformat():
+                    continue  # older than previous month: no backfill
             if release_date["precision"] == "year" \
                     and int(release_date["start"][:4]) <= today.year:
                 continue  # "launched in 2026" is not an upcoming release
@@ -3277,8 +3350,16 @@ def is_duplicate(a: dict, b: dict) -> bool:
         return False
     pair_a = _canonical_pair(a.get("brand", ""), a.get("model", ""))
     pair_b = _canonical_pair(b.get("brand", ""), b.get("model", ""))
-    if not pair_a[1] or pair_a != pair_b:
+    if not pair_a[1] or pair_a[0] != pair_b[0]:
         return False
+    if pair_a[1] != pair_b[1]:
+        # "3" vs "3 Hot Hatch Prototype" (Mazda, Tokyo Auto Salon):
+        # bare model + descriptor suffix is the same release.
+        short, long = sorted((pair_a[1], pair_b[1]), key=len)
+        if not (long.startswith(short) and long[len(short):] in (
+                "hothatchprototype", "prototype", "concept",
+                "hothatch", "showcar")):
+            return False
     if pair_a[1] == "announcedmodel":
         return False  # unnamed placeholders are not the same car
     period_a, period_b = _period(a), _period(b)
