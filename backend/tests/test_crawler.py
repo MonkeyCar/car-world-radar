@@ -118,7 +118,7 @@ class TestModelFromTitle(unittest.TestCase):
     def test_no_clean_model_returns_empty(self):
         # A headline fragment must never become the model; crawl() skips
         # such candidates (or keeps a strong OEM premiere as
-        # "Announced model", see TestModelGate).
+        # "Unknown model", see TestModelGate).
         self.assertEqual(crawler.model_from_title(
             "Acme unveils its next flagship sedan ahead of the 2027 launch",
             "Acme"), "")
@@ -1848,9 +1848,9 @@ class TestDuplicateCleanupPairs(unittest.TestCase):
         self.assertEqual((len(deduped), merged), (2, 0))
 
     def test_announced_model_placeholders_never_merge(self):
-        a = self.entry("a", "Toyota", "Announced model", "2027-09-01",
+        a = self.entry("a", "Toyota", "Unknown model", "2027-09-01",
                        "2027-09-30")
-        b = self.entry("b", "Toyota", "Announced model", "2027-09-01",
+        b = self.entry("b", "Toyota", "Unknown model", "2027-09-01",
                        "2027-09-30")
         deduped, merged = crawler.dedupe_releases([a, b])
         self.assertEqual((len(deduped), merged), (2, 0))
@@ -1858,7 +1858,7 @@ class TestDuplicateCleanupPairs(unittest.TestCase):
 
 class TestModelGate(unittest.TestCase):
     """crawl(): no clean model -> skip, except a strong OEM world
-    premiere, kept as "Announced model" at rumour confidence."""
+    premiere, kept as "Unknown model" at rumour confidence."""
 
     def crawl_feed(self, source, sources, feed):
         original_fetch = crawler.fetch
@@ -1892,7 +1892,7 @@ class TestModelGate(unittest.TestCase):
                   "enabled": True, "feedUrl": "https://example.com/feed"}
         entries = self.crawl_feed(social, [social], feed)
         self.assertEqual(len(entries), 1)
-        self.assertEqual(entries[0]["model"], "Announced model")
+        self.assertEqual(entries[0]["model"], "Unknown model")
         self.assertEqual(entries[0]["confidence"], "rumour")
 
     def test_oem_brand_normalised_and_sub_brand_override(self):
@@ -2898,3 +2898,62 @@ class TestCleanupAndPhotoResolver20261228(unittest.TestCase):
             "https://x.example/fleet-arrival.jpg"))
         self.assertFalse(crawler._photo_motif_suspect(
             "https://x.example/model-front-2026.jpg"))
+
+
+class TestLateCrawl20261228(unittest.TestCase):
+    """Timo late-crawl false positives: company news, comparison
+    brands, quarter-as-model, stale Wikimedia generations."""
+
+    def item(self, title, summary=""):
+        return {"title": title, "summary": summary}
+
+    def test_company_news_rejected(self):
+        for title in (
+                "Xiaomi open-source voice model OmniVoice passes 18m downloads, 600 languages",
+                "Tesla Engineer Reveals A Simple Trick to Boost Winter Range",
+                "Leapmotor, Opel sign deal to develop new C-segment SUV for 2028 launch",
+                "Li Auto accelerates Asia-Pacific expansion as 5 markets prepare launch",
+                "10+ New Luxury SUVs To Wait For In 2027 In India",
+                "Xpeng ramps up physical AI push with Q2 2027 Iron robot launch"):
+            self.assertEqual(crawler.rejection_reason(self.item(title)),
+                             "company-news", title)
+
+    def test_good_entries_still_pass(self):
+        for title in (
+                "BYD unveils Ocean lineup flagship MPV Whale, launch Q1 2027",
+                "Zeekr sets November 27 launch for 2027 7X",
+                "Nio plans to launch all-new ET5 Touring in Q2 2027",
+                "Geely will present two new models at Brussels Motor Show"):
+            self.assertIsNone(crawler.rejection_reason(self.item(title)),
+                              title)
+
+    def test_quarter_is_not_a_model(self):
+        self.assertNotEqual(
+            crawler.model_from_title(
+                "Li Auto debuts Mega, deliveries begin Q1 2027",
+                "Li Auto"), "Q1")
+
+    def test_comparison_brand_does_not_claim(self):
+        sources = json.loads(
+            (Path(__file__).resolve().parents[2] / "backend" / "sources.json").read_text())["sources"]
+        found = crawler.detect_brand(
+            "Audi-resembling Chery Arrizo 7 sedan launched in China",
+            sources)
+        self.assertEqual(found[0], "Chery")
+
+    def test_stale_wikimedia_generations(self):
+        # IAA caption year is evidence, not a concept bypass (Sportage).
+        self.assertFalse(crawler._photo_year_ok(
+            2027, "File:Kia Sportage GT Line front.jpg",
+            "IAA Frankfurt 2015", "2015-09-15"))
+        # Explicit old year beats a "facelift" filename (Virtus).
+        entry = {"brand": "Volkswagen", "model": "Virtus",
+                 "variantKind": "derivative",
+                 "releaseDate": {"start": "2026-12-11"}}
+        self.assertTrue(crawler._photo_wrong_generation(
+            entry, "https://upload.wikimedia.org/wikipedia/commons/"
+                   "5/5a/2024_Volkswagen_Virtus_facelift.jpg"))
+        # Recent concept photo still passes.
+        self.assertTrue(crawler._photo_year_ok(
+            2027, "File:Subaru Outback Wilderness Prototype.jpg",
+            "", "2025-11-02"))

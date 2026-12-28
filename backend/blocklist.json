@@ -355,6 +355,62 @@
    "id": "crawl-ea8adfa665f1",
    "reason": "EMTA Kei EV duplicate of TAS entry",
    "removedAt": "2026-12-28"
+  },
+  {
+   "id": "crawl-e6e511cfb16e",
+   "reason": "Xiaomi voice LLM, not a car"
+  },
+  {
+   "id": "crawl-9f7f46147b66",
+   "reason": "Tesla engineer tip"
+  },
+  {
+   "id": "crawl-63548c3b2ccb",
+   "reason": "luxury SUV listicle/product offensive"
+  },
+  {
+   "id": "crawl-deaba6fe9532",
+   "reason": "XPeng AI/robot"
+  },
+  {
+   "id": "crawl-e1508483e011",
+   "reason": "Leapmotor-Opel deal"
+  },
+  {
+   "id": "crawl-e9626a7ae1c5",
+   "reason": "Li Auto expansion company news"
+  },
+  {
+   "id": "crawl-b4b6f776264a",
+   "reason": "stale/mismatched Z20 date"
+  },
+  {
+   "id": "crawl-df07d6b2616f",
+   "reason": "comparison-brand duplicate of Chery Arrizo 7"
+  },
+  {
+   "id": "crawl-3e790ec4256e",
+   "reason": "duplicate of Mazda CX-3"
+  },
+  {
+   "id": "crawl-8ce5a44f52cc",
+   "reason": "duplicate of NIO ET5 Touring"
+  },
+  {
+   "id": "crawl-0d305f046656",
+   "reason": "replaced by Li Mega Thailand"
+  },
+  {
+   "id": "crawl-8b5e66565264",
+   "reason": "split into ET5 Touring/ES6/Onvo"
+  },
+  {
+   "id": "crawl-d00927f000d8",
+   "reason": "split into two Geely Unknown model"
+  },
+  {
+   "id": "crawl-765dfd98cc36",
+   "reason": "split into Zeekr 7GT/9X/8X"
   }
  ]
 }

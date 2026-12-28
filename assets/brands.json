@@ -1280,9 +1280,9 @@
    }
   },
   "Mercedes-AMG": {
-   "logo": null,
+   "logo": "assets/logos/mercedes-amg.svg",
    "accent": "#8a94a6",
-   "mono": false,
+   "mono": true,
    "brandType": "performance_subbrand",
    "parentBrand": "Mercedes-Benz",
    "note": {

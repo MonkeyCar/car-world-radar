@@ -501,16 +501,17 @@ def _photo_taken_year(text: str) -> int | None:
                 r"(?:january|february|march|april|may|june|july|august|"
                 r"september|october|november|december)\s+\d{1,2},?\s+"
                 r"((?:19|20)\d\d)",
-                r"\b\d{1,2}[.\-/ ]\d{1,2}[.\-/ ]((?:19|20)\d\d)\b"):
+                r"\b\d{1,2}[.\-/ ]\d{1,2}[.\-/ ]((?:19|20)\d\d)\b",
+                r"\b(?:iaa|auto show|motorshow|motor show|nyias|"
+                r"frankfurt|geneva|detroit|tokyo|paris|beijing|shanghai)"
+                r"[^0-9]{0,20}((?:19|20)\d\d)\b"):
         match = re.search(pat, text, re.IGNORECASE)
         if match:
             return int(match.group(1))
     return None
 
 
-_CONCEPT_PHOTO_TERMS = ("concept", "prototype", "show car", "iaa",
-                        "auto show", "motorshow", "motor show", "nyias",
-                        "unveil", "reveal", "premiere", "teaser")
+_CONCEPT_PHOTO_TERMS = ("concept", "prototype", "show car", "teaser")
 
 
 def _photo_year_ok(release_year: int | None, filename: str,
@@ -530,11 +531,14 @@ def _photo_year_ok(release_year: int | None, filename: str,
         _photo_model_years(caption)
     if model_years:
         return any(abs(y - release_year) <= 1 for y in model_years)
-    if concept or any(t in (filename + " " + caption).lower()
-                      for t in _CONCEPT_PHOTO_TERMS):
-        return True
     taken_year = _photo_taken_year(taken) or \
         _photo_taken_year(filename) or _photo_taken_year(caption)
+    if concept or any(t in (filename + " " + caption).lower()
+                      for t in _CONCEPT_PHOTO_TERMS):
+        # A concept legitimately predates launch, but not by a decade:
+        # "IAA Frankfurt 2015" / C-HR Concept II 2015 for a 2027 release
+        # is the predecessor, however it is labelled (2026-12-28).
+        return taken_year is None or taken_year >= release_year - 4
     if taken_year is not None:
         return taken_year >= release_year - 1
     # Resolver candidates need positive year evidence (an undated
@@ -571,7 +575,7 @@ def _photo_wrong_generation(entry: dict, url: str | None) -> bool:
     concept = (entry.get("releaseKind") == "showcar"
                or "concept" in (entry.get("model") or "").lower())
     if not _photo_year_ok(_release_year(entry), name, concept=concept):
-        return not any(t in name.lower() for t in _FACELIFT_PHOTO_TERMS)
+        return True  # explicit old year wins over a "facelift" filename
     min_year = _facelift_min_year(entry)
     if min_year is None:
         return False
@@ -593,7 +597,7 @@ def _commons_photo(brand: str, model: str, fetch_json_fn=None,
     # Model core: drop trim/prototype suffixes that kill intitle hits.
     core = re.sub(r"\b(?:prototype|concept|facelift|next generation)\b",
                   "", model, flags=re.IGNORECASE).strip(" ()")
-    if not core or core.lower() in ("announced model",):
+    if not core or core.lower() in ("announced model", "unknown model"):
         return None
     pages = {}
     # Brand+model first; distinctive coded models (Q05, GX) also try
@@ -668,8 +672,7 @@ def _commons_photo(brand: str, model: str, fetch_json_fn=None,
         taken = (meta.get("DateTimeOriginal") or {}).get("value") or ""
         if not _photo_year_ok(
                 release_year, title, caption, taken, concept=concept,
-                require_evidence=release_year is not None) and not any(
-                t in name for t in _FACELIFT_PHOTO_TERMS):
+                require_evidence=release_year is not None):
             continue  # predecessor model year (Timo 2026-12-28)
         if years:
             score += max(0, max(years) - 2020) * 8  # current gen wins
@@ -1629,8 +1632,22 @@ def rejection_reason(item: dict) -> str | None:
             "product roll-out", "product rollout", "book prize",
             "fsd rival", "motoring newsmaker", "newsmaker no",
             "unplugging", "hosts bevision", "bevisioneers",
-            "considering local", "considers local")):
+            "considering local", "considers local",
+            # 2026-12-28 late crawl: AI/language models, engineer tips,
+            # deals, expansion and product-offensive listicles are
+            # company news, not model announcements (Timo).
+            "language model", "voice model", "speech model", "ai model",
+            "语音模型", "语言模型", "大模型", "omnivoice",
+            "engineer reveals", "engineer shares", "simple trick",
+            "sign deal", "signs deal", "signed a deal", "deal to develop",
+            "asia-pacific expansion", "asia pacific expansion",
+            "accelerates expansion", "expansion in", "market expansion",
+            "product offensive", "produktoffensive", "model offensive",
+            "new luxury suvs to wait", "suvs to wait for",
+            "physical ai", "humanoid robot launch", "robot launch")):
         return "company-news"
+    if re.search(r"\b\d+\+\s+new\b.*\b(?:suvs|cars|models)\b", title):
+        return "company-news"  # "10+ New Luxury SUVs..." offensive/listicle
     if _contains_any(summary[:300], (
             "production of the", "production will officially come to an end",
             "come to an end after")) and _contains_any(
@@ -2143,6 +2160,17 @@ def detect_brand(text: str, sources: list[dict]) -> tuple[str, str] | None:
     if special:
         return special
     text = normalize_arabic_script(text)
+    # Comparison brands must not claim the entry (2026-12-28:
+    # "Audi-resembling Chery Arrizo 7", "Tesla FSD-like ... BYD"):
+    # blank "<brand>-resembling/-like/-rival" and "resembling/like/
+    # erinnert an <brand>" mentions; the subject brand remains.
+    text = re.sub(r"\b[A-Za-z][A-Za-z& .-]{1,24}?-(?:resembling|like|rival|"
+                  r"beating|inspired)\b",
+                  lambda m: " " * len(m.group(0)), text, flags=re.IGNORECASE)
+    text = re.sub(r"\b(?:resembling|looks like|erinnert an|ähnelt|"
+                  r"inspired by)\s+(?:the\s+|a\s+|an\s+|einen?\s+)?"
+                  r"[A-Z][A-Za-z&.-]+",
+                  lambda m: " " * len(m.group(0)), text, flags=re.IGNORECASE)
     # Ambiguous JV parents (SAIC-GM 上汽通用 builds Cadillac/Buick/
     # Chevrolet, DPCA 神龙汽车 builds Peugeot/Citroën): blank the bare
     # compound so the named sub-brand decides instead of the parent.
@@ -2198,7 +2226,7 @@ def detect_brand_prominent(title: str, summary: str,
 # "'s Denza Z", long native-script strings, Italian/Indonesian roundups):
 # when no clean model token exists, model_from_title() returns "" and
 # crawl() skips the candidate -- except a strong OEM world premiere, which
-# becomes model="Announced model" at rumour confidence (see crawl()).
+# becomes model="Unknown model" at rumour confidence (see crawl()).
 
 # Words that are never part of a model name (headline verbs, descriptors).
 _NON_MODEL_WORDS = {
@@ -2222,6 +2250,7 @@ _NON_MODEL_WORDS = {
     "opens", "presents", "introduces", "announces", "shows", "brings",
     "motor", "company", "south", "africa", "global", "india",
     "lifestyle", "innovation", "factory", "considers", "hosts",
+    "engineer", "expansion", "deal", "auto", "automobile",
     "makes", "takes", "goes", "times",
 }
 # Clause starters: everything from here on is headline, not model name.
@@ -2282,6 +2311,8 @@ def _model_candidates(text: str) -> list[tuple[int, int, str]]:
                 continue  # "September2027" is a date, not a model
             if re.fullmatch(r"(?:19|20)\d\d", cand):
                 continue  # a year, not a model
+            if re.fullmatch(r"Q[1-4]|H[12]", cand, re.IGNORECASE):
+                continue  # quarter/half is a date, not a model (Li Auto Q1)
             if re.match(r"-(?:seater|seat|door|speed|inch|litre|liter)\b",
                         text[m.end():m.end() + 10], re.IGNORECASE):
                 continue  # "Beacon 7-Seater": seat count, not "Beacon 7"
@@ -4016,9 +4047,20 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
                     and (release_kind == "world_premiere"
                          or _contains_any(item["title"].lower(),
                                           _WORLD_PREMIERE_TERMS))
+                # Unnamed but clearly announced model(s) (Geely Brussels
+                # 2026-12-28): keep as "Unknown model", never invent a
+                # name from the headline fragment (Timo).
+                unnamed_announced = bool(re.search(
+                    r"\b(?:two|2|new|unnamed|yet unnamed)\b[^.]{0,40}"
+                    r"\b(?:models?|sedan|suv|hatchback|estate)\b",
+                    item["title"].lower())) and bool(
+                    show_premiere(item["title"])
+                    or _contains_any(item["title"].lower(), STRONG_KEYWORDS))
+                if unnamed_announced:
+                    strong_oem_premiere = True
                 if not strong_oem_premiere:
                     continue
-                model = "Announced model"
+                model = "Unknown model"
                 confidence = "rumour"
             fresh += 1
             image_url = press_image(source, item)
@@ -4125,7 +4167,7 @@ def load_blocklist(path: Path) -> set[str]:
 # entries; a region code vs a country, EU vs DE, is only a reporting
 # difference), a world premiere vs a specific country market premiere,
 # periods that neither overlap nor start within ~45 days (premiere in
-# January vs deliveries in June), "Announced model" placeholders, and demo
+# January vs deliveries in June), "Unknown model" placeholders, and demo
 # entries (editorial placeholders, removed as a block).
 
 def _normalize_name(text: str) -> str:
@@ -4222,7 +4264,7 @@ def is_duplicate(a: dict, b: dict) -> bool:
                 "hothatchprototype", "prototype", "concept",
                 "hothatch", "showcar")):
             return False
-    if pair_a[1] == "announcedmodel":
+    if pair_a[1] in ("announcedmodel", "unknownmodel"):
         return False  # unnamed placeholders are not the same car
     period_a, period_b = _period(a), _period(b)
     if not period_a or not period_b:
