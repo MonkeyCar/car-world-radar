@@ -61,10 +61,21 @@
       "accent": "#1a1a1a",
       "mono": false,
       "brandType": "official_subbrand",
-      "parentBrand": "Seres",
+      "parentBrand": "HIMA",
       "note": {
-        "en": "Official sub-brand of Seres.",
-        "de": "Offizielle Untermarke von Seres."
+        "en": "HIMA (Harmony Intelligent Mobility Alliance) brand, built with Seres.",
+        "de": "Marke der HIMA (Harmony Intelligent Mobility Alliance), gebaut mit Seres."
+      }
+    },
+    "AIVA": {
+      "logo": "assets/logos/aiva.svg",
+      "accent": "#c4001d",
+      "mono": false,
+      "brandType": "manufacturer",
+      "parentBrand": null,
+      "note": {
+        "en": "Brand of Chongqing Saidou Technology (Seres/CATL-backed), ByteDance Doubao cockpit partner.",
+        "de": "Marke von Chongqing Saidou Technology (mit Seres/CATL), ByteDance-Doubao-Cockpit-Partner."
       }
     },
     "Aiways": {
@@ -452,6 +463,17 @@
         "de": "Offizielle Untermarke von BYD."
       }
     },
+    "Dodge": {
+      "logo": "assets/logos/dodge.svg",
+      "accent": "#c8102e",
+      "mono": false,
+      "brandType": "official_subbrand",
+      "parentBrand": "Stellantis",
+      "note": {
+        "en": "Official sub-brand of Stellantis.",
+        "de": "Offizielle Untermarke von Stellantis."
+      }
+    },
     "Dongfeng": {
       "logo": "assets/logos/dongfeng.svg",
       "accent": "#e60012",
@@ -484,6 +506,28 @@
       "note": {
         "en": "Official sub-brand of Stellantis.",
         "de": "Offizielle Untermarke von Stellantis."
+      }
+    },
+    "DS Automobiles": {
+      "logo": "assets/logos/ds.svg",
+      "accent": "#8a94a6",
+      "mono": false,
+      "brandType": "official_subbrand",
+      "parentBrand": "Stellantis",
+      "note": {
+        "en": "Official sub-brand of Stellantis.",
+        "de": "Offizielle Untermarke von Stellantis."
+      }
+    },
+    "EMTA": {
+      "logo": "assets/logos/emta.svg",
+      "accent": "#ff8246",
+      "mono": false,
+      "brandType": "manufacturer",
+      "parentBrand": null,
+      "note": {
+        "en": "Brand of EMT (Chery/Autobacs Seven/Gotion/Yueda/Anest Iwata JV) for Japan.",
+        "de": "Marke von EMT (JV aus Chery/Autobacs Seven/Gotion/Yueda/Anest Iwata) für Japan."
       }
     },
     "Exeed": {
@@ -575,7 +619,7 @@
       }
     },
     "Freelander": {
-      "logo": null,
+      "logo": "assets/logos/freelander.svg",
       "accent": "#8a94a6",
       "mono": false,
       "brandType": "official_subbrand",
@@ -706,6 +750,17 @@
         "de": "Offizielle Untermarke von Great Wall."
       }
     },
+    "HIMA": {
+      "logo": "assets/logos/hima.svg",
+      "accent": "#8a94a6",
+      "mono": false,
+      "brandType": "manufacturer",
+      "parentBrand": null,
+      "note": {
+        "en": "Huawei-led Harmony Intelligent Mobility Alliance (鸿蒙智行): AITO, Luxeed, Stelato, Maextro and Shangjie, built with Seres, Chery, BAIC, JAC and SAIC.",
+        "de": "Von Huawei geführte Harmony Intelligent Mobility Alliance (鸿蒙智行): AITO, Luxeed, Stelato, Maextro und Shangjie, gebaut mit Seres, Chery, BAIC, JAC und SAIC."
+      }
+    },
     "Honda": {
       "logo": "assets/logos/honda.svg",
       "accent": "#cc0000",
@@ -793,6 +848,17 @@
       "note": {
         "en": "Official sub-brand of SAIC.",
         "de": "Offizielle Untermarke von SAIC."
+      }
+    },
+    "Ineos": {
+      "logo": null,
+      "accent": "#111111",
+      "mono": false,
+      "brandType": "manufacturer",
+      "parentBrand": null,
+      "note": {
+        "en": "Independent manufacturer.",
+        "de": "Eigenständiger Hersteller."
       }
     },
     "Infiniti": {
@@ -1048,6 +1114,17 @@
         "de": "Eigenständiger Hersteller."
       }
     },
+    "Lotus": {
+      "logo": null,
+      "accent": "#005a2b",
+      "mono": false,
+      "brandType": "manufacturer",
+      "parentBrand": null,
+      "note": {
+        "en": "Independent manufacturer (Geely majority).",
+        "de": "Eigenständiger Hersteller (Geely-Mehrheit)."
+      }
+    },
     "Lucid": {
       "logo": "assets/logos/lucid.svg",
       "accent": "#c8a96a",
@@ -1057,6 +1134,17 @@
       "note": {
         "en": "Independent manufacturer.",
         "de": "Eigenständiger Hersteller."
+      }
+    },
+    "Luxeed": {
+      "logo": "assets/logos/luxeed.svg",
+      "accent": "#8a94a6",
+      "mono": false,
+      "brandType": "official_subbrand",
+      "parentBrand": "HIMA",
+      "note": {
+        "en": "HIMA (Harmony Intelligent Mobility Alliance) brand, built with Chery.",
+        "de": "Marke der HIMA (Harmony Intelligent Mobility Alliance), gebaut mit Chery."
       }
     },
     "Luxgen": {
@@ -1079,6 +1167,17 @@
       "note": {
         "en": "Official sub-brand of Geely.",
         "de": "Offizielle Untermarke von Geely."
+      }
+    },
+    "Maextro": {
+      "logo": "assets/logos/maextro.svg",
+      "accent": "#8a94a6",
+      "mono": false,
+      "brandType": "official_subbrand",
+      "parentBrand": "HIMA",
+      "note": {
+        "en": "HIMA (Harmony Intelligent Mobility Alliance) brand, built with JAC Group.",
+        "de": "Marke der HIMA (Harmony Intelligent Mobility Alliance), gebaut mit JAC Group."
       }
     },
     "Mahindra": {
@@ -1522,6 +1621,17 @@
         "de": "Eigenständiger Hersteller."
       }
     },
+    "Shangjie": {
+      "logo": "assets/logos/shangjie.svg",
+      "accent": "#8a94a6",
+      "mono": false,
+      "brandType": "official_subbrand",
+      "parentBrand": "HIMA",
+      "note": {
+        "en": "HIMA (Harmony Intelligent Mobility Alliance) brand, built with SAIC Motor.",
+        "de": "Marke der HIMA (Harmony Intelligent Mobility Alliance), gebaut mit SAIC Motor."
+      }
+    },
     "Singer": {
       "logo": null,
       "accent": "#8a94a6",
@@ -1608,6 +1718,28 @@
       "note": {
         "en": "Independent manufacturer.",
         "de": "Eigenständiger Hersteller."
+      }
+    },
+    "Stelato": {
+      "logo": "assets/logos/stelato.svg",
+      "accent": "#8a94a6",
+      "mono": false,
+      "brandType": "official_subbrand",
+      "parentBrand": "HIMA",
+      "note": {
+        "en": "HIMA (Harmony Intelligent Mobility Alliance) brand, built with BAIC BluePark.",
+        "de": "Marke der HIMA (Harmony Intelligent Mobility Alliance), gebaut mit BAIC BluePark."
+      }
+    },
+    "Stellantis": {
+      "logo": "assets/logos/stellantis.svg",
+      "accent": "#8a94a6",
+      "mono": false,
+      "brandType": "manufacturer",
+      "parentBrand": null,
+      "note": {
+        "en": "Manufacturer group.",
+        "de": "Herstellergruppe."
       }
     },
     "Subaru": {
@@ -1916,61 +2048,6 @@
       "note": {
         "en": "Independent manufacturer.",
         "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Dodge": {
-      "logo": null,
-      "accent": "#c8102e",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "Stellantis",
-      "note": {
-        "en": "Official sub-brand of Stellantis.",
-        "de": "Offizielle Untermarke von Stellantis."
-      }
-    },
-    "Lotus": {
-      "logo": null,
-      "accent": "#005a2b",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer (Geely majority).",
-        "de": "Eigenständiger Hersteller (Geely-Mehrheit)."
-      }
-    },
-    "Ineos": {
-      "logo": null,
-      "accent": "#111111",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "DS Automobiles": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "Stellantis",
-      "note": {
-        "en": "Official sub-brand of Stellantis.",
-        "de": "Offizielle Untermarke von Stellantis."
-      }
-    },
-    "Stellantis": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Manufacturer group.",
-        "de": "Herstellergruppe."
       }
     }
   }

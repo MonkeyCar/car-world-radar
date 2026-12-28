@@ -2341,3 +2341,107 @@ class TestPressAdapters(unittest.TestCase):
         b = {"brand": "Mazda", "model": "3 Hot Hatch Prototype",
              "releaseDate": {"start": "2027-01-15", "end": "2027-01-15"}}
         self.assertTrue(crawler.is_duplicate(a, b))
+
+
+class TestHimaAndPhotoBackfill(unittest.TestCase):
+    """Timo 2026-12-28: HIMA brands, JV adapter cover photos."""
+
+    def test_shangjie_alias(self):
+        sources = [{"brand": "Shangjie", "country": "China",
+                    "type": "oem"}]
+        self.assertEqual(
+            crawler.detect_brand("尚界Z7正式上市", sources),
+            ("Shangjie", "China"))
+        self.assertEqual(
+            crawler.detect_brand("尊界S800开启交付", sources + [
+                {"brand": "Maextro", "country": "China", "type": "oem"}]),
+            ("Maextro", "China"))
+
+    def test_json_adapter_image_field(self):
+        import json as _json
+        payload = _json.dumps({"data": {"items": [
+            {"title": "2027款凯迪拉克XT5焕新上市",
+             "release_date": "2026-11-27", "_id": "abc",
+             "cover": {"cnameUrl": "https://cms.example/xt5.jpg"}},
+            {"title": "新能源汉兰达9X全球首发",
+             "release_date": "2026-12-17", "_id": "def",
+             "cover": {"cnameUrl":
+                       "https://x.example/announcement_default.png"}},
+        ]}}).encode()
+        adapter = {"kind": "json", "itemsPath": "data.items",
+                   "titleField": "title", "dateField": "release_date",
+                   "linkTemplate": "https://example.com/{_id}",
+                   "imageField": "cover.cnameUrl"}
+        items = crawler.parse_adapter_items(payload, adapter)
+        self.assertEqual(items[0]["image"], "https://cms.example/xt5.jpg")
+        self.assertIsNone(items[1]["image"])  # placeholder cover
+        # list-index path (FAW-VW exts.0.pcUpload)
+        payload = _json.dumps({"rows": [{
+            "nTitle": "一汽-大众ID. AURA L5上市", "id": 86,
+            "releaseStartTime": "2026-12-17",
+            "exts": [{"pcUpload": "https://cdn.example/aura.png"}]}]}
+        ).encode()
+        adapter = {"kind": "json", "itemsPath": "rows",
+                   "titleField": "nTitle",
+                   "dateField": "releaseStartTime",
+                   "linkTemplate": "https://example.com/?id={id}",
+                   "imageField": "exts.0.pcUpload"}
+        items = crawler.parse_adapter_items(payload, adapter)
+        self.assertEqual(items[0]["image"], "https://cdn.example/aura.png")
+
+    def test_adapter_domain_is_official(self):
+        source = {"brand": "BMW", "type": "oem",
+                  "homepageUrl": "https://www.bmw-brilliance.cn/",
+                  "adapter": {"kind": "html",
+                              "url": "https://newsroom.bmwgroup.com/apac/zh-chs"}}
+        self.assertTrue(crawler.is_official_url(
+            source, "https://newsroom.bmwgroup.com/apac/zh-chs/x/"))
+        self.assertFalse(crawler.is_official_url(
+            source, "https://news.example.com/x"))
+
+    def test_og_image_skips_nav_and_gif_banner(self):
+        html_text = (
+            '<img src="/html/images/nav-car/lingxil_black.png">'
+            '<img src="/uploads_ueditor/image/banner.gif">'
+            '<img src="/uploads_ueditor/image/20261207/car.jpg">')
+        self.assertEqual(
+            crawler.extract_og_image(html_text, "https://example.com/"),
+            "https://example.com/uploads_ueditor/image/20261207/car.jpg")
+
+    def test_backfill_press_photos_adapter_and_og(self):
+        releases = [
+            {"brand": "Cadillac", "model": "XT5", "imageUrl": None,
+             "releaseDate": {"start": "2026-11-27"},
+             "source": {"name": "SAIC-GM", "url": "https://gm.example/1"},
+             "sources": [{"name": "SAIC-GM",
+                          "url": "https://gm.example/1"}]},
+            {"brand": "Honda", "model": "Inspire", "imageUrl": None,
+             "releaseDate": {"start": "2026-12-06"},
+             "source": {"name": "Dongfeng Honda",
+                        "url": "https://www.dongfeng-honda.com/news/1"},
+             "sources": []},
+            {"brand": "Nissan", "model": "NX7", "imageUrl": None,
+             "releaseDate": {"start": "2026-11-27"},
+             "source": {"name": "CnEVPost", "url": "https://news.example/1"},
+             "sources": []},
+        ]
+        sources = [
+            {"brand": "General Motors", "name": "SAIC-GM", "type": "oem",
+             "enabled": True, "homepageUrl": "https://gm.example/",
+             "adapter": {"kind": "json", "url": "https://gm.example/api",
+                         "imageField": "cover.cnameUrl"}},
+            {"brand": "Honda", "name": "Dongfeng Honda", "type": "oem",
+             "enabled": True,
+             "homepageUrl": "https://www.dongfeng-honda.com/"},
+        ]
+        n = crawler.backfill_press_photos(
+            releases, sources,
+            og_image_fn=lambda s, i: "https://www.dongfeng-honda.com/i.jpg",
+            adapter_items_fn=lambda s: [
+                {"link": "https://gm.example/1",
+                 "image": "https://cms.example/xt5.jpg"}])
+        self.assertEqual(n, 2)  # news-sourced NX7 untouched
+        self.assertEqual(releases[0]["imageUrl"],
+                         "https://cms.example/xt5.jpg")
+        self.assertEqual(releases[1]["imageSource"], "Honda")
+        self.assertIsNone(releases[2]["imageUrl"])

@@ -653,9 +653,10 @@
    "brand": "Luxeed",
    "country": "China",
    "type": "oem",
-   "homepageUrl": null,
+   "homepageUrl": "https://hima.auto/zhijie/",
    "feedUrl": null,
-   "enabled": false
+   "enabled": false,
+   "note": "HIMA (Harmony Intelligent Mobility Alliance) brand; official site is marketing/model pages only, no RSS/news list found 2026-12-28. Covered via CnEVPost Huawei/partner feeds + Gasgoo."
   },
   {
    "brand": "Soueast",
@@ -837,9 +838,10 @@
    "brand": "AITO",
    "country": "China",
    "type": "oem",
-   "homepageUrl": null,
+   "homepageUrl": "https://aito.auto/",
    "feedUrl": null,
-   "enabled": false
+   "enabled": false,
+   "note": "HIMA (Harmony Intelligent Mobility Alliance) brand; official site is marketing/model pages only, no RSS/news list found 2026-12-28. Covered via CnEVPost Huawei/partner feeds + Gasgoo."
   },
   {
    "brand": "Seres",
@@ -869,23 +871,25 @@
    "brand": "Stelato",
    "country": "China",
    "type": "oem",
-   "homepageUrl": null,
+   "homepageUrl": "https://hima.auto/xiangjie/",
    "feedUrl": null,
-   "enabled": false
+   "enabled": false,
+   "note": "HIMA (Harmony Intelligent Mobility Alliance) brand; official site is marketing/model pages only, no RSS/news list found 2026-12-28. Covered via CnEVPost Huawei/partner feeds + Gasgoo."
   },
   {
    "brand": "Maextro",
    "country": "China",
    "type": "oem",
-   "homepageUrl": null,
+   "homepageUrl": "https://hima.auto/zunjie/",
    "feedUrl": null,
-   "enabled": false
+   "enabled": false,
+   "note": "HIMA (Harmony Intelligent Mobility Alliance) brand; official site is marketing/model pages only, no RSS/news list found 2026-12-28. Covered via CnEVPost Huawei/partner feeds + Gasgoo."
   },
   {
    "brand": "Freelander",
    "country": "China",
    "type": "oem",
-   "homepageUrl": null,
+   "homepageUrl": "https://www.freelander-ev.com/",
    "feedUrl": null,
    "enabled": false
   },
@@ -2411,7 +2415,7 @@
    "brand": "AIVA",
    "country": "China",
    "type": "oem",
-   "homepageUrl": null,
+   "homepageUrl": "https://aiva.auto/",
    "feedUrl": null,
    "enabled": false
   },
@@ -3045,7 +3049,8 @@
     "linkTemplate": "https://vw.faw-vw.com/NewsDetails?id={id}",
     "dateFields": [
      "createTime"
-    ]
+    ],
+    "imageField": "exts.0.pcUpload"
    },
    "verifiedAt": "2026-12-28"
   },
@@ -3131,7 +3136,8 @@
     "itemsPath": "body.records",
     "titleField": "title",
     "dateField": "publishDate",
-    "linkTemplate": "https://www.gac-toyota.com.cn/news/{announcementId}"
+    "linkTemplate": "https://www.gac-toyota.com.cn/news/{announcementId}",
+    "imageField": "coverUrl"
    },
    "verifiedAt": "2026-12-28"
   },
@@ -3204,7 +3210,7 @@
     "body": {
      "sys.statusCode": 1,
      "skip": "0",
-     "limit": "20",
+     "limit": "60",
      "sys.order": {
       "sort": {
        "release_date": -1
@@ -3214,7 +3220,8 @@
     "itemsPath": "data.items",
     "titleField": "title",
     "dateField": "release_date",
-    "linkTemplate": "https://www.saic-gm.com/www/#/enterprise-detail?_id={_id}"
+    "linkTemplate": "https://www.saic-gm.com/www/#/enterprise-detail?_id={_id}",
+    "imageField": "cover.cnameUrl"
    },
    "verifiedAt": "2026-12-28"
   },
@@ -3305,6 +3312,69 @@
    "enabled": false,
    "language": "zh",
    "note": "Official JV site probed 2026-12-28: no RSS feed (no autodiscovery; /rss and /feed 404 or HTML). News via WeChat/Weibo/Bilibili, no free official interface. Covered via CnEVPost JV categories + Gasgoo."
+  },
+  {
+   "brand": "Shangjie",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": "https://hima.auto/shangjie/",
+   "feedUrl": null,
+   "enabled": false,
+   "note": "HIMA brand built with SAIC Motor; official site is marketing/model pages only, no RSS/news list found 2026-12-28. Covered via CnEVPost Huawei/SAIC feeds + Gasgoo."
+  },
+  {
+   "brand": "HIMA",
+   "name": "HIMA 鸿蒙智行 (Harmony Intelligent Mobility Alliance)",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": "https://hima.auto/",
+   "feedUrl": null,
+   "enabled": false,
+   "note": "Huawei-led alliance (AITO/Seres, Luxeed/Chery, Stelato/BAIC, Maextro/JAC, Shangjie/SAIC). hima.auto verified 2026-12-28: marketing/model pages, no RSS or news list; announcements via Weibo/WeChat (no free official interface, not scraped). Covered via CnEVPost Huawei/Seres/Chery/JAC/SAIC/BAIC category feeds + Gasgoo."
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost Huawei (HIMA: AITO/Luxeed/Stelato/Maextro/Shangjie)",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/huawei/",
+   "feedUrl": "https://cnevpost.com/huawei/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en"
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost Seres （赛力斯/AITO)",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/seres/",
+   "feedUrl": "https://cnevpost.com/seres/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en"
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost Chery （奇瑞/Luxeed)",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/chery/",
+   "feedUrl": "https://cnevpost.com/chery/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en"
+  },
+  {
+   "brand": "CnEVPost",
+   "name": "CnEVPost JAC （江淮/Maextro)",
+   "country": "China",
+   "type": "news",
+   "homepageUrl": "https://cnevpost.com/jac/",
+   "feedUrl": "https://cnevpost.com/jac/feed/",
+   "enabled": true,
+   "verifiedAt": "2026-12-28",
+   "language": "en"
   }
  ]
 }

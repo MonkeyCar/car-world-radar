@@ -9,11 +9,11 @@ India, Iran, Malaysia, UAE, …).
 > **14 real entries** — every one `isDemo: false` with a source link,
 > EN/DE description, confidence level and event phase. The former demo
 > entries were removed on 2026-12-26 and survive only as a test fixture
-> (`backend/tests/fixtures/demo_releases.json`). > Coverage: **176 verified
+> (`backend/tests/fixtures/demo_releases.json`). > Coverage: **180 verified
 > feeds + 8 HTML/JSON press adapters** enabled (33 OEM press portals,
-> 62 official YouTube channels, 81 multilingual news sources incl.
+> 62 official YouTube channels, 85 multilingual news sources incl.
 > Gasgoo 盖世汽车 zh; adapters: FAW-VW, BMW Brilliance, Beijing Benz,
-> GAC Toyota, Dongfeng Honda, SAIC-GM, Mercedes-Benz, Porsche press) and **179 OEM
+> GAC Toyota, Dongfeng Honda, SAIC-GM, Mercedes-Benz, Porsche press) and **186
 > brands** in the registry.
 > Features: release-kind badges (world/market premiere, show car),
 > confidence (confirmed/likely/rumour), event phase
@@ -268,7 +268,7 @@ No build step, no dependencies: plain HTML/CSS/JS + Python 3 stdlib.
 
 ## Sources: global radar (verified 2026-12-25, expanded 2026-12-26/27)
 
-`backend/sources.json` holds 353 registered sources; **176 feeds and
+`backend/sources.json` holds 359 registered sources; **180 feeds and
 8 HTML/JSON press adapters are enabled** — every one fetched and verified
 (HTTP 200, parses, recent items) before enabling. Feed URLs are never
 guessed. Press adapters (2026-12-28, Timo-approved) cover OEM/JV press
@@ -348,6 +348,21 @@ Honest gaps:
   feed). JV compound names （一汽-大众， FAW-VW, GAC Toyota, ...) map to
   the foreign brand with market CN; GAC Mitsubishi/FCA JVs are dissolved
   and registry-only for history.
+- **HIMA 鸿蒙智行 (checked 2026-12-28):** Huawei's Harmony Intelligent
+  Mobility Alliance — AITO 问界 (Seres), Luxeed 智界 (Chery), Stelato
+  享界 (BAIC BluePark), Maextro 尊界 (JAC), Shangjie 尚界 (SAIC).
+  hima.auto and the brand sites are marketing/model pages with no RSS
+  or news list (announcements via Weibo/WeChat, not scraped), so they
+  are registry-only; coverage comes from verified CnEVPost category
+  feeds (Huawei, Seres, Chery, JAC, plus existing SAIC/BAIC) and
+  Gasgoo. The five brands are classified as HIMA sub-brands in
+  `assets/brands.json` with their official logos from hima.auto.
+- **Press photos for launch/archive entries:** JSON press adapters
+  carry an `imageField` (official cover image, e.g. SAIC-GM
+  `cover.cnameUrl`, FAW-VW `exts.0.pcUpload`, GAC Toyota `coverUrl`);
+  each run also retries official adapter covers / press-page og:image
+  for photo-less existing entries (`backfill_press_photos`), so
+  December/archive launch entries do not stay logo-only.
 - Middle East has no verified auto-specific feed yet (ArabGT/YallaMotor/
   Drive Arabia bot-blocked from the research network; retest from Actions).
 

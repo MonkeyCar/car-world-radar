@@ -226,9 +226,15 @@ class _OgImageParser(HTMLParser):
             return
         name = (url + " " + (alt or "")).lower()
         if any(w in name for w in ("logo", "icon", "sprite", "favicon",
-                                   "avatar", "placeholder", "tracking")):
+                                   "avatar", "placeholder", "tracking",
+                                   "nav-", "nav_", "/nav/", "header",
+                                   "footer", "menu", "lingxi")):
             return  # never a press photo of the car
         score = base_score
+        if any(w in name for w in ("upload", "/article", "press")):
+            score += 15  # article-body upload, not site chrome
+        if ".gif" in name or "banner" in name:
+            score -= 45  # animated banner, not a press photo
         for words, penalty in self._MOTIF_PENALTIES:
             if any(w in name for w in words):
                 score -= penalty
@@ -324,6 +330,12 @@ def _official_domains(source: dict) -> set[str]:
         host = urllib.parse.urlparse(source.get(key) or "").hostname
         if host:
             domains.add(_registrable_domain(host))
+    # Press adapters may live on a different official domain than the
+    # homepage (BMW Brilliance -> newsroom.bmwgroup.com APAC zh).
+    adapter_url = (source.get("adapter") or {}).get("url") or ""
+    host = urllib.parse.urlparse(adapter_url).hostname
+    if host:
+        domains.add(_registrable_domain(host))
     return domains
 
 
@@ -374,6 +386,81 @@ def press_image(source: dict, item: dict) -> str | None:
         if thumb:
             return _valid_image_url(item.get("image")) or thumb
     return None
+
+
+def backfill_press_photos(releases: list[dict], sources: list[dict],
+                          og_image_fn=None, adapter_items_fn=None,
+                          limit: int = 25) -> int:
+    """Retry official press photos for existing photo-less entries.
+
+    Launch-day/archive entries (Timo 2026-12-28) often arrived via a
+    JV adapter or news item before any photo was attached, and the
+    seen-state means the item is never re-crawled. Once per run, for
+    at most `limit` entries: (1) match the entry's source link against
+    the enabled JSON press adapters' current list (cover imageField),
+    (2) fetch the official press page's og:image when the entry's
+    source is a registered OEM/social source on its official domain.
+    News photos are never taken. Returns entries updated."""
+    og_image_fn = og_image_fn or fetch_og_image
+    # Newest releases first: December/archive launch entries are the
+    # ones with press material waiting (Timo 2026-12-28).
+    todo = sorted((e for e in releases if not e.get("imageUrl")
+                   and not e.get("isDemo")),
+                  key=lambda e: (e.get("releaseDate") or {}).get("start")
+                  or "", reverse=True)[:limit]
+    if not todo:
+        return 0
+    # (1) adapter cover images by link
+    link_image: dict[str, tuple[str, str]] = {}
+    for source in sources:
+        adapter = source.get("adapter") or {}
+        if not source.get("enabled") or adapter.get("kind") != "json" \
+                or not adapter.get("imageField"):
+            continue
+        try:
+            if adapter_items_fn is not None:
+                items = adapter_items_fn(source)
+            else:
+                body = adapter.get("body") \
+                    if adapter.get("method") == "POST" else None
+                payload, _ = fetch(adapter["url"], {},
+                                   method=adapter.get("method", "GET"),
+                                   body=body, accept="application/json")
+                items = parse_adapter_items(payload, adapter) \
+                    if payload else []
+        except Exception:
+            continue
+        for item in items:
+            if item.get("image"):
+                link_image[item["link"]] = (
+                    item["image"], source.get("brand") or "")
+    by_name = {(s.get("name") or s.get("brand")): s for s in sources}
+    updated = 0
+    for entry in todo:
+        urls = [s.get("url") for s in entry.get("sources") or []] + \
+            [(entry.get("source") or {}).get("url")]
+        image = credit = brand = None
+        for url in urls:
+            if url in link_image:
+                image, brand = link_image[url]
+                credit = url
+                break
+        if not image:
+            source = by_name.get((entry.get("source") or {}).get("name"))
+            if source and source.get("type") in ("oem", "social"):
+                for url in urls:
+                    if url and is_official_url(source, url):
+                        image = og_image_fn(source, {"link": url})
+                        if image:
+                            credit, brand = url, source.get("brand")
+                            break
+        if image:
+            entry["imageUrl"] = image
+            entry["imageSource"] = brand or entry.get("brand")
+            entry["imageCreditUrl"] = credit
+            entry["imageOriginalUrl"] = None
+            updated += 1
+    return updated
 
 
 # --- Press-photo localisation (resize server-side) ---------------------------
@@ -574,7 +661,10 @@ def fetch(url: str, cache_entry: dict, method: str = "GET",
 #   {"kind": "json", "url": <public list endpoint the page itself calls>,
 #    "method": "GET"|"POST", "body": {...}, "itemsPath": "rows",
 #    "titleField": "nTitle", "dateField": "releaseStartTime",
-#    "linkTemplate": "https://…/NewsDetails?id={id}"}
+#    "linkTemplate": "https://…/NewsDetails?id={id}",
+#    "imageField": "cover.cnameUrl" (optional dotted path, list indexes
+#    allowed: "exts.0.pcUpload" — official press cover, Timo 2026-12-28:
+#    launch-day JV entries arrived photo-less without it)}
 # Headlines/links/dates only — no article bodies, no login, no bot-wall
 # bypass; a blocked or JS-only page stays a registry entry with a note.
 # robots.txt is fetched once per origin per run (cached in state) and a
@@ -701,13 +791,29 @@ def _parse_json_adapter(payload: bytes, adapter: dict) -> list[dict]:
             continue
         if len(title) < 6 or not link.startswith(("http://", "https://")):
             continue
+        image = None
+        if adapter.get("imageField"):
+            node = row
+            for part in adapter["imageField"].split("."):
+                if isinstance(node, list) and part.isdigit() \
+                        and int(part) < len(node):
+                    node = node[int(part)]
+                elif isinstance(node, dict):
+                    node = node.get(part)
+                else:
+                    node = None
+                    break
+            image = _valid_image_url(node if isinstance(node, str)
+                                     else None)
+            if image and "default" in image:
+                image = None  # placeholder cover, not a press photo
         items.append({
             "title": title, "link": link, "summary": "",
             "published": _adapter_date(next(
                 (str(row[f]) for f in
                  [adapter.get("dateField")] + adapter.get("dateFields", [])
                  if f and row.get(f)), "")) or "",
-            "image": None})
+            "image": image})
     return items[:60]
 
 
@@ -1079,6 +1185,7 @@ BRAND_ALIASES = {
     "领克": "Lynk & Co", "红旗": "Hongqi", "东风": "Dongfeng", "岚图": "Voyah",
     "腾势": "Denza", "方程豹": "Fangchengbao", "仰望": "Yangwang",
     "问界": "AITO", "智界": "Luxeed", "享界": "Stelato", "尊界": "Maextro",
+    "尚界": "Shangjie",  # 鸿蒙智行 (HIMA) is the alliance, not a brand
     "零跑": "Leapmotor", "哪吒": "Neta", "阿维塔": "Avatr", "深蓝": "Deepal",
     "启源": "Changan Nevo", "星途": "Exeed", "捷途": "Jetour", "广汽": "GAC",
     "埃安": "Aion", "上汽": "SAIC", "名爵": "MG", "荣威": "Roewe",
@@ -3790,6 +3897,12 @@ def main() -> int:
         calls = translate.enrich_descriptions(merged["releases"], sources)
         if calls:
             print(f"Description translation calls this run: {calls}")
+        # Retry official press photos for photo-less launch/archive
+        # entries (adapter covers + official og:image; see
+        # backfill_press_photos).
+        backfilled = backfill_press_photos(merged["releases"], sources)
+        if backfilled:
+            print(f"Press photos backfilled: {backfilled}")
         # Localise/resize official press photos into assets/photos/
         # (remote URL kept as imageOriginalUrl; failures keep remote).
         localised = localize_images(merged["releases"], Path(args.photos))
