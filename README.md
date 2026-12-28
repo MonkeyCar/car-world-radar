@@ -9,9 +9,9 @@ India, Iran, Malaysia, UAE, …).
 > **14 real entries** — every one `isDemo: false` with a source link,
 > EN/DE description, confidence level and event phase. The former demo
 > entries were removed on 2026-12-26 and survive only as a test fixture
-> (`backend/tests/fixtures/demo_releases.json`). > Coverage: **166 verified
+> (`backend/tests/fixtures/demo_releases.json`). > Coverage: **176 verified
 > feeds** enabled (33 OEM press portals, 62 official YouTube channels,
-> 71 multilingual news sources incl. Gasgoo 盖世汽车 zh) and **179 OEM
+> 81 multilingual news sources incl. Gasgoo 盖世汽车 zh) and **179 OEM
 > brands** in the registry.
 > Features: release-kind badges (world/market premiere, show car),
 > confidence (confirmed/likely/rumour), event phase
@@ -266,7 +266,7 @@ No build step, no dependencies: plain HTML/CSS/JS + Python 3 stdlib.
 
 ## Sources: global radar (verified 2026-12-25, expanded 2026-12-26/27)
 
-`backend/sources.json` holds 324 registered sources; **166 feeds are enabled**
+`backend/sources.json` holds 353 registered sources; **176 feeds are enabled**
 — every one fetched and verified (HTTP 200, parses as RSS/Atom, recent
 items) before enabling. Feed URLs are never guessed. Coverage:
 
@@ -274,10 +274,10 @@ items) before enabling. Feed URLs are never guessed. Coverage:
 | --- | ---: | --- |
 | OEM press portals (`oem`) | 33 | BMW Group, Volkswagen, Audi, Toyota, Honda, Nissan, Hyundai, Rivian, Subaru, Skoda, Rolls-Royce, Smart, Daihatsu, Stellantis brands (Peugeot/Citroën/Opel/Fiat/Alfa/Maserati/DS/Lancia/Jeep/Vauxhall/Abarth + Stellantis NA), GM brands (Chevrolet/Cadillac/GMC + GM), Aston Martin, Morgan, JLR (feeds currently empty upstream) |
 | Official social (`social`) | 62 | Official OEM **YouTube** channels via YouTube RSS (VW, BMW, Mercedes-Benz, Audi, Porsche, Toyota, Hyundai, Kia, Ford, Tesla, BYD, NIO, XPeng, Geely, Chery, VinFast, Tata, Renault, Volvo, Nissan, Honda, Peugeot, Stellantis, MG, Xiaomi, Rivian, Lucid, Skoda, Dacia, Mahindra, Proton, Togg) |
-| News (`news`) | 71 | CarNewsChina, CnEVPost, Electrek, Gasgoo 盖世汽车 (zh new-cars/NEV/OEM), InsideChinaAuto, InsideEVs, CleanTechnica, RushLane/MotorBeam/AutoX (IN), DetikOto (ID), CarGuide.ph (PH), Kuruma News (JP), AutoTribune/AutoDaily (KR) + more across languages/regions |
+| News (`news`) | 81 | CarNewsChina, CnEVPost, Electrek, Gasgoo 盖世汽车 (zh new-cars/NEV/OEM), InsideChinaAuto, InsideEVs, CleanTechnica, RushLane/MotorBeam/AutoX (IN), DetikOto (ID), CarGuide.ph (PH), Kuruma News (JP), AutoTribune/AutoDaily (KR) + more across languages/regions |
 
-Enabled-feed languages: en 56, es 7, ja 5, ko 5, zh 5, tr 4, de 3, it 3,
-pt 3, fr/nl/vi 2 each, cs/el/id/ro/ru/sv/th 1 each. Keyword filter and
+Enabled-feed languages: en 123, es 7, ja 5, ko 5, zh 5, fr 4, it 4, tr 4,
+de 3, pt 3, nl/vi 2 each, cs/el/id/pl/ro/ru/sv/th 1 each. Keyword filter and
 date parser cover EN/DE/ES/FR/IT/PT/NL/PL/TR/JA/KO/ZH/VI/ID/TH plus
 CS/EL/RO/RU/SV release terms; brand detection includes native-script
 aliases (比亚迪=BYD, トヨタ=Toyota, 현대=Hyundai, …). Dates also resolve
@@ -318,6 +318,21 @@ Honest gaps:
   exists but is not well-formed XML. WeChat/Bilibili/Weibo/Xiaohongshu have
   no clean official feed route (public RSSHub instances are blocked/
   unreliable and ToS-risky) and are deliberately not scraped.
+- **China joint ventures (checked 2026-12-28):** FAW-VW 一汽-大众,
+  SAIC-VW 上汽大众， FAW/SAIC Audi, BMW Brilliance 华晨宝马， Beijing Benz
+  北京奔驰， GAC/FAW Toyota, GAC/Dongfeng Honda, Dongfeng Nissan,
+  SAIC-GM 上汽通用， Changan Ford/Mazda, DPCA 神龙汽车， Beijing Hyundai,
+  Yueda Kia 悦达起亚 and the parent groups FAW/SAIC/Dongfeng/Changan/
+  GAC/BAIC/Brilliance all run official sites with **no RSS** (probed:
+  no autodiscovery, `/rss`+`/feed` 404/HTML; news goes to WeChat/
+  Weibo/Bilibili). They are registry-only in `sources.json`. JV models
+  are captured via 10 verified **CnEVPost category feeds** (German/
+  Japanese/Korean/American Auto + FAW/SAIC/Dongfeng/GAC/BAIC/Changan;
+  the CnEVPost main feed window had 0 JV items, category windows reach
+  months back) plus Gasgoo (15-20 JV mentions per 100-item category
+  feed). JV compound names （一汽-大众， FAW-VW, GAC Toyota, ...) map to
+  the foreign brand with market CN; GAC Mitsubishi/FCA JVs are dissolved
+  and registry-only for history.
 - Middle East has no verified auto-specific feed yet (ArabGT/YallaMotor/
   Drive Arabia bot-blocked from the research network; retest from Actions).
 

@@ -22,6 +22,7 @@ Stdlib only. Usage:
 from __future__ import annotations
 
 import argparse
+import calendar
 import copy
 import hashlib
 import html
@@ -911,6 +912,63 @@ BRAND_ALIASES = {
     "메르세데스": "Mercedes-Benz", "벤츠": "Mercedes-Benz",
     "볼보": "Volvo", "르노": "Renault", "푸조": "Peugeot",
     "샤오펑": "XPeng", "니오": "NIO", "샤오미": "Xiaomi",
+    # China joint ventures (2026-12-28): the compound JV name must win
+    # over the Chinese parent alone — earliest-mention matching otherwise
+    # attributes "FAW-VW ID. AURA L5" to FAW, "GAC Toyota bZ3X" to GAC and
+    # 一汽-大众/上汽大众 headlines to FAW/SAIC. The entry brand is the
+    # foreign brand; classify_release() adds market CN for JV compounds.
+    # Ambiguous parents (SAIC-GM 上汽通用, DPCA 神龙汽车) are deliberately
+    # unmapped: the named sub-brand (Buick/Cadillac/Peugeot...) decides.
+    "faw-volkswagen": "Volkswagen", "faw-vw": "Volkswagen",
+    "faw volkswagen": "Volkswagen", "saic volkswagen": "Volkswagen",
+    "saic-volkswagen": "Volkswagen", "saic vw": "Volkswagen",
+    "volkswagen anhui": "Volkswagen",
+    "faw-audi": "Audi", "faw audi": "Audi", "saic audi": "Audi",
+    "saic-audi": "Audi", "bmw brilliance": "BMW",
+    "beijing benz": "Mercedes-Benz",
+    "gac toyota": "Toyota", "faw toyota": "Toyota",
+    "gac honda": "Honda", "dongfeng honda": "Honda",
+    "dongfeng nissan": "Nissan", "changan ford": "Ford",
+    "changan mazda": "Mazda", "beijing hyundai": "Hyundai",
+    "yueda kia": "Kia", "dongfeng kia": "Kia",
+    "dongfeng peugeot": "Peugeot", "dongfeng citroen": "Citroën",
+    "dongfeng citroën": "Citroën", "gac mitsubishi": "Mitsubishi",
+    "saic-gm-wuling": "Wuling", "saic gm wuling": "Wuling",
+    "一汽大众": "Volkswagen", "一汽-大众": "Volkswagen",
+    "上汽大众": "Volkswagen", "一汽奥迪": "Audi", "上汽奥迪": "Audi",
+    "华晨宝马": "BMW", "北京奔驰": "Mercedes-Benz",
+    "广汽丰田": "Toyota", "一汽丰田": "Toyota",
+    "广汽本田": "Honda", "东风本田": "Honda", "东风日产": "Nissan",
+    "长安福特": "Ford", "长安马自达": "Mazda", "北京现代": "Hyundai",
+    "悦达起亚": "Kia", "东风悦达起亚": "Kia",
+    "东风标致": "Peugeot", "东风雪铁龙": "Citroën",
+    "广汽三菱": "Mitsubishi", "上汽通用五菱": "Wuling",
+    "上汽通用凯迪拉克": "Cadillac", "上汽通用别克": "Buick",
+    "上汽通用雪佛兰": "Chevrolet",
+    "一汽红旗": "Hongqi", "一汽奔腾": "Bestune", "一汽捷达": "Jetta",
+    "捷达": "Jetta", "东风启辰": "Venucia", "启辰": "Venucia",
+    "华晨": "Brilliance", "金杯": "Brilliance",
+}
+# JV compound aliases (subset of BRAND_ALIASES): a model announced under
+# one of these names is a China-market car by construction, so
+# classify_release() marks market CN unless it is a world premiere /
+# showcar. Kept explicit so plain parent mentions （一汽 personnel news)
+# do not invent a market.
+_JV_COMPOUND_ALIASES = {
+    "faw-volkswagen", "faw-vw", "faw volkswagen", "saic volkswagen",
+    "saic-volkswagen", "saic vw", "volkswagen anhui", "faw-audi",
+    "faw audi", "saic audi", "saic-audi", "bmw brilliance",
+    "beijing benz", "gac toyota", "faw toyota", "gac honda",
+    "dongfeng honda", "dongfeng nissan", "changan ford",
+    "changan mazda", "beijing hyundai", "yueda kia", "dongfeng kia",
+    "dongfeng peugeot", "dongfeng citroen", "dongfeng citroën",
+    "gac mitsubishi", "saic-gm-wuling", "saic gm wuling",
+    "一汽大众", "一汽-大众", "上汽大众", "一汽奥迪", "上汽奥迪",
+    "华晨宝马", "北京奔驰", "广汽丰田", "一汽丰田", "广汽本田",
+    "东风本田", "东风日产", "长安福特", "长安马自达", "北京现代",
+    "悦达起亚", "东风悦达起亚", "东风标致", "东风雪铁龙", "广汽三菱",
+    "上汽通用五菱", "上汽通用凯迪拉克", "上汽通用别克",
+    "上汽通用雪佛兰", "一汽红旗", "一汽奔腾", "一汽捷达", "东风启辰",
 }
 # Brand names that are also ordinary words: only count them when written
 # like a brand (not lowercase) and followed by a model-ish token, so
@@ -1074,6 +1132,14 @@ def detect_brand(text: str, sources: list[dict]) -> tuple[str, str] | None:
     special = _special_brand(text)
     if special:
         return special
+    # Ambiguous JV parents (SAIC-GM 上汽通用 builds Cadillac/Buick/
+    # Chevrolet, DPCA 神龙汽车 builds Peugeot/Citroën): blank the bare
+    # compound so the named sub-brand decides instead of the parent.
+    # Compound aliases with the sub-brand attached （上汽通用别克） are
+    # longer and unaffected (negative lookahead).
+    text = re.sub(r"SAIC[- ]GM(?![- ]Wuling)|上汽通用(?![凯别雪五])|"
+                  r"神龙汽车|(?<![A-Za-z])DPCA(?![A-Za-z])",
+                  lambda m: " " * len(m.group(0)), text, flags=re.IGNORECASE)
     best = None  # (position, -len(alias), brand, country, end)
     for source in sources:
         # OEM press feeds and official social channels (e.g. YouTube) both
@@ -1180,6 +1246,11 @@ _MODEL_PATTERNS = [
     (re.compile(r"\bModel\s+[A-Z0-9](?:\s+[A-Z])?\b"), 100),
     # VW-style: "ID. Buzz", "ID.4", "ID. Golf"
     (re.compile(r"\bID\.\s?[A-Z][a-z]+|\bID\.\d\b"), 95),
+    # VW China JV series: "ID. AURA L5" (FAW-VW), "ID. ERA 9X"
+    # (SAIC-VW), "ID. UNYX 08" (VW Anhui) — series + code, not just "L5".
+    (re.compile(r"\bID\.\s?(?:AURA|ERA|UNYX|EVO)\s?[A-Z0-9]{1,3}\b"), 97),
+    # Hyphen codes: "CX-6e" (Changan Mazda), "CR-V", "NX7" style suffixes.
+    (re.compile(r"\b[A-Z]{1,3}-\d[A-Za-z]?\b|\b[A-Z]{2}-[A-Z]\b"), 84),
     # Named + number (+ suffix): "Tank 700 GF", "Freelander 8", "Ti 7",
     # "Seal 08", "Golf 8" — number must not be a year.
     (re.compile(r"\b[A-Z][a-zA-Z]{1,14}\s+(?!(?:19|20)\d\d\b)\d{1,4}"
@@ -1659,6 +1730,11 @@ def classify_release(title: str, summary: str = "",
         return "showcar", None
     if _contains_any(low, _WORLD_PREMIERE_TERMS):
         return "world_premiere", None
+    # China JV compound （一汽-大众 / FAW-VW / GAC Toyota ...): the car is
+    # built and sold in China by construction, so the launch is a CN
+    # market premiere even when the headline never says "China".
+    if any(alias in title.lower() for alias in _JV_COMPOUND_ALIASES):
+        return "market_premiere", {"code": "CN", "label": "China"}
     # "Domestic launch" in a Korean outlet = South Korea market, etc.
     if "국내" in text and "출시" in text and source_country in _COUNTRY_MARKET:
         code, label = _COUNTRY_MARKET[source_country]
@@ -2611,7 +2687,12 @@ def fetch_article_date(item: dict, reference=None,
             ref = reference or datetime.now(timezone.utc).date()
             start = found["start"]
             horizon = ref.replace(year=ref.year + 1)
-            horizon = horizon.replace(month=max(1, horizon.month - 1))
+            # Clamp the day: Dec 31 -> Nov 31 does not exist (crash
+            # found 2026-12-28 on an old CnEVPost category item).
+            month = max(1, horizon.month - 1)
+            horizon = horizon.replace(
+                month=month,
+                day=min(horizon.day, calendar.monthrange(horizon.year, month)[1]))
             if ref.isoformat() <= start <= horizon.isoformat():
                 return found
     return None

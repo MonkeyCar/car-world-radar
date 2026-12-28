@@ -207,6 +207,42 @@ class TestDetectBrand(unittest.TestCase):
         self.assertEqual(crawler.detect_brand("Tank 300 debuts in Australia", sources),
                          ("Tank", "China"))
 
+    def test_china_jv_compound_maps_to_foreign_brand(self):
+        # 2026-12-28: JV compound must beat the Chinese parent alone
+        # (FAW-VW was attributed to FAW, GAC Toyota to GAC).
+        sources = self.SOURCES + [
+            {"brand": b, "country": c, "type": "oem"} for b, c in [
+                ("FAW", "China"), ("GAC", "China"), ("Dongfeng", "China"),
+                ("Changan", "China"), ("Toyota", "Japan"), ("Honda", "Japan"),
+                ("Nissan", "Japan"), ("Mazda", "Japan"), ("BMW", "Germany"),
+                ("Audi", "Germany"), ("Mercedes-Benz", "Germany"),
+                ("Hyundai", "South Korea"), ("Kia", "South Korea"),
+                ("Hongqi", "China"), ("Jetta", "China"), ("Buick", "United States"),
+            ]]
+        cases = [
+            ("FAW-VW launches ID. AURA L5 electric sedan", ("Volkswagen", "Germany")),
+            ("SAIC Volkswagen ID. ERA 5X opens pre-sales", ("Volkswagen", "Germany")),
+            ("一汽-大众ID. AURA T6正式上市", ("Volkswagen", "Germany")),
+            ("上汽大众ID.ERA 8X上市", ("Volkswagen", "Germany")),
+            ("GAC Toyota bZ3X recall", ("Toyota", "Japan")),
+            ("广汽丰田铂智3X上市", ("Toyota", "Japan")),
+            ("Dongfeng Nissan NX7 debuts", ("Nissan", "Japan")),
+            ("东风日产NX7开启预售", ("Nissan", "Japan")),
+            ("Changan Mazda EZ-60 updated", ("Mazda", "Japan")),
+            ("BMW Brilliance i3 long-wheelbase launch", ("BMW", "Germany")),
+            ("华晨宝马iX3上市", ("BMW", "Germany")),
+            ("北京奔驰GLC L上市", ("Mercedes-Benz", "Germany")),
+            ("一汽奥迪Q9首发", ("Audi", "Germany")),
+            ("北京现代EO开启预售", ("Hyundai", "South Korea")),
+            ("悦达起亚EV5上市", ("Kia", "South Korea")),
+            ("一汽红旗EHS4开启预售", ("Hongqi", "China")),
+            ("捷达X概念车首发", ("Jetta", "China")),
+            # Ambiguous parent: the named sub-brand decides.
+            ("SAIC-GM Buick Electra E7 launch", ("Buick", "United States")),
+        ]
+        for title, expected in cases:
+            self.assertEqual(crawler.detect_brand(title, sources), expected, title)
+
     def test_seat_is_not_a_brand_mention(self):
         sources = self.SOURCES + [{"brand": "SEAT / Cupra", "country": "Spain", "type": "oem"}]
         self.assertIsNone(crawler.detect_brand("Six-seat SUV unveiled", sources))
@@ -402,6 +438,18 @@ class TestClassifyRelease(unittest.TestCase):
                          ("market_premiere", {"code": "ME", "label": "Middle East"}))
         self.assertEqual(self.kind("Zeekr 7GT will go on sale first in South Korea"),
                          ("market_premiere", {"code": "KR", "label": "South Korea"}))
+
+    def test_china_jv_compound_is_cn_market(self):
+        cn = ("market_premiere", {"code": "CN", "label": "China"})
+        self.assertEqual(self.kind("FAW-VW to officially launch ID. AURA L5"), cn)
+        self.assertEqual(self.kind("一汽-大众ID. AURA T6正式上市"), cn)
+        self.assertEqual(self.kind("Dongfeng Nissan NX7 pre-sales open"), cn)
+        # World premiere / showcar still win over the JV market.
+        self.assertEqual(
+            self.kind("FAW Audi Q9 makes global debut in Guangzhou"),
+            ("world_premiere", None))
+        # Plain parent mention is not a JV compound.
+        self.assertNotEqual(self.kind("FAW personnel change announced"), cn)
 
     def test_domestic_launch_uses_source_country(self):
         self.assertEqual(
