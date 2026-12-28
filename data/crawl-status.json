@@ -1,0 +1,52 @@
+{
+  "lastRunAt": "2026-12-28T10:24:28Z",
+  "entries": 70,
+  "newEntries": 79,
+  "entriesChanged": true,
+  "feedsEnabled": 184,
+  "feedsOk": 178,
+  "feedsEmpty": [
+    {
+      "label": "JLR Media (Land Rover)",
+      "consecutiveEmpty": 1,
+      "lastOkAt": null
+    },
+    {
+      "label": "JLR Media (Jaguar)",
+      "consecutiveEmpty": 1,
+      "lastOkAt": null
+    }
+  ],
+  "feedsFailed": [
+    {
+      "label": "16 Válvulas",
+      "status": "fetch_failed",
+      "error": "HTTP Error 415: Unsupported Media Type",
+      "consecutiveFailures": 1,
+      "lastOkAt": null
+    },
+    {
+      "label": "ETNews",
+      "status": "fetch_failed",
+      "error": "<urlopen error timed out>",
+      "consecutiveFailures": 1,
+      "lastOkAt": null
+    },
+    {
+      "label": "FAW-Volkswagen 一汽-大众",
+      "status": "fetch_failed",
+      "error": "<urlopen error _ssl.c:994: The handshake operation timed out>",
+      "consecutiveFailures": 1,
+      "lastOkAt": null
+    },
+    {
+      "label": "RushLane",
+      "status": "fetch_failed",
+      "error": "HTTP Error 415: Unsupported Media Type",
+      "consecutiveFailures": 1,
+      "lastOkAt": null
+    }
+  ],
+  "chronicFailures": [],
+  "chronicEmpty": []
+}
