@@ -1,2054 +1,2076 @@
 {
-  "brands": {
-    "Abarth": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "performance_subbrand",
-      "parentBrand": "Fiat",
-      "note": {
-        "en": "Official performance sub-brand of Fiat.",
-        "de": "Offizielle Performance-Untermarke von Fiat."
-      }
-    },
-    "Abt Sportsline": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "independent_tuner",
-      "parentBrand": "Volkswagen",
-      "note": {
-        "en": "Independent tuner (mainly Volkswagen based) — not part of the OEM.",
-        "de": "Unabhängiger Tuner (meist auf Volkswagen-Basis) — gehört nicht zum OEM."
-      }
-    },
-    "AC Schnitzer": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "independent_tuner",
-      "parentBrand": "BMW",
-      "note": {
-        "en": "Independent tuner (mainly BMW based) — not part of the OEM.",
-        "de": "Unabhängiger Tuner (meist auf BMW-Basis) — gehört nicht zum OEM."
-      }
-    },
-    "Acura": {
-      "logo": "assets/logos/acura.svg",
-      "accent": "#111111",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Honda",
-      "note": {
-        "en": "Official sub-brand of Honda.",
-        "de": "Offizielle Untermarke von Honda."
-      }
-    },
-    "Aion": {
-      "logo": "assets/logos/aion.svg",
-      "accent": "#00a0e9",
-      "mono": false,
-      "plate": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "GAC",
-      "note": {
-        "en": "Official sub-brand of GAC.",
-        "de": "Offizielle Untermarke von GAC."
-      }
-    },
-    "AITO": {
-      "logo": "assets/logos/aito.svg",
-      "accent": "#1a1a1a",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "HIMA",
-      "note": {
-        "en": "HIMA (Harmony Intelligent Mobility Alliance) brand, built with Seres.",
-        "de": "Marke der HIMA (Harmony Intelligent Mobility Alliance), gebaut mit Seres."
-      }
-    },
-    "AIVA": {
-      "logo": "assets/logos/aiva.svg",
-      "accent": "#c4001d",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Brand of Chongqing Saidou Technology (Seres/CATL-backed), ByteDance Doubao cockpit partner.",
-        "de": "Marke von Chongqing Saidou Technology (mit Seres/CATL), ByteDance-Doubao-Cockpit-Partner."
-      }
-    },
-    "Aiways": {
-      "logo": "assets/logos/aiways.svg",
-      "accent": "#00a19a",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Aixam": {
-      "logo": "assets/logos/aixam.svg",
-      "accent": "#005bac",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Alfa Romeo": {
-      "logo": "assets/logos/alfaromeo.svg",
-      "accent": "#c8102e",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Stellantis",
-      "note": {
-        "en": "Official sub-brand of Stellantis.",
-        "de": "Offizielle Untermarke von Stellantis."
-      }
-    },
-    "Alpine": {
-      "logo": "assets/logos/alpine.svg",
-      "accent": "#005bac",
-      "mono": false,
-      "brandType": "performance_subbrand",
-      "parentBrand": "Renault",
-      "note": {
-        "en": "Official performance sub-brand of Renault.",
-        "de": "Offizielle Performance-Untermarke von Renault."
-      }
-    },
-    "Arcfox": {
-      "logo": "assets/logos/arcfox.svg",
-      "accent": "#c8102e",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "BAIC",
-      "note": {
-        "en": "Official sub-brand of BAIC.",
-        "de": "Offizielle Untermarke von BAIC."
-      }
-    },
-    "Aston Martin": {
-      "logo": "assets/logos/astonmartin.svg",
-      "accent": "#0a7a6d",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Audi": {
-      "logo": "assets/logos/audi.svg",
-      "accent": "#d7dade",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Audi Sport": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "performance_subbrand",
-      "parentBrand": "Audi",
-      "note": {
-        "en": "Official performance sub-brand of Audi.",
-        "de": "Offizielle Performance-Untermarke von Audi."
-      }
-    },
-    "Avatr": {
-      "logo": "assets/logos/avatr.svg",
-      "accent": "#5b5bd6",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "Changan",
-      "note": {
-        "en": "Official sub-brand of Changan.",
-        "de": "Offizielle Untermarke von Changan."
-      }
-    },
-    "AvtoVAZ": {
-      "logo": "assets/logos/lada.svg",
-      "accent": "#2e9be6",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "BAIC": {
-      "logo": "assets/logos/baic.svg",
-      "accent": "#004b8d",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Bentley": {
-      "logo": "assets/logos/bentley.svg",
-      "accent": "#005a2b",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Volkswagen",
-      "note": {
-        "en": "Official sub-brand of Volkswagen.",
-        "de": "Offizielle Untermarke von Volkswagen."
-      }
-    },
-    "BMW": {
-      "logo": "assets/logos/bmw.svg",
-      "accent": "#2e9be6",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "BMW Alpina": {
-      "logo": "assets/logos/bmw-alpina.svg",
-      "accent": "#1c3f6e",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "BMW",
-      "note": {
-        "en": "Official BMW Group luxury sub-brand since 1 Jan 2026 (positioned below Rolls-Royce); formerly an independent tuner/manufacturer.",
-        "de": "Seit 1.1.2026 offizielle Luxus-Untermarke der BMW Group (unterhalb von Rolls-Royce); früher unabhängiger Tuner/Hersteller."
-      }
-    },
-    "BMW M": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "performance_subbrand",
-      "parentBrand": "BMW",
-      "note": {
-        "en": "Official performance sub-brand of BMW.",
-        "de": "Offizielle Performance-Untermarke von BMW."
-      }
-    },
-    "Brabus": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "independent_tuner",
-      "parentBrand": "Mercedes-Benz",
-      "note": {
-        "en": "Independent tuner (mainly Mercedes-Benz based) — not part of the OEM.",
-        "de": "Unabhängiger Tuner (meist auf Mercedes-Benz-Basis) — gehört nicht zum OEM."
-      }
-    },
-    "Bugatti": {
-      "logo": "assets/logos/bugatti.svg",
-      "accent": "#111111",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Rimac",
-      "note": {
-        "en": "Official sub-brand of Rimac.",
-        "de": "Offizielle Untermarke von Rimac."
-      }
-    },
-    "Buick": {
-      "logo": "assets/logos/buick.svg",
-      "accent": "#8a1538",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "General Motors",
-      "note": {
-        "en": "Official sub-brand of General Motors.",
-        "de": "Offizielle Untermarke von General Motors."
-      }
-    },
-    "BYD": {
-      "logo": "assets/logos/byd.svg",
-      "accent": "#d70c19",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Cadillac": {
-      "logo": "assets/logos/cadillac.svg",
-      "accent": "#111111",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "General Motors",
-      "note": {
-        "en": "Official sub-brand of General Motors.",
-        "de": "Offizielle Untermarke von General Motors."
-      }
-    },
-    "Caterham": {
-      "logo": "assets/logos/caterham.svg",
-      "accent": "#005a2b",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Changan": {
-      "logo": "assets/logos/changan.svg",
-      "accent": "#005bac",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Chery": {
-      "logo": "assets/logos/chery.svg",
-      "accent": "#c8102e",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Chevrolet": {
-      "logo": "assets/logos/chevrolet.svg",
-      "accent": "#d4a017",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "General Motors",
-      "note": {
-        "en": "Official sub-brand of General Motors.",
-        "de": "Offizielle Untermarke von General Motors."
-      }
-    },
-    "Chrysler": {
-      "logo": "assets/logos/chrysler.svg",
-      "accent": "#001e50",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Stellantis",
-      "note": {
-        "en": "Official sub-brand of Stellantis.",
-        "de": "Offizielle Untermarke von Stellantis."
-      }
-    },
-    "Citroen": {
-      "logo": "assets/logos/citroen.svg",
-      "accent": "#da291c",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Citroën": {
-      "logo": "assets/logos/citroen.svg",
-      "accent": "#da291c",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Stellantis",
-      "note": {
-        "en": "Official sub-brand of Stellantis.",
-        "de": "Offizielle Untermarke von Stellantis."
-      }
-    },
-    "Cupra": {
-      "logo": "assets/logos/cupra.svg",
-      "accent": "#c7a17a",
-      "mono": true,
-      "brandType": "performance_subbrand",
-      "parentBrand": "SEAT",
-      "note": {
-        "en": "Official performance sub-brand of SEAT.",
-        "de": "Offizielle Performance-Untermarke von SEAT."
-      }
-    },
-    "Dacia": {
-      "logo": "assets/logos/dacia.svg",
-      "accent": "#8a9478",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Daihatsu": {
-      "logo": "assets/logos/daihatsu.svg",
-      "accent": "#e60012",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "De Tomaso": {
-      "logo": "assets/logos/detomaso.svg",
-      "accent": "#8a1538",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Deepal": {
-      "logo": "assets/logos/deepal.svg",
-      "accent": "#0057ff",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "Changan",
-      "note": {
-        "en": "Official sub-brand of Changan.",
-        "de": "Offizielle Untermarke von Changan."
-      }
-    },
-    "DeLorean": {
-      "logo": "assets/logos/delorean.svg",
-      "accent": "#8a8d8f",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Denza": {
-      "logo": "assets/logos/denza.svg",
-      "accent": "#043492",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "BYD",
-      "note": {
-        "en": "Official sub-brand of BYD.",
-        "de": "Offizielle Untermarke von BYD."
-      }
-    },
-    "DENZA": {
-      "logo": "assets/logos/denza.svg",
-      "accent": "#043492",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "BYD",
-      "note": {
-        "en": "Official sub-brand of BYD.",
-        "de": "Offizielle Untermarke von BYD."
-      }
-    },
-    "Dodge": {
-      "logo": "assets/logos/dodge.svg",
-      "accent": "#c8102e",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "Stellantis",
-      "note": {
-        "en": "Official sub-brand of Stellantis.",
-        "de": "Offizielle Untermarke von Stellantis."
-      }
-    },
-    "Dongfeng": {
-      "logo": "assets/logos/dongfeng.svg",
-      "accent": "#e60012",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Donkervoort": {
-      "logo": "assets/logos/donkervoort.svg",
-      "accent": "#111111",
-      "mono": false,
-      "plate": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "DS": {
-      "logo": "assets/logos/ds.svg",
-      "accent": "#111111",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Stellantis",
-      "note": {
-        "en": "Official sub-brand of Stellantis.",
-        "de": "Offizielle Untermarke von Stellantis."
-      }
-    },
-    "DS Automobiles": {
-      "logo": "assets/logos/ds.svg",
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "Stellantis",
-      "note": {
-        "en": "Official sub-brand of Stellantis.",
-        "de": "Offizielle Untermarke von Stellantis."
-      }
-    },
-    "EMTA": {
-      "logo": "assets/logos/emta.svg",
-      "accent": "#ff8246",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Brand of EMT (Chery/Autobacs Seven/Gotion/Yueda/Anest Iwata JV) for Japan.",
-        "de": "Marke von EMT (JV aus Chery/Autobacs Seven/Gotion/Yueda/Anest Iwata) für Japan."
-      }
-    },
-    "Exeed": {
-      "logo": "assets/logos/exeed.svg",
-      "accent": "#7a1f2b",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "Chery",
-      "note": {
-        "en": "Official sub-brand of Chery.",
-        "de": "Offizielle Untermarke von Chery."
-      }
-    },
-    "Fangchengbao": {
-      "logo": "assets/logos/fangchengbao.svg",
-      "accent": "#1a1a1a",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "BYD",
-      "note": {
-        "en": "Official sub-brand of BYD.",
-        "de": "Offizielle Untermarke von BYD."
-      }
-    },
-    "Faraday Future": {
-      "logo": "assets/logos/faradayfuture.svg",
-      "accent": "#111111",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Ferrari": {
-      "logo": "assets/logos/ferrari.svg",
-      "accent": "#ff2800",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Fiat": {
-      "logo": "assets/logos/fiat.svg",
-      "accent": "#c8102e",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Stellantis",
-      "note": {
-        "en": "Official sub-brand of Stellantis.",
-        "de": "Offizielle Untermarke von Stellantis."
-      }
-    },
-    "Firefly": {
-      "logo": "assets/logos/firefly.svg",
-      "accent": "#f2a900",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "NIO",
-      "note": {
-        "en": "Official sub-brand of NIO.",
-        "de": "Offizielle Untermarke von NIO."
-      }
-    },
-    "Ford": {
-      "logo": "assets/logos/ford.svg",
-      "accent": "#2e6fd8",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Ford Performance": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "performance_subbrand",
-      "parentBrand": "Ford",
-      "note": {
-        "en": "Official performance sub-brand of Ford.",
-        "de": "Offizielle Performance-Untermarke von Ford."
-      }
-    },
-    "Freelander": {
-      "logo": "assets/logos/freelander.svg",
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "Chery",
-      "note": {
-        "en": "Official sub-brand of Chery.",
-        "de": "Offizielle Untermarke von Chery."
-      }
-    },
-    "Geely": {
-      "logo": "assets/logos/geely.svg",
-      "accent": "#2e9be6",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Gemballa": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "independent_tuner",
-      "parentBrand": "Porsche",
-      "note": {
-        "en": "Independent tuner (mainly Porsche based) — not part of the OEM.",
-        "de": "Unabhängiger Tuner (meist auf Porsche-Basis) — gehört nicht zum OEM."
-      }
-    },
-    "General Motors": {
-      "logo": "assets/logos/generalmotors.svg",
-      "accent": "#2ea3d8",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Genesis": {
-      "logo": "assets/logos/genesis.svg",
-      "accent": "#a98c5f",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Hyundai",
-      "note": {
-        "en": "Official sub-brand of Hyundai.",
-        "de": "Offizielle Untermarke von Hyundai."
-      }
-    },
-    "GM": {
-      "logo": "assets/logos/generalmotors.svg",
-      "accent": "#2ea3d8",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "GMC": {
-      "logo": "assets/logos/gmc.svg",
-      "accent": "#c8102e",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "General Motors",
-      "note": {
-        "en": "Official sub-brand of General Motors.",
-        "de": "Offizielle Untermarke von General Motors."
-      }
-    },
-    "Great Wall": {
-      "logo": "assets/logos/greatwall.svg",
-      "accent": "#e60000",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Gunther Werks": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "independent_tuner",
-      "parentBrand": "Porsche",
-      "note": {
-        "en": "Independent tuner (mainly Porsche based) — not part of the OEM.",
-        "de": "Unabhängiger Tuner (meist auf Porsche-Basis) — gehört nicht zum OEM."
-      }
-    },
-    "GWM": {
-      "logo": "assets/logos/greatwall.svg",
-      "accent": "#e60000",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Hamann": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "independent_tuner",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent tuner — not part of the OEM.",
-        "de": "Unabhängiger Tuner — gehört nicht zum OEM."
-      }
-    },
-    "Haval": {
-      "logo": "assets/logos/greatwall.svg",
-      "accent": "#d22630",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "Great Wall",
-      "note": {
-        "en": "Official sub-brand of Great Wall.",
-        "de": "Offizielle Untermarke von Great Wall."
-      }
-    },
-    "HIMA": {
-      "logo": "assets/logos/hima.svg",
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Huawei-led Harmony Intelligent Mobility Alliance (鸿蒙智行): AITO, Luxeed, Stelato, Maextro and Shangjie, built with Seres, Chery, BAIC, JAC and SAIC.",
-        "de": "Von Huawei geführte Harmony Intelligent Mobility Alliance (鸿蒙智行): AITO, Luxeed, Stelato, Maextro und Shangjie, gebaut mit Seres, Chery, BAIC, JAC und SAIC."
-      }
-    },
-    "Honda": {
-      "logo": "assets/logos/honda.svg",
-      "accent": "#cc0000",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Hongqi": {
-      "logo": "assets/logos/hongqi.svg",
-      "accent": "#e60012",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Human Horizons": {
-      "logo": "assets/logos/humanhorizons.svg",
-      "accent": "#111111",
-      "mono": false,
-      "plate": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Hyptec": {
-      "logo": "assets/logos/hyptec.svg",
-      "accent": "#6c3483",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "GAC",
-      "note": {
-        "en": "Official sub-brand of GAC.",
-        "de": "Offizielle Untermarke von GAC."
-      }
-    },
-    "Hyundai": {
-      "logo": "assets/logos/hyundai.svg",
-      "accent": "#4a7fc9",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Hyundai N": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "performance_subbrand",
-      "parentBrand": "Hyundai",
-      "note": {
-        "en": "Official performance sub-brand of Hyundai.",
-        "de": "Offizielle Performance-Untermarke von Hyundai."
-      }
-    },
-    "iCar": {
-      "logo": "assets/logos/icar.svg",
-      "accent": "#00b2a9",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "Chery",
-      "note": {
-        "en": "Official sub-brand of Chery.",
-        "de": "Offizielle Untermarke von Chery."
-      }
-    },
-    "IM Motors": {
-      "logo": "assets/logos/immotors.svg",
-      "accent": "#111111",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "SAIC",
-      "note": {
-        "en": "Official sub-brand of SAIC.",
-        "de": "Offizielle Untermarke von SAIC."
-      }
-    },
-    "Ineos": {
-      "logo": null,
-      "accent": "#111111",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Infiniti": {
-      "logo": "assets/logos/infiniti.svg",
-      "accent": "#111111",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Nissan",
-      "note": {
-        "en": "Official sub-brand of Nissan.",
-        "de": "Offizielle Untermarke von Nissan."
-      }
-    },
-    "Iran Khodro": {
-      "logo": "assets/logos/irankhodro.svg",
-      "accent": "#2e9be6",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "JAC": {
-      "logo": "assets/logos/jac.svg",
-      "accent": "#005bac",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Jaecoo": {
-      "logo": "assets/logos/jaecoo.svg",
-      "accent": "#9aa0a6",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Chery",
-      "note": {
-        "en": "Official sub-brand of Chery.",
-        "de": "Offizielle Untermarke von Chery."
-      }
-    },
-    "Jaguar": {
-      "logo": "assets/logos/jaguar.svg",
-      "accent": "#c8102e",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Jeep": {
-      "logo": "assets/logos/jeep.svg",
-      "accent": "#7a8b4f",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Stellantis",
-      "note": {
-        "en": "Official sub-brand of Stellantis.",
-        "de": "Offizielle Untermarke von Stellantis."
-      }
-    },
-    "Jetour": {
-      "logo": "assets/logos/jetour.svg",
-      "accent": "#d22630",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "Chery",
-      "note": {
-        "en": "Official sub-brand of Chery.",
-        "de": "Offizielle Untermarke von Chery."
-      }
-    },
-    "Kaiyi": {
-      "logo": "assets/logos/kaiyi.svg",
-      "accent": "#005bac",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "Chery",
-      "note": {
-        "en": "Official sub-brand of Chery.",
-        "de": "Offizielle Untermarke von Chery."
-      }
-    },
-    "KG Mobility": {
-      "logo": "assets/logos/kgmobility.svg",
-      "accent": "#ec0382",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Kia": {
-      "logo": "assets/logos/kia.svg",
-      "accent": "#e4002b",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Kia GT": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "performance_subbrand",
-      "parentBrand": "Kia",
-      "note": {
-        "en": "Official performance sub-brand of Kia.",
-        "de": "Offizielle Performance-Untermarke von Kia."
-      }
-    },
-    "Koenigsegg": {
-      "logo": "assets/logos/koenigsegg.svg",
-      "accent": "#111111",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "KTM": {
-      "logo": "assets/logos/ktm.svg",
-      "accent": "#ff6a00",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Lada": {
-      "logo": "assets/logos/lada.svg",
-      "accent": "#2e9be6",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "AvtoVAZ",
-      "note": {
-        "en": "Official sub-brand of AvtoVAZ.",
-        "de": "Offizielle Untermarke von AvtoVAZ."
-      }
-    },
-    "Lamborghini": {
-      "logo": "assets/logos/lamborghini.svg",
-      "accent": "#f5c518",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Volkswagen",
-      "note": {
-        "en": "Official sub-brand of Volkswagen.",
-        "de": "Offizielle Untermarke von Volkswagen."
-      }
-    },
-    "Lancia": {
-      "logo": "assets/logos/lancia.svg",
-      "accent": "#001e50",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "Stellantis",
-      "note": {
-        "en": "Official sub-brand of Stellantis.",
-        "de": "Offizielle Untermarke von Stellantis."
-      }
-    },
-    "Land Rover": {
-      "logo": "assets/logos/landrover.svg",
-      "accent": "#1a7a4a",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Leapmotor": {
-      "logo": "assets/logos/leapmotor.svg",
-      "accent": "#111111",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Lexus": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "Toyota",
-      "note": {
-        "en": "Official sub-brand of Toyota.",
-        "de": "Offizielle Untermarke von Toyota."
-      }
-    },
-    "Li Auto": {
-      "logo": "assets/logos/liauto.svg",
-      "accent": "#2ea3d8",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Ligier": {
-      "logo": "assets/logos/ligier.svg",
-      "accent": "#005bac",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Lincoln": {
-      "logo": "assets/logos/lincoln.svg",
-      "accent": "#111111",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "Ford",
-      "note": {
-        "en": "Official sub-brand of Ford.",
-        "de": "Offizielle Untermarke von Ford."
-      }
-    },
-    "Livan": {
-      "logo": "assets/logos/livan.svg",
-      "accent": "#00a0e9",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Lotus": {
-      "logo": null,
-      "accent": "#005a2b",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer (Geely majority).",
-        "de": "Eigenständiger Hersteller (Geely-Mehrheit)."
-      }
-    },
-    "Lucid": {
-      "logo": "assets/logos/lucid.svg",
-      "accent": "#c8a96a",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Luxeed": {
-      "logo": "assets/logos/luxeed.svg",
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "HIMA",
-      "note": {
-        "en": "HIMA (Harmony Intelligent Mobility Alliance) brand, built with Chery.",
-        "de": "Marke der HIMA (Harmony Intelligent Mobility Alliance), gebaut mit Chery."
-      }
-    },
-    "Luxgen": {
-      "logo": "assets/logos/luxgen.svg",
-      "accent": "#004b8d",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Lynk & Co": {
-      "logo": "assets/logos/lynkandco.svg",
-      "accent": "#111111",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "Geely",
-      "note": {
-        "en": "Official sub-brand of Geely.",
-        "de": "Offizielle Untermarke von Geely."
-      }
-    },
-    "Maextro": {
-      "logo": "assets/logos/maextro.svg",
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "HIMA",
-      "note": {
-        "en": "HIMA (Harmony Intelligent Mobility Alliance) brand, built with JAC Group.",
-        "de": "Marke der HIMA (Harmony Intelligent Mobility Alliance), gebaut mit JAC Group."
-      }
-    },
-    "Mahindra": {
-      "logo": "assets/logos/mahindra.svg",
-      "accent": "#dd1a22",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Mansory": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "independent_tuner",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent tuner — not part of the OEM.",
-        "de": "Unabhängiger Tuner — gehört nicht zum OEM."
-      }
-    },
-    "Maruti Suzuki": {
-      "logo": "assets/logos/marutisuzuki.svg",
-      "accent": "#004b8d",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "Suzuki",
-      "note": {
-        "en": "Official sub-brand of Suzuki.",
-        "de": "Offizielle Untermarke von Suzuki."
-      }
-    },
-    "Maserati": {
-      "logo": "assets/logos/maserati.svg",
-      "accent": "#001e50",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Stellantis",
-      "note": {
-        "en": "Official sub-brand of Stellantis.",
-        "de": "Offizielle Untermarke von Stellantis."
-      }
-    },
-    "Maxus": {
-      "logo": "assets/logos/maxus.svg",
-      "accent": "#004b8d",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "SAIC",
-      "note": {
-        "en": "Official sub-brand of SAIC.",
-        "de": "Offizielle Untermarke von SAIC."
-      }
-    },
-    "Maybach": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "Mercedes-Benz",
-      "note": {
-        "en": "Official sub-brand of Mercedes-Benz.",
-        "de": "Offizielle Untermarke von Mercedes-Benz."
-      }
-    },
-    "Mazda": {
-      "logo": "assets/logos/mazda.svg",
-      "accent": "#9aa0a6",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "McLaren": {
-      "logo": "assets/logos/mclaren.svg",
-      "accent": "#ff6a00",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Mercedes": {
-      "logo": "assets/logos/mercedes.svg",
-      "accent": "#d7dade",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Mercedes-AMG": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "performance_subbrand",
-      "parentBrand": "Mercedes-Benz",
-      "note": {
-        "en": "Official performance sub-brand of Mercedes-Benz.",
-        "de": "Offizielle Performance-Untermarke von Mercedes-Benz."
-      }
-    },
-    "Mercedes-Benz": {
-      "logo": "assets/logos/mercedes.svg",
-      "accent": "#d7dade",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "MG": {
-      "logo": "assets/logos/mg.svg",
-      "accent": "#c8102e",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "SAIC",
-      "note": {
-        "en": "Official sub-brand of SAIC.",
-        "de": "Offizielle Untermarke von SAIC."
-      }
-    },
-    "Mini": {
-      "logo": "assets/logos/mini.svg",
-      "accent": "#111111",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "BMW",
-      "note": {
-        "en": "Official sub-brand of BMW.",
-        "de": "Offizielle Untermarke von BMW."
-      }
-    },
-    "Mitsubishi": {
-      "logo": "assets/logos/mitsubishi.svg",
-      "accent": "#e60012",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Mitsuoka": {
-      "logo": "assets/logos/mitsuoka.svg",
-      "accent": "#8a6d3b",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Morgan": {
-      "logo": "assets/logos/morgan.svg",
-      "accent": "#005a2b",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Moskvich": {
-      "logo": "assets/logos/moskvich.svg",
-      "accent": "#c8102e",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "NIO": {
-      "logo": "assets/logos/nio.svg",
-      "accent": "#00b3a4",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Nismo": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "performance_subbrand",
-      "parentBrand": "Nissan",
-      "note": {
-        "en": "Official performance sub-brand of Nissan.",
-        "de": "Offizielle Performance-Untermarke von Nissan."
-      }
-    },
-    "Nissan": {
-      "logo": "assets/logos/nissan.svg",
-      "accent": "#c3002f",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Novitec": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "independent_tuner",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent tuner — not part of the OEM.",
-        "de": "Unabhängiger Tuner — gehört nicht zum OEM."
-      }
-    },
-    "Omoda": {
-      "logo": "assets/logos/omoda.svg",
-      "accent": "#c8102e",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Chery",
-      "note": {
-        "en": "Official sub-brand of Chery.",
-        "de": "Offizielle Untermarke von Chery."
-      }
-    },
-    "Onvo": {
-      "logo": "assets/logos/onvo.svg",
-      "accent": "#00b2a9",
-      "mono": false,
-      "plate": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "NIO",
-      "note": {
-        "en": "Official sub-brand of NIO.",
-        "de": "Offizielle Untermarke von NIO."
-      }
-    },
-    "Opel": {
-      "logo": "assets/logos/opel.svg",
-      "accent": "#f7d117",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Stellantis",
-      "note": {
-        "en": "Official sub-brand of Stellantis.",
-        "de": "Offizielle Untermarke von Stellantis."
-      }
-    },
-    "Ora": {
-      "logo": "assets/logos/ora.svg",
-      "accent": "#e4002b",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "Great Wall",
-      "note": {
-        "en": "Official sub-brand of Great Wall.",
-        "de": "Offizielle Untermarke von Great Wall."
-      }
-    },
-    "ORA": {
-      "logo": "assets/logos/ora.svg",
-      "accent": "#e4002b",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "Great Wall",
-      "note": {
-        "en": "Official sub-brand of Great Wall.",
-        "de": "Offizielle Untermarke von Great Wall."
-      }
-    },
-    "Perodua": {
-      "logo": "assets/logos/perodua.svg",
-      "accent": "#8a9ba8",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Peugeot": {
-      "logo": "assets/logos/peugeot.svg",
-      "accent": "#2e9be6",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Stellantis",
-      "note": {
-        "en": "Official sub-brand of Stellantis.",
-        "de": "Offizielle Untermarke von Stellantis."
-      }
-    },
-    "Polestar": {
-      "logo": "assets/logos/polestar.svg",
-      "accent": "#f5a623",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Geely",
-      "note": {
-        "en": "Official sub-brand of Geely.",
-        "de": "Offizielle Untermarke von Geely."
-      }
-    },
-    "Porsche": {
-      "logo": "assets/logos/porsche.svg",
-      "accent": "#d5001c",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Proton": {
-      "logo": "assets/logos/proton.svg",
-      "accent": "#ffd200",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Ram": {
-      "logo": "assets/logos/ram.svg",
-      "accent": "#111111",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Stellantis",
-      "note": {
-        "en": "Official sub-brand of Stellantis.",
-        "de": "Offizielle Untermarke von Stellantis."
-      }
-    },
-    "Renault": {
-      "logo": "assets/logos/renault.svg",
-      "accent": "#ffcc33",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Rimac": {
-      "logo": "assets/logos/rimac.svg",
-      "accent": "#e4002b",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Rivian": {
-      "logo": "assets/logos/rivian.svg",
-      "accent": "#f5c518",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Rolls-Royce": {
-      "logo": "assets/logos/rollsroyce.svg",
-      "accent": "#111111",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "BMW",
-      "note": {
-        "en": "Official sub-brand of BMW.",
-        "de": "Offizielle Untermarke von BMW."
-      }
-    },
-    "RUF": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer (Porsche-based cars, own VINs) — not a Porsche sub-brand.",
-        "de": "Unabhängiger Hersteller (Porsche-basierte Autos, eigene FINs) — keine Porsche-Untermarke."
-      }
-    },
-    "SAIC": {
-      "logo": "assets/logos/saic.svg",
-      "accent": "#004b8d",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "SEAT": {
-      "logo": "assets/logos/seat.svg",
-      "accent": "#ea5d3c",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Seres": {
-      "logo": "assets/logos/seres.svg",
-      "accent": "#0057ff",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Shangjie": {
-      "logo": "assets/logos/shangjie.svg",
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "HIMA",
-      "note": {
-        "en": "HIMA (Harmony Intelligent Mobility Alliance) brand, built with SAIC Motor.",
-        "de": "Marke der HIMA (Harmony Intelligent Mobility Alliance), gebaut mit SAIC Motor."
-      }
-    },
-    "Singer": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "independent_tuner",
-      "parentBrand": "Porsche",
-      "note": {
-        "en": "Independent tuner (mainly Porsche based) — not part of the OEM.",
-        "de": "Unabhängiger Tuner (meist auf Porsche-Basis) — gehört nicht zum OEM."
-      }
-    },
-    "Skoda": {
-      "logo": "assets/logos/skoda.svg",
-      "accent": "#3ecf8e",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Skoda vRS": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "performance_subbrand",
-      "parentBrand": "Skoda",
-      "note": {
-        "en": "Official performance sub-brand of Skoda.",
-        "de": "Offizielle Performance-Untermarke von Skoda."
-      }
-    },
-    "Smart": {
-      "logo": "assets/logos/smart.svg",
-      "accent": "#f2a900",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Mercedes-Benz",
-      "note": {
-        "en": "Official sub-brand of Mercedes-Benz.",
-        "de": "Offizielle Untermarke von Mercedes-Benz."
-      }
-    },
-    "Soueast": {
-      "logo": "assets/logos/soueast.svg",
-      "accent": "#e03c31",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Spyker": {
-      "logo": "assets/logos/spyker.svg",
-      "accent": "#8a6d3b",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "SsangYong": {
-      "logo": "assets/logos/kgmobility.svg",
-      "accent": "#ec0382",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "SSC": {
-      "logo": "assets/logos/ssc.svg",
-      "accent": "#111111",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Stelato": {
-      "logo": "assets/logos/stelato.svg",
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "HIMA",
-      "note": {
-        "en": "HIMA (Harmony Intelligent Mobility Alliance) brand, built with BAIC BluePark.",
-        "de": "Marke der HIMA (Harmony Intelligent Mobility Alliance), gebaut mit BAIC BluePark."
-      }
-    },
-    "Stellantis": {
-      "logo": "assets/logos/stellantis.svg",
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Manufacturer group.",
-        "de": "Herstellergruppe."
-      }
-    },
-    "Subaru": {
-      "logo": "assets/logos/subaru.svg",
-      "accent": "#2f6fd0",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Suzuki": {
-      "logo": "assets/logos/suzuki.svg",
-      "accent": "#e60012",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Tank": {
-      "logo": "assets/logos/tank.svg",
-      "accent": "#4a4a4a",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "Great Wall",
-      "note": {
-        "en": "Official sub-brand of Great Wall.",
-        "de": "Offizielle Untermarke von Great Wall."
-      }
-    },
-    "Tata Motors": {
-      "logo": "assets/logos/tata.svg",
-      "accent": "#2e9be6",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "TechArt": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "independent_tuner",
-      "parentBrand": "Porsche",
-      "note": {
-        "en": "Independent tuner (mainly Porsche based) — not part of the OEM.",
-        "de": "Unabhängiger Tuner (meist auf Porsche-Basis) — gehört nicht zum OEM."
-      }
-    },
-    "Tesla": {
-      "logo": "assets/logos/tesla.svg",
-      "accent": "#cc0000",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "THACO": {
-      "logo": "assets/logos/thaco.svg",
-      "accent": "#005bac",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Togg": {
-      "logo": "assets/logos/togg.svg",
-      "accent": "#00c1e6",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Toyota": {
-      "logo": "assets/logos/toyota.svg",
-      "accent": "#eb0a1e",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Toyota Gazoo Racing": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "performance_subbrand",
-      "parentBrand": "Toyota",
-      "note": {
-        "en": "Official performance sub-brand of Toyota.",
-        "de": "Offizielle Performance-Untermarke von Toyota."
-      }
-    },
-    "Trumpchi": {
-      "logo": "assets/logos/trumpchi.svg",
-      "accent": "#004b8d",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "TVR": {
-      "logo": "assets/logos/tvr.svg",
-      "accent": "#005a2b",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Vauxhall": {
-      "logo": "assets/logos/vauxhall.svg",
-      "accent": "#e4002b",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Stellantis",
-      "note": {
-        "en": "Official sub-brand of Stellantis.",
-        "de": "Offizielle Untermarke von Stellantis."
-      }
-    },
-    "VinFast": {
-      "logo": "assets/logos/vinfast.svg",
-      "accent": "#2e7cf6",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Volkswagen": {
-      "logo": "assets/logos/volkswagen.svg",
-      "accent": "#00b0e6",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Volkswagen R": {
-      "logo": null,
-      "accent": "#8a94a6",
-      "mono": false,
-      "brandType": "performance_subbrand",
-      "parentBrand": "Volkswagen",
-      "note": {
-        "en": "Official performance sub-brand of Volkswagen.",
-        "de": "Offizielle Performance-Untermarke von Volkswagen."
-      }
-    },
-    "Volvo": {
-      "logo": "assets/logos/volvo.svg",
-      "accent": "#4a90c9",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Voyah": {
-      "logo": "assets/logos/voyah.svg",
-      "accent": "#4a90c9",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Dongfeng",
-      "note": {
-        "en": "Official sub-brand of Dongfeng.",
-        "de": "Offizielle Untermarke von Dongfeng."
-      }
-    },
-    "W Motors": {
-      "logo": "assets/logos/wmotors.svg",
-      "accent": "#8a8d8f",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Wey": {
-      "logo": "assets/logos/wey.svg",
-      "accent": "#7b2d8b",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "Great Wall",
-      "note": {
-        "en": "Official sub-brand of Great Wall.",
-        "de": "Offizielle Untermarke von Great Wall."
-      }
-    },
-    "Wuling": {
-      "logo": "assets/logos/wuling.svg",
-      "accent": "#e60012",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "SAIC",
-      "note": {
-        "en": "Official sub-brand of SAIC.",
-        "de": "Offizielle Untermarke von SAIC."
-      }
-    },
-    "Xiaomi": {
-      "logo": "assets/logos/xiaomi.svg",
-      "accent": "#ff6900",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Xiaomi Auto": {
-      "logo": "assets/logos/xiaomi.svg",
-      "accent": "#ff6900",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "XPeng": {
-      "logo": "assets/logos/xpeng.svg",
-      "accent": "#ff6a00",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Yangwang": {
-      "logo": "assets/logos/yangwang.svg",
-      "accent": "#b08d57",
-      "mono": false,
-      "brandType": "official_subbrand",
-      "parentBrand": "BYD",
-      "note": {
-        "en": "Official sub-brand of BYD.",
-        "de": "Offizielle Untermarke von BYD."
-      }
-    },
-    "Zeekr": {
-      "logo": "assets/logos/zeekr.svg",
-      "accent": "#c8a96a",
-      "mono": true,
-      "brandType": "official_subbrand",
-      "parentBrand": "Geely",
-      "note": {
-        "en": "Official sub-brand of Geely.",
-        "de": "Offizielle Untermarke von Geely."
-      }
-    },
-    "Zenvo": {
-      "logo": "assets/logos/zenvo.svg",
-      "accent": "#111111",
-      "mono": false,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    },
-    "Škoda": {
-      "logo": "assets/logos/skoda.svg",
-      "accent": "#3ecf8e",
-      "mono": true,
-      "brandType": "manufacturer",
-      "parentBrand": null,
-      "note": {
-        "en": "Independent manufacturer.",
-        "de": "Eigenständiger Hersteller."
-      }
-    }
+ "brands": {
+  "AC Schnitzer": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "independent_tuner",
+   "parentBrand": "BMW",
+   "note": {
+    "en": "Independent tuner (mainly BMW based) — not part of the OEM.",
+    "de": "Unabhängiger Tuner (meist auf BMW-Basis) — gehört nicht zum OEM."
+   }
+  },
+  "AITO": {
+   "logo": "assets/logos/aito.svg",
+   "accent": "#1a1a1a",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "HIMA",
+   "note": {
+    "en": "HIMA (Harmony Intelligent Mobility Alliance) brand, built with Seres.",
+    "de": "Marke der HIMA (Harmony Intelligent Mobility Alliance), gebaut mit Seres."
+   }
+  },
+  "AIVA": {
+   "logo": "assets/logos/aiva.svg",
+   "accent": "#c4001d",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Brand of Chongqing Saidou Technology (Seres/CATL-backed), ByteDance Doubao cockpit partner.",
+    "de": "Marke von Chongqing Saidou Technology (mit Seres/CATL), ByteDance-Doubao-Cockpit-Partner."
+   }
+  },
+  "Abarth": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "performance_subbrand",
+   "parentBrand": "Fiat",
+   "note": {
+    "en": "Official performance sub-brand of Fiat.",
+    "de": "Offizielle Performance-Untermarke von Fiat."
+   }
+  },
+  "Abt Sportsline": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "independent_tuner",
+   "parentBrand": "Volkswagen",
+   "note": {
+    "en": "Independent tuner (mainly Volkswagen based) — not part of the OEM.",
+    "de": "Unabhängiger Tuner (meist auf Volkswagen-Basis) — gehört nicht zum OEM."
+   }
+  },
+  "Acura": {
+   "logo": "assets/logos/acura.svg",
+   "accent": "#111111",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Honda",
+   "note": {
+    "en": "Official sub-brand of Honda.",
+    "de": "Offizielle Untermarke von Honda."
+   }
+  },
+  "Aion": {
+   "logo": "assets/logos/aion.svg",
+   "accent": "#00a0e9",
+   "mono": false,
+   "plate": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "GAC",
+   "note": {
+    "en": "Official sub-brand of GAC.",
+    "de": "Offizielle Untermarke von GAC."
+   }
+  },
+  "Aiways": {
+   "logo": "assets/logos/aiways.svg",
+   "accent": "#00a19a",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Aixam": {
+   "logo": "assets/logos/aixam.svg",
+   "accent": "#005bac",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Alfa Romeo": {
+   "logo": "assets/logos/alfaromeo.svg",
+   "accent": "#c8102e",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Stellantis",
+   "note": {
+    "en": "Official sub-brand of Stellantis.",
+    "de": "Offizielle Untermarke von Stellantis."
+   }
+  },
+  "Alpine": {
+   "logo": "assets/logos/alpine.svg",
+   "accent": "#005bac",
+   "mono": false,
+   "brandType": "performance_subbrand",
+   "parentBrand": "Renault",
+   "note": {
+    "en": "Official performance sub-brand of Renault.",
+    "de": "Offizielle Performance-Untermarke von Renault."
+   }
+  },
+  "Arcfox": {
+   "logo": "assets/logos/arcfox.svg",
+   "accent": "#c8102e",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "BAIC",
+   "note": {
+    "en": "Official sub-brand of BAIC.",
+    "de": "Offizielle Untermarke von BAIC."
+   }
+  },
+  "Aston Martin": {
+   "logo": "assets/logos/astonmartin.svg",
+   "accent": "#0a7a6d",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Audi": {
+   "logo": "assets/logos/audi.svg",
+   "accent": "#d7dade",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Audi Sport": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "performance_subbrand",
+   "parentBrand": "Audi",
+   "note": {
+    "en": "Official performance sub-brand of Audi.",
+    "de": "Offizielle Performance-Untermarke von Audi."
+   }
+  },
+  "Avatr": {
+   "logo": "assets/logos/avatr.svg",
+   "accent": "#5b5bd6",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Changan",
+   "note": {
+    "en": "Official sub-brand of Changan.",
+    "de": "Offizielle Untermarke von Changan."
+   }
+  },
+  "AvtoVAZ": {
+   "logo": "assets/logos/lada.svg",
+   "accent": "#2e9be6",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "BAIC": {
+   "logo": "assets/logos/baic.svg",
+   "accent": "#004b8d",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "BMW": {
+   "logo": "assets/logos/bmw.svg",
+   "accent": "#2e9be6",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "BMW Alpina": {
+   "logo": "assets/logos/bmw-alpina.svg",
+   "accent": "#1c3f6e",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "BMW",
+   "note": {
+    "en": "Official BMW Group luxury sub-brand since 1 Jan 2026 (positioned below Rolls-Royce); formerly an independent tuner/manufacturer.",
+    "de": "Seit 1.1.2026 offizielle Luxus-Untermarke der BMW Group (unterhalb von Rolls-Royce); früher unabhängiger Tuner/Hersteller."
+   }
+  },
+  "BMW M": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "performance_subbrand",
+   "parentBrand": "BMW",
+   "note": {
+    "en": "Official performance sub-brand of BMW.",
+    "de": "Offizielle Performance-Untermarke von BMW."
+   }
+  },
+  "BYD": {
+   "logo": "assets/logos/byd.svg",
+   "accent": "#d70c19",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Bentley": {
+   "logo": "assets/logos/bentley.svg",
+   "accent": "#005a2b",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Volkswagen",
+   "note": {
+    "en": "Official sub-brand of Volkswagen.",
+    "de": "Offizielle Untermarke von Volkswagen."
+   }
+  },
+  "Brabus": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "independent_tuner",
+   "parentBrand": "Mercedes-Benz",
+   "note": {
+    "en": "Independent tuner (mainly Mercedes-Benz based) — not part of the OEM.",
+    "de": "Unabhängiger Tuner (meist auf Mercedes-Benz-Basis) — gehört nicht zum OEM."
+   }
+  },
+  "Bugatti": {
+   "logo": "assets/logos/bugatti.svg",
+   "accent": "#111111",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Rimac",
+   "note": {
+    "en": "Official sub-brand of Rimac.",
+    "de": "Offizielle Untermarke von Rimac."
+   }
+  },
+  "Buick": {
+   "logo": "assets/logos/buick.svg",
+   "accent": "#8a1538",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "General Motors",
+   "note": {
+    "en": "Official sub-brand of General Motors.",
+    "de": "Offizielle Untermarke von General Motors."
+   }
+  },
+  "Cadillac": {
+   "logo": "assets/logos/cadillac.svg",
+   "accent": "#111111",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "General Motors",
+   "note": {
+    "en": "Official sub-brand of General Motors.",
+    "de": "Offizielle Untermarke von General Motors."
+   }
+  },
+  "Caterham": {
+   "logo": "assets/logos/caterham.svg",
+   "accent": "#005a2b",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Changan": {
+   "logo": "assets/logos/changan.svg",
+   "accent": "#005bac",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Chery": {
+   "logo": "assets/logos/chery.svg",
+   "accent": "#c8102e",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Chevrolet": {
+   "logo": "assets/logos/chevrolet.svg",
+   "accent": "#d4a017",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "General Motors",
+   "note": {
+    "en": "Official sub-brand of General Motors.",
+    "de": "Offizielle Untermarke von General Motors."
+   }
+  },
+  "Chrysler": {
+   "logo": "assets/logos/chrysler.svg",
+   "accent": "#001e50",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Stellantis",
+   "note": {
+    "en": "Official sub-brand of Stellantis.",
+    "de": "Offizielle Untermarke von Stellantis."
+   }
+  },
+  "Citroen": {
+   "logo": "assets/logos/citroen.svg",
+   "accent": "#da291c",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Citroën": {
+   "logo": "assets/logos/citroen.svg",
+   "accent": "#da291c",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Stellantis",
+   "note": {
+    "en": "Official sub-brand of Stellantis.",
+    "de": "Offizielle Untermarke von Stellantis."
+   }
+  },
+  "Cupra": {
+   "logo": "assets/logos/cupra.svg",
+   "accent": "#c7a17a",
+   "mono": true,
+   "brandType": "performance_subbrand",
+   "parentBrand": "SEAT",
+   "note": {
+    "en": "Official performance sub-brand of SEAT.",
+    "de": "Offizielle Performance-Untermarke von SEAT."
+   }
+  },
+  "DENZA": {
+   "logo": "assets/logos/denza.svg",
+   "accent": "#043492",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "BYD",
+   "note": {
+    "en": "Official sub-brand of BYD.",
+    "de": "Offizielle Untermarke von BYD."
+   }
+  },
+  "DS": {
+   "logo": "assets/logos/ds.svg",
+   "accent": "#111111",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Stellantis",
+   "note": {
+    "en": "Official sub-brand of Stellantis.",
+    "de": "Offizielle Untermarke von Stellantis."
+   }
+  },
+  "DS Automobiles": {
+   "logo": "assets/logos/ds.svg",
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Stellantis",
+   "note": {
+    "en": "Official sub-brand of Stellantis.",
+    "de": "Offizielle Untermarke von Stellantis."
+   }
+  },
+  "Dacia": {
+   "logo": "assets/logos/dacia.svg",
+   "accent": "#8a9478",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Daihatsu": {
+   "logo": "assets/logos/daihatsu.svg",
+   "accent": "#e60012",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "De Tomaso": {
+   "logo": "assets/logos/detomaso.svg",
+   "accent": "#8a1538",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "DeLorean": {
+   "logo": "assets/logos/delorean.svg",
+   "accent": "#8a8d8f",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Deepal": {
+   "logo": "assets/logos/deepal.svg",
+   "accent": "#0057ff",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Changan",
+   "note": {
+    "en": "Official sub-brand of Changan.",
+    "de": "Offizielle Untermarke von Changan."
+   }
+  },
+  "Denza": {
+   "logo": "assets/logos/denza.svg",
+   "accent": "#043492",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "BYD",
+   "note": {
+    "en": "Official sub-brand of BYD.",
+    "de": "Offizielle Untermarke von BYD."
+   }
+  },
+  "Dodge": {
+   "logo": "assets/logos/dodge.svg",
+   "accent": "#c8102e",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Stellantis",
+   "note": {
+    "en": "Official sub-brand of Stellantis.",
+    "de": "Offizielle Untermarke von Stellantis."
+   }
+  },
+  "Dongfeng": {
+   "logo": "assets/logos/dongfeng.svg",
+   "accent": "#e60012",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Donkervoort": {
+   "logo": "assets/logos/donkervoort.svg",
+   "accent": "#111111",
+   "mono": false,
+   "plate": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "EMTA": {
+   "logo": "assets/logos/emta.svg",
+   "accent": "#ff8246",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Brand of EMT (Chery/Autobacs Seven/Gotion/Yueda/Anest Iwata JV) for Japan.",
+    "de": "Marke von EMT (JV aus Chery/Autobacs Seven/Gotion/Yueda/Anest Iwata) für Japan."
+   }
+  },
+  "Exeed": {
+   "logo": "assets/logos/exeed.svg",
+   "accent": "#7a1f2b",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Chery",
+   "note": {
+    "en": "Official sub-brand of Chery.",
+    "de": "Offizielle Untermarke von Chery."
+   }
+  },
+  "Fangchengbao": {
+   "logo": "assets/logos/fangchengbao.svg",
+   "accent": "#1a1a1a",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "BYD",
+   "note": {
+    "en": "Official sub-brand of BYD.",
+    "de": "Offizielle Untermarke von BYD."
+   }
+  },
+  "Faraday Future": {
+   "logo": "assets/logos/faradayfuture.svg",
+   "accent": "#111111",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Ferrari": {
+   "logo": "assets/logos/ferrari.svg",
+   "accent": "#ff2800",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Fiat": {
+   "logo": "assets/logos/fiat.svg",
+   "accent": "#c8102e",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Stellantis",
+   "note": {
+    "en": "Official sub-brand of Stellantis.",
+    "de": "Offizielle Untermarke von Stellantis."
+   }
+  },
+  "Firefly": {
+   "logo": "assets/logos/firefly.svg",
+   "accent": "#f2a900",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "NIO",
+   "note": {
+    "en": "Official sub-brand of NIO.",
+    "de": "Offizielle Untermarke von NIO."
+   }
+  },
+  "Ford": {
+   "logo": "assets/logos/ford.svg",
+   "accent": "#2e6fd8",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Ford Performance": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "performance_subbrand",
+   "parentBrand": "Ford",
+   "note": {
+    "en": "Official performance sub-brand of Ford.",
+    "de": "Offizielle Performance-Untermarke von Ford."
+   }
+  },
+  "Freelander": {
+   "logo": "assets/logos/freelander.svg",
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Chery",
+   "note": {
+    "en": "Official sub-brand of Chery.",
+    "de": "Offizielle Untermarke von Chery."
+   }
+  },
+  "GM": {
+   "logo": "assets/logos/generalmotors.svg",
+   "accent": "#2ea3d8",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "GMC": {
+   "logo": "assets/logos/gmc.svg",
+   "accent": "#c8102e",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "General Motors",
+   "note": {
+    "en": "Official sub-brand of General Motors.",
+    "de": "Offizielle Untermarke von General Motors."
+   }
+  },
+  "GWM": {
+   "logo": "assets/logos/greatwall.svg",
+   "accent": "#e60000",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Geely": {
+   "logo": "assets/logos/geely.svg",
+   "accent": "#2e9be6",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Gemballa": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "independent_tuner",
+   "parentBrand": "Porsche",
+   "note": {
+    "en": "Independent tuner (mainly Porsche based) — not part of the OEM.",
+    "de": "Unabhängiger Tuner (meist auf Porsche-Basis) — gehört nicht zum OEM."
+   }
+  },
+  "General Motors": {
+   "logo": "assets/logos/generalmotors.svg",
+   "accent": "#2ea3d8",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Genesis": {
+   "logo": "assets/logos/genesis.svg",
+   "accent": "#a98c5f",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Hyundai",
+   "note": {
+    "en": "Official sub-brand of Hyundai.",
+    "de": "Offizielle Untermarke von Hyundai."
+   }
+  },
+  "Great Wall": {
+   "logo": "assets/logos/greatwall.svg",
+   "accent": "#e60000",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Gunther Werks": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "independent_tuner",
+   "parentBrand": "Porsche",
+   "note": {
+    "en": "Independent tuner (mainly Porsche based) — not part of the OEM.",
+    "de": "Unabhängiger Tuner (meist auf Porsche-Basis) — gehört nicht zum OEM."
+   }
+  },
+  "HIMA": {
+   "logo": "assets/logos/hima.svg",
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Huawei-led Harmony Intelligent Mobility Alliance (鸿蒙智行): AITO, Luxeed, Stelato, Maextro and Shangjie, built with Seres, Chery, BAIC, JAC and SAIC.",
+    "de": "Von Huawei geführte Harmony Intelligent Mobility Alliance (鸿蒙智行): AITO, Luxeed, Stelato, Maextro und Shangjie, gebaut mit Seres, Chery, BAIC, JAC und SAIC."
+   }
+  },
+  "Hamann": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "independent_tuner",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent tuner — not part of the OEM.",
+    "de": "Unabhängiger Tuner — gehört nicht zum OEM."
+   }
+  },
+  "Haval": {
+   "logo": "assets/logos/greatwall.svg",
+   "accent": "#d22630",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Great Wall",
+   "note": {
+    "en": "Official sub-brand of Great Wall.",
+    "de": "Offizielle Untermarke von Great Wall."
+   }
+  },
+  "Honda": {
+   "logo": "assets/logos/honda.svg",
+   "accent": "#cc0000",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Hongqi": {
+   "logo": "assets/logos/hongqi.svg",
+   "accent": "#e60012",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Human Horizons": {
+   "logo": "assets/logos/humanhorizons.svg",
+   "accent": "#111111",
+   "mono": false,
+   "plate": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Hyptec": {
+   "logo": "assets/logos/hyptec.svg",
+   "accent": "#6c3483",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "GAC",
+   "note": {
+    "en": "Official sub-brand of GAC.",
+    "de": "Offizielle Untermarke von GAC."
+   }
+  },
+  "Hyundai": {
+   "logo": "assets/logos/hyundai.svg",
+   "accent": "#4a7fc9",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Hyundai N": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "performance_subbrand",
+   "parentBrand": "Hyundai",
+   "note": {
+    "en": "Official performance sub-brand of Hyundai.",
+    "de": "Offizielle Performance-Untermarke von Hyundai."
+   }
+  },
+  "IM Motors": {
+   "logo": "assets/logos/immotors.svg",
+   "accent": "#111111",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "SAIC",
+   "note": {
+    "en": "Official sub-brand of SAIC.",
+    "de": "Offizielle Untermarke von SAIC."
+   }
+  },
+  "Ineos": {
+   "logo": null,
+   "accent": "#111111",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Infiniti": {
+   "logo": "assets/logos/infiniti.svg",
+   "accent": "#111111",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Nissan",
+   "note": {
+    "en": "Official sub-brand of Nissan.",
+    "de": "Offizielle Untermarke von Nissan."
+   }
+  },
+  "Iran Khodro": {
+   "logo": "assets/logos/irankhodro.svg",
+   "accent": "#2e9be6",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "JAC": {
+   "logo": "assets/logos/jac.svg",
+   "accent": "#005bac",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Jaecoo": {
+   "logo": "assets/logos/jaecoo.svg",
+   "accent": "#9aa0a6",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Chery",
+   "note": {
+    "en": "Official sub-brand of Chery.",
+    "de": "Offizielle Untermarke von Chery."
+   }
+  },
+  "Jaguar": {
+   "logo": "assets/logos/jaguar.svg",
+   "accent": "#c8102e",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Jeep": {
+   "logo": "assets/logos/jeep.svg",
+   "accent": "#7a8b4f",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Stellantis",
+   "note": {
+    "en": "Official sub-brand of Stellantis.",
+    "de": "Offizielle Untermarke von Stellantis."
+   }
+  },
+  "Jetour": {
+   "logo": "assets/logos/jetour.svg",
+   "accent": "#d22630",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Chery",
+   "note": {
+    "en": "Official sub-brand of Chery.",
+    "de": "Offizielle Untermarke von Chery."
+   }
+  },
+  "KG Mobility": {
+   "logo": "assets/logos/kgmobility.svg",
+   "accent": "#ec0382",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "KTM": {
+   "logo": "assets/logos/ktm.svg",
+   "accent": "#ff6a00",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Kaiyi": {
+   "logo": "assets/logos/kaiyi.svg",
+   "accent": "#005bac",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Chery",
+   "note": {
+    "en": "Official sub-brand of Chery.",
+    "de": "Offizielle Untermarke von Chery."
+   }
+  },
+  "Kia": {
+   "logo": "assets/logos/kia.svg",
+   "accent": "#e4002b",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Kia GT": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "performance_subbrand",
+   "parentBrand": "Kia",
+   "note": {
+    "en": "Official performance sub-brand of Kia.",
+    "de": "Offizielle Performance-Untermarke von Kia."
+   }
+  },
+  "Koenigsegg": {
+   "logo": "assets/logos/koenigsegg.svg",
+   "accent": "#111111",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Lada": {
+   "logo": "assets/logos/lada.svg",
+   "accent": "#2e9be6",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "AvtoVAZ",
+   "note": {
+    "en": "Official sub-brand of AvtoVAZ.",
+    "de": "Offizielle Untermarke von AvtoVAZ."
+   }
+  },
+  "Lamborghini": {
+   "logo": "assets/logos/lamborghini.svg",
+   "accent": "#f5c518",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Volkswagen",
+   "note": {
+    "en": "Official sub-brand of Volkswagen.",
+    "de": "Offizielle Untermarke von Volkswagen."
+   }
+  },
+  "Lancia": {
+   "logo": "assets/logos/lancia.svg",
+   "accent": "#001e50",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Stellantis",
+   "note": {
+    "en": "Official sub-brand of Stellantis.",
+    "de": "Offizielle Untermarke von Stellantis."
+   }
+  },
+  "Land Rover": {
+   "logo": "assets/logos/landrover.svg",
+   "accent": "#1a7a4a",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Leapmotor": {
+   "logo": "assets/logos/leapmotor.svg",
+   "accent": "#111111",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Lexus": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Toyota",
+   "note": {
+    "en": "Official sub-brand of Toyota.",
+    "de": "Offizielle Untermarke von Toyota."
+   }
+  },
+  "Li Auto": {
+   "logo": "assets/logos/liauto.svg",
+   "accent": "#2ea3d8",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Ligier": {
+   "logo": "assets/logos/ligier.svg",
+   "accent": "#005bac",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Lincoln": {
+   "logo": "assets/logos/lincoln.svg",
+   "accent": "#111111",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Ford",
+   "note": {
+    "en": "Official sub-brand of Ford.",
+    "de": "Offizielle Untermarke von Ford."
+   }
+  },
+  "Livan": {
+   "logo": "assets/logos/livan.svg",
+   "accent": "#00a0e9",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Lotus": {
+   "logo": null,
+   "accent": "#005a2b",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer (Geely majority).",
+    "de": "Eigenständiger Hersteller (Geely-Mehrheit)."
+   }
+  },
+  "Lucid": {
+   "logo": "assets/logos/lucid.svg",
+   "accent": "#c8a96a",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Luxeed": {
+   "logo": "assets/logos/luxeed.svg",
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "HIMA",
+   "note": {
+    "en": "HIMA (Harmony Intelligent Mobility Alliance) brand, built with Chery.",
+    "de": "Marke der HIMA (Harmony Intelligent Mobility Alliance), gebaut mit Chery."
+   }
+  },
+  "Luxgen": {
+   "logo": "assets/logos/luxgen.svg",
+   "accent": "#004b8d",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Lynk & Co": {
+   "logo": "assets/logos/lynkandco.svg",
+   "accent": "#111111",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Geely",
+   "note": {
+    "en": "Official sub-brand of Geely.",
+    "de": "Offizielle Untermarke von Geely."
+   }
+  },
+  "MG": {
+   "logo": "assets/logos/mg.svg",
+   "accent": "#c8102e",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "SAIC",
+   "note": {
+    "en": "Official sub-brand of SAIC.",
+    "de": "Offizielle Untermarke von SAIC."
+   }
+  },
+  "Maextro": {
+   "logo": "assets/logos/maextro.svg",
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "HIMA",
+   "note": {
+    "en": "HIMA (Harmony Intelligent Mobility Alliance) brand, built with JAC Group.",
+    "de": "Marke der HIMA (Harmony Intelligent Mobility Alliance), gebaut mit JAC Group."
+   }
+  },
+  "Mahindra": {
+   "logo": "assets/logos/mahindra.svg",
+   "accent": "#dd1a22",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Mansory": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "independent_tuner",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent tuner — not part of the OEM.",
+    "de": "Unabhängiger Tuner — gehört nicht zum OEM."
+   }
+  },
+  "Maruti Suzuki": {
+   "logo": "assets/logos/marutisuzuki.svg",
+   "accent": "#004b8d",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Suzuki",
+   "note": {
+    "en": "Official sub-brand of Suzuki.",
+    "de": "Offizielle Untermarke von Suzuki."
+   }
+  },
+  "Maserati": {
+   "logo": "assets/logos/maserati.svg",
+   "accent": "#001e50",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Stellantis",
+   "note": {
+    "en": "Official sub-brand of Stellantis.",
+    "de": "Offizielle Untermarke von Stellantis."
+   }
+  },
+  "Maxus": {
+   "logo": "assets/logos/maxus.svg",
+   "accent": "#004b8d",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "SAIC",
+   "note": {
+    "en": "Official sub-brand of SAIC.",
+    "de": "Offizielle Untermarke von SAIC."
+   }
+  },
+  "Maybach": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Mercedes-Benz",
+   "note": {
+    "en": "Official sub-brand of Mercedes-Benz.",
+    "de": "Offizielle Untermarke von Mercedes-Benz."
+   }
+  },
+  "Mazda": {
+   "logo": "assets/logos/mazda.svg",
+   "accent": "#9aa0a6",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "McLaren": {
+   "logo": "assets/logos/mclaren.svg",
+   "accent": "#ff6a00",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Mercedes": {
+   "logo": "assets/logos/mercedes.svg",
+   "accent": "#d7dade",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Mercedes-AMG": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "performance_subbrand",
+   "parentBrand": "Mercedes-Benz",
+   "note": {
+    "en": "Official performance sub-brand of Mercedes-Benz.",
+    "de": "Offizielle Performance-Untermarke von Mercedes-Benz."
+   }
+  },
+  "Mercedes-Benz": {
+   "logo": "assets/logos/mercedes.svg",
+   "accent": "#d7dade",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Mini": {
+   "logo": "assets/logos/mini.svg",
+   "accent": "#111111",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "BMW",
+   "note": {
+    "en": "Official sub-brand of BMW.",
+    "de": "Offizielle Untermarke von BMW."
+   }
+  },
+  "Mitsubishi": {
+   "logo": "assets/logos/mitsubishi.svg",
+   "accent": "#e60012",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Mitsuoka": {
+   "logo": "assets/logos/mitsuoka.svg",
+   "accent": "#8a6d3b",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Morgan": {
+   "logo": "assets/logos/morgan.svg",
+   "accent": "#005a2b",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Moskvich": {
+   "logo": "assets/logos/moskvich.svg",
+   "accent": "#c8102e",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "NIO": {
+   "logo": "assets/logos/nio.svg",
+   "accent": "#00b3a4",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Nismo": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "performance_subbrand",
+   "parentBrand": "Nissan",
+   "note": {
+    "en": "Official performance sub-brand of Nissan.",
+    "de": "Offizielle Performance-Untermarke von Nissan."
+   }
+  },
+  "Nissan": {
+   "logo": "assets/logos/nissan.svg",
+   "accent": "#c3002f",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Novitec": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "independent_tuner",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent tuner — not part of the OEM.",
+    "de": "Unabhängiger Tuner — gehört nicht zum OEM."
+   }
+  },
+  "ORA": {
+   "logo": "assets/logos/ora.svg",
+   "accent": "#e4002b",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Great Wall",
+   "note": {
+    "en": "Official sub-brand of Great Wall.",
+    "de": "Offizielle Untermarke von Great Wall."
+   }
+  },
+  "Omoda": {
+   "logo": "assets/logos/omoda.svg",
+   "accent": "#c8102e",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Chery",
+   "note": {
+    "en": "Official sub-brand of Chery.",
+    "de": "Offizielle Untermarke von Chery."
+   }
+  },
+  "Onvo": {
+   "logo": "assets/logos/onvo.svg",
+   "accent": "#00b2a9",
+   "mono": false,
+   "plate": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "NIO",
+   "note": {
+    "en": "Official sub-brand of NIO.",
+    "de": "Offizielle Untermarke von NIO."
+   }
+  },
+  "Opel": {
+   "logo": "assets/logos/opel.svg",
+   "accent": "#f7d117",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Stellantis",
+   "note": {
+    "en": "Official sub-brand of Stellantis.",
+    "de": "Offizielle Untermarke von Stellantis."
+   }
+  },
+  "Ora": {
+   "logo": "assets/logos/ora.svg",
+   "accent": "#e4002b",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Great Wall",
+   "note": {
+    "en": "Official sub-brand of Great Wall.",
+    "de": "Offizielle Untermarke von Great Wall."
+   }
+  },
+  "Perodua": {
+   "logo": "assets/logos/perodua.svg",
+   "accent": "#8a9ba8",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Peugeot": {
+   "logo": "assets/logos/peugeot.svg",
+   "accent": "#2e9be6",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Stellantis",
+   "note": {
+    "en": "Official sub-brand of Stellantis.",
+    "de": "Offizielle Untermarke von Stellantis."
+   }
+  },
+  "Polestar": {
+   "logo": "assets/logos/polestar.svg",
+   "accent": "#f5a623",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Geely",
+   "note": {
+    "en": "Official sub-brand of Geely.",
+    "de": "Offizielle Untermarke von Geely."
+   }
+  },
+  "Porsche": {
+   "logo": "assets/logos/porsche.svg",
+   "accent": "#d5001c",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Proton": {
+   "logo": "assets/logos/proton.svg",
+   "accent": "#ffd200",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "RUF": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer (Porsche-based cars, own VINs) — not a Porsche sub-brand.",
+    "de": "Unabhängiger Hersteller (Porsche-basierte Autos, eigene FINs) — keine Porsche-Untermarke."
+   }
+  },
+  "Ram": {
+   "logo": "assets/logos/ram.svg",
+   "accent": "#111111",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Stellantis",
+   "note": {
+    "en": "Official sub-brand of Stellantis.",
+    "de": "Offizielle Untermarke von Stellantis."
+   }
+  },
+  "Renault": {
+   "logo": "assets/logos/renault.svg",
+   "accent": "#ffcc33",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Rimac": {
+   "logo": "assets/logos/rimac.svg",
+   "accent": "#e4002b",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Rivian": {
+   "logo": "assets/logos/rivian.svg",
+   "accent": "#f5c518",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Rolls-Royce": {
+   "logo": "assets/logos/rollsroyce.svg",
+   "accent": "#111111",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "BMW",
+   "note": {
+    "en": "Official sub-brand of BMW.",
+    "de": "Offizielle Untermarke von BMW."
+   }
+  },
+  "SAIC": {
+   "logo": "assets/logos/saic.svg",
+   "accent": "#004b8d",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "SEAT": {
+   "logo": "assets/logos/seat.svg",
+   "accent": "#ea5d3c",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "SSC": {
+   "logo": "assets/logos/ssc.svg",
+   "accent": "#111111",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Scout": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Volkswagen",
+   "note": {
+    "en": "Official sub-brand of the Volkswagen Group (Scout Motors).",
+    "de": "Offizielle Sub-Marke des Volkswagen-Konzerns (Scout Motors)."
+   }
+  },
+  "Seres": {
+   "logo": "assets/logos/seres.svg",
+   "accent": "#0057ff",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Shangjie": {
+   "logo": "assets/logos/shangjie.svg",
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "HIMA",
+   "note": {
+    "en": "HIMA (Harmony Intelligent Mobility Alliance) brand, built with SAIC Motor.",
+    "de": "Marke der HIMA (Harmony Intelligent Mobility Alliance), gebaut mit SAIC Motor."
+   }
+  },
+  "Singer": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "independent_tuner",
+   "parentBrand": "Porsche",
+   "note": {
+    "en": "Independent tuner (mainly Porsche based) — not part of the OEM.",
+    "de": "Unabhängiger Tuner (meist auf Porsche-Basis) — gehört nicht zum OEM."
+   }
+  },
+  "Skoda": {
+   "logo": "assets/logos/skoda.svg",
+   "accent": "#3ecf8e",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Skoda vRS": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "performance_subbrand",
+   "parentBrand": "Skoda",
+   "note": {
+    "en": "Official performance sub-brand of Skoda.",
+    "de": "Offizielle Performance-Untermarke von Skoda."
+   }
+  },
+  "Slate": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Smart": {
+   "logo": "assets/logos/smart.svg",
+   "accent": "#f2a900",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Mercedes-Benz",
+   "note": {
+    "en": "Official sub-brand of Mercedes-Benz.",
+    "de": "Offizielle Untermarke von Mercedes-Benz."
+   }
+  },
+  "Soueast": {
+   "logo": "assets/logos/soueast.svg",
+   "accent": "#e03c31",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Spyker": {
+   "logo": "assets/logos/spyker.svg",
+   "accent": "#8a6d3b",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "SsangYong": {
+   "logo": "assets/logos/kgmobility.svg",
+   "accent": "#ec0382",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Stelato": {
+   "logo": "assets/logos/stelato.svg",
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "HIMA",
+   "note": {
+    "en": "HIMA (Harmony Intelligent Mobility Alliance) brand, built with BAIC BluePark.",
+    "de": "Marke der HIMA (Harmony Intelligent Mobility Alliance), gebaut mit BAIC BluePark."
+   }
+  },
+  "Stellantis": {
+   "logo": "assets/logos/stellantis.svg",
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Manufacturer group.",
+    "de": "Herstellergruppe."
+   }
+  },
+  "Subaru": {
+   "logo": "assets/logos/subaru.svg",
+   "accent": "#2f6fd0",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Suzuki": {
+   "logo": "assets/logos/suzuki.svg",
+   "accent": "#e60012",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "THACO": {
+   "logo": "assets/logos/thaco.svg",
+   "accent": "#005bac",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "TVR": {
+   "logo": "assets/logos/tvr.svg",
+   "accent": "#005a2b",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Tank": {
+   "logo": "assets/logos/tank.svg",
+   "accent": "#4a4a4a",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Great Wall",
+   "note": {
+    "en": "Official sub-brand of Great Wall.",
+    "de": "Offizielle Untermarke von Great Wall."
+   }
+  },
+  "Tata Motors": {
+   "logo": "assets/logos/tata.svg",
+   "accent": "#2e9be6",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "TechArt": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "independent_tuner",
+   "parentBrand": "Porsche",
+   "note": {
+    "en": "Independent tuner (mainly Porsche based) — not part of the OEM.",
+    "de": "Unabhängiger Tuner (meist auf Porsche-Basis) — gehört nicht zum OEM."
+   }
+  },
+  "Tesla": {
+   "logo": "assets/logos/tesla.svg",
+   "accent": "#cc0000",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Togg": {
+   "logo": "assets/logos/togg.svg",
+   "accent": "#00c1e6",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Toyota": {
+   "logo": "assets/logos/toyota.svg",
+   "accent": "#eb0a1e",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Toyota Gazoo Racing": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "performance_subbrand",
+   "parentBrand": "Toyota",
+   "note": {
+    "en": "Official performance sub-brand of Toyota.",
+    "de": "Offizielle Performance-Untermarke von Toyota."
+   }
+  },
+  "Trumpchi": {
+   "logo": "assets/logos/trumpchi.svg",
+   "accent": "#004b8d",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Vauxhall": {
+   "logo": "assets/logos/vauxhall.svg",
+   "accent": "#e4002b",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Stellantis",
+   "note": {
+    "en": "Official sub-brand of Stellantis.",
+    "de": "Offizielle Untermarke von Stellantis."
+   }
+  },
+  "VinFast": {
+   "logo": "assets/logos/vinfast.svg",
+   "accent": "#2e7cf6",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Volkswagen": {
+   "logo": "assets/logos/volkswagen.svg",
+   "accent": "#00b0e6",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Volkswagen R": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "performance_subbrand",
+   "parentBrand": "Volkswagen",
+   "note": {
+    "en": "Official performance sub-brand of Volkswagen.",
+    "de": "Offizielle Performance-Untermarke von Volkswagen."
+   }
+  },
+  "Volvo": {
+   "logo": "assets/logos/volvo.svg",
+   "accent": "#4a90c9",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Voyah": {
+   "logo": "assets/logos/voyah.svg",
+   "accent": "#4a90c9",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Dongfeng",
+   "note": {
+    "en": "Official sub-brand of Dongfeng.",
+    "de": "Offizielle Untermarke von Dongfeng."
+   }
+  },
+  "W Motors": {
+   "logo": "assets/logos/wmotors.svg",
+   "accent": "#8a8d8f",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Wey": {
+   "logo": "assets/logos/wey.svg",
+   "accent": "#7b2d8b",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Great Wall",
+   "note": {
+    "en": "Official sub-brand of Great Wall.",
+    "de": "Offizielle Untermarke von Great Wall."
+   }
+  },
+  "Wuling": {
+   "logo": "assets/logos/wuling.svg",
+   "accent": "#e60012",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "SAIC",
+   "note": {
+    "en": "Official sub-brand of SAIC.",
+    "de": "Offizielle Untermarke von SAIC."
+   }
+  },
+  "XPeng": {
+   "logo": "assets/logos/xpeng.svg",
+   "accent": "#ff6a00",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Xiaomi": {
+   "logo": "assets/logos/xiaomi.svg",
+   "accent": "#ff6900",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Xiaomi Auto": {
+   "logo": "assets/logos/xiaomi.svg",
+   "accent": "#ff6900",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "Yangwang": {
+   "logo": "assets/logos/yangwang.svg",
+   "accent": "#b08d57",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "BYD",
+   "note": {
+    "en": "Official sub-brand of BYD.",
+    "de": "Offizielle Untermarke von BYD."
+   }
+  },
+  "Zeekr": {
+   "logo": "assets/logos/zeekr.svg",
+   "accent": "#c8a96a",
+   "mono": true,
+   "brandType": "official_subbrand",
+   "parentBrand": "Geely",
+   "note": {
+    "en": "Official sub-brand of Geely.",
+    "de": "Offizielle Untermarke von Geely."
+   }
+  },
+  "Zenvo": {
+   "logo": "assets/logos/zenvo.svg",
+   "accent": "#111111",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
+  },
+  "iCar": {
+   "logo": "assets/logos/icar.svg",
+   "accent": "#00b2a9",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Chery",
+   "note": {
+    "en": "Official sub-brand of Chery.",
+    "de": "Offizielle Untermarke von Chery."
+   }
+  },
+  "Škoda": {
+   "logo": "assets/logos/skoda.svg",
+   "accent": "#3ecf8e",
+   "mono": true,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent manufacturer.",
+    "de": "Eigenständiger Hersteller."
+   }
   }
+ }
 }

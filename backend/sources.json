@@ -261,7 +261,8 @@
    "type": "oem",
    "homepageUrl": "https://www.tesla.com",
    "feedUrl": null,
-   "enabled": false
+   "enabled": false,
+   "note": "Press site Akamai 403 for crawler UA incl. robots.txt (probed 2026-12-28); no adapter, no bypass. Retest from GitHub Actions egress. Covered via YouTube + US news."
   },
   {
    "brand": "Ford",
@@ -269,7 +270,8 @@
    "type": "oem",
    "homepageUrl": "https://media.ford.com",
    "feedUrl": null,
-   "enabled": false
+   "enabled": false,
+   "note": "Press site Akamai 403 for crawler UA incl. robots.txt (probed 2026-12-28); no adapter, no bypass. Retest from GitHub Actions egress. Covered via YouTube + US news."
   },
   {
    "brand": "General Motors",
@@ -294,9 +296,19 @@
    "brand": "Lucid",
    "country": "United States",
    "type": "oem",
-   "homepageUrl": "https://www.lucidmotors.com",
+   "homepageUrl": "https://lucidmotors.com/stories",
    "feedUrl": null,
-   "enabled": false
+   "enabled": true,
+   "name": "Lucid Stories",
+   "language": "en",
+   "adapter": {
+    "kind": "html",
+    "url": "https://lucidmotors.com/stories",
+    "linkPattern": "/stories/[a-z0-9][a-z0-9-]*$",
+    "datePattern": "(January|February|March|April|May|June|July|August|September|October|November|December) \\d{1,2}, 20\\d\\d",
+    "titleStripPattern": "^(January|February|March|April|May|June|July|August|September|October|November|December) \\d{1,2}, 20\\d\\d "
+   },
+   "note": "HTML adapter on official /stories list (no RSS), verified 2026-12-28: 49 items with dates."
   },
   {
    "brand": "Jeep / Stellantis US",
@@ -1146,7 +1158,8 @@
    "type": "oem",
    "homepageUrl": null,
    "feedUrl": null,
-   "enabled": false
+   "enabled": false,
+   "note": "Press site Akamai 403 for crawler UA incl. robots.txt (probed 2026-12-28); no adapter, no bypass. Retest from GitHub Actions egress. Covered via YouTube + US news."
   },
   {
    "brand": "Ram",
@@ -3375,6 +3388,28 @@
    "enabled": true,
    "verifiedAt": "2026-12-28",
    "language": "en"
+  },
+  {
+   "brand": "Scout",
+   "name": "Scout Motors Newsroom",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": "https://www.scoutmotors.com/newsroom/",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "en",
+   "note": "No RSS; newsroom is a JS island (embedded JSON without dates/links in SSR HTML), HTML adapter not viable 2026-12-28. Covered via US news + editorial entries."
+  },
+  {
+   "brand": "Slate",
+   "name": "Slate Auto",
+   "country": "United States",
+   "type": "oem",
+   "homepageUrl": "https://www.slate.auto/en/news",
+   "feedUrl": null,
+   "enabled": false,
+   "language": "en",
+   "note": "/en/news is a stale press-coverage aggregator (newest 2026-06-24), /en/press static press kit, feed paths 403 (probed 2026-12-28). Covered via US news + editorial entries."
   }
  ]
 }

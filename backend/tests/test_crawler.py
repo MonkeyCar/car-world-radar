@@ -2445,3 +2445,73 @@ class TestHimaAndPhotoBackfill(unittest.TestCase):
                          "https://cms.example/xt5.jpg")
         self.assertEqual(releases[1]["imageSource"], "Honda")
         self.assertIsNone(releases[2]["imageUrl"])
+
+
+class TestUpdateDelayBadges(unittest.TestCase):
+    """Update/Delay badges (Timo 2026-12-28): crawler-only stamps."""
+
+    def entry(self, id_, start="2027-02-01", end="2027-02-28",
+              precision="month", confidence="confirmed", **extra):
+        e = {"id": id_, "brand": "BYD", "brandCountry": "China",
+             "model": "Ti7", "isDemo": False,
+             "releaseKind": "market_premiere",
+             "market": {"code": "AU", "label": "Australia"},
+             "releaseDate": {"start": start, "end": end,
+                             "precision": precision, "label": "x"},
+             "source": {"name": "BYD", "url": f"https://example.com/{id_}"},
+             "details": None, "confidence": confidence,
+             "createdAt": "2026-12-01",
+             "description": {"en": "Short.", "de": "Kurz.",
+                             "method": "template", "original": "Ti7"}}
+        e.update(extra)
+        return e
+
+    def merge(self, old, new):
+        deduped, merged = crawler.dedupe_releases(
+            [old, new], existing_ids={old["id"]}, new_ids={new["id"]},
+            today="2026-12-28")
+        self.assertEqual((len(deduped), merged), (1, 1))
+        return deduped[0]
+
+    def test_official_delay_moves_date_and_badges(self):
+        kept = self.merge(self.entry("crawl-a"),
+                          self.entry("crawl-b", start="2027-05-01",
+                                     end="2027-05-31"))
+        self.assertEqual(kept["releaseDate"]["start"], "2027-05-01")
+        self.assertEqual((kept["updatedAt"], kept["updateKind"]),
+                         ("2026-12-28", "delay"))
+
+    def test_rumour_delay_neither_moves_nor_badges_delay(self):
+        kept = self.merge(self.entry("crawl-a"),
+                          self.entry("crawl-b", start="2027-03-15",
+                                     end="2027-03-15", precision="day",
+                                     confidence="rumour"))
+        # More precise date wins as refinement, but never "delay".
+        self.assertNotEqual(kept.get("updateKind"), "delay")
+
+    def test_refinement_within_prediction_is_update(self):
+        kept = self.merge(self.entry("crawl-a"),
+                          self.entry("crawl-b", start="2027-02-15",
+                                     end="2027-02-15", precision="day"))
+        self.assertEqual(kept["releaseDate"]["start"], "2027-02-15")
+        self.assertEqual(kept["updateKind"], "update")
+
+    def test_no_change_no_badge_and_manual_path_no_badge(self):
+        kept = self.merge(self.entry("crawl-a"), self.entry("crawl-b"))
+        self.assertNotIn("updatedAt", kept)
+        # Without existing/new ids (manual/editorial path) nothing stamps.
+        deduped, _ = crawler.dedupe_releases(
+            [self.entry("crawl-a"),
+             self.entry("crawl-b", start="2027-05-01", end="2027-05-31")])
+        self.assertNotIn("updatedAt", deduped[0])
+
+    def test_is_delay_precision_edges(self):
+        d = lambda s, e, p="month": {"start": s, "end": e, "precision": p}
+        self.assertTrue(crawler._is_delay(d("2027-02-01", "2027-02-28"),
+                                          d("2027-03-01", "2027-03-31")))
+        self.assertFalse(crawler._is_delay(d("2027-02-01", "2027-02-28"),
+                                           d("2027-02-15", "2027-02-15",
+                                             "day")))
+        self.assertFalse(crawler._is_delay(
+            d("2027-01-01", "2027-12-31", "tba"),
+            d("2028-01-01", "2028-01-31")))

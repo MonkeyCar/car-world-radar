@@ -455,6 +455,14 @@ def backfill_press_photos(releases: list[dict], sources: list[dict],
                             credit, brand = url, source.get("brand")
                             break
         if image:
+            # Crawler-added photo on an existing entry = Update badge
+            # (not on the day it was just added).
+            today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+            if entry.get("createdAt") != today:
+                entry["updatedAt"] = today
+                entry.setdefault("updateKind", "update")
+                if entry.get("updateKind") != "delay":
+                    entry["updateKind"] = "update"
             entry["imageUrl"] = image
             entry["imageSource"] = brand or entry.get("brand")
             entry["imageCreditUrl"] = credit
@@ -3488,7 +3496,24 @@ def is_duplicate(a: dict, b: dict) -> bool:
     # eventPhase no longer blocks: launch vs deliveries reported for the
     # same day/period are the same release (Zeekr 001, Freelander 8);
     # genuinely separate phases are separated by their periods instead.
-    return _periods_adjacent(period_a, period_b)
+    if _periods_adjacent(period_a, period_b):
+        return True
+    # Official delay (Timo 2026-12-28): same release officially moved
+    # later by more than the adjacency window is still the same entry,
+    # not a second one. Both sides must be official (confirmed) and
+    # within a year, so annual model-year successors stay separate.
+    if _official_entry(a) and _official_entry(b):
+        from datetime import date as _date
+        try:
+            gap = abs((_date.fromisoformat(period_a[0])
+                       - _date.fromisoformat(period_b[0])).days)
+        except ValueError:
+            return False
+        return gap <= 366 and (_is_delay(a.get("releaseDate"),
+                                         b.get("releaseDate"))
+                               or _is_delay(b.get("releaseDate"),
+                                            a.get("releaseDate")))
+    return False
 
 
 def _entry_sources(entry: dict) -> list[dict]:
@@ -3576,9 +3601,14 @@ def _merge_pair(primary: dict, other: dict) -> dict:
     if details_score(other) > details_score(primary):
         primary["details"] = copy.deepcopy(other.get("details"))
     # Most precise date wins (day beats quarter); ties keep the primary's.
+    # Exception (Timo 2026-12-28): a securely later date from an official
+    # source replacing an official date is a delay and wins even at equal
+    # precision, so the entry actually moves.
     rank = lambda e: _PRECISION_RANK.get(  # noqa: E731
         (e.get("releaseDate") or {}).get("precision"), 0)
-    if rank(other) > rank(primary):
+    if rank(other) > rank(primary) or (
+            _is_delay(primary.get("releaseDate"), other.get("releaseDate"))
+            and _official_entry(primary) and _official_entry(other)):
         primary["releaseDate"] = copy.deepcopy(other["releaseDate"])
     if _CONFIDENCE_RANK.get(other.get("confidence"), 0) \
             > _CONFIDENCE_RANK.get(primary.get("confidence"), 0):
@@ -3619,19 +3649,73 @@ def _merge_pair(primary: dict, other: dict) -> dict:
     return primary
 
 
-def dedupe_releases(releases: list[dict]) -> tuple[list[dict], int]:
+def _official_entry(entry: dict) -> bool:
+    """Official-source entry: confidence "confirmed" is only assigned
+    to OEM press / official social sources (classify_confidence)."""
+    return entry.get("confidence") == "confirmed"
+
+
+def _is_delay(old: dict | None, new: dict | None) -> bool:
+    """Securely later: new period starts after the old period ends
+    (no overlap = not a refinement within the prediction). TBA never."""
+    if not old or not new:
+        return False
+    if old.get("precision") == "tba" or new.get("precision") == "tba":
+        return False
+    try:
+        return new["start"] > (old.get("end") or old["start"])
+    except (KeyError, TypeError):
+        return False
+
+
+_UPDATE_FIELDS = ("releaseDate", "imageUrl", "description", "details",
+                  "model", "confidence", "eventName", "releaseKind",
+                  "market", "eventPhase", "variantKind")
+
+
+def _mark_crawler_update(entry: dict, before: dict, other: dict,
+                         today: str) -> None:
+    """Stamp updatedAt/updateKind after a real crawler merge changed an
+    existing entry (Timo 2026-12-28). Only called from the crawler's
+    merge path, so manual repo edits never trigger a badge. "delay"
+    needs old AND new dates official; anything else changed = "update".
+    A just-added entry keeps no update badge (it is already new)."""
+    if entry.get("createdAt") == today:
+        return
+    if all(entry.get(f) == before.get(f) for f in _UPDATE_FIELDS):
+        return
+    kind = "update"
+    if (_is_delay(before.get("releaseDate"), entry.get("releaseDate"))
+            and _official_entry(before) and _official_entry(other)):
+        kind = "delay"
+    entry["updatedAt"] = today
+    entry["updateKind"] = kind
+
+def dedupe_releases(releases: list[dict],
+                    existing_ids: set[str] | None = None,
+                    new_ids: set[str] | None = None,
+                    today: str | None = None) -> tuple[list[dict], int]:
     """Merge duplicate releases; returns (deduped, number merged away).
     Earlier entries are primary (existing data before new crawl results),
-    so ids and editorial fixes stay stable."""
+    so ids and editorial fixes stay stable. When existing/new ids are
+    given (real crawler run via merge()), an existing entry changed by
+    a new crawl twin gets updatedAt/updateKind for the Update/Delay
+    badge; manual edits never pass through here."""
     kept: list[dict] = []
     merged = 0
+    today = today or datetime.now(timezone.utc).strftime("%Y-%m-%d")
     for entry in releases:
         entry = copy.deepcopy(entry)
         match = next((k for k in kept if is_duplicate(k, entry)), None)
         if match is None:
             kept.append(entry)
         else:
+            before = copy.deepcopy(match)
             _merge_pair(match, entry)
+            if (existing_ids is not None and new_ids is not None
+                    and match["id"] in existing_ids
+                    and entry["id"] in new_ids):
+                _mark_crawler_update(match, before, entry, today)
             merged += 1
     return kept, merged
 
@@ -3796,7 +3880,10 @@ def merge(existing: dict, new_entries: list[dict],
                   f"{model}: {reason}")
             continue
         kept_entries.append(entry)
-    deduped, merged_count = dedupe_releases(kept_entries)
+    deduped, merged_count = dedupe_releases(
+        kept_entries,
+        existing_ids={r["id"] for r in existing.get("releases", [])},
+        new_ids={e["id"] for e in new_entries}, today=today)
     if merged_count:
         print(f"Duplicate merging: {merged_count} entr"
               f"{'y' if merged_count == 1 else 'ies'} merged into existing "

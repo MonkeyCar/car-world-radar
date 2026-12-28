@@ -7,7 +7,7 @@
 const I18N = {
   en: {tagline:"Upcoming car releases worldwide",demoData:"Demo data",country:"Country",manufacturer:"Manufacturer",
     clear:"Clear",allCountries:"All countries",allManufacturers:"All manufacturers",timeline:"Timeline",
-    calendar:"Calendar",archive:"Archive",settings:"Settings",back:"Back",today:"Today",currency:"Currency",currencyHint:"Prices show the source currency first, with your currency converted in parentheses.",ratesAsOf:"Exchange rates as of",archiveIntro:"Past releases from the last 12 months, newest month first.",archiveEmpty:"No past releases in the archive yet. Releases move here once their release month is over.",justAdded:"Just added",releasesTab:"Releases",favouritesTab:"Favourites",favAdd:"Add to favourites",favDone:"Favourited",favEmpty:"No favourites yet. Open a release and tap \u201c☆ Add to favourites\u201d in its detail view.",recentOnly:"Showing only releases added in the last 7 days — tap the counter again to clear.",language:"Language",languageHint:"UI language. Descriptions are translated server-side into English and German.",
+    calendar:"Calendar",archive:"Archive",settings:"Settings",back:"Back",today:"Today",currency:"Currency",currencyHint:"Prices show the source currency first, with your currency converted in parentheses.",ratesAsOf:"Exchange rates as of",archiveIntro:"Past releases from the last 12 months, newest month first.",archiveEmpty:"No past releases in the archive yet. Releases move here once their release month is over.",justAdded:"Just added",updated:"Update",delayed:"Delay",releasesTab:"Releases",favouritesTab:"Favourites",favAdd:"Add to favourites",favDone:"Favourited",favEmpty:"No favourites yet. Open a release and tap \u201c☆ Add to favourites\u201d in its detail view.",recentOnly:"Showing only releases added in the last 7 days — tap the counter again to clear.",language:"Language",languageHint:"UI language. Descriptions are translated server-side into English and German.",
     appearance:"Appearance",dark:"Dark",light:"Light",region:"Home market / region",worldwide:"Worldwide",europe:"Europe",china:"China",northAmerica:"North America",asiaOther:"Asia (other)",
     regionHint:"Placeholder for now — later this can prioritise launches in your market and local pricing.",
     notifications:"Release notifications",notificationsHint:"Coming later: reminders for favourite brands/models (needs the native app or web push).",
@@ -32,7 +32,7 @@ const I18N = {
     dataUpdated:"Data generated",entries:"entries"},
   de: {tagline:"Kommende Auto-Releases weltweit",demoData:"Demo-Daten",country:"Land",manufacturer:"Hersteller",
     clear:"Zurücksetzen",allCountries:"Alle Länder",allManufacturers:"Alle Hersteller",timeline:"Timeline",
-    calendar:"Kalender",archive:"Archiv",settings:"Einstellungen",back:"Zurück",today:"Heute",currency:"Währung",currencyHint:"Preise zeigen zuerst die Quellwährung, in Klammern deine Währung umgerechnet.",ratesAsOf:"Wechselkurse vom",archiveIntro:"Vergangene Releases der letzten 12 Monate, neuester Monat zuerst.",archiveEmpty:"Noch keine vergangenen Releases im Archiv. Releases wechseln hierher, sobald ihr Release-Monat vorbei ist.",justAdded:"Neu hinzugefügt",releasesTab:"Releases",favouritesTab:"Favoriten",favAdd:"Zu Favoriten hinzufügen",favDone:"Favorit",favEmpty:"Noch keine Favoriten. Öffne ein Release und tippe in der Detailansicht auf \u201e☆ Zu Favoriten hinzufügen\u201c.",recentOnly:"Nur Releases der letzten 7 Tage — Zähler erneut tippen zum Aufheben.",language:"Sprache",languageHint:"Sprache der Oberfläche. Beschreibungen werden serverseitig auf Englisch und Deutsch übersetzt.",
+    calendar:"Kalender",archive:"Archiv",settings:"Einstellungen",back:"Zurück",today:"Heute",currency:"Währung",currencyHint:"Preise zeigen zuerst die Quellwährung, in Klammern deine Währung umgerechnet.",ratesAsOf:"Wechselkurse vom",archiveIntro:"Vergangene Releases der letzten 12 Monate, neuester Monat zuerst.",archiveEmpty:"Noch keine vergangenen Releases im Archiv. Releases wechseln hierher, sobald ihr Release-Monat vorbei ist.",justAdded:"Neu hinzugefügt",updated:"Update",delayed:"Verschoben",releasesTab:"Releases",favouritesTab:"Favoriten",favAdd:"Zu Favoriten hinzufügen",favDone:"Favorit",favEmpty:"Noch keine Favoriten. Öffne ein Release und tippe in der Detailansicht auf \u201e☆ Zu Favoriten hinzufügen\u201c.",recentOnly:"Nur Releases der letzten 7 Tage — Zähler erneut tippen zum Aufheben.",language:"Sprache",languageHint:"Sprache der Oberfläche. Beschreibungen werden serverseitig auf Englisch und Deutsch übersetzt.",
     appearance:"Erscheinungsbild",dark:"Dunkel",light:"Hell",region:"Heimatmarkt / Region",worldwide:"Weltweit",europe:"Europa",china:"China",northAmerica:"Nordamerika",asiaOther:"Asien (sonstige)",
     regionHint:"Noch ein Platzhalter — später können damit Launches in deinem Markt und lokale Preise priorisiert werden.",
     notifications:"Release-Benachrichtigungen",notificationsHint:"Kommt später: Erinnerungen für Lieblingsmarken/-modelle (braucht die native App oder Web-Push).",
@@ -491,6 +491,28 @@ function justAddedBadge(r) {
   return isJustAdded(r)
     ? `<span class="pill just-added" title="${esc(t("justAdded"))}">✦ ${esc(t("justAdded"))}</span>` : "";
 }
+/* Update/Delay (2026-12-28): crawler-only updatedAt/updateKind, 7-day
+   expiry like just-added; just-added wins (already new). */
+function updateKind(r, now = new Date()) {
+  if (r.isDemo || !r.updatedAt || isJustAdded(r, now)) return null;
+  if (r.updateKind !== "update" && r.updateKind !== "delay") return null;
+  const day = 86400000;
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const at = Date.parse(r.updatedAt);
+  return !Number.isNaN(at) && at >= today - 6 * day && at <= today
+    ? r.updateKind : null;
+}
+function updateBadge(r) {
+  const kind = updateKind(r);
+  if (!kind) return "";
+  const label = kind === "delay" ? t("delayed") : t("updated");
+  return `<span class="pill ${kind === "delay" ? "delayed" : "updated"}" title="${esc(label)}">${kind === "delay" ? "◷" : "↻"} ${esc(label)}</span>`;
+}
+function cardDot(r) {
+  if (isJustAdded(r)) return `<span class="just-added-dot" aria-hidden="true"></span>`;
+  const kind = updateKind(r);
+  return kind ? `<span class="just-added-dot ${kind === "delay" ? "delayed" : "updated"}" aria-hidden="true"></span>` : "";
+}
 function filtered(scope = "current") {
   return state.releases.filter((r) => {
     const where = archiveState(r);
@@ -572,12 +594,12 @@ function renderTimeline() {
       lastKey = key;
     }
     const det = r.details || {};
-    html += `<button type="button" class="release-card${isJustAdded(r) ? " is-just-added" : ""}" id="release-${esc(r.id)}" data-release-id="${esc(r.id)}">${isJustAdded(r) ? `<span class="just-added-dot" aria-hidden="true"></span>` : ""}
+    html += `<button type="button" class="release-card${isJustAdded(r) ? " is-just-added" : ""}" id="release-${esc(r.id)}" data-release-id="${esc(r.id)}">${cardDot(r)}
       ${thumbHtml(r)}
       <span class="card-body">
         ${brandRow(r)}
         <span class="card-model">${esc(r.model)}</span>
-        <span class="card-meta">${justAddedBadge(r)}${kindBadge(r)}${phaseBadge(r)}${variantBadge(r)}${confidenceBadge(r)}${det.vehicleType ? `<span class="pill">${esc(vehicleTypeLabel(det.vehicleType))}</span>` : ""}${det.drivetrain ? `<span class="pill">${esc(drivetrainLabel(det.drivetrain, true))}</span>` : ""}${det.seats ? `<span class="pill">${esc(det.seats)} ${esc(t("seatUnit"))}</span>` : ""}${det.powerPs ? `<span class="pill">${esc(fmtNum(det.powerPs))} PS</span>` : ""}${r.isDemo ? `<span class="pill">${esc(t("demoData"))}</span>` : ""}</span>
+        <span class="card-meta">${justAddedBadge(r)}${updateBadge(r)}${kindBadge(r)}${phaseBadge(r)}${variantBadge(r)}${confidenceBadge(r)}${det.vehicleType ? `<span class="pill">${esc(vehicleTypeLabel(det.vehicleType))}</span>` : ""}${det.drivetrain ? `<span class="pill">${esc(drivetrainLabel(det.drivetrain, true))}</span>` : ""}${det.seats ? `<span class="pill">${esc(det.seats)} ${esc(t("seatUnit"))}</span>` : ""}${det.powerPs ? `<span class="pill">${esc(fmtNum(det.powerPs))} PS</span>` : ""}${r.isDemo ? `<span class="pill">${esc(t("demoData"))}</span>` : ""}</span>
       </span></button>`;
   }
   list.innerHTML = html + "</div>";
@@ -606,12 +628,12 @@ function renderArchive() {
       lastKey = key;
     }
     const det = r.details || {};
-    html += `<button type="button" class="release-card${isJustAdded(r) ? " is-just-added" : ""}" id="release-${esc(r.id)}" data-release-id="${esc(r.id)}">${isJustAdded(r) ? `<span class="just-added-dot" aria-hidden="true"></span>` : ""}
+    html += `<button type="button" class="release-card${isJustAdded(r) ? " is-just-added" : ""}" id="release-${esc(r.id)}" data-release-id="${esc(r.id)}">${cardDot(r)}
       ${thumbHtml(r)}
       <span class="card-body">
         ${brandRow(r)}
         <span class="card-model">${esc(r.model)}</span>
-        <span class="card-meta">${justAddedBadge(r)}${kindBadge(r)}${phaseBadge(r)}${variantBadge(r)}${confidenceBadge(r)}${det.vehicleType ? `<span class="pill">${esc(vehicleTypeLabel(det.vehicleType))}</span>` : ""}${det.drivetrain ? `<span class="pill">${esc(drivetrainLabel(det.drivetrain, true))}</span>` : ""}${det.seats ? `<span class="pill">${esc(det.seats)} ${esc(t("seatUnit"))}</span>` : ""}${det.powerPs ? `<span class="pill">${esc(fmtNum(det.powerPs))} PS</span>` : ""}</span>
+        <span class="card-meta">${justAddedBadge(r)}${updateBadge(r)}${kindBadge(r)}${phaseBadge(r)}${variantBadge(r)}${confidenceBadge(r)}${det.vehicleType ? `<span class="pill">${esc(vehicleTypeLabel(det.vehicleType))}</span>` : ""}${det.drivetrain ? `<span class="pill">${esc(drivetrainLabel(det.drivetrain, true))}</span>` : ""}${det.seats ? `<span class="pill">${esc(det.seats)} ${esc(t("seatUnit"))}</span>` : ""}${det.powerPs ? `<span class="pill">${esc(fmtNum(det.powerPs))} PS</span>` : ""}</span>
       </span></button>`;
   }
   list.innerHTML = html + "</div>";

@@ -309,6 +309,15 @@ button.recent-count.active{border-color:var(--accent);color:var(--text);
 @media (prefers-reduced-motion:reduce){.just-added-dot{animation:none}}
 .pill.just-added{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 65%,transparent);
   background:color-mix(in srgb,var(--accent) 14%,transparent);font-weight:800}
+/* Update (teal) / Delay (amber) badges, calmer than just-added purple */
+.pill.updated{color:#0e7490;border-color:color-mix(in srgb,#0e7490 60%,transparent);
+  background:color-mix(in srgb,#0e7490 12%,transparent);font-weight:800}
+.pill.delayed{color:#b45309;border-color:color-mix(in srgb,#b45309 60%,transparent);
+  background:color-mix(in srgb,#b45309 12%,transparent);font-weight:800}
+html[data-theme="dark"] .pill.updated{color:#67e8f9}
+html[data-theme="dark"] .pill.delayed{color:#fbbf24}
+.just-added-dot.updated{background:#0891b2;box-shadow:0 0 0 3px color-mix(in srgb,#0891b2 28%,transparent)}
+.just-added-dot.delayed{background:#d97706;box-shadow:0 0 0 3px color-mix(in srgb,#d97706 28%,transparent)}
 .cal-nav button:disabled{opacity:.35;cursor:default}
 
 .header-icon-btn svg{display:block;flex:none}
