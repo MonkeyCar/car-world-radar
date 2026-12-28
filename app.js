@@ -7,7 +7,7 @@
 const I18N = {
   en: {tagline:"Upcoming car releases worldwide",demoData:"Demo data",country:"Country",manufacturer:"Manufacturer",
     clear:"Clear",allCountries:"All countries",allManufacturers:"All manufacturers",timeline:"Timeline",
-    calendar:"Calendar",archive:"Archive",settings:"Settings",back:"Back",today:"Today",currency:"Currency",currencyHint:"Prices show the source currency first, with your currency converted in parentheses.",ratesAsOf:"Exchange rates as of",archiveIntro:"Past releases from the last 12 months, newest month first.",archiveEmpty:"No past releases in the archive yet. Releases move here once their release month is over.",justAdded:"Just added",updated:"Update",delayed:"Delay",releasesTab:"Releases",favouritesTab:"Favourites",favAdd:"Add to favourites",favDone:"Favourited",favEmpty:"No favourites yet. Open a release and tap \u201c☆ Add to favourites\u201d in its detail view.",recentOnly:"Showing only releases added in the last 7 days — tap the counter again to clear.",language:"Language",languageHint:"UI language. Descriptions are translated server-side into English and German.",
+    calendar:"Calendar",archive:"Archive",news:"News",newsTitle:"News of the last 7 days",newsAnnouncements:"New announcements",newsUpdates:"Updates",newsDelays:"Delays",newsDeliveries:"Deliveries",newsEmpty:"Nothing in the last 7 days.",settings:"Settings",back:"Back",today:"Today",currency:"Currency",currencyHint:"Prices show the source currency first, with your currency converted in parentheses.",ratesAsOf:"Exchange rates as of",archiveIntro:"Past releases from the last 12 months, newest month first.",archiveEmpty:"No past releases in the archive yet. Releases move here once their release month is over.",justAdded:"Just added",updated:"Update",delayed:"Delay",releasesTab:"Releases",favouritesTab:"Favourites",favAdd:"Add to favourites",favDone:"Favourited",favEmpty:"No favourites yet. Open a release and tap \u201c☆ Add to favourites\u201d in its detail view.",language:"Language",languageHint:"UI language. Descriptions are translated server-side into English and German.",
     appearance:"Appearance",dark:"Dark",light:"Light",region:"Home market / region",worldwide:"Worldwide",europe:"Europe",china:"China",northAmerica:"North America",asiaOther:"Asia (other)",
     regionHint:"Placeholder for now — later this can prioritise launches in your market and local pricing.",
     notifications:"Release notifications",notificationsHint:"Coming later: reminders for favourite brands/models (needs the native app or web push).",
@@ -17,7 +17,7 @@ const I18N = {
     calHint:"Tap a highlighted day to jump to its release in the Timeline. Releases without an exact day are listed under the calendar for their period.",
     kindNew:"NEW",kindShow:"Concept car",kindWorld:"World premiere",kindMarket:"Market premiere",kindShowcar:"Concept car — not buyable directly",periodReleases:"Period releases",dateTba:"Date TBA",announcedTba:"Announced · date TBA",
     phasePremiere:"Premiere",phaseLaunch:"Launch",phaseDeliveries:"Deliveries",eventPremiere:"Premiere",
-    filters:"Filters",recentAdded:"New (7 days):",recentAddedFull:"New releases added in the last 7 days",filterAll:"All types",filterWorld:"World",filterMarket:"Market",filterShow:"Concept cars",filterDeliveries:"Delivery",
+    filters:"Filters",filterAll:"All types",filterWorld:"World",filterMarket:"Market",filterShow:"Concept cars",filterDeliveries:"Delivery",
     confConfirmed:"Confirmed",confLikely:"Likely",confRumour:"Rumour",sources:"Sources",
     variantDerivative:"↳ Derivative",variantNewModel:"New model",derivativeOf:"Derivative",
     brandOfficialSub:"Official sub-brand of {parent}",brandPerformanceSub:"Performance sub-brand of {parent}",
@@ -32,7 +32,7 @@ const I18N = {
     dataUpdated:"Data generated",entries:"entries"},
   de: {tagline:"Kommende Auto-Releases weltweit",demoData:"Demo-Daten",country:"Land",manufacturer:"Hersteller",
     clear:"Zurücksetzen",allCountries:"Alle Länder",allManufacturers:"Alle Hersteller",timeline:"Timeline",
-    calendar:"Kalender",archive:"Archiv",settings:"Einstellungen",back:"Zurück",today:"Heute",currency:"Währung",currencyHint:"Preise zeigen zuerst die Quellwährung, in Klammern deine Währung umgerechnet.",ratesAsOf:"Wechselkurse vom",archiveIntro:"Vergangene Releases der letzten 12 Monate, neuester Monat zuerst.",archiveEmpty:"Noch keine vergangenen Releases im Archiv. Releases wechseln hierher, sobald ihr Release-Monat vorbei ist.",justAdded:"Neu hinzugefügt",updated:"Update",delayed:"Verschoben",releasesTab:"Releases",favouritesTab:"Favoriten",favAdd:"Zu Favoriten hinzufügen",favDone:"Favorit",favEmpty:"Noch keine Favoriten. Öffne ein Release und tippe in der Detailansicht auf \u201e☆ Zu Favoriten hinzufügen\u201c.",recentOnly:"Nur Releases der letzten 7 Tage — Zähler erneut tippen zum Aufheben.",language:"Sprache",languageHint:"Sprache der Oberfläche. Beschreibungen werden serverseitig auf Englisch und Deutsch übersetzt.",
+    calendar:"Kalender",archive:"Archiv",news:"News",newsTitle:"News der letzten 7 Tage",newsAnnouncements:"Neue Ankündigungen",newsUpdates:"Updates",newsDelays:"Verschiebungen",newsDeliveries:"Auslieferungen",newsEmpty:"Nichts in den letzten 7 Tagen.",settings:"Einstellungen",back:"Zurück",today:"Heute",currency:"Währung",currencyHint:"Preise zeigen zuerst die Quellwährung, in Klammern deine Währung umgerechnet.",ratesAsOf:"Wechselkurse vom",archiveIntro:"Vergangene Releases der letzten 12 Monate, neuester Monat zuerst.",archiveEmpty:"Noch keine vergangenen Releases im Archiv. Releases wechseln hierher, sobald ihr Release-Monat vorbei ist.",justAdded:"Neu hinzugefügt",updated:"Update",delayed:"Verschoben",releasesTab:"Releases",favouritesTab:"Favoriten",favAdd:"Zu Favoriten hinzufügen",favDone:"Favorit",favEmpty:"Noch keine Favoriten. Öffne ein Release und tippe in der Detailansicht auf \u201e☆ Zu Favoriten hinzufügen\u201c.",language:"Sprache",languageHint:"Sprache der Oberfläche. Beschreibungen werden serverseitig auf Englisch und Deutsch übersetzt.",
     appearance:"Erscheinungsbild",dark:"Dunkel",light:"Hell",region:"Heimatmarkt / Region",worldwide:"Weltweit",europe:"Europa",china:"China",northAmerica:"Nordamerika",asiaOther:"Asien (sonstige)",
     regionHint:"Noch ein Platzhalter — später können damit Launches in deinem Markt und lokale Preise priorisiert werden.",
     notifications:"Release-Benachrichtigungen",notificationsHint:"Kommt später: Erinnerungen für Lieblingsmarken/-modelle (braucht die native App oder Web-Push).",
@@ -42,7 +42,7 @@ const I18N = {
     calHint:"Tippe auf einen hervorgehobenen Tag, um zum Release in der Timeline zu springen. Releases ohne exakten Tag stehen unter dem Kalender für ihren Zeitraum.",
     kindNew:"NEU",kindShow:"Konzeptauto",kindWorld:"Weltpremiere",kindMarket:"Marktpremiere",kindShowcar:"Konzeptauto — nicht direkt käuflich",periodReleases:"Zeitraum-Releases",dateTba:"Termin offen",announcedTba:"Angekündigt · Termin offen",
     phasePremiere:"Premiere",phaseLaunch:"Marktstart",phaseDeliveries:"Auslieferung",eventPremiere:"Premiere",
-    filters:"Filter",recentAdded:"Neu (7 Tage):",recentAddedFull:"Neue Releases der letzten 7 Tage",filterAll:"Alle Typen",filterWorld:"Welt",filterMarket:"Markt",filterShow:"Konzeptautos",filterDeliveries:"Lieferung",
+    filters:"Filter",filterAll:"Alle Typen",filterWorld:"Welt",filterMarket:"Markt",filterShow:"Konzeptautos",filterDeliveries:"Lieferung",
     confConfirmed:"Bestätigt",confLikely:"Wahrscheinlich",confRumour:"Gerücht",sources:"Quellen",
     variantDerivative:"↳ Derivat",variantNewModel:"Neues Modell",derivativeOf:"Derivat",
     brandOfficialSub:"Offizielle Untermarke von {parent}",brandPerformanceSub:"Performance-Untermarke von {parent}",
@@ -67,7 +67,7 @@ const state = {
   currency: localStorage.getItem("cwr-currency") || "EUR",
   rates: {base:"EUR", date:"2026-12-27", source:"fallback",
           rates:{EUR:1, USD:1.08, CNY:7.8, JPY:170, GBP:0.85}},
-  recentOnly: false, currentTab: "timeline", settingsOpen: false,
+  currentTab: "timeline", settingsOpen: false,
   listTab: "releases", // timeline segmented tabs: releases | favourites
   favourites: loadFavourites(), // Set of release ids, on-device only
   detailId: null,
@@ -526,7 +526,6 @@ function filtered(scope = "current") {
   return state.releases.filter((r) => {
     const where = archiveState(r);
     if (scope === "archive" ? where !== "archive" : where !== "current") return false;
-    if (scope === "current" && state.recentOnly && !isJustAdded(r)) return false;
     return (!state.country || r.brandCountry === state.country) &&
       (!state.brand || r.brand === state.brand) && matchesKindPhase(r);
   });
@@ -574,7 +573,7 @@ function renderTimeline() {
     String(a.releaseDate.end || "").localeCompare(String(b.releaseDate.end || "")) ||
     String(a.releaseDate.label || "").localeCompare(String(b.releaseDate.label || "")) ||
     a.brand.localeCompare(b.brand));
-  $("timelineStatus").textContent = state.recentOnly ? t("recentOnly") : "";
+  $("timelineStatus").textContent = "";
   if (!items.length) {
     const empty = state.listTab === "favourites" && !state.releases.some(isFavourite)
       ? t("favEmpty") : t("noResults");
@@ -613,6 +612,53 @@ function renderTimeline() {
   }
   list.innerHTML = html + "</div>";
   list.querySelectorAll("[data-release-id]").forEach((el) =>
+    el.addEventListener("click", () => openDetail(el.dataset.releaseId)));
+}
+
+/* ---------- News (last 7 days) ---------- */
+/* Window: today and the 6 days before it (same as just-added badge).
+   Announcements: createdAt in window. Updates/Delays: crawler-only
+   updatedAt/updateKind in window, excluding just-added entries (they
+   already appear under announcements). Deliveries: eventPhase
+   "deliveries" whose day/month-precision delivery period overlaps the
+   window (start <= today, end >= window start) — vague season/quarter
+   periods are excluded so a whole season does not count as delivered
+   this week. Rows reuse the calendar period-release row style. */
+function inLast7Days(iso, now = new Date()) {
+  if (!iso) return false;
+  const day = 86400000;
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const at = Date.parse(iso);
+  return !Number.isNaN(at) && at >= today - 6 * day && at <= today;
+}
+function newsSections(now = new Date()) {
+  const day = 86400000;
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const windowStart = new Date(today - 6 * day).toISOString().slice(0, 10);
+  const todayIso = new Date(today).toISOString().slice(0, 10);
+  const byStampDesc = (field) => (a, b) =>
+    String(b[field] || "").localeCompare(String(a[field] || "")) || a.brand.localeCompare(b.brand);
+  const announcements = state.releases.filter((r) => !r.isDemo && inLast7Days(r.createdAt, now))
+    .sort(byStampDesc("createdAt"));
+  const changed = (kind) => state.releases.filter((r) => !r.isDemo && r.updateKind === kind &&
+      inLast7Days(r.updatedAt, now) && !isJustAdded(r, now)).sort(byStampDesc("updatedAt"));
+  const deliveries = state.releases.filter((r) => !r.isDemo && r.eventPhase === "deliveries" &&
+      r.releaseDate && (r.releaseDate.precision === "day" || r.releaseDate.precision === "month") &&
+      r.releaseDate.start <= todayIso && (r.releaseDate.end || r.releaseDate.start) >= windowStart)
+    .sort((a, b) => b.releaseDate.start.localeCompare(a.releaseDate.start) || a.brand.localeCompare(b.brand));
+  return [["newsAnnouncements", announcements], ["newsUpdates", changed("update")],
+          ["newsDelays", changed("delay")], ["newsDeliveries", deliveries]];
+}
+function renderNews() {
+  const host = $("newsList");
+  if (!host) return;
+  host.innerHTML = newsSections().map(([key, items]) =>
+    `<section class="news-section"><h3 class="news-section-title">${esc(t(key))} <span class="news-count">${fmtNum(items.length)}</span></h3>` +
+    (items.length ? items.map((r) => `<button type="button" class="cal-period-row" data-release-id="${esc(r.id)}">
+        ${logoBadge(r)}<span class="cal-period-name">${esc(r.brand)} ${esc(r.model)}</span>
+        <span class="cal-period-label">${esc(dateLabel(r.releaseDate.label))}</span></button>`).join("")
+      : `<p class="news-empty">${esc(t("newsEmpty"))}</p>`) + `</section>`).join("");
+  host.querySelectorAll("[data-release-id]").forEach((el) =>
     el.addEventListener("click", () => openDetail(el.dataset.releaseId)));
 }
 
@@ -838,20 +884,6 @@ function updateFilterToggle() {
     if (badge) { badge.textContent = String(count); badge.hidden = count === 0; }
   }
 }
-/* "New releases added in the last 7 days: N" pill at the left of the
-   filter bar (Timeline + Calendar). Counted client-side from each
-   entry's createdAt (date the crawler/editorial added it; preserved
-   across merges). Window: today and the 6 days before it. */
-function updateRecentCount() {
-  const n = state.releases.filter((r) => isJustAdded(r) && archiveState(r) === "current").length;
-  for (const view of ["Timeline", "Calendar"]) {
-    const el = $(`recentCount${view}`);
-    if (el) el.textContent = fmtNum(n);
-    const btn = el && el.closest(".recent-count");
-    if (btn) { btn.classList.toggle("active", state.recentOnly);
-               btn.setAttribute("aria-pressed", String(state.recentOnly)); btn.setAttribute("aria-label", `${t("recentAddedFull")}: ${fmtNum(n)}`); }
-  }
-}
 function fillFilters() {
   const countries = [...new Set(state.releases.map((r) => r.brandCountry))].sort();
   const brands = [...new Set(state.releases
@@ -864,20 +896,20 @@ function fillFilters() {
     kindChipRow(`filterKind${view}`);
   }
 }
-function applyFilters() { fillFilters(); updateFilterToggle(); updateRecentCount(); renderTimeline(); renderCalendar(); renderArchive(); }
+function applyFilters() { fillFilters(); updateFilterToggle(); renderNews(); renderTimeline(); renderCalendar(); renderArchive(); }
 function switchTab(name) {
   state.currentTab = name;
   state.settingsOpen = false;
   updateHeader();
   document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
-  for (const view of ["timeline", "calendar", "archive", "settings"])
+  for (const view of ["news", "timeline", "calendar", "archive", "settings"])
     $(`view-${view}`).hidden = view !== name;
   window.scrollTo({top: 0});
 }
 function openSettings() {
   state.settingsOpen = true;
   updateHeader();
-  for (const view of ["timeline", "calendar", "archive", "settings"])
+  for (const view of ["news", "timeline", "calendar", "archive", "settings"])
     $(`view-${view}`).hidden = view !== "settings";
   window.scrollTo({top: 0});
 }
@@ -929,7 +961,7 @@ async function init() {
     $(id).addEventListener("click", (e) => {
       const chip = e.target.closest(".chip");
       if (!chip) return;
-      if (chip.dataset.filterClear) { state.country = ""; state.brand = ""; state.kindPhase = ""; state.recentOnly = false; }
+      if (chip.dataset.filterClear) { state.country = ""; state.brand = ""; state.kindPhase = ""; }
       else if (chip.dataset.filterType === "country") state.country = chip.dataset.filterValue;
       else if (chip.dataset.filterType === "kind") state.kindPhase = chip.dataset.filterValue;
       else state.brand = chip.dataset.filterValue;
@@ -943,16 +975,6 @@ async function init() {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
   $("settingsOpen").addEventListener("click", openSettings);
   $("settingsBack").addEventListener("click", closeSettings);
-  document.querySelectorAll(".recent-count").forEach((btn) =>
-    btn.addEventListener("click", () => {
-      state.recentOnly = !state.recentOnly;
-      switchTab("timeline");
-      applyFilters();
-    }));
-  $("settingCurrency").addEventListener("change", (e) => {
-    state.currency = e.target.value; localStorage.setItem("cwr-currency", state.currency);
-    if (state.detailId) openDetail(state.detailId);
-  });
   $("settingLanguage").addEventListener("change", (e) => {
     state.lang = e.target.value; localStorage.setItem("cwr-lang", state.lang);
     applyI18n(); applyFilters();

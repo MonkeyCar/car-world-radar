@@ -26,10 +26,19 @@
 </header>
 
 <main>
+  <!-- NEWS -->
+  <section id="view-news" class="view" hidden aria-label="News">
+    <h2 class="news-title" data-i18n="newsTitle">News of the last 7 days</h2>
+    <div id="newsList"></div>
+  </section>
+
   <!-- TIMELINE -->
   <section id="view-timeline" class="view" aria-label="Timeline">
     <div class="filter-bar">
-      <button type="button" class="recent-count" aria-pressed="false"><span data-i18n="recentAdded">New (7 days):</span> <strong id="recentCountTimeline">–</strong></button>
+    <div class="list-tabs" role="tablist" aria-label="Releases">
+      <button type="button" class="list-tab active" id="listTabReleases" role="tab" aria-selected="true"><strong id="releasesTabCount">–</strong> <span data-i18n="releasesTab">Releases</span></button>
+      <button type="button" class="list-tab" id="listTabFavourites" role="tab" aria-selected="false"><span aria-hidden="true">★</span> <span data-i18n="favouritesTab">Favourites</span> <strong id="favouritesTabCount">0</strong></button>
+    </div>
       <button type="button" class="filter-toggle" id="filterToggleTimeline" aria-expanded="false" aria-controls="filtersTimeline">
         <svg class="filter-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
         <span data-i18n="filters">Filters</span>
@@ -44,10 +53,6 @@
         <div class="chip-row chip-row-kind" id="filterKindTimeline" role="group" aria-label="Release kind"></div>
       </div>
     </div>
-    <div class="list-tabs" role="tablist" aria-label="Releases">
-      <button type="button" class="list-tab active" id="listTabReleases" role="tab" aria-selected="true"><strong id="releasesTabCount">–</strong> <span data-i18n="releasesTab">Releases</span></button>
-      <button type="button" class="list-tab" id="listTabFavourites" role="tab" aria-selected="false"><span aria-hidden="true">★</span> <span data-i18n="favouritesTab">Favourites</span> <strong id="favouritesTabCount">0</strong></button>
-    </div>
     <p id="timelineStatus" class="status" role="status"></p>
     <div id="timelineList"></div>
   </section>
@@ -55,7 +60,7 @@
   <!-- CALENDAR -->
   <section id="view-calendar" class="view" hidden aria-label="Calendar">
     <div class="filter-bar">
-      <button type="button" class="recent-count" aria-pressed="false"><span data-i18n="recentAdded">New (7 days):</span> <strong id="recentCountCalendar">–</strong></button>
+      <span class="filter-bar-spacer"></span>
       <button type="button" class="filter-toggle" id="filterToggleCalendar" aria-expanded="false" aria-controls="filtersCalendar">
         <svg class="filter-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
         <span data-i18n="filters">Filters</span>
@@ -176,6 +181,7 @@
 </div>
 
 <nav class="tab-bar" aria-label="Main">
+  <button type="button" class="tab" data-tab="news"><span class="tab-icon" aria-hidden="true">✦</span><span data-i18n="news">News</span></button>
   <button type="button" class="tab active" data-tab="timeline"><span class="tab-icon" aria-hidden="true">≡</span><span data-i18n="timeline">Timeline</span></button>
   <button type="button" class="tab" data-tab="calendar"><span class="tab-icon" aria-hidden="true">▦</span><span data-i18n="calendar">Calendar</span></button>
   <button type="button" class="tab" data-tab="archive"><span class="tab-icon" aria-hidden="true">◷</span><span data-i18n="archive">Archive</span></button>
