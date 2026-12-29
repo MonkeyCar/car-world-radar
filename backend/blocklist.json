@@ -415,6 +415,21 @@
   {
    "id": "crawl-2eabfbf99924",
    "reason": "Duplicate of Zeekr 009 Grand/Guanghui (same refreshed car); merged 2026-12-28."
+  },
+  {
+   "id": "crawl-d7977817215a",
+   "reason": "GWM GT3 race car (Jun-Jul 2027) misattributed to Ferrari, the comparison target (目标超越法拉利); motorsport, civilian GWM supercar still unnamed/undated",
+   "removedAt": "2026-12-29"
+  },
+  {
+   "id": "crawl-bfb20e5626a0",
+   "reason": "Musk/Tesla prediction scorecard (命中率 25%), company news, no vehicle model",
+   "removedAt": "2026-12-29"
+  },
+  {
+   "id": "crawl-ff52f60c9db8",
+   "reason": "duplicate Mahindra Beacon 11 Jan 2027 (headline fragment 'Beacon Teased', merged into kept entry)",
+   "removedAt": "2026-12-29"
   }
  ]
 }

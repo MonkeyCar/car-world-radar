@@ -2968,6 +2968,52 @@ class TestLateCrawl20261228(unittest.TestCase):
             "", "2025-11-02", concept=True))
 
 
+class TestDailyCheck20261229(unittest.TestCase):
+    """2026-12-29 crawl false positives, sorted out the same morning:
+    GWM GT3 racer as "Ferrari GT3", Musk prediction scorecard as
+    Tesla "命中率 25%", duplicate "Mahindra Beacon Teased"."""
+
+    def item(self, title, summary=""):
+        return {"title": title, "summary": summary}
+
+    def test_gt3_race_car_is_motorsport_despite_generic_launch_words(self):
+        title = "目标超越法拉利！长城首款超级跑车明年亮相：先上GT3赛车版"
+        summary = ("长城汽车董事长魏建军在坦克700 GF发布会上透露，长城首款"
+                   "GT3赛车计划于2027年6月至7月亮相，民用超跑继续推进。")
+        self.assertEqual(
+            crawler.rejection_reason(self.item(title, summary)),
+            "motorsport")
+        self.assertFalse(crawler.looks_like_release(
+            self.item(title, summary)))
+
+    def test_surpass_target_brand_does_not_claim(self):
+        sources = json.loads(
+            (Path(__file__).resolve().parents[2] / "backend"
+             / "sources.json").read_text())["sources"]
+        found = crawler.detect_brand(
+            "目标超越法拉利！长城首款超级跑车明年亮相", sources)
+        self.assertEqual(found[0], "Great Wall")
+        found = crawler.detect_brand(
+            "New GWM supercar to surpass Ferrari, debuts in 2027",
+            sources)
+        self.assertEqual(found[0], "Great Wall")
+
+    def test_prediction_scorecard_is_company_news(self):
+        title = "命中率 25%：马斯克两年立下 28 个特斯拉 Flag，只兑现了 7 个"
+        self.assertEqual(crawler.rejection_reason(self.item(title)),
+                         "company-news")
+        self.assertEqual(crawler._clean_model("命中率 25%", "Tesla"), "")
+
+    def test_teased_is_not_part_of_model_name(self):
+        self.assertEqual(
+            crawler.model_from_title(
+                "Mahindra Beacon Teased Again – Soft-Close Doors & "
+                "Frameless Windows Confirmed", "Mahindra"),
+            "Beacon")
+        self.assertEqual(crawler._clean_model("Beacon Teased",
+                                              "Mahindra"), "")
+
+
 class TestWikimediaYearEvidence(unittest.TestCase):
     """Strengthened Wikimedia year evidence (2026-12-28): Mazda
     Spirit Racing 3 / Toyota Corolla / Ford F-150 stale photos."""

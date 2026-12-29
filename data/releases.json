@@ -210,55 +210,6 @@
       }
     },
     {
-      "id": "crawl-d7977817215a",
-      "brand": "Ferrari",
-      "brandCountry": "Italy",
-      "model": "GT3",
-      "releaseDate": {
-        "start": "2026-10-01",
-        "end": "2026-12-31",
-        "precision": "part_of_year",
-        "label": "Late 2026",
-        "originalText": "目标超越法拉利！长城首款超级跑车明年亮相：先上GT3赛车版. 快科技12月29日消息，长城汽车首款高性能跑车的亮相计划出现调整。    长城汽车董事长魏建军在近日举行的坦克700 GF发布会上透露，长城首款GT3赛车计划于2027年6月至7月亮相，项目将优先推出赛车版本，民用超跑则继续同步推进。         长城此前曾表示，首款民用超级跑车计划在2026年底前亮相，如今这一节点已经推迟。  魏建军此前还在社交平台发布过新车原型车与法拉利SF90 Stradale的对比测试视频，并坦言长城原型车在操控稳定性、油门响应和排气声浪等方面仍有差距，团队希望正式推出时能够实现超越。   这款民用超跑采用中置发动机布局，核心动力为长城自研4.0T双涡轮增压V8发动机，并搭配电机组成插电式混合动力四驱系统，综合功率目标超过1200马力。   长城此前公布的GF高性能架构资料显示，新车将采用全碳纤维单体壳座舱，重量低于130公斤，扭转刚度超过40000N·m/°。  与民用超跑不同，GT3赛车需要遵循国际汽联赛事规则，动力输出和整车重量都要受到限制。      长城此前披露，赛车版同样采用自研4.0T双涡轮V8发动机，最大功率将控制在600马力以内，整车重量目标低于1.3吨，并采用全碳纤维单体壳结构。   赛车与民用版共享核心架构和部分技术，但不能把民用版超过1200马力的目标直接套用到GT3赛车上。  长城选择“先赛道、后民用”，也是希望通过赛事环境检验发动机、底盘、空气动力学和整车耐久性。        GT3赛事对车辆持续高负荷运行、制动稳定性、散热和维修便利性都有严格要求，赛道数据可以反过来帮助民用超跑优化性能。   不过，GT3赛车还需要完成规则认证和赛事准备，2027年亮相并不等于届时就能立即参加所有赛事。  长城为这一项目已经准备多年。公司2021年启动高性能架构及车型研发，2023年开始大排量发动机研发，2025年初成立超豪车业务团队，并于2026年北京车展发布GF高性能架构。  去年11月，民用超跑编号001的验证原型车已经下线，魏建军亲自参与了与法拉利SF90的对标测试。"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "MyDrivers 快科技",
-        "url": "https://news.mydrivers.com/1/1176/1176705.htm"
-      },
-      "sources": [
-        {
-          "name": "MyDrivers 快科技",
-          "url": "https://news.mydrivers.com/1/1176/1176705.htm"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "launch",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-29",
-      "details": {
-        "powerPs": 1200,
-        "powerKw": 883
-      },
-      "description": {
-        "en": "The goal is to surpass Ferrari! Great Wall's first supercar to debut next year: The GT3 racing version will be released first. According to Fast Technology on December 29, there has been an adjustment to the launch plan for Great Wall Motor's first high-performance sports car. At the recent Tank 700 GF launch event, Great Wall Motor Chairman Wei Jianjun revealed that Great Wall's first GT3 race car is slated to debut between June and July 2027.",
-        "de": "Das Ziel ist es, Ferrari zu übertreffen! Der erste Supersportwagen von Great Wall wird nächstes Jahr vorgestellt: Zuerst kommt die GT3-Rennversion. Laut einer Meldung von Fast Technology vom 29. Dezember hat sich der Zeitplan für die Vorstellung des ersten Hochleistungs-Sportwagens von Great Wall Motor geändert.",
-        "original": "目标超越法拉利！长城首款超级跑车明年亮相：先上GT3赛车版. 快科技12月29日消息，长城汽车首款高性能跑车的亮相计划出现调整。 长城汽车董事长魏建军在近日举行的坦克700 GF发布会上透露，长城首款GT3赛车计划于2027年6月至7月亮相，项目将优先推出赛车版本，民用超跑则继续同步推进。 长城此前曾表示，首款民用超级跑车计划在2026年底前亮相，如今这一节点已经推迟。 魏建军此前还在社交平台发布过新车原型车与法拉利SF90 Stradale的对比测试视频，并坦言长城原型车在操控稳定性、油门响应和排气声浪等方面仍有差距，团队希望正式推出时能够实现超越。 这款民用超跑采用中置发动机布局，核心动力为长城自研4.0T双涡轮增压V8发动机，并搭配电机组成插电式混合动力四驱系统，综合功率目标超过1200马力。 长城此前公布的GF高性能架构资料显示，新车将采用全碳纤维单体壳座舱，重量低于130公斤，扭转刚度超过40000N·m/°。 与民用超跑不同，GT3赛车需要遵循国际汽联赛事规则，动力输出和整车重量都要受到限制。 长城此前披露，赛车版同样采用自研4.0T双涡轮V8发动机，最大功率将控制在600马力以内，整车重量目标低于1.3吨，并采用全碳纤维单体壳结构。 赛车与民用版共享核心架构和部分技术，但不能把民用版超过1200马力的目标直接套用到GT3赛车上。 长城选择“先赛道、后民用”，也是希望通过赛事环境检验发动机、底盘、空气动力学和整车耐久性。 GT3赛事对车辆持续高负荷运行、制动稳定性、散热和维修便利性都有严格要求，赛道数据可以反过来帮助民用超跑优化性能。 不过，GT3赛车还需要完成规则认证和赛事准备，2027年亮相并不等于届时就能立即参加所有赛事。 长城为这一项目已经准备多年。公司2021年启动高性能架构及车型研发，2023年开始大排量发动机研发，2025年初成立超豪车业务团队，并于2026年北京车展发布GF高性能架构。 去年11月，民用超跑编号001的验证原型车已经下线，魏建军亲自参与了与法拉利SF90的对标测试。",
-        "sourceLang": "zh",
-        "method": "mymemory"
-      }
-    },
-    {
       "id": "crawl-09ef18131127",
       "brand": "BMW",
       "brandCountry": "Germany",
@@ -1700,52 +1651,6 @@
         "sourceLang": "pt",
         "method": "template",
         "attempts": 3
-      }
-    },
-    {
-      "id": "crawl-bfb20e5626a0",
-      "brand": "Tesla",
-      "brandCountry": "United States",
-      "model": "命中率 25%",
-      "releaseDate": {
-        "start": "2026-12-31",
-        "end": "2026-12-31",
-        "precision": "day",
-        "label": "31 December 2026",
-        "originalText": "命中率 25%：马斯克两年立下 28 个特斯拉 Flag，只兑现了 7 个. IT之家 12 月 29 日消息，科技媒体 electrek 昨日（12 月 28 日）发布博文，梳理了全球首富埃隆 · 马斯克（Elon Musk）过去 2 年提出的 28 项关于特斯拉的预测（截至 2026 年 12 月 31 日），结果显示只有 7 项按期实现，命中率约为 25%。  该媒体梳理了马斯克在 2025 年和 2026 年期间发布，带有明确期限的预测，并统计截止日期为 2026 年 12 月 31 日前的特斯拉相关预测，统计显示共有 28 项。  自动驾驶是落差最大的领域。在 18 项相关预测中，仅有 3 项兑现，包括 Model Y 自动送车上门、放宽手机监控以及 FSD v15 推出。IT之家附上相关图表如下：     马斯克的预言  截止时间  结果    “特斯拉汽车将于 6 月在奥斯汀上路，车内空无一人。”（2025 年 1 月 29 日）  2025 年 6 月   未兑现。  服务上线时，副驾驶座上坐着一名特斯拉员工。首批真正无人在座的载客行程出现在 2026 年 1 月 22 日。    “我有信心，今年我们也会在加州推出无监督 FSD。”（2025 年 1 月 29 日）  2025 年底   未兑现。  加州直到现在才开始审查特斯拉提交的无人驾驶测试申请。    “我同样有信心，今年晚些时候，第一辆 Model Y 将自行驶完全程，直接开到客户手中。”（2025 年 4 月 22 日）  2025 年底   兑现。  2025 年 6 月 27 日在奥斯汀实现。这里算是宽松认定，因为特斯拉只做过这一次，此后再未重复。    “我预测，明年下半年将有数百万辆特斯拉实现完全自动驾驶。”（2025 年 4 月 22 日）  2026 年底   未兑现。  特斯拉在得州和佛州注册的 Robotaxi 约有 3,450 辆，而且大多数并不同时运行。    “到今年年底，我们大概能在美国约一半人口所在的区域提供自动驾驶网约车服务。”（2025 年 7 月 23 日）  2025 年底   未兑现。  2025 年底特斯拉仅在两个都会区运营，且车内都有员工。Electrek 判断，2026 年特斯拉 Robotaxi 覆盖的美国人口不足 5%。    车主版无监督 FSD：“到今年年底，在美国的多个城市，最终用户就能用上。”（2025 年 7 月 23 日）  2025 年底   未兑现。  目前没有任何一位车主能在自己的 Model 3 或 Model Y 上使用。    “我认为到今年年底，我们最终会默认从工厂直接向大奥斯汀地区和湾区的客户交付车辆。”（2025 年 7 月 23 日）  2025 年底   未兑现。  特斯拉只用一辆 Model Y 做过一次，随后便停止了。    车主将自己的车加入特斯拉车队：“我有信心地说，这将在明年于美国实现。”（2025 年 7 月 23 日）  2026 年底   未兑现。  特斯拉现在的说法是 2027 年第二季度。    “到今年年底，至少在奥斯汀的大部分区域不再配备安全员。”（2025 年 10 月 22 日）  2025 年底   未兑现。  比预期晚了三周才开始，且只有少量车辆。    Robotaxi“到年底覆盖约 8 至 10 个都会区。”（2025 年 10 月 22 日）  2025 年底   未兑现。  当时仅覆盖 2 个，目前为 6 个。    “到今年年底，湾区大概会有一千辆或更多，大奥斯汀地区大概会有 500 辆或更多。”（2025 年 10 月 3"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "IT之家",
-        "url": "https://www.ithome.com/1/048/895.htm"
-      },
-      "sources": [
-        {
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/048/895.htm"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "deliveries",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-29",
-      "details": null,
-      "description": {
-        "en": "25% success rate: Musk set 28 Tesla goals over two years, but only achieved 7. According to IT Home on December 29, tech media outlet Electrek published a blog post yesterday (December 28) that reviewed 28 predictions about Tesla made by the world's richest person, Elon Musk, over the past 2 years (as of December 31, 2026). The results showed that only 7 of these predictions were fulfilled on schedule, giving an accuracy rate of approximately 25%.",
-        "de": "Trefferquote 25 %: Musk hat in zwei Jahren 28 Tesla-Versprechen gemacht, von denen er nur 7 eingehalten hat. Laut einer Meldung von IT Home vom 29. Dezember hat das Tech-Medium Electrek gestern (28. Dezember) einen Blogbeitrag veröffentlicht, in dem es die 28 Vorhersagen des reichsten Mannes der Welt, Elon Musk, zu Tesla in den letzten 2 Jahren (bis zum 31. Dezember 2026) zusammenfasst.",
-        "original": "命中率 25%：马斯克两年立下 28 个特斯拉 Flag，只兑现了 7 个. IT之家 12 月 29 日消息，科技媒体 electrek 昨日（12 月 28 日）发布博文，梳理了全球首富埃隆 · 马斯克（Elon Musk）过去 2 年提出的 28 项关于特斯拉的预测（截至 2026 年 12 月 31 日），结果显示只有 7 项按期实现，命中率约为 25%。 该媒体梳理了马斯克在 2025 年和 2026 年期间发布，带有明确期限的预测，并统计截止日期为 2026 年 12 月 31 日前的特斯拉相关预测，统计显示共有 28 项。 自动驾驶是落差最大的领域。在 18 项相关预测中，仅有 3 项兑现，包括 Model Y 自动送车上门、放宽手机监控以及 FSD v15 推出。IT之家附上相关图表如下： 马斯克的预言 截止时间 结果 “特斯拉汽车将于 6 月在奥斯汀上路，车内空无一人。”（2025 年 1 月 29 日） 2025 年 6 月 未兑现。 服务上线时，副驾驶座上坐着一名特斯拉员工。首批真正无人在座的载客行程出现在 2026 年 1 月 22 日。 “我有信心，今年我们也会在加州推出无监督 FSD。”（2025 年 1 月 29 日） 2025 年底 未兑现。 加州直到现在才开始审查特斯拉提交的无人驾驶测试申请。 “我同样有信心，今年晚些时候，第一辆 Model Y 将自行驶完全程，直接开到客户手中。”（2025 年 4 月 22 日） 2025 年底 兑现。 2025 年 6 月 27 日在奥斯汀实现。这里算是宽松认定，因为特斯拉只做过这一次，此后再未重复。 “我预测，明年下半年将有数百万辆特斯拉实现完全自动驾驶。”（2025 年 4 月 22 日） 2026 年底 未兑现。 特斯拉在得州和佛州注册的 Robotaxi 约有 3,450 辆，而且大多数并不同时运行。 “到今年年底，我们大概能在美国约一半人口所在的区域提供自动驾驶网约车服务。”（2025 年 7 月 23 日） 2025 年底 未兑现。",
-        "sourceLang": "zh",
-        "method": "mymemory"
       }
     },
     {
@@ -4467,6 +4372,10 @@
         {
           "name": "MotorBeam",
           "url": "https://www.motorbeam.com/mahindra-beacon-electric-suv-to-be-unveiled-on-11-january-2027/"
+        },
+        {
+          "name": "GaadiWaadi",
+          "url": "https://gaadiwaadi.com/mahindra-beacon-7-seater-ev-teased-again-soft-close-doors-frameless-windows-confirmed/"
         }
       ],
       "isDemo": false,
@@ -4497,54 +4406,6 @@
       },
       "eventName": null,
       "eventCity": null
-    },
-    {
-      "id": "crawl-ff52f60c9db8",
-      "brand": "Mahindra",
-      "brandCountry": "India",
-      "model": "Beacon Teased",
-      "releaseDate": {
-        "start": "2027-01-11",
-        "end": "2027-01-11",
-        "precision": "day",
-        "label": "11 January 2027",
-        "originalText": "Mahindra Beacon Teased Again – Soft-Close Doors & Frameless Windows Confirmed. GaadiWaadi - \n  The Mahindra Beacon will debut on January 11 in Udaipur and the new teaser reveals its flush door handles and exterior design details \n Mahindra has released another teaser of the Beacon ahead of its world premiere on January 11, 2027. The footage confirms that the seven-seater will have frameless glass on all four doors as well as an electric soft-close mechanism. The latter has largely been the preserve of luxury cars and its inclusion is an indication of the market Mahindra wants to enter with the Beacon. \n The electrically retractable door handles extend outwards for access to the cabin and sit flush against the bodywork when not required. Passengers need not shut the doors forcefully as an electric mechanism automatically draws them in once the latch partially engages. Mahindra has also shown how the exposed glass extends upwards without a metal surround when the doors are open. \n The front end incorporates a wide black section between the headlamps and Mahindra has opted for a distinctly angular lighting signature. The daytime running lights have a short horizontal section at the top before they extend vertically and turn inwards at the bottom. The bonnet has distinct creases towards its outer edges and the roofline sits high above the window area. \n   \n The dark window pillars contrast with the metallic bodywork below and a pronounced shoulder crease runs just above the door handles. The rear quarter windows are accompanied by horizontal decorative slat"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "GaadiWaadi",
-        "url": "https://gaadiwaadi.com/mahindra-beacon-7-seater-ev-teased-again-soft-close-doors-frameless-windows-confirmed/"
-      },
-      "sources": [
-        {
-          "name": "GaadiWaadi",
-          "url": "https://gaadiwaadi.com/mahindra-beacon-7-seater-ev-teased-again-soft-close-doors-frameless-windows-confirmed/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "world_premiere",
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-29",
-      "details": {
-        "seats": 7
-      },
-      "description": {
-        "en": "Mahindra Beacon Teased Again – Soft-Close Doors & Frameless Windows Confirmed. GaadiWaadi - The Mahindra Beacon will debut on January 11 in Udaipur and the new teaser reveals its flush door handles and exterior design details Mahindra has released another teaser of the Beacon ahead of its world premiere on January 11, 2027. The footage confirms that the seven-seater will have frameless glass on all four doors as well as an electric soft-close mechanism.",
-        "de": "Mahindra Beacon erneut angeteasert – Soft-Close-Türen und rahmenlose Fenster bestätigt. GaadiWaadi – Der Mahindra Beacon wird am 11. Januar in Udaipur vorgestellt, und der neue Teaser zeigt seine bündigen Türgriffe und Details des Außendesigns. Mahindra hat vor der Weltpremiere des Beacon am 11. Januar 2027 einen weiteren Teaser veröffentlicht.",
-        "original": "Mahindra Beacon Teased Again – Soft-Close Doors & Frameless Windows Confirmed. GaadiWaadi - The Mahindra Beacon will debut on January 11 in Udaipur and the new teaser reveals its flush door handles and exterior design details Mahindra has released another teaser of the Beacon ahead of its world premiere on January 11, 2027. The footage confirms that the seven-seater will have frameless glass on all four doors as well as an electric soft-close mechanism. The latter has largely been the preserve of luxury cars and its inclusion is an indication of the market Mahindra wants to enter with the Beacon. The electrically retractable door handles extend outwards for access to the cabin and sit flush against the bodywork when not required. Passengers need not shut the doors forcefully as an electric mechanism automatically draws them in once the latch partially engages.",
-        "sourceLang": "en",
-        "method": "source+mymemory"
-      }
     },
     {
       "id": "crawl-b10e19ad9000",

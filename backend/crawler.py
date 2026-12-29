@@ -2016,13 +2016,28 @@ def rejection_reason(item: dict) -> str | None:
     title = item["title"].lower()
     summary = item.get("summary", "").lower()
     road_sale = _contains_any(f"{title}. {summary}", _ROAD_SALE_TERMS)
-    if not road_sale and (_contains_any(title, _MOTORSPORT_TITLE_TERMS)
-                          or _contains_code(title, _MOTORSPORT_TITLE_CODES)
-                          # 2026-12-28: rally/F1 cars whose titles hide it
-                          # ("Toyota Is Finally Ready...", "AMR Dreadnought
-                          # First Look") name WRC/Rally1/F1 in the lead.
-                          or _contains_code(summary[:300],
-                                            _MOTORSPORT_TITLE_CODES)):
+    # 2026-12-29: a race car named in the title (GWM GT3赛车版) is
+    # motorsport even when the summary generically says 发布/推出
+    # (a 发布会 press conference, a 发布 architecture reveal); only an
+    # explicit sale signal (on sale, 上市, 预售, orders open ...) for a
+    # road model escapes. Generic launch words are not a sale.
+    explicit_sale = _contains_any(
+        f"{title}. {summary}",
+        [t for t in _ROAD_SALE_TERMS if t not in ("发布", "推出")]) \
+        or "正式发布" in f"{title}. {summary}" \
+        or "发布上市" in f"{title}. {summary}"
+    # 赛车场 is a racetrack venue (Xiaomi SU7 Ultra announced at 上海
+    # 国际赛车场）, not a race car; it must not trigger 赛车.
+    motorsport_title = title.replace("赛车场", "")
+    if not explicit_sale and (_contains_any(motorsport_title,
+                                           _MOTORSPORT_TITLE_TERMS)
+                              or _contains_code(title, _MOTORSPORT_TITLE_CODES)
+                              # 2026-12-28: rally/F1 cars whose titles hide it
+                              # ("Toyota Is Finally Ready...", "AMR
+                              # Dreadnought First Look") name WRC/Rally1/F1
+                              # in the lead.
+                              or _contains_code(summary[:300],
+                                                _MOTORSPORT_TITLE_CODES)):
         return "motorsport"
     if _contains_any(title, _AUCTION_TITLE_TERMS) \
             or _contains_any(summary[:300], _AUCTION_TITLE_TERMS):
@@ -2072,7 +2087,10 @@ def rejection_reason(item: dict) -> str | None:
             "accelerates expansion", "expansion in", "market expansion",
             "product offensive", "produktoffensive", "model offensive",
             "new luxury suvs to wait", "suvs to wait for",
-            "physical ai", "humanoid robot launch", "robot launch")):
+            "physical ai", "humanoid robot launch", "robot launch",
+            # 2026-12-29: prediction scorecards (Musk/Tesla 命中率 25%)
+            # are company news, not a vehicle announcement.
+            "命中率", "预测兑现", "prediction scorecard")):
         return "company-news"
     if re.search(r"\b\d+\+\s+new\b.*\b(?:suvs|cars|models)\b", title):
         return "company-news"  # "10+ New Luxury SUVs..." offensive/listicle
@@ -2599,6 +2617,29 @@ def detect_brand(text: str, sources: list[dict]) -> tuple[str, str] | None:
                   r"inspired by)\s+(?:the\s+|a\s+|an\s+|einen?\s+)?"
                   r"[A-Z][A-Za-z&.-]+",
                   lambda m: " " * len(m.group(0)), text, flags=re.IGNORECASE)
+    # 2026-12-29: "目标超越法拉利！长城首款超级跑车..." — the brand a
+    # maker aims to surpass/benchmark （超越/对标/媲美/比肩, surpass/
+    # beat/outperform) is the comparison target, not the subject.
+    # Blank verb + known brand alias only, keeping any subject text
+    # glued behind it ("超越法拉利的长城超跑" keeps 长城）.
+    _known = {a.lower() for a in BRAND_ALIASES} | {
+        (s.get("brand") or "").lower() for s in sources}
+
+    def _blank_target(m: re.Match) -> str:
+        verb, target = m.group(1), m.group(2)
+        for alias in sorted(_known, key=len, reverse=True):
+            if alias and target.lower().startswith(alias):
+                keep = target[len(alias):]
+                return " " * (len(verb) + len(alias)) + keep
+        return m.group(0)
+
+    text = re.sub(r"((?:目标)?(?:超越|对标|媲美|比肩)\s*)"
+                  r"([A-Za-z][A-Za-z& .-]{1,20}|[一-鿿]{2,8})",
+                  _blank_target, text)
+    text = re.sub(r"(\b(?:surpass(?:ing|es)?|beat(?:ing|s)?|"
+                  r"outperform(?:ing|s)?|takes on)\s+(?:the\s+)?)"
+                  r"([A-Z][A-Za-z&.-]+(?:\s[A-Z][A-Za-z&.-]+)?)",
+                  _blank_target, text, flags=re.IGNORECASE)
     # Ambiguous JV parents (SAIC-GM 上汽通用 builds Cadillac/Buick/
     # Chevrolet, DPCA 神龙汽车 builds Peugeot/Citroën): blank the bare
     # compound so the named sub-brand decides instead of the parent.
@@ -2812,6 +2853,9 @@ _NATIVE_MODEL_ALIASES = {
 _HEADLINE_WORDS = {
     "launch", "launches", "launched", "launching", "unveil", "unveils",
     "unveiled", "unveiling", "reveal", "reveals", "revealed", "debut",
+    # 2026-12-29: "Mahindra Beacon Teased Again" became a duplicate
+    # "Beacon Teased" entry; teaser verbs are headline, not model.
+    "teased", "teaser", "teases", "teasing",
     "debuts", "premiere", "coming", "arrives", "arriving", "spied",
     "spotted", "reportedly", "allegedly", "supercar", "flagship",
     "novità", "novita", "nouveautés", "nouveautes", "novedades",
@@ -2878,8 +2922,9 @@ def _clean_model(model: str, brand: str = "") -> str:
                 w.lower().strip(".,:;") for w in s.split()):
             return native
         return ""
-    if re.search(r"[\"“”«»『』「」…]|[,:;?!]", s):
-        return ""  # quoted headline / clause punctuation
+    if re.search(r"[\"“”«»『』「」…%]|[,:;?!]", s):
+        return ""  # quoted headline / clause punctuation / a percentage
+        # ("命中率 25%" is a scorecard, never a model name, 2026-12-29)
     s = re.sub(r"^(?:all-new|new|the|a|an|der|die|das|den)\s+", "", s,
                flags=re.IGNORECASE)
     # Strip a redundant brand prefix ("All-New Honda CR-V" -> "CR-V"),
