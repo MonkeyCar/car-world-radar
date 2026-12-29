@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo.svg">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=39">
 </head>
 <body>
 <header class="app-header">
@@ -174,20 +174,86 @@
       </ul>
     </div>
     <div class="setting-card legal-card">
+      <div data-legal-lang="de" lang="de" hidden>
       <details>
-        <summary data-i18n="imprint">Imprint</summary>
-        <p class="hint" data-i18n="imprintResponsible">Responsible for this app:</p>
+        <summary>Impressum</summary>
+        <h4>Angaben gemäß § 5 DDG</h4>
+        <p class="hint legal-address">Timo Schaschek<br>Maria-Ward Straße 1<br>85051 Ingolstadt<br>Deutschland</p>
+        <p class="hint">E-Mail: <a href="mailto:carradar@mail.de">carradar@mail.de</a></p>
+        <h4>Verantwortlich für den Inhalt</h4>
+        <p class="hint">Verantwortlich im Sinne des § 18 Abs. 2 MStV: Timo Schaschek, Anschrift wie oben.</p>
+        <h4>Art des Angebots</h4>
+        <p class="hint">Car Radar ist ein privates, nicht-kommerzielles Informationsprojekt. Es werden keine Waren oder Dienstleistungen angeboten und keine Verträge über diese App geschlossen.</p>
+        <h4>Haftung für Inhalte</h4>
+        <p class="hint">Die Inhalte wurden mit Sorgfalt zusammengestellt, stammen jedoch aus den jeweils verlinkten Quellen der Hersteller und Nachrichtendienste. Für Richtigkeit, Vollständigkeit und Aktualität – insbesondere von Premieredaten, Preisen und technischen Daten, die sich jederzeit ändern können – wird keine Gewähr übernommen. Maßgeblich sind allein die Angaben des jeweiligen Herstellers bzw. der verlinkten Quelle.</p>
+        <h4>Haftung für Links</h4>
+        <p class="hint">Diese App verlinkt auf externe Webseiten Dritter, auf deren Inhalte kein Einfluss besteht. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar. Für die Inhalte verlinkter Seiten ist stets deren Betreiber verantwortlich. Bei Bekanntwerden von Rechtsverletzungen werden solche Links umgehend entfernt.</p>
+        <h4>Urheberrecht und Markenrechte</h4>
+        <p class="hint">Fahrzeugfotos stammen aus offiziellem Pressematerial der Hersteller oder von Wikimedia Commons unter den dort angegebenen freien Lizenzen; Quelle und Lizenz sind beim jeweiligen Eintrag genannt und verlinkt. Marken-, Modell- und Firmennamen sowie Logos sind Eigentum ihrer jeweiligen Inhaber und werden ausschließlich zur Identifikation der Fahrzeuge genannt. Car Radar steht in keiner Verbindung zu den genannten Herstellern und wird von diesen weder unterstützt noch beauftragt. Hinweise auf mögliche Rechtsverletzungen bitte an die oben genannte E-Mail-Adresse; berechtigte Beanstandungen werden geprüft und betroffene Inhalte gegebenenfalls entfernt.</p>
+      </details>
+      <details>
+        <summary>Datenschutzerklärung</summary>
+        <h4>1. Verantwortlicher</h4>
+        <p class="hint legal-address">Timo Schaschek<br>Maria-Ward Straße 1<br>85051 Ingolstadt<br>Deutschland<br>E-Mail: <a href="mailto:carradar@mail.de">carradar@mail.de</a></p>
+        <p class="hint">Ein Datenschutzbeauftragter ist nicht bestellt, da die gesetzlichen Voraussetzungen hierfür nicht vorliegen.</p>
+        <h4>2. Hosting und Server-Logfiles</h4>
+        <p class="hint">Diese App wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der App verarbeitet GitHub technisch notwendige Zugriffsdaten in Server-Logfiles, insbesondere IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Seite/Datei, übertragene Datenmenge, Referrer sowie Browser- und Betriebssysteminformationen. Diese Verarbeitung erfolgt zur Auslieferung, Stabilität und Sicherheit des Angebots sowie zur Abwehr von Missbrauch auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und funktionsfähigen Angebot). Dabei kann eine Übermittlung in die USA stattfinden; GitHub verarbeitet die Daten nach seiner eigenen <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung</a>. Die Speicherdauer der Logfiles bestimmt GitHub; der Verantwortliche erhält keinen Zugriff auf diese Logfiles und wertet sie nicht aus.</p>
+        <h4>3. Lokale Speicherung auf deinem Gerät</h4>
+        <p class="hint">Einstellungen (Sprache, Darstellung, Währung), Favoriten und gefolgte Marken werden ausschließlich lokal im Browser deines Geräts gespeichert (localStorage). Zusätzlich speichert ein Service Worker die App-Dateien im Browser-Cache, damit die App schnell und teilweise offline lädt. Diese Speicherung ist für die von dir gewählten Funktionen technisch erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG) und bedarf daher keiner Einwilligung. Die Daten werden nicht an den Verantwortlichen oder an Dritte übertragen. Du kannst sie jederzeit über die Einstellungen deines Browsers löschen; die App funktioniert danach weiterhin, deine Einstellungen und Favoriten sind dann jedoch zurückgesetzt.</p>
+        <h4>4. Keine Cookies, kein Tracking</h4>
+        <p class="hint">Diese App setzt keine Cookies und verwendet keine Analyse-, Werbe- oder Tracking-Dienste. Es gibt keine Nutzerkonten, kein Newsletter-Abonnement, kein Kontaktformular und keine Profilbildung oder automatisierte Entscheidungsfindung. Eine Bereitstellung personenbezogener Daten ist für die Nutzung nicht erforderlich.</p>
+        <h4>5. Externe Bilder und Links</h4>
+        <p class="hint">Fahrzeugbilder werden teilweise von Servern der Hersteller oder von Wikimedia Commons geladen; dabei wird deine IP-Adresse technisch bedingt an den jeweiligen Server übermittelt (Art. 6 Abs. 1 lit. f DSGVO, Darstellung der Inhalte). Gleiches gilt beim Anklicken externer Quellenlinks. Für die Datenverarbeitung auf den verlinkten Seiten sind deren Betreiber verantwortlich.</p>
+        <h4>6. Kontaktaufnahme per E-Mail</h4>
+        <p class="hint">Wenn du per E-Mail Kontakt aufnimmst, werden deine Angaben zur Bearbeitung der Anfrage verarbeitet (Art. 6 Abs. 1 lit. f DSGVO, ggf. lit. b) und gelöscht, sobald sie für diesen Zweck nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+        <h4>7. Empfänger und Weitergabe</h4>
+        <p class="hint">Außer der unter Ziffer 2 und 5 beschriebenen technischen Verarbeitung durch GitHub bzw. Bild- und Linkziele erfolgt keine Weitergabe personenbezogener Daten an Dritte und insbesondere kein Verkauf von Daten.</p>
+        <h4>8. Deine Rechte</h4>
+        <p class="hint">Du hast gegenüber dem Verantwortlichen das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO) und Widerspruch gegen die Verarbeitung auf Grundlage berechtigter Interessen (Art. 21 DSGVO). Zur Ausübung genügt eine Nachricht an die oben genannte E-Mail-Adresse. Unabhängig davon steht dir ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde zu, zuständig ist insbesondere das Bayerische Landesamt für Datenschutzaufsicht (BayLfD), Promenade 18, 91522 Ansbach.</p>
+        <h4>9. Stand und Änderungen</h4>
+        <p class="hint">Stand: 29. Dezember 2026. Diese Erklärung wird angepasst, wenn sich die App oder die Rechtslage ändert; es gilt die hier veröffentlichte Fassung.</p>
+      </details>
+      </div>
+      <div data-legal-lang="en" lang="en">
+      <details>
+        <summary>Imprint</summary>
+        <h4>Information pursuant to § 5 DDG (German Digital Services Act)</h4>
         <p class="hint legal-address">Timo Schaschek<br>Maria-Ward Straße 1<br>85051 Ingolstadt<br>Germany</p>
-        <p class="hint"><span data-i18n="imprintEmail">Email</span>: <a href="mailto:carradar@mail.de">carradar@mail.de</a></p>
-        <p class="hint" data-i18n="imprintNote">Car Radar is a private, non-commercial project. All brand names, logos and vehicle images belong to their respective owners and are shown for identification only. Release data is collected from the linked sources; no guarantee of accuracy or completeness.</p>
+        <p class="hint">Email: <a href="mailto:carradar@mail.de">carradar@mail.de</a></p>
+        <h4>Responsible for the content</h4>
+        <p class="hint">Responsible within the meaning of § 18 para. 2 MStV (German Interstate Media Treaty): Timo Schaschek, address as above.</p>
+        <h4>Nature of this service</h4>
+        <p class="hint">Car Radar is a private, non-commercial information project. No goods or services are offered and no contracts are concluded through this app.</p>
+        <h4>Liability for content</h4>
+        <p class="hint">Content has been compiled with care but originates from the linked sources of manufacturers and news services. No guarantee is given for accuracy, completeness or timeliness — in particular premiere dates, prices and technical data, which may change at any time. Only the information provided by the respective manufacturer or linked source is authoritative.</p>
+        <h4>Liability for links</h4>
+        <p class="hint">This app links to external third-party websites over whose content we have no influence. No legal violations were apparent at the time of linking. The operators of linked sites are solely responsible for their content. Upon becoming aware of legal violations, such links will be removed promptly.</p>
+        <h4>Copyright and trademarks</h4>
+        <p class="hint">Vehicle photos come from official manufacturer press material or from Wikimedia Commons under the free licences stated there; source and licence are credited and linked with each entry. Brand, model and company names and logos are the property of their respective owners and are used solely to identify the vehicles. Car Radar is not affiliated with, endorsed or commissioned by the manufacturers named. Please report any suspected infringement to the email address above; justified complaints will be reviewed and affected content removed where appropriate.</p>
       </details>
       <details>
-        <summary data-i18n="privacy">Privacy</summary>
-        <p class="hint" data-i18n="privacyHosting">Hosting: This app is served via GitHub Pages (GitHub, Inc.). When you open it, GitHub may log technical access data (e.g. IP address, time, browser) in server logs; see GitHub's privacy statement.</p>
-        <p class="hint" data-i18n="privacyLocal">On your device: Settings, favourites and followed brands are stored only locally in your browser (localStorage). They are never sent to us or any server. There are no accounts, no cookies for tracking, no analytics and no advertising trackers.</p>
-        <p class="hint" data-i18n="privacyImages">Images &amp; sources: Vehicle photos come from official manufacturer press material or freely licensed Wikimedia Commons images; each entry credits and links its source in the detail view.</p>
-        <p class="hint" data-i18n="privacyContact">Questions or takedown requests (e.g. about an image): please contact the person named in the imprint.</p>
+        <summary>Privacy Policy</summary>
+        <h4>1. Controller</h4>
+        <p class="hint legal-address">Timo Schaschek<br>Maria-Ward Straße 1<br>85051 Ingolstadt<br>Germany<br>Email: <a href="mailto:carradar@mail.de">carradar@mail.de</a></p>
+        <p class="hint">No data protection officer has been appointed, as the statutory requirements for one are not met.</p>
+        <h4>2. Hosting and server log files</h4>
+        <p class="hint">This app is provided via GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. When you open the app, GitHub processes technically necessary access data in server log files, in particular IP address, date and time of access, page/file requested, amount of data transferred, referrer, and browser and operating system information. This processing serves the delivery, stability and security of the service and the prevention of abuse, based on Art. 6(1)(f) GDPR (legitimate interest in a secure and functional service). This may involve a transfer to the USA; GitHub processes the data under its own <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">privacy statement</a>. GitHub determines how long log files are retained; the controller has no access to these log files and does not analyse them.</p>
+        <h4>3. Local storage on your device</h4>
+        <p class="hint">Settings (language, appearance, currency), favourites and followed brands are stored exclusively locally in your device's browser (localStorage). In addition, a service worker caches the app files so the app loads quickly and partly offline. This storage is technically necessary for the functions you have chosen (§ 25 para. 2 no. 2 TDDDG, the German Telecommunications Digital Services Data Protection Act) and therefore requires no consent. The data is not transmitted to the controller or any third party. You can delete it at any time in your browser settings; the app will keep working, but your settings and favourites will be reset.</p>
+        <h4>4. No cookies, no tracking</h4>
+        <p class="hint">This app sets no cookies and uses no analytics, advertising or tracking services. There are no user accounts, no newsletter, no contact form, and no profiling or automated decision-making. Providing personal data is not required to use the app.</p>
+        <h4>5. External images and links</h4>
+        <p class="hint">Some vehicle images are loaded from manufacturer servers or Wikimedia Commons; your IP address is necessarily transmitted to the respective server (Art. 6(1)(f) GDPR, displaying the content). The same applies when you click external source links. The operators of linked sites are responsible for data processing on their sites.</p>
+        <h4>6. Contact by email</h4>
+        <p class="hint">If you contact us by email, your details are processed to handle your enquiry (Art. 6(1)(f) GDPR, where applicable (b)) and deleted once no longer required for that purpose and no statutory retention obligations apply.</p>
+        <h4>7. Recipients and disclosure</h4>
+        <p class="hint">Apart from the technical processing by GitHub and image/link destinations described in sections 2 and 5, personal data is not disclosed to third parties and is never sold.</p>
+        <h4>8. Your rights</h4>
+        <p class="hint">You have the right vis-à-vis the controller to access (Art. 15 GDPR), rectification (Art. 16 GDPR), erasure (Art. 17 GDPR), restriction of processing (Art. 18 GDPR), data portability (Art. 20 GDPR) and to object to processing based on legitimate interests (Art. 21 GDPR). A message to the email address above is sufficient. You also have the right to lodge a complaint with a data protection supervisory authority, in particular the Bavarian State Office for Data Protection Supervision (BayLfD), Promenade 18, 91522 Ansbach, Germany.</p>
+        <h4>9. Date and changes</h4>
+        <p class="hint">As of 29 December 2026. This policy will be updated if the app or the legal situation changes; the version published here applies. The German version is authoritative.</p>
       </details>
+      </div>
     </div>
   </section>
 </main>
@@ -207,6 +273,6 @@
   <button type="button" class="tab" data-tab="archive"><span class="tab-icon" aria-hidden="true">◷</span><span data-i18n="archive">Archive</span></button>
 </nav>
 
-<script src="app.js"></script>
+<script src="app.js?v=39"></script>
 </body>
 </html>
