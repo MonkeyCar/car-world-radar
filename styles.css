@@ -203,7 +203,7 @@ html[data-theme="light"] .logo-badge.has-logo.plate img{filter:none}
   backdrop-filter:blur(12px);border-top:1px solid var(--border)}
 .tab{flex:1;background:none;border:none;color:var(--muted);font:inherit;font-size:.82rem;font-weight:650;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.tab-icon{font-size:1.25rem;line-height:1}
+.tab-icon{font-size:1.25rem;line-height:1;display:inline-flex}.tab-svg{width:22px;height:22px}
 .tab.active{color:var(--accent)}
 .overlay{position:fixed;inset:0;z-index:40;background:rgba(3,6,12,.68);display:flex;align-items:flex-end;justify-content:center}
 .overlay[hidden]{display:none}
@@ -363,15 +363,15 @@ button.archive-intro{margin:0;color:var(--muted);font-size:.88rem;min-width:0}
 .chart-icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:12px;
   background:color-mix(in srgb,var(--accent) 22%,transparent);font-size:1.15rem;transform:rotate(-4deg)}
 .chart-bars{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.chart-bar-row{display:flex;align-items:center;gap:8px;min-width:0}
+.chart-bar-row{display:grid;grid-template-columns:26px 46px 84px 1fr 28px;align-items:center;gap:8px;min-width:0}
 .chart-rank{flex:none;width:26px;text-align:center;font-weight:800;color:var(--muted)}
-.chart-bar-row .logo-badge{min-width:34px}
-.chart-flag,.chart-type-icon{flex:none;font-size:1.25rem;line-height:1}
-.chart-bar-name{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:650}
-.chart-bar-track{flex:1 1 40px;min-width:28px;height:12px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.chart-bar-row .logo-badge{width:46px;overflow:hidden}.chart-bar-row .logo-badge img{max-width:100%}
+.chart-flag,.chart-type-icon{text-align:center;font-size:1.25rem;line-height:1}
+.chart-bar-name{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:650}
+.chart-bar-track{min-width:28px;height:12px;border-radius:999px;background:var(--surface-2);overflow:hidden}
 .chart-bar-fill{display:block;height:100%;border-radius:999px;animation:chart-grow .7s ease-out}
 @keyframes chart-grow{from{width:0}}
-.chart-bar-count{flex:none;min-width:24px;text-align:right}
+.chart-bar-count{min-width:24px;text-align:right}
 .chart-donut-wrap{display:flex;align-items:center;gap:16px}
 .chart-donut{flex:none;width:118px;height:118px}
 .chart-donut-num{fill:var(--text);font-size:19px;font-weight:800}
