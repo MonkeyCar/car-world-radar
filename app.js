@@ -7,7 +7,7 @@
 const I18N = {
   en: {tagline:"Upcoming car releases worldwide",demoData:"Demo data",country:"Country",manufacturer:"Manufacturer",
     clear:"Clear",allCountries:"All countries",allManufacturers:"All manufacturers",timeline:"Timeline",
-    calendar:"Calendar",charts:"Charts",chartsTitle:"🏁 Charts",chartsSub:"The next 12 months at a glance · {n} releases",chartOems:"Top 5 manufacturers",chartCountries:"Top 5 maker countries",chartDrive:"Drivetrain mix",chartTypes:"Vehicle types",chartCountdown:"Next world premiere",chartUnknown:"{n} of {total} not known yet",chartDriveNote:"Models with several drivetrains count for each. {n} of {total} not known yet.",chartDays:"Days",chartHours:"Hrs",chartMins:"Min",chartSecs:"Sec",chartToday:"Today!",chartNone:"No world premiere with a known date yet.",archive:"Archive",news:"News",newsTitle:"News of the last 7 days",newsAnnouncements:"New announcements",newsUpdates:"Updates",newsDelays:"Delays",newsDeliveries:"Deliveries",newsEmpty:"Nothing in the last 7 days.",settings:"Settings",back:"Back",today:"Today",currency:"Currency",currencyHint:"Prices show the source currency first, with your currency converted in parentheses.",ratesAsOf:"Exchange rates as of",archiveIntro:"Releases from the last 12 months",archiveEmpty:"No past releases in the archive yet. Releases move here once their release month is over.",justAdded:"Just added",updated:"Update",delayed:"Delay",releasesTab:"Releases",favouritesTab:"Favourites",favAdd:"Add to favourites",favDone:"Favourited",favEmpty:"No favourites yet. Open a release and tap \u201c☆ Add to favourites\u201d or follow its brand in the detail view.",followAdd:"Follow {brand}",followDone:"Following {brand}",followingTag:"Following",followedBrands:"Followed brands",followedBrandsHint:"Releases from followed brands appear in the Favourites tab. Follow a brand in any release\u2019s detail view.",followedNone:"No brands followed yet.",unfollow:"Unfollow {brand}",language:"Language",languageHint:"UI language. Descriptions are translated server-side into English and German.",
+    calendar:"Calendar",charts:"Charts",chartsTitle:"🏁 Charts",chartsSub:"The next 12 months at a glance · {n} releases",chartOems:"Top 5 manufacturers",chartGroups:"Top 5 groups",chartCountries:"Top 5 maker countries",chartDrive:"Drivetrain mix",chartTypes:"Vehicle types",chartCountdown:"Next world premiere",chartUnknown:"{n} of {total} not known yet",chartDriveNote:"Models with several drivetrains count for each. {n} of {total} not known yet.",chartDays:"Days",chartHours:"Hrs",chartMins:"Min",chartSecs:"Sec",chartToday:"Today!",chartNone:"No world premiere with a known date yet.",archive:"Archive",news:"News",newsTitle:"News of the last 7 days",newsAnnouncements:"New announcements",newsUpdates:"Updates",newsDelays:"Delays",newsDeliveries:"Deliveries",newsEmpty:"Nothing in the last 7 days.",settings:"Settings",back:"Back",today:"Today",currency:"Currency",currencyHint:"Prices show the source currency first, with your currency converted in parentheses.",ratesAsOf:"Exchange rates as of",archiveIntro:"Releases from the last 12 months",archiveEmpty:"No past releases in the archive yet. Releases move here once their release month is over.",justAdded:"Just added",updated:"Update",delayed:"Delay",releasesTab:"Releases",favouritesTab:"Favourites",favAdd:"Add to favourites",favDone:"Favourited",favEmpty:"No favourites yet. Open a release and tap \u201c☆ Add to favourites\u201d or follow its brand in the detail view.",followAdd:"Follow {brand}",followDone:"Following {brand}",followingTag:"Following",followedBrands:"Followed brands",followedBrandsHint:"Releases from followed brands appear in the Favourites tab. Follow a brand in any release\u2019s detail view.",followedNone:"No brands followed yet.",unfollow:"Unfollow {brand}",language:"Language",languageHint:"UI language. Descriptions are translated server-side into English and German.",
     appearance:"Appearance",dark:"Dark",light:"Light",region:"Home market / region",worldwide:"Worldwide",europe:"Europe",china:"China",northAmerica:"North America",asiaOther:"Asia (other)",
     regionHint:"Placeholder for now — later this can prioritise launches in your market and local pricing.",
     notifications:"Release notifications",notificationsHint:"Coming later: reminders for favourite brands/models (needs the native app or web push).",
@@ -32,7 +32,7 @@ const I18N = {
     dataUpdated:"Data generated",entries:"entries"},
   de: {tagline:"Kommende Auto-Releases weltweit",demoData:"Demo-Daten",country:"Land",manufacturer:"Hersteller",
     clear:"Zurücksetzen",allCountries:"Alle Länder",allManufacturers:"Alle Hersteller",timeline:"Timeline",
-    calendar:"Kalender",charts:"Charts",chartsTitle:"🏁 Charts",chartsSub:"Die nächsten 12 Monate auf einen Blick · {n} Releases",chartOems:"Top 5 Hersteller",chartCountries:"Top 5 Herstellerländer",chartDrive:"Antriebsmix",chartTypes:"Fahrzeugtypen",chartCountdown:"Nächste Weltpremiere",chartUnknown:"{n} von {total} noch unbekannt",chartDriveNote:"Modelle mit mehreren Antrieben zählen für jeden. {n} von {total} noch unbekannt.",chartDays:"Tage",chartHours:"Std.",chartMins:"Min.",chartSecs:"Sek.",chartToday:"Heute!",chartNone:"Noch keine Weltpremiere mit bekanntem Termin.",archive:"Archiv",news:"News",newsTitle:"News der letzten 7 Tage",newsAnnouncements:"Neue Ankündigungen",newsUpdates:"Updates",newsDelays:"Verschiebungen",newsDeliveries:"Auslieferungen",newsEmpty:"Nichts in den letzten 7 Tagen.",settings:"Einstellungen",back:"Zurück",today:"Heute",currency:"Währung",currencyHint:"Preise zeigen zuerst die Quellwährung, in Klammern deine Währung umgerechnet.",ratesAsOf:"Wechselkurse vom",archiveIntro:"Releases der letzten 12 Monate",archiveEmpty:"Noch keine vergangenen Releases im Archiv. Releases wechseln hierher, sobald ihr Release-Monat vorbei ist.",justAdded:"Neu hinzugefügt",updated:"Update",delayed:"Verschoben",releasesTab:"Releases",favouritesTab:"Favoriten",favAdd:"Zu Favoriten hinzufügen",favDone:"Favorit",favEmpty:"Noch keine Favoriten. Öffne ein Release und tippe in der Detailansicht auf \u201e☆ Zu Favoriten hinzufügen\u201c oder folge seiner Marke.",followAdd:"{brand} folgen",followDone:"{brand} wird gefolgt",followingTag:"Gefolgt",followedBrands:"Gefolgte Marken",followedBrandsHint:"Releases gefolgter Marken erscheinen im Favoriten-Tab. Einer Marke folgst du in der Detailansicht eines Releases.",followedNone:"Noch keiner Marke gefolgt.",unfollow:"{brand} nicht mehr folgen",language:"Sprache",languageHint:"Sprache der Oberfläche. Beschreibungen werden serverseitig auf Englisch und Deutsch übersetzt.",
+    calendar:"Kalender",charts:"Charts",chartsTitle:"🏁 Charts",chartsSub:"Die nächsten 12 Monate auf einen Blick · {n} Releases",chartOems:"Top 5 Hersteller",chartGroups:"Top 5 Konzerne",chartCountries:"Top 5 Herstellerländer",chartDrive:"Antriebsmix",chartTypes:"Fahrzeugtypen",chartCountdown:"Nächste Weltpremiere",chartUnknown:"{n} von {total} noch unbekannt",chartDriveNote:"Modelle mit mehreren Antrieben zählen für jeden. {n} von {total} noch unbekannt.",chartDays:"Tage",chartHours:"Std.",chartMins:"Min.",chartSecs:"Sek.",chartToday:"Heute!",chartNone:"Noch keine Weltpremiere mit bekanntem Termin.",archive:"Archiv",news:"News",newsTitle:"News der letzten 7 Tage",newsAnnouncements:"Neue Ankündigungen",newsUpdates:"Updates",newsDelays:"Verschiebungen",newsDeliveries:"Auslieferungen",newsEmpty:"Nichts in den letzten 7 Tagen.",settings:"Einstellungen",back:"Zurück",today:"Heute",currency:"Währung",currencyHint:"Preise zeigen zuerst die Quellwährung, in Klammern deine Währung umgerechnet.",ratesAsOf:"Wechselkurse vom",archiveIntro:"Releases der letzten 12 Monate",archiveEmpty:"Noch keine vergangenen Releases im Archiv. Releases wechseln hierher, sobald ihr Release-Monat vorbei ist.",justAdded:"Neu hinzugefügt",updated:"Update",delayed:"Verschoben",releasesTab:"Releases",favouritesTab:"Favoriten",favAdd:"Zu Favoriten hinzufügen",favDone:"Favorit",favEmpty:"Noch keine Favoriten. Öffne ein Release und tippe in der Detailansicht auf \u201e☆ Zu Favoriten hinzufügen\u201c oder folge seiner Marke.",followAdd:"{brand} folgen",followDone:"{brand} wird gefolgt",followingTag:"Gefolgt",followedBrands:"Gefolgte Marken",followedBrandsHint:"Releases gefolgter Marken erscheinen im Favoriten-Tab. Einer Marke folgst du in der Detailansicht eines Releases.",followedNone:"Noch keiner Marke gefolgt.",unfollow:"{brand} nicht mehr folgen",language:"Sprache",languageHint:"Sprache der Oberfläche. Beschreibungen werden serverseitig auf Englisch und Deutsch übersetzt.",
     appearance:"Erscheinungsbild",dark:"Dunkel",light:"Hell",region:"Heimatmarkt / Region",worldwide:"Weltweit",europe:"Europa",china:"China",northAmerica:"Nordamerika",asiaOther:"Asien (sonstige)",
     regionHint:"Noch ein Platzhalter — später können damit Launches in deinem Markt und lokale Preise priorisiert werden.",
     notifications:"Release-Benachrichtigungen",notificationsHint:"Kommt später: Erinnerungen für Lieblingsmarken/-modelle (braucht die native App oder Web-Push).",
@@ -815,6 +815,73 @@ function chartBars(rows, decorate) {
     `<span class="chart-bar-track"><span class="chart-bar-fill" style="width:${Math.max(8, Math.round(row.count / max * 100))}%;background:${CHART_COLORS[i % CHART_COLORS.length]}"></span></span>` +
     `<strong class="chart-bar-count">${fmtNum(row.count)}</strong></li>`).join("") + `</ol>`;
 }
+
+/* Konzern-Zuordnung für die Charts (2026-12-29): Marke -> Konzern.
+   Basis ist parentBrand aus assets/brands.json (Kette bis zur Wurzel),
+   ergänzt um Konzernmarken ohne parentBrand (Audi/Porsche/Skoda/SEAT
+   gehören zum VW-Konzern, Kia zu Hyundai-Kia, Daihatsu zu Toyota ...).
+   Unabhängige Tuner zählen als eigener "Konzern", Allianzen ohne
+   Mehrheitsbesitz (Renault-Nissan, Leapmotor/Stellantis-Anteil) bleiben
+   getrennt; HIMA zählt auf Timos Wunsch als eigener Konzern. */
+const GROUP_DEFS = {
+  vw: {en: "VW Group", de: "VW-Konzern", logo: "Volkswagen",
+    brands: ["Volkswagen", "Audi", "Porsche", "Skoda", "Škoda", "SEAT", "Cupra", "Bentley", "Lamborghini", "Scout"]},
+  byd: {en: "BYD", de: "BYD", logo: "BYD", brands: ["BYD"]},
+  geely: {en: "Geely", de: "Geely", logo: "Geely",
+    brands: ["Geely", "Volvo", "Lotus", "Livan"]},
+  stellantis: {en: "Stellantis", de: "Stellantis", logo: "Stellantis",
+    brands: ["Stellantis", "Citroen"]},
+  bmw: {en: "BMW Group", de: "BMW Group", logo: "BMW", brands: ["BMW"]},
+  mercedes: {en: "Mercedes-Benz Group", de: "Mercedes-Benz Group", logo: "Mercedes-Benz",
+    brands: ["Mercedes-Benz", "Mercedes"]},
+  toyota: {en: "Toyota Group", de: "Toyota-Konzern", logo: "Toyota",
+    brands: ["Toyota", "Daihatsu"]},
+  hyundaikia: {en: "Hyundai-Kia", de: "Hyundai-Kia", logo: "Hyundai",
+    brands: ["Hyundai", "Kia"]},
+  gm: {en: "General Motors", de: "General Motors", logo: "General Motors",
+    brands: ["General Motors", "GM"]},
+  ford: {en: "Ford", de: "Ford", logo: "Ford", brands: ["Ford"]},
+  saic: {en: "SAIC", de: "SAIC", logo: "SAIC", brands: ["SAIC"]},
+  chery: {en: "Chery", de: "Chery", logo: "Chery", brands: ["Chery", "Soueast"]},
+  gwm: {en: "Great Wall (GWM)", de: "Great Wall (GWM)", logo: "Great Wall",
+    brands: ["Great Wall", "GWM"]},
+  hima: {en: "HIMA", de: "HIMA", logo: "HIMA", brands: ["HIMA"]},
+  renault: {en: "Renault Group", de: "Renault Group", logo: "Renault",
+    brands: ["Renault", "Dacia"]},
+  nissan: {en: "Nissan", de: "Nissan", logo: "Nissan", brands: ["Nissan"]},
+  honda: {en: "Honda", de: "Honda", logo: "Honda", brands: ["Honda"]},
+  dongfeng: {en: "Dongfeng", de: "Dongfeng", logo: "Dongfeng", brands: ["Dongfeng"]},
+  changan: {en: "Changan", de: "Changan", logo: "Changan", brands: ["Changan"]},
+  baic: {en: "BAIC", de: "BAIC", logo: "BAIC", brands: ["BAIC"]},
+  gac: {en: "GAC", de: "GAC", logo: "Trumpchi", brands: ["GAC", "Trumpchi"]},
+  faw: {en: "FAW", de: "FAW", logo: "Hongqi", brands: ["FAW", "Hongqi"]},
+  jlr: {en: "Jaguar Land Rover", de: "Jaguar Land Rover", logo: "Land Rover",
+    brands: ["Jaguar", "Land Rover"]},
+  tata: {en: "Tata Motors", de: "Tata Motors", logo: "Tata Motors", brands: ["Tata Motors"]},
+  rimac: {en: "Rimac Group", de: "Rimac Group", logo: "Rimac", brands: ["Rimac"]},
+  nio: {en: "NIO", de: "NIO", logo: "NIO", brands: ["NIO"]},
+  suzuki: {en: "Suzuki", de: "Suzuki", logo: "Suzuki", brands: ["Suzuki"]},
+};
+const GROUP_OF_BRAND = {};
+for (const [key, def] of Object.entries(GROUP_DEFS))
+  for (const b of def.brands) GROUP_OF_BRAND[b] = key;
+function groupOf(brand) {
+  // Walk the parentBrand chain (Cupra -> SEAT -> VW, Abarth -> Fiat ->
+  // Stellantis); independent tuners stay their own group.
+  let cur = brand;
+  for (let i = 0; i < 5 && cur; i++) {
+    if (GROUP_OF_BRAND[cur]) return GROUP_OF_BRAND[cur];
+    const reg = state.brands[cur] || {};
+    if (reg.brandType === "independent_tuner") return brand;
+    cur = reg.parentBrand;
+  }
+  return brand;
+}
+function groupLabel(key) {
+  const def = GROUP_DEFS[key];
+  return def ? (state.lang === "de" ? def.de : def.en) : key;
+}
+
 function renderCharts() {
   const host = $("chartsList");
   if (!host) return;
@@ -823,6 +890,9 @@ function renderCharts() {
   if (sub) sub.textContent = t("chartsSub").replace("{n}", fmtNum(items.length));
 
   const oems = topCounts(items, (r) => r.brand);
+  const groups = topCounts(items, (r) => groupOf(r.brand))
+    .map((row) => ({...row, label: groupLabel(row.name),
+      logoBrand: (GROUP_DEFS[row.name] || {}).logo || row.name}));
   const countries = topCounts(items, (r) => r.brandCountry)
     .map((row) => ({...row, label: countryLabel(row.name)}));
 
@@ -887,6 +957,7 @@ function renderCharts() {
   host.innerHTML =
     chartCard("⏳", "chartCountdown", countdownBody, "chart-card-countdown") +
     chartCard("🏆", "chartOems", chartBars(oems, (row) => logoBadge(row.sample))) +
+    chartCard("🏢", "chartGroups", chartBars(groups, (row) => logoBadge({brand: row.logoBrand}))) +
     chartCard("🌍", "chartCountries", chartBars(countries,
       (row) => `<span class="chart-flag" aria-hidden="true">${flagFor(row.name)}</span>`)) +
     chartCard("⚡", "chartDrive", driveBody) +
