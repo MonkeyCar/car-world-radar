@@ -7,7 +7,7 @@
 const I18N = {
   en: {tagline:"Upcoming car releases worldwide",demoData:"Demo data",country:"Country",manufacturer:"Manufacturer",
     clear:"Clear",allCountries:"All countries",allManufacturers:"All manufacturers",timeline:"Timeline",
-    calendar:"Calendar",archive:"Archive",news:"News",newsTitle:"News of the last 7 days",newsAnnouncements:"New announcements",newsUpdates:"Updates",newsDelays:"Delays",newsDeliveries:"Deliveries",newsEmpty:"Nothing in the last 7 days.",settings:"Settings",back:"Back",today:"Today",currency:"Currency",currencyHint:"Prices show the source currency first, with your currency converted in parentheses.",ratesAsOf:"Exchange rates as of",archiveIntro:"Releases from the last 12 months",archiveEmpty:"No past releases in the archive yet. Releases move here once their release month is over.",justAdded:"Just added",updated:"Update",delayed:"Delay",releasesTab:"Releases",favouritesTab:"Favourites",favAdd:"Add to favourites",favDone:"Favourited",favEmpty:"No favourites yet. Open a release and tap \u201c☆ Add to favourites\u201d in its detail view.",language:"Language",languageHint:"UI language. Descriptions are translated server-side into English and German.",
+    calendar:"Calendar",archive:"Archive",news:"News",newsTitle:"News of the last 7 days",newsAnnouncements:"New announcements",newsUpdates:"Updates",newsDelays:"Delays",newsDeliveries:"Deliveries",newsEmpty:"Nothing in the last 7 days.",settings:"Settings",back:"Back",today:"Today",currency:"Currency",currencyHint:"Prices show the source currency first, with your currency converted in parentheses.",ratesAsOf:"Exchange rates as of",archiveIntro:"Releases from the last 12 months",archiveEmpty:"No past releases in the archive yet. Releases move here once their release month is over.",justAdded:"Just added",updated:"Update",delayed:"Delay",releasesTab:"Releases",favouritesTab:"Favourites",favAdd:"Add to favourites",favDone:"Favourited",favEmpty:"No favourites yet. Open a release and tap \u201c☆ Add to favourites\u201d or follow its brand in the detail view.",followAdd:"Follow {brand}",followDone:"Following {brand}",followingTag:"Following",followedBrands:"Followed brands",followedBrandsHint:"Releases from followed brands appear in the Favourites tab. Follow a brand in any release\u2019s detail view.",followedNone:"No brands followed yet.",unfollow:"Unfollow {brand}",language:"Language",languageHint:"UI language. Descriptions are translated server-side into English and German.",
     appearance:"Appearance",dark:"Dark",light:"Light",region:"Home market / region",worldwide:"Worldwide",europe:"Europe",china:"China",northAmerica:"North America",asiaOther:"Asia (other)",
     regionHint:"Placeholder for now — later this can prioritise launches in your market and local pricing.",
     notifications:"Release notifications",notificationsHint:"Coming later: reminders for favourite brands/models (needs the native app or web push).",
@@ -32,7 +32,7 @@ const I18N = {
     dataUpdated:"Data generated",entries:"entries"},
   de: {tagline:"Kommende Auto-Releases weltweit",demoData:"Demo-Daten",country:"Land",manufacturer:"Hersteller",
     clear:"Zurücksetzen",allCountries:"Alle Länder",allManufacturers:"Alle Hersteller",timeline:"Timeline",
-    calendar:"Kalender",archive:"Archiv",news:"News",newsTitle:"News der letzten 7 Tage",newsAnnouncements:"Neue Ankündigungen",newsUpdates:"Updates",newsDelays:"Verschiebungen",newsDeliveries:"Auslieferungen",newsEmpty:"Nichts in den letzten 7 Tagen.",settings:"Einstellungen",back:"Zurück",today:"Heute",currency:"Währung",currencyHint:"Preise zeigen zuerst die Quellwährung, in Klammern deine Währung umgerechnet.",ratesAsOf:"Wechselkurse vom",archiveIntro:"Releases der letzten 12 Monate",archiveEmpty:"Noch keine vergangenen Releases im Archiv. Releases wechseln hierher, sobald ihr Release-Monat vorbei ist.",justAdded:"Neu hinzugefügt",updated:"Update",delayed:"Verschoben",releasesTab:"Releases",favouritesTab:"Favoriten",favAdd:"Zu Favoriten hinzufügen",favDone:"Favorit",favEmpty:"Noch keine Favoriten. Öffne ein Release und tippe in der Detailansicht auf \u201e☆ Zu Favoriten hinzufügen\u201c.",language:"Sprache",languageHint:"Sprache der Oberfläche. Beschreibungen werden serverseitig auf Englisch und Deutsch übersetzt.",
+    calendar:"Kalender",archive:"Archiv",news:"News",newsTitle:"News der letzten 7 Tage",newsAnnouncements:"Neue Ankündigungen",newsUpdates:"Updates",newsDelays:"Verschiebungen",newsDeliveries:"Auslieferungen",newsEmpty:"Nichts in den letzten 7 Tagen.",settings:"Einstellungen",back:"Zurück",today:"Heute",currency:"Währung",currencyHint:"Preise zeigen zuerst die Quellwährung, in Klammern deine Währung umgerechnet.",ratesAsOf:"Wechselkurse vom",archiveIntro:"Releases der letzten 12 Monate",archiveEmpty:"Noch keine vergangenen Releases im Archiv. Releases wechseln hierher, sobald ihr Release-Monat vorbei ist.",justAdded:"Neu hinzugefügt",updated:"Update",delayed:"Verschoben",releasesTab:"Releases",favouritesTab:"Favoriten",favAdd:"Zu Favoriten hinzufügen",favDone:"Favorit",favEmpty:"Noch keine Favoriten. Öffne ein Release und tippe in der Detailansicht auf \u201e☆ Zu Favoriten hinzufügen\u201c oder folge seiner Marke.",followAdd:"{brand} folgen",followDone:"{brand} wird gefolgt",followingTag:"Gefolgt",followedBrands:"Gefolgte Marken",followedBrandsHint:"Releases gefolgter Marken erscheinen im Favoriten-Tab. Einer Marke folgst du in der Detailansicht eines Releases.",followedNone:"Noch keiner Marke gefolgt.",unfollow:"{brand} nicht mehr folgen",language:"Sprache",languageHint:"Sprache der Oberfläche. Beschreibungen werden serverseitig auf Englisch und Deutsch übersetzt.",
     appearance:"Erscheinungsbild",dark:"Dunkel",light:"Hell",region:"Heimatmarkt / Region",worldwide:"Weltweit",europe:"Europa",china:"China",northAmerica:"Nordamerika",asiaOther:"Asien (sonstige)",
     regionHint:"Noch ein Platzhalter — später können damit Launches in deinem Markt und lokale Preise priorisiert werden.",
     notifications:"Release-Benachrichtigungen",notificationsHint:"Kommt später: Erinnerungen für Lieblingsmarken/-modelle (braucht die native App oder Web-Push).",
@@ -70,6 +70,7 @@ const state = {
   currentTab: "timeline", settingsOpen: false,
   listTab: "releases", // timeline segmented tabs: releases | favourites
   favourites: loadFavourites(), // Set of release ids, on-device only
+  followedBrands: loadFollowedBrands(), // Set of brand names, on-device only
   detailId: null,
 };
 /* Favourites: ids starred in the detail view only (list cards stay
@@ -85,6 +86,23 @@ function toggleFavourite(id) {
   if (state.favourites.has(id)) state.favourites.delete(id);
   else state.favourites.add(id);
   try { localStorage.setItem("cwr-favourites", JSON.stringify([...state.favourites])); } catch {}
+}
+/* Brand-follow (2026-12-29): discreet — toggle only in the detail
+   view next to the favourite button, removable chips in the
+   Favourites tab + Settings. Followed-brand releases join the
+   Favourites tab with a subtle tag; cards otherwise stay calm. */
+function loadFollowedBrands() {
+  try {
+    const names = JSON.parse(localStorage.getItem("cwr-followed-brands") || "[]");
+    return new Set(Array.isArray(names) ? names.filter((x) => typeof x === "string" && x) : []);
+  } catch { return new Set(); }
+}
+function isFollowedBrand(r) { return state.followedBrands.has(r.brand); }
+function inFavourites(r) { return isFavourite(r) || isFollowedBrand(r); }
+function toggleFollowBrand(brand) {
+  if (state.followedBrands.has(brand)) state.followedBrands.delete(brand);
+  else state.followedBrands.add(brand);
+  try { localStorage.setItem("cwr-followed-brands", JSON.stringify([...state.followedBrands])); } catch {}
 }
 const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k;
 const $ = (id) => document.getElementById(id);
@@ -527,7 +545,11 @@ function cardDot(r) {
 function filtered(scope = "current") {
   return state.releases.filter((r) => {
     const where = archiveState(r);
-    if (scope === "archive" ? where !== "archive" : where !== "current") return false;
+    // Favourites scope: current + archive (archived favourites stay
+    // visible, 2026-12-29); explicit favourites even beyond 12 months.
+    if (scope === "archive" ? where !== "archive"
+        : scope === "favourites" ? !(where !== "older" || isFavourite(r))
+        : where !== "current") return false;
     return (!state.country || r.brandCountry === state.country) &&
       (!state.brand || r.brand === state.brand) && matchesKindPhase(r);
   });
@@ -555,46 +577,40 @@ function calTile(r, d, isTba, vague) {
 }
 
 /* ---------- Timeline ---------- */
-function renderTimeline() {
-  const list = $("timelineList");
-  const base = filtered();
-  const favCount = base.filter(isFavourite).length;
-  // Segmented tabs replace the old "58 Releases" count line; counts
-  // follow the active filters / New-pill so tabs never promise more
-  // than the list below them shows.
-  $("releasesTabCount").textContent = fmtNum(base.length);
-  $("favouritesTabCount").textContent = fmtNum(favCount);
-  for (const [id, key] of [["listTabReleases", "releases"], ["listTabFavourites", "favourites"]]) {
-    const btn = $(id), active = state.listTab === key;
-    btn.classList.toggle("active", active);
-    btn.setAttribute("aria-selected", String(active));
-  }
-  const items = (state.listTab === "favourites" ? base.filter(isFavourite) : base).slice().sort((a, b) =>
-    (a.releaseDate.precision === "tba") - (b.releaseDate.precision === "tba") ||
-    a.releaseDate.start.localeCompare(b.releaseDate.start) ||
-    String(a.releaseDate.end || "").localeCompare(String(b.releaseDate.end || "")) ||
-    String(a.releaseDate.label || "").localeCompare(String(b.releaseDate.label || "")) ||
-    a.brand.localeCompare(b.brand));
-  $("timelineStatus").textContent = "";
-  if (!items.length) {
-    const empty = state.listTab === "favourites" && !state.releases.some(isFavourite)
-      ? t("favEmpty") : t("noResults");
-    list.innerHTML = `<p class="empty">${esc(empty)}</p>`; return;
-  }
+function followingTag(r) {
+  // Subtle marker only where it explains presence: followed-brand
+  // entries in the Favourites tab that are not starred themselves.
+  return state.listTab === "favourites" && isFollowedBrand(r) && !isFavourite(r)
+    ? `<span class="pill following-tag">${esc(t("followingTag"))}</span>` : "";
+}
+function cardHtml(r) {
+  const det = r.details || {};
+  return `<button type="button" class="release-card${isJustAdded(r) ? " is-just-added" : ""}" id="release-${esc(r.id)}" data-release-id="${esc(r.id)}">${cardDot(r)}
+      ${thumbHtml(r)}
+      <span class="card-body">
+        ${brandRow(r)}
+        <span class="card-model">${esc(r.model)}</span>
+        <span class="card-meta">${followingTag(r)}${justAddedBadge(r)}${updateBadge(r)}${kindBadge(r)}${phaseBadge(r)}${variantBadge(r)}${confidenceBadge(r)}${det.vehicleType ? `<span class="pill">${esc(vehicleTypeLabel(det.vehicleType))}</span>` : ""}${det.drivetrain ? `<span class="pill">${esc(drivetrainLabel(det.drivetrain, true))}</span>` : ""}${det.seats ? `<span class="pill">${esc(det.seats)} ${esc(t("seatUnit"))}</span>` : ""}${det.powerPs ? `<span class="pill">${esc(fmtNum(det.powerPs))} PS</span>` : ""}${r.isDemo ? `<span class="pill">${esc(t("demoData"))}</span>` : ""}</span>
+      </span></button>`;
+}
+const byReleaseAsc = (a, b) =>
+  (a.releaseDate.precision === "tba") - (b.releaseDate.precision === "tba") ||
+  a.releaseDate.start.localeCompare(b.releaseDate.start) ||
+  String(a.releaseDate.end || "").localeCompare(String(b.releaseDate.end || "")) ||
+  String(a.releaseDate.label || "").localeCompare(String(b.releaseDate.label || "")) ||
+  a.brand.localeCompare(b.brand);
+/* Current entries grouped like the Timeline (period identity, not
+   start alone: Q1 / H1 / January all start 1 Jan, different groups). */
+function groupedCurrentHtml(items) {
   let html = "", lastKey = null;
   for (const r of items) {
     const isTba = r.releaseDate.precision === "tba";
-    // Group by period identity, not start alone: Q1 / H1 / January /
-    // Early 2027 all start 1 Jan but are different groups.
     const key = isTba ? "tba"
       : [r.releaseDate.start, r.releaseDate.precision, r.releaseDate.label].join("|");
     if (key !== lastKey) {
       if (lastKey !== null) html += "</div>";
       const d = parseDate(r.releaseDate.start);
       const vague = r.releaseDate.precision !== "day";
-      // Exact day: tile (month+day) + year is enough, week at right.
-      // Vague period: period label, month range at right (no week —
-      // a quarter starting 1 Jan is not "Week 53").
       const title = isTba ? t("announcedTba")
         : vague ? dateLabel(r.releaseDate.label) : String(d.getFullYear());
       const right = isTba ? "" : vague ? periodRange(r)
@@ -603,16 +619,84 @@ function renderTimeline() {
         (right ? `<span class="cw">${esc(right)}</span>` : "") + `</div>`;
       lastKey = key;
     }
-    const det = r.details || {};
-    html += `<button type="button" class="release-card${isJustAdded(r) ? " is-just-added" : ""}" id="release-${esc(r.id)}" data-release-id="${esc(r.id)}">${cardDot(r)}
-      ${thumbHtml(r)}
-      <span class="card-body">
-        ${brandRow(r)}
-        <span class="card-model">${esc(r.model)}</span>
-        <span class="card-meta">${justAddedBadge(r)}${updateBadge(r)}${kindBadge(r)}${phaseBadge(r)}${variantBadge(r)}${confidenceBadge(r)}${det.vehicleType ? `<span class="pill">${esc(vehicleTypeLabel(det.vehicleType))}</span>` : ""}${det.drivetrain ? `<span class="pill">${esc(drivetrainLabel(det.drivetrain, true))}</span>` : ""}${det.seats ? `<span class="pill">${esc(det.seats)} ${esc(t("seatUnit"))}</span>` : ""}${det.powerPs ? `<span class="pill">${esc(fmtNum(det.powerPs))} PS</span>` : ""}${r.isDemo ? `<span class="pill">${esc(t("demoData"))}</span>` : ""}</span>
-      </span></button>`;
+    html += cardHtml(r);
   }
-  list.innerHTML = html + "</div>";
+  return html ? html + "</div>" : "";
+}
+/* Past entries grouped by month, newest first (Archive order). */
+function groupedArchiveHtml(items) {
+  const sorted = items.slice().sort((a, b) =>
+    String(b.releaseDate.end || b.releaseDate.start).localeCompare(String(a.releaseDate.end || a.releaseDate.start)) ||
+    b.releaseDate.start.localeCompare(a.releaseDate.start) || a.brand.localeCompare(b.brand));
+  let html = "", lastKey = null;
+  for (const r of sorted) {
+    const end = parseDate(r.releaseDate.end || r.releaseDate.start);
+    const key = `${end.getFullYear()}-${end.getMonth()}`;
+    if (key !== lastKey) {
+      if (lastKey !== null) html += "</div>";
+      const title = end.toLocaleDateString(state.lang === "de" ? "de-DE" : "en-GB", {month:"long", year:"numeric"});
+      html += `<div class="day-group"><div class="day-header">${calTile(r, end, false, true)}<h2>${esc(title)}</h2></div>`;
+      lastKey = key;
+    }
+    html += cardHtml(r);
+  }
+  return html ? html + "</div>" : "";
+}
+/* Removable chips for followed brands (Favourites tab + Settings). */
+function followedChipsHtml() {
+  return [...state.followedBrands].sort().map((brand) =>
+    `<button type="button" class="chip followed-chip" data-unfollow="${esc(brand)}" aria-label="${esc(t("unfollow").replace("{brand}", brand))}">${esc(brand)} <span aria-hidden="true">✕</span></button>`).join("");
+}
+function bindUnfollowChips(host) {
+  host.querySelectorAll("[data-unfollow]").forEach((el) =>
+    el.addEventListener("click", () => {
+      toggleFollowBrand(el.dataset.unfollow);
+      renderTimeline(); renderFollowedBrands();
+    }));
+}
+function renderFollowedBrands() {
+  const host = $("followedBrandsList");
+  if (!host) return;
+  host.innerHTML = state.followedBrands.size
+    ? `<div class="chip-row followed-row">${followedChipsHtml()}</div>`
+    : `<p class="hint">${esc(t("followedNone"))}</p>`;
+  bindUnfollowChips(host);
+}
+function renderTimeline() {
+  const list = $("timelineList");
+  const base = filtered();
+  const favBase = filtered("favourites").filter(inFavourites);
+  // Counts follow the active filters so tabs never promise more
+  // than the list below them shows.
+  $("releasesTabCount").textContent = fmtNum(base.length);
+  $("favouritesTabCount").textContent = fmtNum(favBase.length);
+  for (const [id, key] of [["listTabReleases", "releases"], ["listTabFavourites", "favourites"]]) {
+    const btn = $(id), active = state.listTab === key;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", String(active));
+  }
+  $("timelineStatus").textContent = "";
+  if (state.listTab === "favourites") {
+    // Current first (Timeline order), then archived favourites /
+    // followed-brand releases under an Archive divider (2026-12-29:
+    // archived favourites stay visible; tags show released vs not).
+    const current = favBase.filter((r) => archiveState(r) === "current").sort(byReleaseAsc);
+    const past = favBase.filter((r) => archiveState(r) !== "current");
+    const chips = state.followedBrands.size
+      ? `<div class="chip-row followed-row">${followedChipsHtml()}</div>` : "";
+    if (!current.length && !past.length) {
+      const empty = !state.releases.some(inFavourites) ? t("favEmpty") : t("noResults");
+      list.innerHTML = chips + `<p class="empty">${esc(empty)}</p>`;
+    } else {
+      list.innerHTML = chips + groupedCurrentHtml(current) +
+        (past.length ? `<h3 class="fav-archive-title">${esc(t("archive"))}</h3>` + groupedArchiveHtml(past) : "");
+    }
+    bindUnfollowChips(list);
+  } else {
+    const items = base.slice().sort(byReleaseAsc);
+    if (!items.length) { list.innerHTML = `<p class="empty">${esc(t("noResults"))}</p>`; return; }
+    list.innerHTML = groupedCurrentHtml(items);
+  }
   list.querySelectorAll("[data-release-id]").forEach((el) =>
     el.addEventListener("click", () => openDetail(el.dataset.releaseId)));
 }
@@ -831,7 +915,7 @@ function openDetail(id) {
     ${brandClassLabel(r) ? `<p class="brand-class brand-class-${esc(brandClass(r).type)}">${esc(brandClassLabel(r))}${brandClass(r).note && brandClass(r).note[state.lang] && brandClass(r).note[state.lang] !== brandClassLabel(r) ? ` <span class="hint">${esc(brandClass(r).note[state.lang])}</span>` : ""}</p>` : ""}
     <h2 id="detailTitle">${esc(r.model)}</h2>
     <p><strong>${esc(dateLabel(r.releaseDate.label))}</strong>${announced}</p>
-    <p class="detail-fav-row"><button type="button" class="fav-btn${isFavourite(r) ? " active" : ""}" id="detailFavBtn" aria-pressed="${isFavourite(r)}"><span aria-hidden="true">${isFavourite(r) ? "★" : "☆"}</span> ${esc(t(isFavourite(r) ? "favDone" : "favAdd"))}</button></p>
+    <p class="detail-fav-row"><button type="button" class="fav-btn${isFavourite(r) ? " active" : ""}" id="detailFavBtn" aria-pressed="${isFavourite(r)}"><span aria-hidden="true">${isFavourite(r) ? "★" : "☆"}</span> ${esc(t(isFavourite(r) ? "favDone" : "favAdd"))}</button><button type="button" class="fav-btn follow-btn${isFollowedBrand(r) ? " active" : ""}" id="detailFollowBtn" aria-pressed="${isFollowedBrand(r)}"><span aria-hidden="true">${isFollowedBrand(r) ? "✓" : "+"}</span> ${esc(t(isFollowedBrand(r) ? "followDone" : "followAdd").replace("{brand}", r.brand))}</button></p>
     ${r.eventName ? `<p class="detail-event">🎪 ${esc(t("eventPremiere"))}: ${esc(r.eventName)}${r.eventCity ? ` (${esc(r.eventCity)})` : ""}</p>` : ""}
     ${(r.releaseKind || r.confidence || pLabel || r.variantKind) ? `<p class="detail-kind">${kindBadge(r)}${pBadge}${r.releaseKind ? `<span>${esc(kindLabel(r))}</span>` : ""}${pLabel && !pBadge ? `<span class="detail-phase">${esc(pLabel)}</span>` : ""}${variantBadge(r)}${r.variantKind ? `<span>${esc(variantLabel(r))}</span>` : ""}${confidenceBadge(r)}</p>` : ""}
     ${r.isDemo ? `<p class="hint">⚠ ${esc(t("demoNote"))}</p>` : ""}
@@ -845,6 +929,14 @@ function openDetail(id) {
     btn.setAttribute("aria-pressed", String(active));
     btn.innerHTML = `<span aria-hidden="true">${active ? "★" : "☆"}</span> ${esc(t(active ? "favDone" : "favAdd"))}`;
     renderTimeline(); // tab counts / favourites list behind the sheet
+  });
+  $("detailFollowBtn").addEventListener("click", () => {
+    toggleFollowBrand(r.brand);
+    const btn = $("detailFollowBtn"), active = isFollowedBrand(r);
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+    btn.innerHTML = `<span aria-hidden="true">${active ? "✓" : "+"}</span> ${esc(t(active ? "followDone" : "followAdd").replace("{brand}", r.brand))}`;
+    renderTimeline(); renderFollowedBrands();
   });
   $("detailOverlay").hidden = false;
   $("detailClose").focus();
@@ -898,7 +990,7 @@ function fillFilters() {
     kindChipRow(`filterKind${view}`);
   }
 }
-function applyFilters() { fillFilters(); updateFilterToggle(); renderNews(); renderTimeline(); renderCalendar(); renderArchive(); }
+function applyFilters() { fillFilters(); updateFilterToggle(); renderNews(); renderTimeline(); renderCalendar(); renderArchive(); renderFollowedBrands(); }
 function switchTab(name) {
   state.currentTab = name;
   state.settingsOpen = false;
