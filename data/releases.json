@@ -476,10 +476,10 @@
       "brandCountry": "China",
       "model": "Ti7",
       "releaseDate": {
-        "start": "2026-11-11",
-        "end": "2026-11-11",
-        "precision": "day",
-        "label": "11 November 2026",
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "precision": "year",
+        "label": "2027",
         "originalText": "BYD insiste em ‘clone’ do Defender mesmo proibido na União Europeia e processado na Austrália. A guerra entre BYD e Land Rover esquenta a cada país em que o  BYD Ti7  é lançado. Acusado de copiar o Defender, o SUV chinês está proibido na União Europeia e agora virou alvo de um processo na Austrália. \n A Jaguar Land Rover (JLR) acionou o Tribunal Federal australiano na sexta-feira (18) para barrar o modelo. Dois dias depois, a BYD dobrou a aposta: confirmou que o Ti7 estreia por lá em fevereiro. \n A briga também interessa ao Brasil. Isso porque a BYD promete lançar o SUV aqui em 2027 por cerca de R$ 450 mil, pouco mais da metade do que custa um Defender 110 (R$ 844 mil). \n Por que a Land Rover quer barrar o BYD Ti7 \n Na Austrália, a JLR alega que o visual do Ti7 pode confundir o comprador. Por isso, recorreu à lei local de defesa do consumidor. \n A BYD, por sua vez, rejeita “categoricamente” a acusação. Segundo a montadora, o carro é fruto de um projeto próprio e independente. \n     Land Rover Defender 90 (Foto: Land Rover | Divulgação)  \n A guerra, round a round \n Tudo começou em agosto, quando oficiais de justiça  apreenderam arquivos em escritórios da BYD  na Holanda. A JLR suspeitava que a rival havia desmontado um Defender para criar o Ti7. \n O primeiro round foi da BYD. Em 11 de novembro, o Tribunal de Haia  mandou a JLR destruir o material , por entender que ele não era necessário para provar a suposta cópia. \n Nove dias depois, porém, veio o golpe mais duro contra a chinesa. O mesmo tribunal concluiu que o Ti7 viola o desenho registrado do Defender e  proibiu o"
       },
       "imageUrl": null,
@@ -498,7 +498,7 @@
         }
       ],
       "isDemo": false,
-      "releaseKind": null,
+      "releaseKind": "market_premiere",
       "market": {
         "code": "BR",
         "label": "Brazil"
@@ -514,8 +514,8 @@
         "vehicleType": "SUV"
       },
       "description": {
-        "en": "BYD Ti7 (SUV), announced for 11 November 2026. No further details are known yet.",
-        "de": "BYD Ti7 (SUV), angekündigt für 11 November 2026. Weitere Details sind noch nicht bekannt.",
+        "en": "BYD promises to launch the Ti7 SUV in Brazil in 2027 for around R$ 450,000.",
+        "de": "BYD will den SUV Ti7 2027 in Brasilien für rund 450.000 R$ auf den Markt bringen.",
         "original": "BYD insiste em ‘clone’ do Defender mesmo proibido na União Europeia e processado na Austrália. A guerra entre BYD e Land Rover esquenta a cada país em que o BYD Ti7 é lançado. Acusado de copiar o Defender, o SUV chinês está proibido na União Europeia e agora virou alvo de um processo na Austrália. A Jaguar Land Rover (JLR) acionou o Tribunal Federal australiano na sexta-feira (18) para barrar o modelo. Dois dias depois, a BYD dobrou a aposta: confirmou que o Ti7 estreia por lá em fevereiro. A briga também interessa ao Brasil. Isso porque a BYD promete lançar o SUV aqui em 2027 por cerca de R$ 450 mil, pouco mais da metade do que custa um Defender 110 (R$ 844 mil). Por que a Land Rover quer barrar o BYD Ti7 Na Austrália, a JLR alega que o visual do Ti7 pode confundir o comprador. Por isso, recorreu à lei local de defesa do consumidor.",
         "sourceLang": "pt",
         "method": "template",
@@ -2033,7 +2033,7 @@
         "end": "2027-12-31",
         "precision": "year",
         "label": "2027",
-        "originalText": "BYD seeks Aussie buyers for Ti7 despite legal action from Jaguar Land Rover. BYD  is forging ahead with the Australian launch of its  Ti7  plug-in hybrid (PHEV) SUV, despite Jaguar Land Rover (JLR) seeking court orders to prevent its sale over alleged similarities to the  Land Rover Defender .  The Chinese automaker opened expressions of interest (EOI) for the Ti7 over the weekend, inviting prospective buyers to get in touch ahead of sales commencing in mid-February 2027.  The move comes just days after JLR initiated legal proceedings “to prevent the further misleading promotion and the sale of the alleged copycat”, according to local communications firm Patterson Advisory.  The company said JLR has filed a claim “for misleading conduct under the Australian Consumer Law and passing off”.  “JLR continues to invest in creativity and innovation. We protect our intellectual property and take legal action when necessary,” a spokesperson for JLR Australia previously told  CarExpert .      BYD Australia has since spoken out in defence of its big, boxy new SUV and by extension the designers behind it.  “BYD categorically rejects any suggestion that the BYD Ti 7 infringes Jaguar Land Rover’s intellectual property rights,\" said a BYD Australia spokesperson in a statement.  “The BYD Ti 7 is the result of our own independent design work. We stand firmly behind our designers, their creativity and the originality of their work.  “We have consistently stated that we would pursue every legal avenue available to defend our position. That is precisely what we are doing"
+        "originalText": "내년 초 국내 출시할 BYD 준대형 SUV Ti7..디펜더 모방 소송으로 급제동?. BYD코리아가 2027년 초 출시할 준대형 SUV Ti7(중국명 팡청바오 타이7)이 유럽에서 진행되고 있는 디펜더 디자인 모방 소송으로 한국에도 영향을 줄 것으로 보여 이목을 끌고 있다. BYD코리아는 지난 11월 Ti7 한국 배출가스·소음 인증을 마치고 내년 초 시판을 위해 마지막 인증을 준비하고 있다. Ti7은 순수 전기차와 DM-I PHEV 파워트레인 두 가지 모델이 있다. 전기차 버전이 먼저 내년 상반기 나오고 PHEV 모델은 나중에 추가될 것으로 보인다. BYD는 이미 올해 국내에서 씨라이언 6 DM-I를 통해 PHEV 검"
       },
       "imageUrl": "assets/photos/crawl-ba8a7c3c6b7f.jpg",
       "imageSource": "Fangchengbao",
@@ -2048,10 +2048,6 @@
         {
           "name": "CarGuy Korea",
           "url": "https://www.carguy.kr/news/articleView.html?idxno=62566"
-        },
-        {
-          "name": "CarExpert",
-          "url": "https://www.carexpert.com.au/car-news/byd-seeks-aussie-buyers-for-ti7-despite-legal-action-from-jaguar-land-rover"
         }
       ],
       "isDemo": false,

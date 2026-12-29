@@ -3193,8 +3193,8 @@ _WORLD_PREMIERE_TERMS = [
 ]
 # (aliases, code, label) — aliases matched case-insensitively.
 _MARKETS = [
-    (["south korea", "korea", "한국", "대한민국"], "KR", "South Korea"),
-    (["australia", "australien"], "AU", "Australia"),
+    (["south korea", "korea", "korean", "한국", "대한민국"], "KR", "South Korea"),
+    (["australia", "australian", "australien", "aussie"], "AU", "Australia"),
     (["malaysia"], "MY", "Malaysia"),
     (["canada", "kanada", "canadian"], "CA", "Canada"),
     (["middle east", "naher osten", "nahen osten"], "ME", "Middle East"),
@@ -3214,7 +3214,7 @@ _MARKETS = [
     (["spain", "spanien", "españa"], "ES", "Spain"),
     (["italy", "italien", "italia"], "IT", "Italy"),
     (["india", "indien"], "IN", "India"),
-    (["brazil", "brasilien", "brasil"], "BR", "Brazil"),
+    (["brazil", "brazilian", "brasilien", "brasil"], "BR", "Brazil"),
     (["thailand"], "TH", "Thailand"),
     (["vietnam"], "VN", "Vietnam"),
     (["indonesia", "indonesien"], "ID", "Indonesia"),
@@ -4302,7 +4302,7 @@ def fetch_article_date(item: dict, reference=None,
         window = text[max(0, m.start() - 200):m.end() + 200]
         if terms and not any(t.lower() in window.lower() for t in terms):
             continue  # unrelated date elsewhere on the page
-        found = normalize_date(window, reference)
+        found = normalize_date(strip_legal_sentences(window), reference)
         if found and found["precision"] != "year":
             ref = reference or datetime.now(timezone.utc).date()
             start = found["start"]
@@ -4316,6 +4316,21 @@ def fetch_article_date(item: dict, reference=None,
             if ref.isoformat() <= start <= horizon.isoformat():
                 return found
     return None
+
+
+_LEGAL_TERMS = ("lawsuit", "court", "tribunal", "legal action",
+                "legal proceedings", "processo", "gericht", "klage",
+                "소송", "法院", "诉讼")
+
+
+def strip_legal_sentences(text: str) -> str:
+    """Drop legal/lawsuit sentences before date extraction: a court date
+    is not a release date (BYD Ti7 Brazil took the 11 Nov Hague ruling
+    date; the launch promise 'in 2027' was in another sentence)."""
+    parts = re.split(r"(?<=[.!?。])\s+|\n+", text or "")
+    kept = [p for p in parts
+            if not any(t in p.lower() for t in _LEGAL_TERMS)]
+    return " ".join(kept) if kept else (text or "")
 
 
 def _sane_release_date(release_date: dict | None, snippet: str,
@@ -4439,7 +4454,7 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
             snippet = f"{item['title']}. {item['summary']}"
             published = parse_published(item.get("published"))
             release_date = _sane_release_date(
-                normalize_date(snippet, published)
+                normalize_date(strip_legal_sentences(snippet), published)
                 or llm_fallback.normalize_with_llm(snippet),
                 snippet, published)
             # Auto-show date anchor: "debuts at Auto Shanghai" without a

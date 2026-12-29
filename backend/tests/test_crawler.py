@@ -3259,3 +3259,30 @@ class TestWikimediaYearEvidence(unittest.TestCase):
         audit = crawler.audit_wikimedia_photos(
             [releases[1]], fetch_json_fn=fetch)
         self.assertEqual(audit, [])
+
+
+class TestTi7LegalAndMarketGuards20261229(unittest.TestCase):
+    """BYD Ti7: Hague court date became the Brazil release date, and the
+    Australian launch (no market detected) merged into the KR entry."""
+
+    def test_court_date_not_release_date(self):
+        from datetime import date
+        text = ("BYD promete lançar o SUV aqui em 2027 por cerca de "
+                "R$ 450 mil. Em 11 de novembro, o Tribunal de Haia "
+                "mandou a JLR destruir o material.")
+        found = crawler.normalize_date(
+            crawler.strip_legal_sentences(text), date(2026, 12, 28))
+        # The 11 Nov court date must not surface; a bare year may stay
+        # unextracted (TBA fallback) or come back as 2027 year precision.
+        self.assertTrue(found is None or
+                        (found["start"], found["precision"])
+                        == ("2027-01-01", "year"))
+
+    def test_australian_launch_attributes_au_not_source_country(self):
+        kind, market = crawler.classify_release(
+            "BYD seeks Aussie buyers for Ti7",
+            "BYD is forging ahead with the Australian launch of its "
+            "Ti7 SUV, sales commencing in mid-February 2027.",
+            "South Korea")
+        self.assertEqual((kind, market["code"]),
+                         ("market_premiere", "AU"))
