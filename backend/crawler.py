@@ -2726,6 +2726,11 @@ _NON_MODEL_WORDS = {
     # real model GV90 was named in the summary).
     "is", "are", "was", "were", "already", "building", "builds",
     "built", "its", "it", "this", "that",
+    # Announcement verbs / attribution (2026-12-29: "Mercedes-Benz
+    # Confirms 5 Launches ..." became model "Confirms 5" instead of
+    # the GLB named in the summary; "Ferrari Enzo Designer Has a New
+    # Supercar" became "Enzo Designer" instead of Kode28).
+    "confirms", "confirm", "confirmed", "designer", "designers",
 }
 # Clause starters: everything from here on is headline, not model name.
 _CLAUSE_CUT = re.compile(
@@ -2867,6 +2872,17 @@ _NATIVE_MODEL_ALIASES = {
     "سفیر": "Safir", "سورن": "Soren", "رانا": "Rana",
     "فرانتلندر": "Frontlander", "کرولا": "Corolla",
 }
+_VERB_LEADERS = {
+    "confirms", "confirm", "confirmed", "is", "are", "was", "were",
+    "already", "building", "builds", "designer", "designers",
+    "announces", "presents", "introduces", "shows", "brings",
+    "opens", "makes", "takes", "goes", "gets", "has", "have", "will",
+}
+_GENERIC_DESCRIPTORS = {
+    "city", "car", "cars", "vehicle", "vehicles", "entry-level",
+    "entry", "level", "small", "compact", "affordable", "cheapest",
+    "budget", "family", "luxury", "sports", "sport",
+}
 # Words that mark a string as a headline fragment, not a model name:
 # launch verbs, roundup vocabulary and generic descriptors in the feed
 # languages. ("Concept" is allowed as a trailing word: "SxS Concept".)
@@ -2981,6 +2997,15 @@ def _clean_model(model: str, brand: str = "") -> str:
         return ""  # bare lowercase word is prose, not a model (BMW i3 ok)
     if all(w in _NON_MODEL_WORDS for w in lowered):
         return ""
+    if lowered[0] in _VERB_LEADERS:
+        return ""  # verb-led headline fragment ("Confirms 5" after
+        # the clause cut removed "Launches At ...", 2026-12-29)
+    if len(words) > 1 and all(
+            w in _NON_MODEL_WORDS or w in _GENERIC_DESCRIPTORS
+            for w in lowered):
+        return ""  # descriptor phrase, not a name ("electric city
+        # car" for the VW ID. Up, 2026-12-29); a single descriptor word
+        # can be a real model (Honda City), a phrase of them cannot.
     return s
 
 
@@ -3104,6 +3129,18 @@ def model_from_title(title: str, brand: str, summary: str = "") -> str:
     specific = _specific_model(t, brand)
     if specific:
         return specific
+
+    # "<Brand> <OldModel> Designer Has a New Supercar Coming": the
+    # brand/model in the headline are attribution, the announced car
+    # is the code named in the summary ("Ferrari Enzo Designer ..."
+    # -> Kode28, 2026-12-29). Earliest strong code wins (later codes
+    # are the designer's earlier cars, e.g. Kode57).
+    if re.search(r"\bdesigner\b", t, re.IGNORECASE) and summary:
+        codes = [(pos, _clean_model(cand, brand))
+                 for score, pos, cand in _model_candidates(summary)
+                 if score >= 85 and _clean_model(cand, brand)]
+        if codes:
+            return min(codes)[1][:40]
 
     # Best explicit model pattern in the title; candidates must clean,
     # and short tokens near the brand mention are preferred.
@@ -5093,10 +5130,17 @@ def gate_violations(entry: dict, sources: list[dict] | None = None,
         if detected is None:
             violations.append("brand-undetectable")
         elif detected[0] != entry.get("brand") and not (
-                entry.get("brand") in ("Nevo", "Deepal")
-                and detected[0] == "Changan"):
-            # Nevo/Deepal are Changan sub-brands; headlines naming
-            # the parent first are correct attribution.
+                (entry.get("brand") in ("Nevo", "Deepal")
+                 and detected[0] == "Changan")
+                or (entry.get("brand") == "Mercedes-AMG"
+                    and detected[0] == "Mercedes-Benz")
+                or (entry.get("brand") == "Ken Okuyama Design"
+                    and detected[0] == "Ferrari")):
+            # Nevo/Deepal are Changan sub-brands, Mercedes-AMG the
+            # performance sub-brand, Ken Okuyama Design an independent
+            # studio whose headlines name Ferrari (Enzo designer);
+            # headlines naming the parent first are correct
+            # attribution (2026-12-29).
             violations.append(f"brand-mismatch:{detected[0]}")
     return violations
 

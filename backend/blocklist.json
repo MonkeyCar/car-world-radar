@@ -430,6 +430,16 @@
    "id": "crawl-ff52f60c9db8",
    "reason": "duplicate Mahindra Beacon 11 Jan 2027 (headline fragment 'Beacon Teased', merged into kept entry)",
    "removedAt": "2026-12-29"
+  },
+  {
+   "id": "crawl-f476932eaa5f",
+   "reason": "Duplicate of Volkswagen ID. Up (merged 2026-12-29; generic descriptor \"electric city car\")",
+   "removedAt": "2026-12-29"
+  },
+  {
+   "id": "crawl-4b326f1edede",
+   "reason": "Duplicate of Volkswagen ID. Up (merged 2026-12-29; was ID.1 announcement-date entry)",
+   "removedAt": "2026-12-29"
   }
  ]
 }

@@ -2203,6 +2203,17 @@
     "en": "Official sub-brand of Changan.",
     "de": "Offizielle Untermarke von Changan."
    }
+  },
+  "Ken Okuyama Design": {
+   "logo": null,
+   "accent": "#8a94a6",
+   "mono": false,
+   "brandType": "independent_tuner",
+   "parentBrand": "Ferrari",
+   "note": {
+    "en": "Independent design studio (Ken Okuyama, formerly Pininfarina/Ferrari Enzo) — not part of Ferrari.",
+    "de": "Unabhängiges Designstudio (Ken Okuyama, früher Pininfarina/Ferrari Enzo) — gehört nicht zu Ferrari."
+   }
   }
  }
 }

@@ -3317,3 +3317,35 @@ class TestPriceAndVerbPhraseModelGuards20261229(unittest.TestCase):
             "While the GV90 is set to arrive in the U.S. in early 2027 "
             "to compete with the Cadillac Escalade IQ", "South Korea")
         self.assertEqual((kind, market["code"]), ("market_premiere", "US"))
+
+
+class TestConfirmsDesignerDescriptorGuards20261229(unittest.TestCase):
+    """Timo findings 2026-12-29: Mercedes "Confirms 5" (GLB India
+    premiere), Ferrari "Enzo Designer" (Ken Okuyama Kode28), VW
+    "electric city car" (ID. Up, duplicate of ID.1 entry)."""
+
+    def test_confirms_n_launches_not_model(self):
+        self.assertEqual(crawler.model_from_title(
+            "Mercedes-Benz Confirms 5 Launches At 2027 Auto Expo, "
+            "New GLB To Debut", "Mercedes-Benz",
+            "The new Mercedes-Benz GLB will make its India premiere "
+            "alongside the electric AMG GT 63 and GT 53"), "GLB")
+
+    def test_designer_attribution_yields_summary_code(self):
+        self.assertEqual(crawler.model_from_title(
+            "Ferrari Enzo Designer Has a New Supercar Coming in 2027",
+            "Ferrari",
+            "The Kode28 Has Already Hit the Track. Ken Okuyama, the "
+            "man behind the Ferrari Enzo, is cooking up another "
+            "bespoke supercar. Take the Kode57: built on a Ferrari "
+            "599 platform."), "Kode28")
+
+    def test_generic_descriptor_phrase_not_model(self):
+        self.assertEqual(crawler.model_from_title(
+            "Volkswagen's new electric city car will revive Up name",
+            "Volkswagen",
+            "Volkswagen will revive the Up name for its entry-level "
+            "city car that will launch next year"), "")
+        # A single descriptor word can be a real model.
+        self.assertEqual(crawler.model_from_title(
+            "Honda City debuts in Thailand", "Honda"), "City")
