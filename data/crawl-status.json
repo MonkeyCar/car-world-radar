@@ -1,22 +1,359 @@
 {
-  "lastRunAt": "2026-12-28T21:41:09Z",
-  "entries": 138,
-  "newEntries": 49,
+  "lastRunAt": "2026-12-29T04:36:22Z",
+  "entries": 134,
+  "newEntries": 4,
   "entriesChanged": true,
   "feedsEnabled": 218,
-  "feedsOk": 215,
-  "feedsEmpty": [
-    {
-      "label": "JLR Media (Jaguar)",
-      "consecutiveEmpty": 1,
-      "lastOkAt": "2026-12-28"
-    }
-  ],
+  "feedsOk": 155,
+  "feedsEmpty": [],
   "feedsFailed": [
     {
-      "label": "Elektrowóz",
+      "label": "Abarth (YouTube)",
       "status": "fetch_failed",
-      "error": "HTTP Error 403: Forbidden",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Alfa Romeo (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Aston Martin (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Audi (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "BMW (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "BYD (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Bentley Motors (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Buick (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Cadillac (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Chery (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Chevrolet (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Chrysler (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Citroën France (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "DS Automobiles (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Dacia (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Defender (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Dodge (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Fiat (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Ford (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "GMC (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Geely (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "General Motors (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Honda (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Hyundai (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "INEOS Grenadier (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Jaguar (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Jeep (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Kia (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Lancia (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Lincoln (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Lotus Cars (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Lucid (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "MG (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "MINI (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Mahindra (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Maserati (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "McLaren Automotive (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Mercedes-Benz (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Morgan Motor Company (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "NIO (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Nissan (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Opel (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Peugeot (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Porsche (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Proton (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Ram Trucks (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Range Rover (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Renault (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Rivian (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Rolls-Royce Motor Cars (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
       "consecutiveFailures": 1,
       "lastOkAt": "2026-12-28"
     },
@@ -24,10 +361,102 @@
       "label": "Saudi Auto",
       "status": "fetch_failed",
       "error": "HTTP Error 403: Forbidden",
-      "consecutiveFailures": 2,
+      "consecutiveFailures": 3,
+      "lastOkAt": null
+    },
+    {
+      "label": "Skoda (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Stellantis North America (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Tata Motors (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Tesla (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Togg (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Toyota (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Vauxhall (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "VinFast (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Volkswagen (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Volvo (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "XPeng (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    },
+    {
+      "label": "Xiaomi Auto (YouTube)",
+      "status": "fetch_failed",
+      "error": "HTTP Error 503: Service Unavailable",
+      "consecutiveFailures": 1,
+      "lastOkAt": "2026-12-28"
+    }
+  ],
+  "chronicFailures": [
+    {
+      "label": "Saudi Auto",
+      "status": "fetch_failed",
+      "error": "HTTP Error 403: Forbidden",
+      "consecutiveFailures": 3,
       "lastOkAt": null
     }
   ],
-  "chronicFailures": [],
   "chronicEmpty": []
 }

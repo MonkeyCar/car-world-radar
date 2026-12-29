@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T21:41:09Z",
+  "generatedAt": "2026-12-29T04:36:22Z",
   "note": "Real entries only: every entry has isDemo=false and a source link. Demo entries were removed on 2026-12-26 and are kept only as a test fixture (backend/tests/fixtures/demo_releases.json).",
   "releases": [
     {
@@ -210,6 +210,55 @@
       }
     },
     {
+      "id": "crawl-d7977817215a",
+      "brand": "Ferrari",
+      "brandCountry": "Italy",
+      "model": "GT3",
+      "releaseDate": {
+        "start": "2026-10-01",
+        "end": "2026-12-31",
+        "precision": "part_of_year",
+        "label": "Late 2026",
+        "originalText": "目标超越法拉利！长城首款超级跑车明年亮相：先上GT3赛车版. 快科技12月29日消息，长城汽车首款高性能跑车的亮相计划出现调整。    长城汽车董事长魏建军在近日举行的坦克700 GF发布会上透露，长城首款GT3赛车计划于2027年6月至7月亮相，项目将优先推出赛车版本，民用超跑则继续同步推进。         长城此前曾表示，首款民用超级跑车计划在2026年底前亮相，如今这一节点已经推迟。  魏建军此前还在社交平台发布过新车原型车与法拉利SF90 Stradale的对比测试视频，并坦言长城原型车在操控稳定性、油门响应和排气声浪等方面仍有差距，团队希望正式推出时能够实现超越。   这款民用超跑采用中置发动机布局，核心动力为长城自研4.0T双涡轮增压V8发动机，并搭配电机组成插电式混合动力四驱系统，综合功率目标超过1200马力。   长城此前公布的GF高性能架构资料显示，新车将采用全碳纤维单体壳座舱，重量低于130公斤，扭转刚度超过40000N·m/°。  与民用超跑不同，GT3赛车需要遵循国际汽联赛事规则，动力输出和整车重量都要受到限制。      长城此前披露，赛车版同样采用自研4.0T双涡轮V8发动机，最大功率将控制在600马力以内，整车重量目标低于1.3吨，并采用全碳纤维单体壳结构。   赛车与民用版共享核心架构和部分技术，但不能把民用版超过1200马力的目标直接套用到GT3赛车上。  长城选择“先赛道、后民用”，也是希望通过赛事环境检验发动机、底盘、空气动力学和整车耐久性。        GT3赛事对车辆持续高负荷运行、制动稳定性、散热和维修便利性都有严格要求，赛道数据可以反过来帮助民用超跑优化性能。   不过，GT3赛车还需要完成规则认证和赛事准备，2027年亮相并不等于届时就能立即参加所有赛事。  长城为这一项目已经准备多年。公司2021年启动高性能架构及车型研发，2023年开始大排量发动机研发，2025年初成立超豪车业务团队，并于2026年北京车展发布GF高性能架构。  去年11月，民用超跑编号001的验证原型车已经下线，魏建军亲自参与了与法拉利SF90的对标测试。"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "MyDrivers 快科技",
+        "url": "https://news.mydrivers.com/1/1176/1176705.htm"
+      },
+      "sources": [
+        {
+          "name": "MyDrivers 快科技",
+          "url": "https://news.mydrivers.com/1/1176/1176705.htm"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "launch",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-29",
+      "details": {
+        "powerPs": 1200,
+        "powerKw": 883
+      },
+      "description": {
+        "en": "The goal is to surpass Ferrari! Great Wall's first supercar to debut next year: The GT3 racing version will be released first. According to Fast Technology on December 29, there has been an adjustment to the launch plan for Great Wall Motor's first high-performance sports car. At the recent Tank 700 GF launch event, Great Wall Motor Chairman Wei Jianjun revealed that Great Wall's first GT3 race car is slated to debut between June and July 2027.",
+        "de": "Das Ziel ist es, Ferrari zu übertreffen! Der erste Supersportwagen von Great Wall wird nächstes Jahr vorgestellt: Zuerst kommt die GT3-Rennversion. Laut einer Meldung von Fast Technology vom 29. Dezember hat sich der Zeitplan für die Vorstellung des ersten Hochleistungs-Sportwagens von Great Wall Motor geändert.",
+        "original": "目标超越法拉利！长城首款超级跑车明年亮相：先上GT3赛车版. 快科技12月29日消息，长城汽车首款高性能跑车的亮相计划出现调整。 长城汽车董事长魏建军在近日举行的坦克700 GF发布会上透露，长城首款GT3赛车计划于2027年6月至7月亮相，项目将优先推出赛车版本，民用超跑则继续同步推进。 长城此前曾表示，首款民用超级跑车计划在2026年底前亮相，如今这一节点已经推迟。 魏建军此前还在社交平台发布过新车原型车与法拉利SF90 Stradale的对比测试视频，并坦言长城原型车在操控稳定性、油门响应和排气声浪等方面仍有差距，团队希望正式推出时能够实现超越。 这款民用超跑采用中置发动机布局，核心动力为长城自研4.0T双涡轮增压V8发动机，并搭配电机组成插电式混合动力四驱系统，综合功率目标超过1200马力。 长城此前公布的GF高性能架构资料显示，新车将采用全碳纤维单体壳座舱，重量低于130公斤，扭转刚度超过40000N·m/°。 与民用超跑不同，GT3赛车需要遵循国际汽联赛事规则，动力输出和整车重量都要受到限制。 长城此前披露，赛车版同样采用自研4.0T双涡轮V8发动机，最大功率将控制在600马力以内，整车重量目标低于1.3吨，并采用全碳纤维单体壳结构。 赛车与民用版共享核心架构和部分技术，但不能把民用版超过1200马力的目标直接套用到GT3赛车上。 长城选择“先赛道、后民用”，也是希望通过赛事环境检验发动机、底盘、空气动力学和整车耐久性。 GT3赛事对车辆持续高负荷运行、制动稳定性、散热和维修便利性都有严格要求，赛道数据可以反过来帮助民用超跑优化性能。 不过，GT3赛车还需要完成规则认证和赛事准备，2027年亮相并不等于届时就能立即参加所有赛事。 长城为这一项目已经准备多年。公司2021年启动高性能架构及车型研发，2023年开始大排量发动机研发，2025年初成立超豪车业务团队，并于2026年北京车展发布GF高性能架构。 去年11月，民用超跑编号001的验证原型车已经下线，魏建军亲自参与了与法拉利SF90的对标测试。",
+        "sourceLang": "zh",
+        "method": "mymemory"
+      }
+    },
+    {
       "id": "crawl-09ef18131127",
       "brand": "BMW",
       "brandCountry": "Germany",
@@ -261,6 +310,55 @@
         "original": "BMW advances Neue Klasse roll-out in China with iX3 and i3 launches this month. BMW opened reservations for the Neue Klasse iX3 in China in August, with pre-sales prices starting at 269,900 yuan ($40,170).",
         "sourceLang": "en",
         "method": "manual"
+      }
+    },
+    {
+      "id": "crawl-53550150d37f",
+      "brand": "BYD",
+      "brandCountry": "China",
+      "model": "Tai 9",
+      "releaseDate": {
+        "start": "2026-11-01",
+        "end": "2026-11-30",
+        "precision": "month",
+        "label": "November 2026",
+        "originalText": "BYD Fang Cheng Bao launches Tai 9 (reported 19 November 2026)"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CnEVPost BYD",
+        "url": "https://cnevpost.com/2026/11/19/byd-fang-cheng-bao-launches-tai-9/?ref=rss_byd"
+      },
+      "sources": [
+        {
+          "name": "CnEVPost BYD",
+          "url": "https://cnevpost.com/2026/11/19/byd-fang-cheng-bao-launches-tai-9/?ref=rss_byd"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "premiere",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-28",
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "HEV"
+      },
+      "description": {
+        "en": "BYD Fang Cheng Bao launches its largest SUV Tai 9 with foldable steering wheel on top trim. The Tai 9 debuts BYD's DMS hybrid platform and features a foldable, retractable steering wheel on its top trim.",
+        "de": "BYD Fang Cheng Bao bringt sein größtes SUV, den Tai 9, mit klappbarem Lenkrad in der Top-Ausstattung auf den Markt. Der Tai 9 ist das erste Modell mit der DMS-Hybridplattform von BYD und verfügt in der Top-Ausstattung über ein klappbares, versenkbares Lenkrad.",
+        "original": "BYD Fang Cheng Bao launches its largest SUV Tai 9 with foldable steering wheel on top trim. The Tai 9 debuts BYD's DMS hybrid platform and features a foldable, retractable steering wheel on its top trim.",
+        "sourceLang": "en",
+        "method": "source+mymemory"
       }
     },
     {
@@ -325,10 +423,10 @@
         "label": "5 November 2026",
         "originalText": "Smart #2 set for November 5 launch in China, retaining ForTwo's 2-seat layout. The Couture Edition went on sale last week at an official retail price of 112,999 yuan ($16,820), with availability limited to 999 units in China. \n Read the full article on  CnEVPost ."
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
+      "imageUrl": "assets/photos/crawl-9fbf5e108bf9.jpg",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Smart_2_-_01.jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Smart_2_-_01.jpg/1280px-Smart_2_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "logoUrl": null,
       "source": {
         "name": "CnEVPost Geely",
@@ -369,7 +467,9 @@
         "original": "Smart #2 set for November 5 launch in China, retaining ForTwo's 2-seat layout. The Couture Edition went on sale last week at an official retail price of 112,999 yuan ($16,820), with availability limited to 999 units in China.",
         "sourceLang": "en",
         "method": "source+mymemory"
-      }
+      },
+      "updatedAt": "2026-12-29",
+      "updateKind": "update"
     },
     {
       "id": "crawl-01245e8ac611",
@@ -383,10 +483,10 @@
         "label": "10 November 2026",
         "originalText": "Lynk & Co to debut 900L on November 10, adding 7-seat version to flagship 900 lineup. The Lynk & Co 900L measures 5,280 mm in length with a wheelbase of 3,170 mm, both exceeding the current 900. \n Read the full article on  CnEVPost ."
       },
-      "imageUrl": "assets/photos/crawl-01245e8ac611.jpg",
-      "imageSource": "Wikimedia Commons (CC0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Lynk%26Co_900,_Apr_2026_01.jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Moscow%2C_Lynk%26Co_900%2C_Apr_2026_01.jpg/1280px-Moscow%2C_Lynk%26Co_900%2C_Apr_2026_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
         "name": "CnEVPost Geely",
@@ -431,10 +531,10 @@
         "label": "11 November 2026",
         "originalText": "BYD insiste em ‘clone’ do Defender mesmo proibido na União Europeia e processado na Austrália. A guerra entre BYD e Land Rover esquenta a cada país em que o  BYD Ti7  é lançado. Acusado de copiar o Defender, o SUV chinês está proibido na União Europeia e agora virou alvo de um processo na Austrália. \n A Jaguar Land Rover (JLR) acionou o Tribunal Federal australiano na sexta-feira (18) para barrar o modelo. Dois dias depois, a BYD dobrou a aposta: confirmou que o Ti7 estreia por lá em fevereiro. \n A briga também interessa ao Brasil. Isso porque a BYD promete lançar o SUV aqui em 2027 por cerca de R$ 450 mil, pouco mais da metade do que custa um Defender 110 (R$ 844 mil). \n Por que a Land Rover quer barrar o BYD Ti7 \n Na Austrália, a JLR alega que o visual do Ti7 pode confundir o comprador. Por isso, recorreu à lei local de defesa do consumidor. \n A BYD, por sua vez, rejeita “categoricamente” a acusação. Segundo a montadora, o carro é fruto de um projeto próprio e independente. \n     Land Rover Defender 90 (Foto: Land Rover | Divulgação)  \n A guerra, round a round \n Tudo começou em agosto, quando oficiais de justiça  apreenderam arquivos em escritórios da BYD  na Holanda. A JLR suspeitava que a rival havia desmontado um Defender para criar o Ti7. \n O primeiro round foi da BYD. Em 11 de novembro, o Tribunal de Haia  mandou a JLR destruir o material , por entender que ele não era necessário para provar a suposta cópia. \n Nove dias depois, porém, veio o golpe mais duro contra a chinesa. O mesmo tribunal concluiu que o Ti7 viola o desenho registrado do Defender e  proibiu o"
       },
-      "imageUrl": "assets/photos/crawl-e4954dd55d7b.jpg",
-      "imageSource": "Wikimedia Commons via Wikipedia",
-      "imageCreditUrl": "https://en.wikipedia.org/wiki/BYD_Ti_7",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Fangchengbao_Ti7_004.jpg/1280px-Fangchengbao_Ti7_004.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
         "name": "AutoPapo",
@@ -588,8 +688,8 @@
       },
       "imageUrl": "assets/photos/crawl-8632594fc853.jpg",
       "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Leapmotor_Lafa_5,_IAA_Summit_2025,_Munich_(20250908-P1050010).jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Leapmotor_Lafa_5%2C_IAA_Summit_2025%2C_Munich_%2820250908-P1050010%29.jpg/1280px-Leapmotor_Lafa_5%2C_IAA_Summit_2025%2C_Munich_%2820250908-P1050010%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Leapmotor_Lafa_5_IAA_2025_DSC_1530.jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Leapmotor_Lafa_5_IAA_2025_DSC_1530.jpg/1280px-Leapmotor_Lafa_5_IAA_2025_DSC_1530.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "logoUrl": null,
       "source": {
         "name": "CnEVPost Leapmotor 零跑",
@@ -626,7 +726,9 @@
         "original": "Leapmotor starts pre-sales of updated Lafa 5 ahead of November 27 launch at Guangzhou Auto Show. The updated Lafa 5 starts at 105,800 yuan ($15,760) in pre-sales, upgrading to an 800-volt high-voltage platform to offer a CLTC range of up to 640 km.",
         "sourceLang": "en",
         "method": "source+mymemory"
-      }
+      },
+      "updatedAt": "2026-12-29",
+      "updateKind": "update"
     },
     {
       "id": "crawl-49ff9e7b03ee",
@@ -894,9 +996,9 @@
         "originalText": "Tesla Cybercab: carro autônomo da marca chega ao primeiro comprador, mas enfrenta entrave regulatório. Modelo elétrico de dois lugares dispensa volante e pedais e foi desenvolvido para operar sem motorista; investigação nos Estados Unidos questiona a certificação do veículo diante das normas de segurança  \n\n\n\n A   Tesla   deu mais um passo em sua estratégia de mobilidade autônoma com a entrega do primeiro Cybercab a um comprador particular. O veículo elétrico, desenvolvido para operar sem motorista, chegou à residência do proprietário por conta própria, em um episódio divulgado em dezembro de 2026. Apesar do avanço comercial, o modelo ainda enfrenta questionamentos das autoridades americanas sobre sua adequação às normas de segurança veicular. \n\n\n\n O primeiro exemplar destinado a um cliente externo foi entregue a Matt Holm, fundador do Tesla Owners Club de Austin, no Texas. O próprio comprador publicou um vídeo mostrando o Cybercab chegando à sua casa sem intervenção humana na condução. O CEO da fabricante, Elon Musk, também anunciou a entrega nas redes sociais. \n\n\n\n     Foto | Tesla/Divulgação    \n\n\n\n A comercialização representa uma nova etapa para o projeto apresentado originalmente em outubro de 2024. Até então, o Cybercab estava associado principalmente à estratégia da Tesla para oferecer serviços de transporte por aplicativo sem a necessidade de um motorista. \n\n\n\n A primeira entrega particular, entretanto, não significa que o modelo esteja liberado para circular em qualquer lugar ou que possa ser utilizado como um automóvel convencional. \n\n\n\n     Foto | Tesla/Divulgação"
       },
       "imageUrl": "assets/photos/crawl-0f2d051aef45.jpg",
-      "imageSource": "Wikimedia Commons (CC0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_font_right_20261126.jpg",
-      "imageOriginalUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Tesla_Cybercab_font_right_20261126.jpg/1280px-Tesla_Cybercab_font_right_20261126.jpg",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Tesla_Cybercab,_Auto_2026,_Zurich_(20261105-P1110030).jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Tesla_Cybercab%2C_Auto_2026%2C_Zurich_%2820261105-P1110030%29.jpg/1280px-Tesla_Cybercab%2C_Auto_2026%2C_Zurich_%2820261105-P1110030%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "logoUrl": null,
       "source": {
         "name": "Autos Segredos",
@@ -927,7 +1029,9 @@
         "original": "Tesla Cybercab: carro autônomo da marca chega ao primeiro comprador, mas enfrenta entrave regulatório. Modelo elétrico de dois lugares dispensa volante e pedais e foi desenvolvido para operar sem motorista; investigação nos Estados Unidos questiona a certificação do veículo diante das normas de segurança A Tesla deu mais um passo em sua estratégia de mobilidade autônoma com a entrega do primeiro Cybercab a um comprador particular. O veículo elétrico, desenvolvido para operar sem motorista, chegou à residência do proprietário por conta própria, em um episódio divulgado em dezembro de 2026. Apesar do avanço comercial, o modelo ainda enfrenta questionamentos das autoridades americanas sobre sua adequação às normas de segurança veicular. O primeiro exemplar destinado a um cliente externo foi entregue a Matt Holm, fundador do Tesla Owners Club de Austin, no Texas.",
         "sourceLang": "pt",
         "method": "manual"
-      }
+      },
+      "updatedAt": "2026-12-29",
+      "updateKind": "update"
     },
     {
       "id": "crawl-a527c77dca1f",
@@ -990,10 +1094,10 @@
         "label": "12 December 2026",
         "originalText": "Nio Firefly unveils new 'Glow Rod' edition limited to only 3 units. The model will go on sale in China on December 12, with a price of 181,800 yuan ($27,100) — a 51.8% premium over the base model. \n Read the full article on  CnEVPost ."
       },
-      "imageUrl": "assets/photos/crawl-95cfe3d32d76.jpg",
-      "imageSource": "Wikimedia Commons (CC BY 4.0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:(CHN-Hubei)_Showcar_Nio_Firefly_No-plate_2025-12-16.jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/%28CHN-Hubei%29_Showcar_Nio_Firefly_No-plate_2025-12-16.jpg/1280px-%28CHN-Hubei%29_Showcar_Nio_Firefly_No-plate_2025-12-16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
         "name": "CnEVPost NIO 蔚来",
@@ -1045,9 +1149,9 @@
         "originalText": "Huawei-backed Aito to launch updated M7 SUV on December 15. Test-drive vehicles for the new Aito M7 are arriving at 936 stores across 228 Chinese cities after its debut on November 23. \n Read the full article on  CnEVPost ."
       },
       "imageUrl": "assets/photos/crawl-52a6c95229bf.jpg",
-      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:AITO_M7_II_20251201_001.jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/AITO_M7_II_20251201_001.jpg/1280px-AITO_M7_II_20251201_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:AITO_M7_II_003.jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/AITO_M7_II_003.jpg/1280px-AITO_M7_II_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "logoUrl": null,
       "source": {
         "name": "CnEVPost Huawei (HIMA: AITO/Luxeed/Stelato/Maextro/Shangjie)",
@@ -1078,7 +1182,9 @@
         "original": "Huawei-backed Aito to launch updated M7 SUV on December 15. Test-drive vehicles for the new Aito M7 are arriving at 936 stores across 228 Chinese cities after its debut on November 23.",
         "sourceLang": "en",
         "method": "source+template"
-      }
+      },
+      "updatedAt": "2026-12-29",
+      "updateKind": "update"
     },
     {
       "id": "crawl-2d5b99dca6d6",
@@ -1092,7 +1198,7 @@
         "label": "16 December 2026",
         "originalText": "BYD launched the third-generation Qin Plus EV in China on December 16, with a starting guide price of 99,900 yuan ($14,900). Credit: BYD  \n  Key Takeaways \n \n The new Qin Plus EV all-electric sedan switches to"
       },
-      "imageUrl": "https://www.byd.com/material/__CN/domestic-official/dynasty/product/qin/3-qin-plus-ev/2880x1620.jpg",
+      "imageUrl": "assets/photos/crawl-2d5b99dca6d6.jpg",
       "imageSource": "BYD",
       "imageCreditUrl": "https://www.byd.com/cn/dynasty-home/models/qin/3-qin-plus-EV",
       "imageOriginalUrl": "https://www.byd.com/material/__CN/domestic-official/dynasty/product/qin/3-qin-plus-ev/2880x1620.jpg",
@@ -1138,6 +1244,58 @@
       }
     },
     {
+      "id": "manual-deepal-s05-my",
+      "brand": "Deepal",
+      "brandCountry": "China",
+      "model": "S05",
+      "releaseDate": {
+        "start": "2026-12-17",
+        "end": "2026-12-17",
+        "precision": "day",
+        "label": "17 December 2026",
+        "originalText": "Changan prepares to enter Malaysia, showcases NEVO Q05 and DEEPAL S05. Changan Automobile shared its preparations for entering the Malaysian market during its first engagement with local media in Kuala Lumpur on 17 December 2026. \n Besides introducing its Malaysian team, the manufacturer showcased the NEVO Q05 and DEEPAL S05, offering an early look at its technology and design capabilities. \n Pricing, Malaysian specifications and launch dates for both models have yet to be announced. \n Building a foundation for local operations \n According to Iwan Shafiee, Deputy Chief Representative of Changan Automobile in Malaysia, the company is studying the market, gathering consumer feedback and identifying suitable partners. \n Its plans also include developing aftersales services, establishing local partnerships and building a long-term presence in Malaysia’s automotive industry. \n Two electric SUVs on display \n\n   \n   \n\n The NEVO Q05 and DEEPAL S05 are electric SUVs developed for global markets. \n According to Changan, more than 200,000 Q05 units are currently on roads worldwide, while global S05 sales have exceeded 300,000 units. \n Both were designed by the company’s global team led by Klaus Zyciora. \n The DEEPAL S05 also received an iF DESIGN AWARD in Germany. \n Petrol, hybrid and EV technologies \n Changan’s portfolio comprises four brands with distinct focuses: \n \n CHANGAN: Practical models for everyday use \n NEVO: Family comfort and intelligent technology \n DEEPAL: Sporty designs and intelligent technology \n AVATR: Luxury vehicles with designs develo"
+      },
+      "imageUrl": "assets/photos/manual-deepal-s05-my.jpg",
+      "imageSource": "Changan",
+      "imageCreditUrl": "https://www.changaneurope.com/gr/en/Models/Changan-Deepal-S05",
+      "imageOriginalUrl": "https://www.changaneurope.com/Portals/0/adam/VehicleManagement/G_cUn_9GskutHh34ogYSlg/Images/S05_Exterior_BlueB.png",
+      "logoUrl": null,
+      "source": {
+        "name": "Engear",
+        "url": "https://en.engear.tv/news/2026/12/17/changan-prepares-to-enter-malaysia-showcases-nevo-q05-and-deepal-s05/543354/"
+      },
+      "sources": [
+        {
+          "name": "Engear",
+          "url": "https://en.engear.tv/news/2026/12/17/changan-prepares-to-enter-malaysia-showcases-nevo-q05-and-deepal-s05/543354/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "MY",
+        "label": "Malaysia"
+      },
+      "eventPhase": "premiere",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-28",
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "BEV + HEV + ICE"
+      },
+      "description": {
+        "en": "Changan prepares to enter Malaysia, showcases NEVO Q05 and DEEPAL S05. Changan Automobile shared its preparations for entering the Malaysian market during its first engagement with local media in Kuala Lumpur on 17 December 2026. Besides introducing its Malaysian team, the manufacturer showcased the NEVO Q05 and DEEPAL S05, offering an early look at its technology and design capabilities. Pricing, Malaysian specifications and launch dates for both models have yet to be announced.",
+        "de": "Changan Q05 (SUV, Elektroantrieb (BEV) + Hybridantrieb (HEV) + Verbrenner (ICE)) – Marktpremiere in Malaysia, angekündigt für 17 December 2026. Weitere Details sind noch nicht bekannt.",
+        "original": "Changan prepares to enter Malaysia, showcases NEVO Q05 and DEEPAL S05. Changan Automobile shared its preparations for entering the Malaysian market during its first engagement with local media in Kuala Lumpur on 17 December 2026. Besides introducing its Malaysian team, the manufacturer showcased the NEVO Q05 and DEEPAL S05, offering an early look at its technology and design capabilities. Pricing, Malaysian specifications and launch dates for both models have yet to be announced. Building a foundation for local operations According to Iwan Shafiee, Deputy Chief Representative of Changan Automobile in Malaysia, the company is studying the market, gathering consumer feedback and identifying suitable partners. Its plans also include developing aftersales services, establishing local partnerships and building a long-term presence in Malaysia’s automotive industry.",
+        "sourceLang": "en",
+        "method": "source+template"
+      }
+    },
+    {
       "id": "crawl-66587dd6fe8e",
       "brand": "Nevo",
       "brandCountry": "China",
@@ -1149,7 +1307,7 @@
         "label": "17 December 2026",
         "originalText": "Changan prepares to enter Malaysia, showcases NEVO Q05 and DEEPAL S05. Changan Automobile shared its preparations for entering the Malaysian market during its first engagement with local media in Kuala Lumpur on 17 December 2026. \n Besides introducing its Malaysian team, the manufacturer showcased the NEVO Q05 and DEEPAL S05, offering an early look at its technology and design capabilities. \n Pricing, Malaysian specifications and launch dates for both models have yet to be announced. \n Building a foundation for local operations \n According to Iwan Shafiee, Deputy Chief Representative of Changan Automobile in Malaysia, the company is studying the market, gathering consumer feedback and identifying suitable partners. \n Its plans also include developing aftersales services, establishing local partnerships and building a long-term presence in Malaysia’s automotive industry. \n Two electric SUVs on display \n\n   \n   \n\n The NEVO Q05 and DEEPAL S05 are electric SUVs developed for global markets. \n According to Changan, more than 200,000 Q05 units are currently on roads worldwide, while global S05 sales have exceeded 300,000 units. \n Both were designed by the company’s global team led by Klaus Zyciora. \n The DEEPAL S05 also received an iF DESIGN AWARD in Germany. \n Petrol, hybrid and EV technologies \n Changan’s portfolio comprises four brands with distinct focuses: \n \n CHANGAN: Practical models for everyday use \n NEVO: Family comfort and intelligent technology \n DEEPAL: Sporty designs and intelligent technology \n AVATR: Luxury vehicles with designs develo"
       },
-      "imageUrl": "https://www.changaneurope.com/Portals/6/adam/ContentBlocks/1N9QFrM-REOGHFLygHqpFQ/Image/NevoQ05_Banner.jpg?w=4000&h=2000&quality=75&mode=crop&scale=both&format=webp",
+      "imageUrl": "assets/photos/crawl-66587dd6fe8e.jpg",
       "imageSource": "Changan",
       "imageCreditUrl": "https://www.changaneurope.com/gr/en/Models/Changan-Nevo-Q05",
       "imageOriginalUrl": "https://www.changaneurope.com/Portals/6/adam/ContentBlocks/1N9QFrM-REOGHFLygHqpFQ/Image/NevoQ05_Banner.jpg?w=4000&h=2000&quality=75&mode=crop&scale=both&format=webp",
@@ -1201,7 +1359,7 @@
         "label": "17 December 2026",
         "originalText": "10.99万起！一汽-大众ID. AURA L5上市"
       },
-      "imageUrl": "https://gascloud.gasgoo.com/production/2026/12/6a4ff4cb-f054-44f8-b3b3-31dd7c017cc2-1797621740.png",
+      "imageUrl": "assets/photos/crawl-083f34719216.jpg",
       "imageSource": "FAW-Volkswagen",
       "imageCreditUrl": "https://autonews.gasgoo.com/articles/ev/faw-volkswagen-idaura-l5-hits-market-with-limited-time-pricing-starting-at-rmb-109900-2133886145926533120",
       "imageOriginalUrl": "https://gascloud.gasgoo.com/production/2026/12/6a4ff4cb-f054-44f8-b3b3-31dd7c017cc2-1797621740.png",
@@ -1251,9 +1409,9 @@
         "originalText": "Nio reveals 3 trims for all-new ET5T, to announce final prices directly on December 19. Nio's approach differs from that of other Chinese automakers, which typically announce a pre-sales price before lowering it at the official launch. \n Read the full article on  CnEVPost ."
       },
       "imageUrl": "assets/photos/crawl-29113c7bd90d.jpg",
-      "imageSource": "Wikimedia Commons (CC0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Nio_ET5T_facelift_001.jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Nio_ET5T_facelift_001.jpg/1280px-Nio_ET5T_facelift_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:NIO_ET5_touring,_2025_(2).jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/NIO_ET5_touring%2C_2025_%282%29.jpg/1280px-NIO_ET5_touring%2C_2025_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "logoUrl": null,
       "source": {
         "name": "CnEVPost NIO 蔚来",
@@ -1298,7 +1456,9 @@
         "original": "Nio reveals 3 trims for all-new ET5T, to announce final prices directly on December 19. Nio's approach differs from that of other Chinese automakers, which typically announce a pre-sales price before lowering it at the official launch.",
         "sourceLang": "en",
         "method": "source+mymemory"
-      }
+      },
+      "updatedAt": "2026-12-29",
+      "updateKind": "update"
     },
     {
       "id": "manual-us-slate-truck",
@@ -1356,50 +1516,66 @@
       }
     },
     {
-      "id": "crawl-d45bdb4a5e2a",
-      "brand": "Nissan",
-      "brandCountry": "Japan",
-      "model": "IMPUL Elgrand",
+      "id": "crawl-09c6c5766c12",
+      "brand": "Chery",
+      "brandCountry": "China",
+      "model": "Arrizo 7",
       "releaseDate": {
-        "start": "2027-01-15",
-        "end": "2027-01-17",
+        "start": "2026-12-28",
+        "end": "2026-12-28",
         "precision": "day",
-        "label": "15 January 2027",
-        "originalText": "Tokyo Auto Salon 2027, 15-17 January 2027"
+        "label": "28 December 2026",
+        "originalText": "audi-resembling-chery-arrizo-7-sedan-launched-in-china-at-10425-usd\\/\",\"page_path\":\"\\/2026\\/12\\/28\\/audi-resembling-chery-arrizo-7-sedan-launched-in-china-at-10425-usd\\/\",\"pagePostCategory\":[\"new-car-launch\",\"internal-combustion-engine-vehicles\"],\"pagePostTags\":[\"chery\",\"chery-arrizo-7\"],\"pagePostAuthor\":\"Denis Bobylev\",\"pagePostDate\":\"December 28, 2026\",\"pagePostDateYear\":\"2026\",\"pagePostDateMonth\":\"12"
       },
-      "imageUrl": "assets/photos/crawl-d45bdb4a5e2a.jpg",
-      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Rear_view_of_Nissan_Elgrand_(E53)_with_open_doors_at_Japan_Mobility_Show_Kansai_2025.jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Rear_view_of_Nissan_Elgrand_%28E53%29_with_open_doors_at_Japan_Mobility_Show_Kansai_2025.jpg/1280px-Rear_view_of_Nissan_Elgrand_%28E53%29_with_open_doors_at_Japan_Mobility_Show_Kansai_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
-        "name": "HeadLight Magazine",
-        "url": "https://www.headlightmag.com/news-nissan-impul-elgrand-e53-previewed/"
+        "name": "IT之家",
+        "url": "https://www.ithome.com/1/048/765.htm"
       },
       "sources": [
         {
-          "name": "HeadLight Magazine",
-          "url": "https://www.headlightmag.com/news-nissan-impul-elgrand-e53-previewed/"
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/048/765.htm"
+        },
+        {
+          "name": "MyDrivers 快科技",
+          "url": "https://news.mydrivers.com/1/1176/1176606.htm"
+        },
+        {
+          "name": "CarNewsChina",
+          "url": "https://carnewschina.com/2026/12/28/audi-resembling-chery-arrizo-7-sedan-launched-in-china-at-10425-usd/"
         }
       ],
       "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": "Tokyo Auto Salon",
-      "eventCity": "Chiba",
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "CN",
+        "label": "China"
+      },
+      "eventPhase": "launch",
+      "eventName": null,
+      "eventCity": null,
       "confidence": "likely",
-      "variantKind": "derivative",
-      "derivativeType": "tuner",
+      "variantKind": null,
+      "derivativeType": null,
       "createdAt": "2026-12-28",
       "details": {
-        "vehicleType": "MPV"
+        "powerPs": 156,
+        "powerKw": 115,
+        "price": {
+          "amount": 69900,
+          "currency": "CNY"
+        }
       },
       "description": {
-        "en": "The Nissan IMPUL Elgrand (E53) is set to be unveiled at the Tokyo Auto Salon 2027. This is likely to be exciting news for sporty dads, as the latest model of the Nissan Elgrand MPV with sliding side doors is set to receive a styling package from Nissan's long-standing partner, IMPUL.",
-        "de": "Der Nissan IMPUL Elgrand (E53) wird auf dem Tokyo Auto Salon 2027 vorgestellt. Dies dürfte eine Nachricht sein, die sportbegeisterte Familienväter sehr erfreuen wird, denn der neueste MPV mit Schiebetüren, der Nissan Elgrand, wird bald mit einem Tuning-Kit des langjährigen Nissan-Partners IMPUL ausgestattet, um ihn noch attraktiver zu machen. Am 24.",
-        "original": "Nissan IMPUL Elgrand (E53) เตรียมเปิดตัวที่งาน Tokyo Auto Salon 2027. น่าจะเป็นข่าวที่พ่อบ้านหัวใจสปอร์ตถูกใจไม่น้อย เพราะ MPV ประตูสไลด์ข้างรุ่นล่าสุดอย่าง Nissan Elgrand กำลังจะมีชุดแต่งจากสำนักคู่บุญ Nissan อย่าง IMPUL มาให้เสริมหล่อกันแล้ว โดยมีการประกาศเมื่อวันที่ 24 ธันวาคม 2026 ว่าสำนัก IMPUL เตรียมขนทัพ Nissan ทรงเครื่องเข้ามหกรรมรถแต่งของประเทศญี่ปุ่น โดยมีไฮไลท์เป็น 3 รุ่นใหม่อย่าง Elgrand รหัสตัวถัง E53, Fairlady Z รหัสตัวถัง RZ34 และ Kicks รหัสตัวถัง P16 ทรงเครื่อง IMPUL มาเปิดตัวเป็นครั้งแรกที่งานนี้ เบื้องต้น มีการระบุว่า Nissan IMPUL Elgrand จะตกแต่งในรูปแบบที่ฉีกแนวจาก minivan แต่งทั่วไป ซึ่งมักจะกดเตี้ยลดความสูงช่วงล่างให้ใกล้เคียงกับพื้นโลกมากกว่าเดิม โดยฉีกไปเป็นแนวยกสูงช่วงล่างแทน เสริมด้วยล้อลายใหม่ Aura AX-27 ซึ่งมีขนาดที่ใหญ่ขึ้นและกว้างขึ้น จากภาพยังพอจะเห็นได้ว่ามีการเพิ่มชุดแต่งรอบคัน พร้อมบ่งบอกความพิเศษด้วยโลโก้สำนักบนฝากระโปรงหน้า นอกจากนั้น…",
-        "sourceLang": "th",
+        "en": "Making a comeback after 8 years! Chery's all-new Arrizo 7 is now available: 1.5T engine, limited-time offer starting at 69,900 yuan. According to news from Fast Technology on December 28, Chery Automobile's all-new Arrizo 7 was officially launched tonight. The new car is positioned as a compact sedan, making its return to the market after an eight-year hiatus.",
+        "de": "Nach 8 Jahren ist es wieder da! Der brandneue Chery Arrizo 7 ist auf dem Markt: 1,5-T-Motor, zeitlich begrenzter Preis ab 69.900 RMB. Nach Informationen von Fast Technology vom 28. Dezember wurde heute Abend der neue Arrizo 7 von Chery Automobile offiziell auf den Markt gebracht. Das neue Fahrzeug ist als Kompaktlimousine positioniert und kehrt nach 8 Jahren auf den Markt zurück.",
+        "original": "时隔8年再度回归！奇瑞全新艾瑞泽7上市：1.5T动力 限时6.99万元起. 快科技12月28日消息， 今晚，奇瑞汽车旗下全新艾瑞泽7正式上市，新车定位紧凑型轿车，时隔8年重新回归市场。 全系首发提供1.5T燃油动力，共推出豪华型、尊贵型和旗舰型三款配置，官方指导价为7.39万至8.99万元，限时诚意惊喜价为6.99万至8.59万元。 购车权益方面，用户可享受1000元订金抵5000元购车款，活动截至2027年1月31日。此外，官方还提供2年5万元免息贷款或3000元置换补贴，二者不可同时享受，艾瑞泽7老车主还可额外获得3000元换购补贴。 外观方面，全新艾瑞泽7采用奇瑞最新家族式设计语言，前脸配备大尺寸多边形进气格栅，内部融入蜂窝状装饰，两侧搭配狭长式LED灯组。 车身侧面采用溜背式车顶轮廓，配合黑化车窗饰条和多辐式轮圈，整体造型更加年轻运动。部分车型还提供红色运动卡钳。 车身尺寸方面，燃油版长宽高分别为4739/1850/1491mm，轴距达到2770mm，定位A+级紧凑型轿车。车内设置33处储物空间，后备厢容积为505L，放倒后排座椅后可扩展至1505L，兼顾日常乘坐与装载需求。 内饰方面，新车采用环抱式座舱布局，配备双辐式多功能方向盘、电子挡把以及悬浮式中控屏，并保留部分实体按键。 配置方面，豪华型搭载8英寸液晶仪表和12.8英寸中控屏；尊贵型及旗舰型升级为8.8英寸液晶仪表、15.6英寸2.5K中控屏，并搭载高通骁龙8155芯片。 全系支持苹果CarPlay、华为HiCar手机互联。旗舰型还配备电动天窗、50W手机无线充电、前排座椅通风加热、电动折叠后视镜及L2级辅助驾驶系统。 安全方面，官方称新车车身高强度钢占比达到80%，全系标配6个安全气囊。底盘采用前麦弗逊式独立悬架和后扭力梁式非独立悬架。 动力方面，此次上市的燃油版全系搭载型号为G4T15的1.5T涡轮增压发动机，最大功率115kW（156马力），峰值扭矩235N·m，匹配6速湿式双离合变速箱，官方公布的实测综合工况油耗为5.33L/100km。",
+        "sourceLang": "zh",
         "method": "mymemory"
       }
     },
@@ -1524,6 +1700,52 @@
         "sourceLang": "pt",
         "method": "template",
         "attempts": 3
+      }
+    },
+    {
+      "id": "crawl-bfb20e5626a0",
+      "brand": "Tesla",
+      "brandCountry": "United States",
+      "model": "命中率 25%",
+      "releaseDate": {
+        "start": "2026-12-31",
+        "end": "2026-12-31",
+        "precision": "day",
+        "label": "31 December 2026",
+        "originalText": "命中率 25%：马斯克两年立下 28 个特斯拉 Flag，只兑现了 7 个. IT之家 12 月 29 日消息，科技媒体 electrek 昨日（12 月 28 日）发布博文，梳理了全球首富埃隆 · 马斯克（Elon Musk）过去 2 年提出的 28 项关于特斯拉的预测（截至 2026 年 12 月 31 日），结果显示只有 7 项按期实现，命中率约为 25%。  该媒体梳理了马斯克在 2025 年和 2026 年期间发布，带有明确期限的预测，并统计截止日期为 2026 年 12 月 31 日前的特斯拉相关预测，统计显示共有 28 项。  自动驾驶是落差最大的领域。在 18 项相关预测中，仅有 3 项兑现，包括 Model Y 自动送车上门、放宽手机监控以及 FSD v15 推出。IT之家附上相关图表如下：     马斯克的预言  截止时间  结果    “特斯拉汽车将于 6 月在奥斯汀上路，车内空无一人。”（2025 年 1 月 29 日）  2025 年 6 月   未兑现。  服务上线时，副驾驶座上坐着一名特斯拉员工。首批真正无人在座的载客行程出现在 2026 年 1 月 22 日。    “我有信心，今年我们也会在加州推出无监督 FSD。”（2025 年 1 月 29 日）  2025 年底   未兑现。  加州直到现在才开始审查特斯拉提交的无人驾驶测试申请。    “我同样有信心，今年晚些时候，第一辆 Model Y 将自行驶完全程，直接开到客户手中。”（2025 年 4 月 22 日）  2025 年底   兑现。  2025 年 6 月 27 日在奥斯汀实现。这里算是宽松认定，因为特斯拉只做过这一次，此后再未重复。    “我预测，明年下半年将有数百万辆特斯拉实现完全自动驾驶。”（2025 年 4 月 22 日）  2026 年底   未兑现。  特斯拉在得州和佛州注册的 Robotaxi 约有 3,450 辆，而且大多数并不同时运行。    “到今年年底，我们大概能在美国约一半人口所在的区域提供自动驾驶网约车服务。”（2025 年 7 月 23 日）  2025 年底   未兑现。  2025 年底特斯拉仅在两个都会区运营，且车内都有员工。Electrek 判断，2026 年特斯拉 Robotaxi 覆盖的美国人口不足 5%。    车主版无监督 FSD：“到今年年底，在美国的多个城市，最终用户就能用上。”（2025 年 7 月 23 日）  2025 年底   未兑现。  目前没有任何一位车主能在自己的 Model 3 或 Model Y 上使用。    “我认为到今年年底，我们最终会默认从工厂直接向大奥斯汀地区和湾区的客户交付车辆。”（2025 年 7 月 23 日）  2025 年底   未兑现。  特斯拉只用一辆 Model Y 做过一次，随后便停止了。    车主将自己的车加入特斯拉车队：“我有信心地说，这将在明年于美国实现。”（2025 年 7 月 23 日）  2026 年底   未兑现。  特斯拉现在的说法是 2027 年第二季度。    “到今年年底，至少在奥斯汀的大部分区域不再配备安全员。”（2025 年 10 月 22 日）  2025 年底   未兑现。  比预期晚了三周才开始，且只有少量车辆。    Robotaxi“到年底覆盖约 8 至 10 个都会区。”（2025 年 10 月 22 日）  2025 年底   未兑现。  当时仅覆盖 2 个，目前为 6 个。    “到今年年底，湾区大概会有一千辆或更多，大奥斯汀地区大概会有 500 辆或更多。”（2025 年 10 月 3"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "IT之家",
+        "url": "https://www.ithome.com/1/048/895.htm"
+      },
+      "sources": [
+        {
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/048/895.htm"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "deliveries",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-29",
+      "details": null,
+      "description": {
+        "en": "25% success rate: Musk set 28 Tesla goals over two years, but only achieved 7. According to IT Home on December 29, tech media outlet Electrek published a blog post yesterday (December 28) that reviewed 28 predictions about Tesla made by the world's richest person, Elon Musk, over the past 2 years (as of December 31, 2026). The results showed that only 7 of these predictions were fulfilled on schedule, giving an accuracy rate of approximately 25%.",
+        "de": "Trefferquote 25 %: Musk hat in zwei Jahren 28 Tesla-Versprechen gemacht, von denen er nur 7 eingehalten hat. Laut einer Meldung von IT Home vom 29. Dezember hat das Tech-Medium Electrek gestern (28. Dezember) einen Blogbeitrag veröffentlicht, in dem es die 28 Vorhersagen des reichsten Mannes der Welt, Elon Musk, zu Tesla in den letzten 2 Jahren (bis zum 31. Dezember 2026) zusammenfasst.",
+        "original": "命中率 25%：马斯克两年立下 28 个特斯拉 Flag，只兑现了 7 个. IT之家 12 月 29 日消息，科技媒体 electrek 昨日（12 月 28 日）发布博文，梳理了全球首富埃隆 · 马斯克（Elon Musk）过去 2 年提出的 28 项关于特斯拉的预测（截至 2026 年 12 月 31 日），结果显示只有 7 项按期实现，命中率约为 25%。 该媒体梳理了马斯克在 2025 年和 2026 年期间发布，带有明确期限的预测，并统计截止日期为 2026 年 12 月 31 日前的特斯拉相关预测，统计显示共有 28 项。 自动驾驶是落差最大的领域。在 18 项相关预测中，仅有 3 项兑现，包括 Model Y 自动送车上门、放宽手机监控以及 FSD v15 推出。IT之家附上相关图表如下： 马斯克的预言 截止时间 结果 “特斯拉汽车将于 6 月在奥斯汀上路，车内空无一人。”（2025 年 1 月 29 日） 2025 年 6 月 未兑现。 服务上线时，副驾驶座上坐着一名特斯拉员工。首批真正无人在座的载客行程出现在 2026 年 1 月 22 日。 “我有信心，今年我们也会在加州推出无监督 FSD。”（2025 年 1 月 29 日） 2025 年底 未兑现。 加州直到现在才开始审查特斯拉提交的无人驾驶测试申请。 “我同样有信心，今年晚些时候，第一辆 Model Y 将自行驶完全程，直接开到客户手中。”（2025 年 4 月 22 日） 2025 年底 兑现。 2025 年 6 月 27 日在奥斯汀实现。这里算是宽松认定，因为特斯拉只做过这一次，此后再未重复。 “我预测，明年下半年将有数百万辆特斯拉实现完全自动驾驶。”（2025 年 4 月 22 日） 2026 年底 未兑现。 特斯拉在得州和佛州注册的 Robotaxi 约有 3,450 辆，而且大多数并不同时运行。 “到今年年底，我们大概能在美国约一半人口所在的区域提供自动驾驶网约车服务。”（2025 年 7 月 23 日） 2025 年底 未兑现。",
+        "sourceLang": "zh",
+        "method": "mymemory"
       }
     },
     {
@@ -1851,58 +2073,6 @@
       "eventCity": null
     },
     {
-      "id": "crawl-fbf46e2b4e98",
-      "brand": "BYD",
-      "brandCountry": "China",
-      "model": "Whale",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-03-31",
-        "precision": "quarter",
-        "label": "Q1 2027",
-        "originalText": "BYD unveils Ocean lineup's first flagship MPV Whale, set to launch in Q1 2027. The Whale is expected to target the 300,000 yuan ($44,730) price segment, and is the fourth MPV model from the BYD Group. \n Read the full article on  CnEVPost ."
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "CnEVPost BYD",
-        "url": "https://cnevpost.com/2026/11/27/byd-unveils-ocean-lineup-mpv-whale/?ref=rss_byd"
-      },
-      "sources": [
-        {
-          "name": "CnEVPost BYD",
-          "url": "https://cnevpost.com/2026/11/27/byd-unveils-ocean-lineup-mpv-whale/?ref=rss_byd"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "launch",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "vehicleType": "MPV",
-        "price": {
-          "amount": 44730,
-          "currency": "USD"
-        }
-      },
-      "description": {
-        "en": "BYD unveils Ocean lineup's first flagship MPV Whale, set to launch in Q1 2027. The Whale is expected to target the 300,000 yuan ($44,730) price segment, and is the fourth MPV model from the BYD Group.",
-        "de": "BYD stellt den ersten Flaggschiff-MPV Whale der Ocean-Produktreihe vor, der im ersten Quartal 2027 auf den Markt kommen soll. Der Whale soll im Preissegment von 300.000 Yuan (44.730 US-Dollar) positioniert werden und ist das vierte MPV-Modell der BYD-Gruppe.",
-        "original": "BYD unveils Ocean lineup's first flagship MPV Whale, set to launch in Q1 2027. The Whale is expected to target the 300,000 yuan ($44,730) price segment, and is the fourth MPV model from the BYD Group.",
-        "sourceLang": "en",
-        "method": "source+mymemory"
-      }
-    },
-    {
       "id": "crawl-ae7616f15ea2",
       "brand": "BYD",
       "brandCountry": "China",
@@ -2005,6 +2175,104 @@
       "eventCity": null
     },
     {
+      "id": "crawl-fbf46e2b4e98",
+      "brand": "BYD",
+      "brandCountry": "China",
+      "model": "Whale",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-03-31",
+        "precision": "quarter",
+        "label": "Q1 2027",
+        "originalText": "BYD unveils Ocean lineup's first flagship MPV Whale, set to launch in Q1 2027. The Whale is expected to target the 300,000 yuan ($44,730) price segment, and is the fourth MPV model from the BYD Group. \n Read the full article on  CnEVPost ."
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CnEVPost BYD",
+        "url": "https://cnevpost.com/2026/11/27/byd-unveils-ocean-lineup-mpv-whale/?ref=rss_byd"
+      },
+      "sources": [
+        {
+          "name": "CnEVPost BYD",
+          "url": "https://cnevpost.com/2026/11/27/byd-unveils-ocean-lineup-mpv-whale/?ref=rss_byd"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "launch",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-28",
+      "details": {
+        "vehicleType": "MPV",
+        "price": {
+          "amount": 44730,
+          "currency": "USD"
+        }
+      },
+      "description": {
+        "en": "BYD unveils Ocean lineup's first flagship MPV Whale, set to launch in Q1 2027. The Whale is expected to target the 300,000 yuan ($44,730) price segment, and is the fourth MPV model from the BYD Group.",
+        "de": "BYD stellt den ersten Flaggschiff-MPV Whale der Ocean-Produktreihe vor, der im ersten Quartal 2027 auf den Markt kommen soll. Der Whale soll im Preissegment von 300.000 Yuan (44.730 US-Dollar) positioniert werden und ist das vierte MPV-Modell der BYD-Gruppe.",
+        "original": "BYD unveils Ocean lineup's first flagship MPV Whale, set to launch in Q1 2027. The Whale is expected to target the 300,000 yuan ($44,730) price segment, and is the fourth MPV model from the BYD Group.",
+        "sourceLang": "en",
+        "method": "source+mymemory"
+      }
+    },
+    {
+      "id": "manual-fangchengbao-formula-sl",
+      "brand": "Fangchengbao",
+      "brandCountry": "China",
+      "model": "Formula SL",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-06-30",
+        "precision": "half",
+        "label": "H1 2027",
+        "originalText": "BYD Fang Cheng Bao plans to launch Tai 6 and Formula SL in H1 2027"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CnEVPost BYD",
+        "url": "https://cnevpost.com/2026/12/01/byd-fang-cheng-bao-to-launch-tai-6-formula-sl-h1-2027/?ref=rss_byd"
+      },
+      "sources": [
+        {
+          "name": "CnEVPost BYD",
+          "url": "https://cnevpost.com/2026/12/01/byd-fang-cheng-bao-to-launch-tai-6-formula-sl-h1-2027/?ref=rss_byd"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "world_premiere",
+      "market": null,
+      "eventPhase": "premiere",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-28",
+      "details": null,
+      "description": {
+        "en": "BYD Fang Cheng Bao plans to launch the Formula SL in H1 2027.",
+        "de": "BYD Fang Cheng Bao plant den Formula SL für H1 2027.",
+        "original": "Fangchengbao Formula SL: BYD Fang Cheng Bao plans to launch the Formula SL in H1 2027.",
+        "sourceLang": "en",
+        "method": "manual"
+      }
+    },
+    {
       "id": "manual-us-bronco-rtr",
       "brand": "Ford",
       "brandCountry": "United States",
@@ -2016,7 +2284,7 @@
         "label": "January 2027",
         "originalText": "2027 Ford Bronco RTR announced in December 2026, deliveries from January 2027."
       },
-      "imageUrl": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/ca/en/library/2026/bronco-rtr/2027_Bronco_RTR_16.jpg",
+      "imageUrl": "assets/photos/manual-us-bronco-rtr.jpg",
       "imageSource": "Ford",
       "imageCreditUrl": "https://www.fromtheroad.ford.com/us/en/articles/2026/ford-bronco-rtr-specs-features",
       "imageOriginalUrl": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/ca/en/library/2026/bronco-rtr/2027_Bronco_RTR_16.jpg",
@@ -2399,10 +2667,10 @@
         "label": "2027",
         "originalText": "Hyundai Creta And Kia Seltos To Get Strong-Hybrid Engines In 2027. GaadiWaadi - \n  Two of India’s most popular midsize SUVs are preparing for a major powertrain upgrade \n The next-generation Hyundai Creta and the new Kia Seltos are expected to get strong-hybrid options in 2027, bringing them into direct competition with the Grand Vitara, Victoris and Toyota Hyryder. The third-generation Hyundai Creta is expected to arrive in 2027, and a strong-hybrid powertrain will be one of its biggest additions. The new model, internally codenamed SX3, is expected to make its debut in the second quarter of the year. \n Hyundai is reportedly working on a hybrid version of its existing 1.5-litre naturally aspirated petrol engine. The current Creta’s engine produces 115hp, but the hybrid version will pair it with an electric motor and battery pack. Exact power and torque figures, battery capacity and claimed fuel efficiency have not been revealed yet. \n The new Creta is also expected to retain the existing petrol, turbo-petrol and diesel options, giving buyers a wider choice of powertrains. Apart from the mechanical changes, the next-generation SUV is expected to receive a substantial design and cabin overhaul, including a more modern infotainment system and Hyundai’s Pleos Connect technology. \n Also Read:  Kia To Launch Two New SUVs And One New MPV In 2027  \n   Source: MRD Vlogs/Instagram  \n Kia has already given us a closer look at what its hybrid plans involve. The second-generation Seltos hybrid was showcased at the 2026 Paris Motor Show, and its India la"
       },
-      "imageUrl": "assets/photos/crawl-70e9d461daf1.jpg",
-      "imageSource": "Wikimedia Commons (CC BY-SA 3.0 de)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Hyundai_Creta_N_Line_(II)_%E2%80%93_f_04122026.jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Hyundai_Creta_N_Line_%28II%29_%E2%80%93_f_04122026.jpg/1280px-Hyundai_Creta_N_Line_%28II%29_%E2%80%93_f_04122026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
         "name": "GaadiWaadi",
@@ -2643,6 +2911,59 @@
       "updateKind": "update"
     },
     {
+      "id": "manual-li-mega-thailand",
+      "brand": "Li Auto",
+      "brandCountry": "China",
+      "model": "Mega",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-03-31",
+        "precision": "quarter",
+        "label": "Q1 2027",
+        "originalText": "Q1 2027"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CnEVPost Li Auto 理想",
+        "url": "https://cnevpost.com/2026/12/02/li-auto-debuts-right-hand-drive-mega-thailand/?ref=rss_li-auto"
+      },
+      "sources": [
+        {
+          "name": "CnEVPost Li Auto 理想",
+          "url": "https://cnevpost.com/2026/12/02/li-auto-debuts-right-hand-drive-mega-thailand/?ref=rss_li-auto"
+        },
+        {
+          "name": "CnEVPost Li Auto 理想",
+          "url": "https://cnevpost.com/2026/10/12/li-auto-i6-european-debut/?ref=rss_li-auto"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "TH",
+        "label": "Thailand"
+      },
+      "eventPhase": "deliveries",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-28",
+      "details": null,
+      "description": {
+        "en": "Right-hand-drive Li Mega: Thailand deliveries expected to begin in Q1 2027.",
+        "de": "Li Mega mit Rechtslenkung: Auslieferungen in Thailand voraussichtlich ab Q1 2027.",
+        "original": "Li Auto Mega: Right-hand-drive Li Mega: Thailand deliveries expected to begin in Q1 2027.",
+        "sourceLang": "en",
+        "method": "manual"
+      }
+    },
+    {
       "id": "crawl-347510595e45",
       "brand": "Maextro",
       "brandCountry": "China",
@@ -2737,62 +3058,6 @@
         "en": "Early 2027 arrival approved for facelift Mahindra Scorpio-N. Revealed back in August, the facelift Mahindra Scorpio-N has received approval for South Africa from early next year. Introduced under the tagline “Mighty Just Got Smarter” in its home market, the Scorpio-N will open Mahindra’s product catalogue for 2027, with another two models set to follow. What has changed?",
         "de": "Mahindra Scorpio-N, angekündigt für Early 2027. Weitere Details sind noch nicht bekannt.",
         "original": "Early 2027 arrival approved for facelift Mahindra Scorpio-N. Revealed back in August, the facelift Mahindra Scorpio-N has received approval for South Africa from early next year. Introduced under the tagline “Mighty Just Got Smarter” in its home market, the Scorpio-N will open Mahindra’s product catalogue for 2027, with another two models set to follow. What has changed? Understood to go on sale in January, the visual revisions to the Scorpio-N are limited to 18-inch diamond-cut alloy wheels on higher-end derivatives, and a revised choice of colours. More prominent are the changes inside where the dashboard has been redesigned to accommodate new air vents and, again only on range-topping variants, a new freestanding 12.3-inch infotainment display. Biggest change inside is the new freestanding 12.3-inch infotainment display.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
-    },
-    {
-      "id": "crawl-887c4f36fab1",
-      "brand": "Mazda",
-      "brandCountry": "Japan",
-      "model": "CX-3",
-      "releaseDate": {
-        "start": "2027-07-01",
-        "end": "2027-07-31",
-        "precision": "month",
-        "label": "July 2027",
-        "originalText": "Mazda's Smallest SUV Could Return With Hybrid Power. The next-generation Mazda CX-3 could debut in July 2027 with a mild-hybrid powertrain, returning as the entry-level model in the lineup."
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "Paultan.org",
-        "url": "https://paultan.org/2026/12/28/all-new-mazda-cx-3-in-2027-preliminary-details/"
-      },
-      "sources": [
-        {
-          "name": "Paultan.org",
-          "url": "https://paultan.org/2026/12/28/all-new-mazda-cx-3-in-2027-preliminary-details/"
-        },
-        {
-          "name": "Motor1",
-          "url": "https://www.motor1.com/news/820223/mazda-cx3-hybrid-2027-report/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "world_premiere",
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "rumour",
-      "variantKind": "new_model",
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "vehicleType": "SUV",
-        "drivetrain": "HEV + ICE",
-        "highlights": [
-          "All-wheel drive"
-        ]
-      },
-      "description": {
-        "en": "All-new Mazda CX-3 in 2027 – reportedly replaces Mazda 2 as entry-level model; e-Skyactiv G 2.0 from Mazda 3. Preliminary details of the second-generation Mazda CX-3 have been revealed by Japan’s Creative Trend ahead of its debut in 2027 . This comes after a camouflaged prototype of the upcoming model was spotted in Japan in November this year. According to the report, the new CX-3 will replace the Mazda 3 as the company’s entry-level offering sometime.",
-        "de": "Mazda CX-3 (SUV, Hybridantrieb (HEV) + Verbrenner (ICE)) – Weltpremiere, angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
-        "original": "All-new Mazda CX-3 in 2027 – reportedly replaces Mazda 2 as entry-level model; e-Skyactiv G 2.0 from Mazda 3. Preliminary details of the second-generation Mazda CX-3 have been revealed by Japan’s Creative Trend ahead of its debut in 2027 . This comes after a camouflaged prototype of the upcoming model was spotted in Japan in November this year. According to the report, the new CX-3 will replace the Mazda 3 as the company’s entry-level offering sometime. Domestic production of the latter has reportedly concluded since August, with sales of remaining units still ongoing for now. The compact SUV will apparently feature an e-Skyactiv G 2.0 powertrain, which is also applied to the Mazda 3 and CX-30 . This pairs a 2.0 litre naturally-aspirated inline-four petrol engine with a mild hybrid system, with a six-speed automatic being the sole transmission option.",
         "sourceLang": "en",
         "method": "source+template"
       }
@@ -2973,9 +3238,9 @@
         "label": "2027",
         "originalText": "Polestar prepara un nuevo Polestar 2 con muchos cambios: más grande, más potencia, mejor carga rápida. Polestar ya trabaja en la renovación de uno de sus modelos más importantes, que llegará con una imagen completamente diferente y una mayor presencia en carretera; las primeras fotografías espía permiten descubrir algunos de los cambios que prepara la marca sueca; su presentación está prevista para el próximo año. El Polestar 2 se prepara para dar un importante paso adelante con su segunda generación. La marca sueca trabaja en el desarrollo de un modelo completamente nuevo que llegará en 2027 y que tendrá la difícil tarea de recoger el testigo de uno de los coches eléctricos más importantes de su historia. Un modelo que, además, tendrá que adaptarse a un mercado mucho más competitivo que cuando se estrenó su predecesor. Después de que Polestar presentase el prototipo Formula 2030, que adelantaba buena parte del lenguaje de diseño que veremos en sus próximos lanzamientos, ahora han aparecido las primeras fotografías espía del nuevo Polestar 2. Unas imágenes tomadas durante las pruebas de desarrollo en las carreteras de Suecia que permiten hacerse una idea de los cambios que prepara el fabricante. La nueva generación apostará por una imagen bastante diferente a la del modelo actual, aunque mantendrá algunos de los rasgos característicos de la marca. Entre ellos estarán los nuevos faros Dual Blade, una de las señas de identidad del prototipo Formula 2030 y un elemento que Polestar ya ha confirmado que llegará a sus próximos modelos. La transformación no será únicamente estética."
       },
-      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Polestar_2_%2855151263096%29.jpg/1280px-Polestar_2_%2855151263096%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Polestar_2_(55151263096).jpg",
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -3228,9 +3493,9 @@
         "originalText": "Rugged all-new Subaru Outback is the perfect SUV alternative. You might be wracking your brain a little to try and figure out when last you read about Subaru Southern Africa launching a new vehicle in South Africa. \n\n\n\n I can tell you, we were. The answer is somewhere between years ago and many years ago. That’s not to say they haven’t had new product. They simply choose to keep these things a bit of a secret. \n\n\n\n More coming in 2027 \n\n\n\n But that is all going to change. The company will be doing several media and product events next year and the recent launch event of the new Subaru Outback is just the start of its comeback. \n\n\n\n In a country that seemingly can’t see past the attraction of a Sports Utility Vehicle (SUV), Subaru iskeen to challenge your thought process with the  recently launched Outback . \n\n\n\n In a refreshing change, we got to drive the cars extensively over two days and on some seriously good roads that included a run over the Swartberg pass on gravel. \n\n\n\n     The Subaru Outback brings a new kind of refinement to off-road travel. Picture: Supplied    \n\n\n\n Two models on offer \n\n\n\n First up you have the 2.5 Premium that comes with a 2.5 litre naturally aspirated Boxer engine that is good for 137kW of power at 5 800rpm and 254Nm of torque at 3 700rpm. \n\n\n\n Subaru Symmetrical All-Wheel Drive with Active Torque Split comes as standard and the power is driven down to the wheels via a Lineartronic CVT box. \n\n\n\n And then for the first time, a more rugged Wilderness XT derivative is on offer. This model comes with a boosted"
       },
       "imageUrl": "assets/photos/crawl-7f1121c71448.jpg",
-      "imageSource": "Wikimedia Commons (CC0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Subaru_Outback_Wilderness_Prototype.jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Subaru_Outback_Wilderness_Prototype.jpg/1280px-Subaru_Outback_Wilderness_Prototype.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageSource": "Wikimedia Commons via Wikipedia",
+      "imageCreditUrl": "https://en.wikipedia.org/wiki/Subaru_Outback",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/2026_Subaru_Outback_Wilderness%2C_front_left%2C_05-24-2026.jpg/1280px-2026_Subaru_Outback_Wilderness%2C_front_left%2C_05-24-2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
       "logoUrl": null,
       "source": {
         "name": "The Citizen Motoring",
@@ -3269,7 +3534,9 @@
         "original": "Rugged all-new Subaru Outback is the perfect SUV alternative. You might be wracking your brain a little to try and figure out when last you read about Subaru Southern Africa launching a new vehicle in South Africa. I can tell you, we were. The answer is somewhere between years ago and many years ago. That’s not to say they haven’t had new product. They simply choose to keep these things a bit of a secret. More coming in 2027 But that is all going to change. The company will be doing several media and product events next year and the recent launch event of the new Subaru Outback is just the start of its comeback. In a country that seemingly can’t see past the attraction of a Sports Utility Vehicle (SUV), Subaru iskeen to challenge your thought process with the recently launched Outback .",
         "sourceLang": "en",
         "method": "source+template"
-      }
+      },
+      "updatedAt": "2026-12-29",
+      "updateKind": "update"
     },
     {
       "id": "crawl-135dfe993617",
@@ -3283,10 +3550,10 @@
         "label": "Early 2027",
         "originalText": "Suzuki Fronx Terbaru Kepergok Dites Lagi, Kini Wujudnya Lebih Jelas. Suzuki Fronx terbaru tertangkap uji jalan di India. Dikenal sebagai varian CNG, model ini akan meluncur awal 2027 dengan desain dan fitur baru."
       },
-      "imageUrl": "assets/photos/crawl-135dfe993617.jpg",
-      "imageSource": "Wikimedia Commons (CC BY-SA 3.0 de)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_Fronx_Hybrid_%E2%80%93_f_29112026.jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Suzuki_Fronx_Hybrid_%E2%80%93_f_29112026.jpg/1280px-Suzuki_Fronx_Hybrid_%E2%80%93_f_29112026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
         "name": "DetikOto",
@@ -3334,10 +3601,10 @@
         "label": "2027",
         "originalText": "GWM launches 2027 Tank 500 with driver-assistance and cabin upgrades. The off-road SUV gains driver-assistance and cabin upgrades while retaining plug-in hybrid and gasoline options. \n Read the full article on  CnEVPost ."
       },
-      "imageUrl": "assets/photos/crawl-26eef3f955e5.jpg",
-      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:TANK_500_facelift_(2).jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/TANK_500_facelift_%282%29.jpg/1280px-TANK_500_facelift_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
         "name": "CnEVPost Great Wall Motor 长城",
@@ -3593,10 +3860,10 @@
         "label": "Early 2027",
         "originalText": "The battery swap version of the Wuling Yangguang L will launch in early 2027"
       },
-      "imageUrl": "assets/photos/crawl-41ecce1b7508.jpg",
-      "imageSource": "Wikimedia Commons (CC0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Wuling_Yangguang_L_007.jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Wuling_Yangguang_L_007.jpg/1280px-Wuling_Yangguang_L_007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
         "name": "CnEVPost SAIC （上汽）",
@@ -3646,10 +3913,10 @@
         "label": "2027",
         "originalText": "Xpeng GX confirmed for NZ: flagship SUV coming in 2027. Xpeng flagship expected to offer Range Rover pizzaz for a mainstream price when it arrives in the country."
       },
-      "imageUrl": "assets/photos/crawl-7220db5b921d.jpg",
-      "imageSource": "Wikimedia Commons (CC0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:XPeng_GX_002.jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/XPeng_GX_002.jpg/1280px-XPeng_GX_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
         "name": "Stuff Motoring",
@@ -3697,7 +3964,7 @@
         "label": "January 2027",
         "originalText": "Updated Zeekr 009 Guanghui launched from RMB 799,000 with 900V and a projection-screen partition. Zeekr has launched the updated 009 Guanghui four-seat luxury MPV from RMB 799,000 (approx. US$117,500), with a 900-volt platform and a privacy partition with a built-in projection screen.  \n\n\n\n  Zeekr , the premium electric brand of  Geely Auto , launched the 009 Guanghui in Shanghai on 17 December. It costs RMB 799,000, or RMB 899,000 (approx. US$132,200) for the Collector’s Edition, and deliveries start in January. Zeekr and 009 Guanghui owners can get up to RMB 120,000 off. \n\n\n\n \n   \n\n\n\n   \n\n\n\n   \n \n\n\n\n The Guanghui is the four-seat flagship version of the 009 MPV, with two executive seats in the rear. The update adds what Zeekr calls the industry’s first retractable central privacy partition, which holds a 40-inch projection screen and a 35.6-inch Mini-LED display. The cabin also has a Naim Imperial sound system, an onboard oxygen generator, and hot-stone massage in the rear seats. \n\n\n\n \n   \n\n\n\n   \n\n\n\n   \n \n\n\n\n 900 volts \n\n\n\n The 009 moves from an 800-volt to a 900-volt platform. It has a 115kWh battery and a CLTC range of 720km, and Zeekr says five minutes of charging adds more than 300km, with 10 to 80% taking about 10.2 minutes. Two motors make a combined 680kW, and it reaches 100km/h in 3.9 seconds. \n\n\n\n The chassis gets dual-chamber air suspension and dual-valve adaptive dampers. Driver assistance is the Qianli Haohan H7 system on an Nvidia Thor-U chip, and the 009 keeps its LiDAR. It measures 5,217mm long on a 3,205mm wheelbase. MIIT filings revealed an all-electric"
       },
-      "imageUrl": "https://cnevpost.com/wp-content/uploads/2026/12/2026121002292010.jpg",
+      "imageUrl": "assets/photos/crawl-e9d283e51cbf.jpg",
       "imageSource": "Zeekr",
       "imageCreditUrl": "https://cnevpost.com/2026/12/10/zeekr-opens-pre-sales-refreshed-009-grand/?ref=rss_zeekr",
       "imageOriginalUrl": "https://cnevpost.com/wp-content/uploads/2026/12/2026121002292010.jpg",
@@ -4091,55 +4358,6 @@
       "eventCity": null
     },
     {
-      "id": "crawl-53550150d37f",
-      "brand": "BYD",
-      "brandCountry": "China",
-      "model": "Tai 9",
-      "releaseDate": {
-        "start": "2026-11-01",
-        "end": "2026-11-30",
-        "precision": "month",
-        "label": "November 2026",
-        "originalText": "BYD Fang Cheng Bao launches Tai 9 (reported 19 November 2026)"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "CnEVPost BYD",
-        "url": "https://cnevpost.com/2026/11/19/byd-fang-cheng-bao-launches-tai-9/?ref=rss_byd"
-      },
-      "sources": [
-        {
-          "name": "CnEVPost BYD",
-          "url": "https://cnevpost.com/2026/11/19/byd-fang-cheng-bao-launches-tai-9/?ref=rss_byd"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "vehicleType": "SUV",
-        "drivetrain": "HEV"
-      },
-      "description": {
-        "en": "BYD Fang Cheng Bao launches its largest SUV Tai 9 with foldable steering wheel on top trim. The Tai 9 debuts BYD's DMS hybrid platform and features a foldable, retractable steering wheel on its top trim.",
-        "de": "BYD Fang Cheng Bao bringt sein größtes SUV, den Tai 9, mit klappbarem Lenkrad in der Top-Ausstattung auf den Markt. Der Tai 9 ist das erste Modell mit der DMS-Hybridplattform von BYD und verfügt in der Top-Ausstattung über ein klappbares, versenkbares Lenkrad.",
-        "original": "BYD Fang Cheng Bao launches its largest SUV Tai 9 with foldable steering wheel on top trim. The Tai 9 debuts BYD's DMS hybrid platform and features a foldable, retractable steering wheel on its top trim.",
-        "sourceLang": "en",
-        "method": "source+mymemory"
-      }
-    },
-    {
       "id": "crawl-d27f40c1e473",
       "brand": "Zeekr",
       "brandCountry": "China",
@@ -4279,6 +4497,54 @@
       },
       "eventName": null,
       "eventCity": null
+    },
+    {
+      "id": "crawl-ff52f60c9db8",
+      "brand": "Mahindra",
+      "brandCountry": "India",
+      "model": "Beacon Teased",
+      "releaseDate": {
+        "start": "2027-01-11",
+        "end": "2027-01-11",
+        "precision": "day",
+        "label": "11 January 2027",
+        "originalText": "Mahindra Beacon Teased Again – Soft-Close Doors & Frameless Windows Confirmed. GaadiWaadi - \n  The Mahindra Beacon will debut on January 11 in Udaipur and the new teaser reveals its flush door handles and exterior design details \n Mahindra has released another teaser of the Beacon ahead of its world premiere on January 11, 2027. The footage confirms that the seven-seater will have frameless glass on all four doors as well as an electric soft-close mechanism. The latter has largely been the preserve of luxury cars and its inclusion is an indication of the market Mahindra wants to enter with the Beacon. \n The electrically retractable door handles extend outwards for access to the cabin and sit flush against the bodywork when not required. Passengers need not shut the doors forcefully as an electric mechanism automatically draws them in once the latch partially engages. Mahindra has also shown how the exposed glass extends upwards without a metal surround when the doors are open. \n The front end incorporates a wide black section between the headlamps and Mahindra has opted for a distinctly angular lighting signature. The daytime running lights have a short horizontal section at the top before they extend vertically and turn inwards at the bottom. The bonnet has distinct creases towards its outer edges and the roofline sits high above the window area. \n   \n The dark window pillars contrast with the metallic bodywork below and a pronounced shoulder crease runs just above the door handles. The rear quarter windows are accompanied by horizontal decorative slat"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "GaadiWaadi",
+        "url": "https://gaadiwaadi.com/mahindra-beacon-7-seater-ev-teased-again-soft-close-doors-frameless-windows-confirmed/"
+      },
+      "sources": [
+        {
+          "name": "GaadiWaadi",
+          "url": "https://gaadiwaadi.com/mahindra-beacon-7-seater-ev-teased-again-soft-close-doors-frameless-windows-confirmed/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "world_premiere",
+      "market": null,
+      "eventPhase": "premiere",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-29",
+      "details": {
+        "seats": 7
+      },
+      "description": {
+        "en": "Mahindra Beacon Teased Again – Soft-Close Doors & Frameless Windows Confirmed. GaadiWaadi - The Mahindra Beacon will debut on January 11 in Udaipur and the new teaser reveals its flush door handles and exterior design details Mahindra has released another teaser of the Beacon ahead of its world premiere on January 11, 2027. The footage confirms that the seven-seater will have frameless glass on all four doors as well as an electric soft-close mechanism.",
+        "de": "Mahindra Beacon erneut angeteasert – Soft-Close-Türen und rahmenlose Fenster bestätigt. GaadiWaadi – Der Mahindra Beacon wird am 11. Januar in Udaipur vorgestellt, und der neue Teaser zeigt seine bündigen Türgriffe und Details des Außendesigns. Mahindra hat vor der Weltpremiere des Beacon am 11. Januar 2027 einen weiteren Teaser veröffentlicht.",
+        "original": "Mahindra Beacon Teased Again – Soft-Close Doors & Frameless Windows Confirmed. GaadiWaadi - The Mahindra Beacon will debut on January 11 in Udaipur and the new teaser reveals its flush door handles and exterior design details Mahindra has released another teaser of the Beacon ahead of its world premiere on January 11, 2027. The footage confirms that the seven-seater will have frameless glass on all four doors as well as an electric soft-close mechanism. The latter has largely been the preserve of luxury cars and its inclusion is an indication of the market Mahindra wants to enter with the Beacon. The electrically retractable door handles extend outwards for access to the cabin and sit flush against the bodywork when not required. Passengers need not shut the doors forcefully as an electric mechanism automatically draws them in once the latch partially engages.",
+        "sourceLang": "en",
+        "method": "source+mymemory"
+      }
     },
     {
       "id": "crawl-b10e19ad9000",
@@ -4438,7 +4704,7 @@
         "label": "15 January 2027",
         "originalText": "Premiere at Tokyo Auto Salon (Chiba)"
       },
-      "imageUrl": "https://www.mazda.co.jp/adobe/dynamicmedia/deliver/dm-aid--9b5ef63b-98f7-4461-a2c4-9e1c97640d4c/event-tas2027-img04.jpg?preferwebp=true&quality=82",
+      "imageUrl": "assets/photos/crawl-c6bcd32f9f56.jpg",
       "imageSource": "Mazda",
       "imageCreditUrl": "https://www.mazda.co.jp/brand/event/tas2027/",
       "imageOriginalUrl": "https://www.mazda.co.jp/adobe/dynamicmedia/deliver/dm-aid--9b5ef63b-98f7-4461-a2c4-9e1c97640d4c/event-tas2027-img04.jpg?preferwebp=true&quality=82",
@@ -4526,6 +4792,54 @@
         "original": "New Nissan Arca is a 370Z with the face of an Ariya. Modified Z-car will make its public debut at the 2027 Tokyo Auto Salon",
         "sourceLang": "en",
         "method": "source+mymemory"
+      }
+    },
+    {
+      "id": "crawl-d45bdb4a5e2a",
+      "brand": "Nissan",
+      "brandCountry": "Japan",
+      "model": "IMPUL Elgrand",
+      "releaseDate": {
+        "start": "2027-01-15",
+        "end": "2027-01-17",
+        "precision": "day",
+        "label": "15 January 2027",
+        "originalText": "Tokyo Auto Salon 2027, 15-17 January 2027"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "HeadLight Magazine",
+        "url": "https://www.headlightmag.com/news-nissan-impul-elgrand-e53-previewed/"
+      },
+      "sources": [
+        {
+          "name": "HeadLight Magazine",
+          "url": "https://www.headlightmag.com/news-nissan-impul-elgrand-e53-previewed/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "premiere",
+      "eventName": "Tokyo Auto Salon",
+      "eventCity": "Chiba",
+      "confidence": "likely",
+      "variantKind": "derivative",
+      "derivativeType": "tuner",
+      "createdAt": "2026-12-28",
+      "details": {
+        "vehicleType": "MPV"
+      },
+      "description": {
+        "en": "The Nissan IMPUL Elgrand (E53) is set to be unveiled at the Tokyo Auto Salon 2027. This is likely to be exciting news for sporty dads, as the latest model of the Nissan Elgrand MPV with sliding side doors is set to receive a styling package from Nissan's long-standing partner, IMPUL.",
+        "de": "Der Nissan IMPUL Elgrand (E53) wird auf dem Tokyo Auto Salon 2027 vorgestellt. Dies dürfte eine Nachricht sein, die sportbegeisterte Familienväter sehr erfreuen wird, denn der neueste MPV mit Schiebetüren, der Nissan Elgrand, wird bald mit einem Tuning-Kit des langjährigen Nissan-Partners IMPUL ausgestattet, um ihn noch attraktiver zu machen. Am 24.",
+        "original": "Nissan IMPUL Elgrand (E53) เตรียมเปิดตัวที่งาน Tokyo Auto Salon 2027. น่าจะเป็นข่าวที่พ่อบ้านหัวใจสปอร์ตถูกใจไม่น้อย เพราะ MPV ประตูสไลด์ข้างรุ่นล่าสุดอย่าง Nissan Elgrand กำลังจะมีชุดแต่งจากสำนักคู่บุญ Nissan อย่าง IMPUL มาให้เสริมหล่อกันแล้ว โดยมีการประกาศเมื่อวันที่ 24 ธันวาคม 2026 ว่าสำนัก IMPUL เตรียมขนทัพ Nissan ทรงเครื่องเข้ามหกรรมรถแต่งของประเทศญี่ปุ่น โดยมีไฮไลท์เป็น 3 รุ่นใหม่อย่าง Elgrand รหัสตัวถัง E53, Fairlady Z รหัสตัวถัง RZ34 และ Kicks รหัสตัวถัง P16 ทรงเครื่อง IMPUL มาเปิดตัวเป็นครั้งแรกที่งานนี้ เบื้องต้น มีการระบุว่า Nissan IMPUL Elgrand จะตกแต่งในรูปแบบที่ฉีกแนวจาก minivan แต่งทั่วไป ซึ่งมักจะกดเตี้ยลดความสูงช่วงล่างให้ใกล้เคียงกับพื้นโลกมากกว่าเดิม โดยฉีกไปเป็นแนวยกสูงช่วงล่างแทน เสริมด้วยล้อลายใหม่ Aura AX-27 ซึ่งมีขนาดที่ใหญ่ขึ้นและกว้างขึ้น จากภาพยังพอจะเห็นได้ว่ามีการเพิ่มชุดแต่งรอบคัน พร้อมบ่งบอกความพิเศษด้วยโลโก้สำนักบนฝากระโปรงหน้า นอกจากนั้น…",
+        "sourceLang": "th",
+        "method": "mymemory"
       }
     },
     {
@@ -4642,7 +4956,7 @@
         "label": "17 January 2027",
         "originalText": "Se filtra el nuevo Toyota Corolla, que sorprende con un diseño muy similar al del prototipo. El nuevo Toyota Corolla se ha filtrado antes de su presentación oficial, que tendrá lugar a lo largo del año que viene (probablemente en el Salón de Tokio, que se celebrará del 15 al 17 de enero). Toyota está a punto de lanzar la decimotercera generación del Corolla, el turismo más vendido de la historia. El compacto japonés, que este 2026 está celebrando su 60º aniversario, será el encargado de estrenar una nueva plataforma de gran flexibilidad que admitirá sistemas de propulsión térmicos, híbridos, híbridos enchufables e incluso 100% eléctricos; no en vano, seguirá tratándose de un automóvil de ambiciones globales. Mientras que en Estados Unidos todo apunta a que solo se ofrecerá en versiones de gasolina e híbridas, en China y Europa también debería disponer de una variante eléctrica, ya que ambos mercados se están electrificando a gran velocidad. Aunque los modelos híbridos y eléctricos compartirán carrocería, la plataforma será electric first, motivo por el que el nuevo sistema híbrido de Toyota será más compacto y podrá colocarse en vehículos con el capó más bajo. Aunque todavía no tiene fecha de presentación oficial, la estética del nuevo Corolla ha quedado parcialmente desvelada a través de la filtración de una maqueta. El diseño del modelo definitivo resulta sorprendentemente similar al del Corolla Concept de 2025, del que toma elementos como el techo flotante, la angulosa zaga o el cerco negro que fusiona las ventanillas y los arcos del techo con el portón. Eso sí, t"
       },
-      "imageUrl": "https://global.toyota/pages/news/images/2025/10/13/1500/rendition/TOYOTA_COROLLA_CONCEPT_001_W480_H320.png",
+      "imageUrl": "assets/photos/crawl-03ad1987aadb.jpg",
       "imageSource": "Toyota",
       "imageCreditUrl": "https://global.toyota/en/album/images/43395798/",
       "imageOriginalUrl": "https://global.toyota/pages/news/images/2025/10/13/1500/rendition/TOYOTA_COROLLA_CONCEPT_001_W480_H320.png",
@@ -4784,70 +5098,6 @@
       },
       "eventName": null,
       "eventCity": null
-    },
-    {
-      "id": "crawl-09c6c5766c12",
-      "brand": "Chery",
-      "brandCountry": "China",
-      "model": "Arrizo 7",
-      "releaseDate": {
-        "start": "2026-12-28",
-        "end": "2026-12-28",
-        "precision": "day",
-        "label": "28 December 2026",
-        "originalText": "audi-resembling-chery-arrizo-7-sedan-launched-in-china-at-10425-usd\\/\",\"page_path\":\"\\/2026\\/12\\/28\\/audi-resembling-chery-arrizo-7-sedan-launched-in-china-at-10425-usd\\/\",\"pagePostCategory\":[\"new-car-launch\",\"internal-combustion-engine-vehicles\"],\"pagePostTags\":[\"chery\",\"chery-arrizo-7\"],\"pagePostAuthor\":\"Denis Bobylev\",\"pagePostDate\":\"December 28, 2026\",\"pagePostDateYear\":\"2026\",\"pagePostDateMonth\":\"12"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "IT之家",
-        "url": "https://www.ithome.com/1/048/765.htm"
-      },
-      "sources": [
-        {
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/048/765.htm"
-        },
-        {
-          "name": "MyDrivers 快科技",
-          "url": "https://news.mydrivers.com/1/1176/1176606.htm"
-        },
-        {
-          "name": "CarNewsChina",
-          "url": "https://carnewschina.com/2026/12/28/audi-resembling-chery-arrizo-7-sedan-launched-in-china-at-10425-usd/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "market_premiere",
-      "market": {
-        "code": "CN",
-        "label": "China"
-      },
-      "eventPhase": "launch",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "powerPs": 156,
-        "powerKw": 115,
-        "price": {
-          "amount": 69900,
-          "currency": "CNY"
-        }
-      },
-      "description": {
-        "en": "Making a comeback after 8 years! Chery's all-new Arrizo 7 is now available: 1.5T engine, limited-time offer starting at 69,900 yuan. According to news from Fast Technology on December 28, Chery Automobile's all-new Arrizo 7 was officially launched tonight. The new car is positioned as a compact sedan, making its return to the market after an eight-year hiatus.",
-        "de": "Nach 8 Jahren ist es wieder da! Der brandneue Chery Arrizo 7 ist auf dem Markt: 1,5-T-Motor, zeitlich begrenzter Preis ab 69.900 RMB. Nach Informationen von Fast Technology vom 28. Dezember wurde heute Abend der neue Arrizo 7 von Chery Automobile offiziell auf den Markt gebracht. Das neue Fahrzeug ist als Kompaktlimousine positioniert und kehrt nach 8 Jahren auf den Markt zurück.",
-        "original": "时隔8年再度回归！奇瑞全新艾瑞泽7上市：1.5T动力 限时6.99万元起. 快科技12月28日消息， 今晚，奇瑞汽车旗下全新艾瑞泽7正式上市，新车定位紧凑型轿车，时隔8年重新回归市场。 全系首发提供1.5T燃油动力，共推出豪华型、尊贵型和旗舰型三款配置，官方指导价为7.39万至8.99万元，限时诚意惊喜价为6.99万至8.59万元。 购车权益方面，用户可享受1000元订金抵5000元购车款，活动截至2027年1月31日。此外，官方还提供2年5万元免息贷款或3000元置换补贴，二者不可同时享受，艾瑞泽7老车主还可额外获得3000元换购补贴。 外观方面，全新艾瑞泽7采用奇瑞最新家族式设计语言，前脸配备大尺寸多边形进气格栅，内部融入蜂窝状装饰，两侧搭配狭长式LED灯组。 车身侧面采用溜背式车顶轮廓，配合黑化车窗饰条和多辐式轮圈，整体造型更加年轻运动。部分车型还提供红色运动卡钳。 车身尺寸方面，燃油版长宽高分别为4739/1850/1491mm，轴距达到2770mm，定位A+级紧凑型轿车。车内设置33处储物空间，后备厢容积为505L，放倒后排座椅后可扩展至1505L，兼顾日常乘坐与装载需求。 内饰方面，新车采用环抱式座舱布局，配备双辐式多功能方向盘、电子挡把以及悬浮式中控屏，并保留部分实体按键。 配置方面，豪华型搭载8英寸液晶仪表和12.8英寸中控屏；尊贵型及旗舰型升级为8.8英寸液晶仪表、15.6英寸2.5K中控屏，并搭载高通骁龙8155芯片。 全系支持苹果CarPlay、华为HiCar手机互联。旗舰型还配备电动天窗、50W手机无线充电、前排座椅通风加热、电动折叠后视镜及L2级辅助驾驶系统。 安全方面，官方称新车车身高强度钢占比达到80%，全系标配6个安全气囊。底盘采用前麦弗逊式独立悬架和后扭力梁式非独立悬架。 动力方面，此次上市的燃油版全系搭载型号为G4T15的1.5T涡轮增压发动机，最大功率115kW（156马力），峰值扭矩235N·m，匹配6速湿式双离合变速箱，官方公布的实测综合工况油耗为5.33L/100km。",
-        "sourceLang": "zh",
-        "method": "mymemory"
-      }
     },
     {
       "id": "crawl-a39f9bf1a31d",
@@ -5308,6 +5558,144 @@
       "eventCity": null
     },
     {
+      "id": "manual-nio-es6-q2",
+      "brand": "NIO",
+      "brandCountry": "China",
+      "model": "ES6",
+      "releaseDate": {
+        "start": "2027-04-01",
+        "end": "2027-06-30",
+        "precision": "quarter",
+        "label": "Q2 2027",
+        "originalText": "Q2 2027"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CnEVPost NIO 蔚来",
+        "url": "https://cnevpost.com/2026/12/03/nio-next-major-product-cycle-q2-2027/?ref=rss_nio"
+      },
+      "sources": [
+        {
+          "name": "CnEVPost NIO 蔚来",
+          "url": "https://cnevpost.com/2026/12/03/nio-next-major-product-cycle-q2-2027/?ref=rss_nio"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "world_premiere",
+      "market": null,
+      "eventPhase": "premiere",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-28",
+      "details": null,
+      "description": {
+        "en": "Nio plans to launch the ES6 in Q2 2027 as part of its next major product cycle.",
+        "de": "Nio plant den ES6 für Q2 2027 als Teil seines nächsten großen Produktzyklus.",
+        "original": "Nio plans to launch the ES6 in Q2 2027 as part of its next major product cycle.",
+        "sourceLang": "en",
+        "method": "manual"
+      }
+    },
+    {
+      "id": "manual-nio-et5-touring-q2",
+      "brand": "NIO",
+      "brandCountry": "China",
+      "model": "ET5 Touring",
+      "releaseDate": {
+        "start": "2027-04-01",
+        "end": "2027-06-30",
+        "precision": "quarter",
+        "label": "Q2 2027",
+        "originalText": "Q2 2027"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CnEVPost NIO 蔚来",
+        "url": "https://cnevpost.com/2026/12/03/nio-next-major-product-cycle-q2-2027/?ref=rss_nio"
+      },
+      "sources": [
+        {
+          "name": "CnEVPost NIO 蔚来",
+          "url": "https://cnevpost.com/2026/12/03/nio-next-major-product-cycle-q2-2027/?ref=rss_nio"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "world_premiere",
+      "market": null,
+      "eventPhase": "premiere",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-28",
+      "details": null,
+      "description": {
+        "en": "Nio plans to launch the ET5 Touring in Q2 2027 as part of its next major product cycle.",
+        "de": "Nio plant den ET5 Touring für Q2 2027 als Teil seines nächsten großen Produktzyklus.",
+        "original": "Nio plans to launch the ET5 Touring in Q2 2027 as part of its next major product cycle.",
+        "sourceLang": "en",
+        "method": "manual"
+      }
+    },
+    {
+      "id": "manual-onvo-unknown-q2",
+      "brand": "Onvo",
+      "brandCountry": "China",
+      "model": "Unknown model",
+      "releaseDate": {
+        "start": "2027-04-01",
+        "end": "2027-06-30",
+        "precision": "quarter",
+        "label": "Q2 2027",
+        "originalText": "Q2 2027"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CnEVPost NIO 蔚来",
+        "url": "https://cnevpost.com/2026/12/03/nio-next-major-product-cycle-q2-2027/?ref=rss_nio"
+      },
+      "sources": [
+        {
+          "name": "CnEVPost NIO 蔚来",
+          "url": "https://cnevpost.com/2026/12/03/nio-next-major-product-cycle-q2-2027/?ref=rss_nio"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "world_premiere",
+      "market": null,
+      "eventPhase": "premiere",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-28",
+      "details": null,
+      "description": {
+        "en": "Nio plans to launch the Unknown model in Q2 2027 as part of its next major product cycle.",
+        "de": "Nio plant den Unknown model für Q2 2027 als Teil seines nächsten großen Produktzyklus.",
+        "original": "Onvo Unknown model: Nio plans to launch the Unknown model in Q2 2027 as part of its next major product cycle.",
+        "sourceLang": "en",
+        "method": "manual"
+      }
+    },
+    {
       "id": "manual-us-ram-rev",
       "brand": "Ram",
       "brandCountry": "United States",
@@ -5517,6 +5905,120 @@
       "eventCity": null
     },
     {
+      "id": "manual-geely-unknown-brussels-sedan",
+      "brand": "Geely",
+      "brandCountry": "China",
+      "model": "Unknown model",
+      "releaseDate": {
+        "start": "2027-07-01",
+        "end": "2027-12-31",
+        "precision": "half",
+        "label": "H2 2027",
+        "originalText": "Brussels Motor Show 2027 premiere, European launch H2 2027"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Le Blog Auto",
+        "url": "https://www.leblogauto.com/actualites/geely-devoilera-deux-nouveautes-majeures-a-bruxelles/"
+      },
+      "sources": [
+        {
+          "name": "Le Blog Auto",
+          "url": "https://www.leblogauto.com/actualites/geely-devoilera-deux-nouveautes-majeures-a-bruxelles/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "EU",
+        "label": "Europe"
+      },
+      "eventPhase": "premiere",
+      "eventName": "Brussels Motor Show",
+      "eventCity": "Brussels",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-28",
+      "details": {
+        "vehicleType": "Sedan",
+        "drivetrain": "BEV + HEV",
+        "powerPs": 1113,
+        "powerKw": 819,
+        "highlights": [
+          "800V architecture"
+        ]
+      },
+      "description": {
+        "en": "Geely will present an unnamed 800V electric sedan (codename E281) at Brussels Motor Show 2027; European launch planned for H2 2027.",
+        "de": "Geely präsentiert auf dem Brüsseler Autosalon 2027 eine noch namenlose 800V-Elektrolimousine (Codename E281); Europa-Start für H2 2027 geplant.",
+        "original": "Geely will present an unnamed 800V electric sedan (codename E281) at Brussels Motor Show 2027; European launch planned for H2 2027.",
+        "sourceLang": "en",
+        "method": "manual"
+      }
+    },
+    {
+      "id": "manual-geely-unknown-brussels-suv",
+      "brand": "Geely",
+      "brandCountry": "China",
+      "model": "Unknown model",
+      "releaseDate": {
+        "start": "2027-07-01",
+        "end": "2027-12-31",
+        "precision": "half",
+        "label": "H2 2027",
+        "originalText": "Brussels Motor Show 2027 premiere, European launch H2 2027"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Le Blog Auto",
+        "url": "https://www.leblogauto.com/actualites/geely-devoilera-deux-nouveautes-majeures-a-bruxelles/"
+      },
+      "sources": [
+        {
+          "name": "Le Blog Auto",
+          "url": "https://www.leblogauto.com/actualites/geely-devoilera-deux-nouveautes-majeures-a-bruxelles/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "EU",
+        "label": "Europe"
+      },
+      "eventPhase": "premiere",
+      "eventName": "Brussels Motor Show",
+      "eventCity": "Brussels",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-28",
+      "details": {
+        "vehicleType": "Sedan",
+        "drivetrain": "BEV + HEV",
+        "powerPs": 1113,
+        "powerKw": 819,
+        "highlights": [
+          "800V architecture"
+        ]
+      },
+      "description": {
+        "en": "Geely will present an unnamed high-performance PHEV SUV (Project KO11, 1,113 hp) at Brussels Motor Show 2027.",
+        "de": "Geely präsentiert auf dem Brüsseler Autosalon 2027 ein noch namenloses PHEV-SUV (Projekt KO11, 1.113 PS).",
+        "original": "Geely will present an unnamed high-performance PHEV SUV (Project KO11, 1,113 hp) at Brussels Motor Show 2027.",
+        "sourceLang": "en",
+        "method": "manual"
+      }
+    },
+    {
       "id": "crawl-2e8594a0b33b",
       "brand": "Kia",
       "brandCountry": "South Korea",
@@ -5666,6 +6168,62 @@
         "de": "Lucid Cosmos, mittelgroßes Elektro-SUV, auf das zweite Halbjahr 2027 verschoben.",
         "method": "manual",
         "original": "Lucid Cosmos midsize electric SUV delayed to the second half of 2027."
+      }
+    },
+    {
+      "id": "crawl-887c4f36fab1",
+      "brand": "Mazda",
+      "brandCountry": "Japan",
+      "model": "CX-3",
+      "releaseDate": {
+        "start": "2027-07-01",
+        "end": "2027-07-31",
+        "precision": "month",
+        "label": "July 2027",
+        "originalText": "Mazda's Smallest SUV Could Return With Hybrid Power. The next-generation Mazda CX-3 could debut in July 2027 with a mild-hybrid powertrain, returning as the entry-level model in the lineup."
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Paultan.org",
+        "url": "https://paultan.org/2026/12/28/all-new-mazda-cx-3-in-2027-preliminary-details/"
+      },
+      "sources": [
+        {
+          "name": "Paultan.org",
+          "url": "https://paultan.org/2026/12/28/all-new-mazda-cx-3-in-2027-preliminary-details/"
+        },
+        {
+          "name": "Motor1",
+          "url": "https://www.motor1.com/news/820223/mazda-cx3-hybrid-2027-report/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "world_premiere",
+      "market": null,
+      "eventPhase": "premiere",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "rumour",
+      "variantKind": "new_model",
+      "derivativeType": null,
+      "createdAt": "2026-12-28",
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "HEV + ICE",
+        "highlights": [
+          "All-wheel drive"
+        ]
+      },
+      "description": {
+        "en": "All-new Mazda CX-3 in 2027 – reportedly replaces Mazda 2 as entry-level model; e-Skyactiv G 2.0 from Mazda 3. Preliminary details of the second-generation Mazda CX-3 have been revealed by Japan’s Creative Trend ahead of its debut in 2027 . This comes after a camouflaged prototype of the upcoming model was spotted in Japan in November this year. According to the report, the new CX-3 will replace the Mazda 3 as the company’s entry-level offering sometime.",
+        "de": "Mazda CX-3 (SUV, Hybridantrieb (HEV) + Verbrenner (ICE)) – Weltpremiere, angekündigt für 2027. Weitere Details sind noch nicht bekannt.",
+        "original": "All-new Mazda CX-3 in 2027 – reportedly replaces Mazda 2 as entry-level model; e-Skyactiv G 2.0 from Mazda 3. Preliminary details of the second-generation Mazda CX-3 have been revealed by Japan’s Creative Trend ahead of its debut in 2027 . This comes after a camouflaged prototype of the upcoming model was spotted in Japan in November this year. According to the report, the new CX-3 will replace the Mazda 3 as the company’s entry-level offering sometime. Domestic production of the latter has reportedly concluded since August, with sales of remaining units still ongoing for now. The compact SUV will apparently feature an e-Skyactiv G 2.0 powertrain, which is also applied to the Mazda 3 and CX-30 . This pairs a 2.0 litre naturally-aspirated inline-four petrol engine with a mild hybrid system, with a six-speed automatic being the sole transmission option.",
+        "sourceLang": "en",
+        "method": "source+template"
       }
     },
     {
@@ -5897,9 +6455,9 @@
         "label": "Autumn 2027",
         "originalText": "Next-generation Cadillac XT5 with combustion engine confirmed for 2027, availability reported for autumn 2027; CT5 and XT6 follow into 2028."
       },
-      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/CADILLAC_XT5_SECOND_GENERATION_China_%282%29.jpg/1280px-CADILLAC_XT5_SECOND_GENERATION_China_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:CADILLAC_XT5_SECOND_GENERATION_China_(2).jpg",
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
       "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
@@ -5948,10 +6506,10 @@
         "label": "September 2027",
         "originalText": "Xiaomi European debut at Munich Motor Show, 7-12 September 2027; German market start announced"
       },
-      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Blue_Xiaomi_SU7_in_Xujiahui_Shanghai_May_2026.jpg/1280px-Blue_Xiaomi_SU7_in_Xujiahui_Shanghai_May_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "imageSource": "Wikimedia Commons (CC BY 4.0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Blue_Xiaomi_SU7_in_Xujiahui_Shanghai_May_2026.jpg",
-      "imageOriginalUrl": null,
+      "imageUrl": "assets/photos/crawl-72a4fe95c1f3.jpg",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Xiaomi_SU7_Ultra_yellow_showroom_side_view_2026_dllu.jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Xiaomi_SU7_Ultra_yellow_showroom_side_view_2026_dllu.jpg/1280px-Xiaomi_SU7_Ultra_yellow_showroom_side_view_2026_dllu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "logoUrl": null,
       "source": {
         "name": "Foro Coches Eléctricos",
@@ -5984,7 +6542,9 @@
         "sourceLang": "es",
         "method": "template",
         "attempts": 3
-      }
+      },
+      "updatedAt": "2026-12-29",
+      "updateKind": "update"
     },
     {
       "id": "manual-us-ford-fathom",
@@ -5998,7 +6558,7 @@
         "label": "Q4 2027",
         "originalText": "Ford Fathom midsize electric pickup on the Universal EV Platform, from $28,350, preorders early 2027 and launch in late 2027."
       },
-      "imageUrl": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/uev-name-reveal/Name_Plate_16x9.jpg",
+      "imageUrl": "assets/photos/manual-us-ford-fathom.jpg",
       "imageSource": "Ford",
       "imageCreditUrl": "https://www.fromtheroad.ford.com/us/en/articles/2026/ford-universal-ev-truck-name-reveal",
       "imageOriginalUrl": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/uev-name-reveal/Name_Plate_16x9.jpg",
@@ -6348,7 +6908,7 @@
         "label": "Date TBA",
         "originalText": "2027 款福特 F-150 猛禽上市发布会定档 1 月 8 日，现款 82.88 万元"
       },
-      "imageUrl": "https://es.ford.com/acslibs/content/dam/na/ford/en_us/images/f-150/2027/general/26_frd_f15_rtr_scc5_4x4_dr78_nepb.png",
+      "imageUrl": "assets/photos/crawl-b969a744a990.jpg",
       "imageSource": "Ford",
       "imageCreditUrl": "https://es.ford.com/trucks/f150/models/raptor/",
       "imageOriginalUrl": "https://es.ford.com/acslibs/content/dam/na/ford/en_us/images/f-150/2027/general/26_frd_f15_rtr_scc5_4x4_dr78_nepb.png",
@@ -6380,12 +6940,11 @@
         }
       },
       "description": {
-        "en": "Ford F-150, announced for Date TBA. No further details are known yet.",
-        "de": "Ford F-150, angekündigt für Date TBA. Weitere Details sind noch nicht bekannt.",
+        "en": "The launch event for the 2027 Ford F-150 Raptor is scheduled for January 8, with the current price set at 828,800 yuan. According to a report from IT Home on December 28, Ford Motor Company's official Weibo account announced today that the launch event for the 2027 Ford F-150 Raptor is scheduled for January 8.",
+        "de": "Die Markteinführungsveranstaltung für den Ford F-150 Raptor Modelljahr 2027 ist für den 8. Januar geplant, der aktuelle Preis beträgt 828.800 Yuan. Laut einer Meldung von IT Home vom 28. Dezember hat Ford Motor heute auf seinem offiziellen Weibo-Kanal angekündigt, dass die Markteinführungsveranstaltung für den Ford F-150 Raptor Modelljahr 2027 am 8. Januar stattfinden wird.",
         "original": "2027 款福特 F-150 猛禽上市发布会定档 1 月 8 日，现款 82.88 万元. IT之家 12 月 28 日消息，福特汽车官方微博今日发布预告，2027 款福特 F-150 猛禽上市发布会定于 1 月 8 日举行。 官方预告显示，乔・博恩瑟将携手 Ford Racing 工程师参与本次发布会，揭秘“何为猛禽”。 截至发稿，官方尚未公布 2027 款福特 F-150 猛禽的长宽高与轴距、外观配色、座舱配置、续航、动力参数、辅助驾驶功能及国内售价，相关规格以发布会正式信息为准。 IT之家此前报道，2025 款福特 F-150 猛禽搭载 3.5T V6 发动机，最大功率 311 千瓦，最大扭矩 684 牛・米，传动系统匹配 10 速手自一体变速箱和分时四驱系统； 该车型官方指导价为 82.88 万元 。上述为前代车型参数，不代表 2027 款配置。",
         "sourceLang": "zh",
-        "method": "template",
-        "attempts": 2
+        "method": "mymemory"
       }
     },
     {
@@ -6550,409 +7109,6 @@
       },
       "eventName": null,
       "eventCity": null
-    },
-    {
-      "id": "manual-li-mega-thailand",
-      "brand": "Li Auto",
-      "brandCountry": "China",
-      "model": "Mega",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-03-31",
-        "precision": "quarter",
-        "label": "Q1 2027",
-        "originalText": "Q1 2027"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "CnEVPost Li Auto 理想",
-        "url": "https://cnevpost.com/2026/12/02/li-auto-debuts-right-hand-drive-mega-thailand/?ref=rss_li-auto"
-      },
-      "sources": [
-        {
-          "name": "CnEVPost Li Auto 理想",
-          "url": "https://cnevpost.com/2026/12/02/li-auto-debuts-right-hand-drive-mega-thailand/?ref=rss_li-auto"
-        },
-        {
-          "name": "CnEVPost Li Auto 理想",
-          "url": "https://cnevpost.com/2026/10/12/li-auto-i6-european-debut/?ref=rss_li-auto"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "market_premiere",
-      "market": {
-        "code": "TH",
-        "label": "Thailand"
-      },
-      "eventPhase": "deliveries",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "Right-hand-drive Li Mega: Thailand deliveries expected to begin in Q1 2027.",
-        "de": "Li Mega mit Rechtslenkung: Auslieferungen in Thailand voraussichtlich ab Q1 2027.",
-        "original": "Li Auto Mega: Right-hand-drive Li Mega: Thailand deliveries expected to begin in Q1 2027.",
-        "sourceLang": "en",
-        "method": "manual"
-      }
-    },
-    {
-      "id": "manual-nio-et5-touring-q2",
-      "brand": "NIO",
-      "brandCountry": "China",
-      "model": "ET5 Touring",
-      "releaseDate": {
-        "start": "2027-04-01",
-        "end": "2027-06-30",
-        "precision": "quarter",
-        "label": "Q2 2027",
-        "originalText": "Q2 2027"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "CnEVPost NIO 蔚来",
-        "url": "https://cnevpost.com/2026/12/03/nio-next-major-product-cycle-q2-2027/?ref=rss_nio"
-      },
-      "sources": [
-        {
-          "name": "CnEVPost NIO 蔚来",
-          "url": "https://cnevpost.com/2026/12/03/nio-next-major-product-cycle-q2-2027/?ref=rss_nio"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "world_premiere",
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "Nio plans to launch the ET5 Touring in Q2 2027 as part of its next major product cycle.",
-        "de": "Nio plant den ET5 Touring für Q2 2027 als Teil seines nächsten großen Produktzyklus.",
-        "original": "Nio plans to launch the ET5 Touring in Q2 2027 as part of its next major product cycle.",
-        "sourceLang": "en",
-        "method": "manual"
-      }
-    },
-    {
-      "id": "manual-nio-es6-q2",
-      "brand": "NIO",
-      "brandCountry": "China",
-      "model": "ES6",
-      "releaseDate": {
-        "start": "2027-04-01",
-        "end": "2027-06-30",
-        "precision": "quarter",
-        "label": "Q2 2027",
-        "originalText": "Q2 2027"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "CnEVPost NIO 蔚来",
-        "url": "https://cnevpost.com/2026/12/03/nio-next-major-product-cycle-q2-2027/?ref=rss_nio"
-      },
-      "sources": [
-        {
-          "name": "CnEVPost NIO 蔚来",
-          "url": "https://cnevpost.com/2026/12/03/nio-next-major-product-cycle-q2-2027/?ref=rss_nio"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "world_premiere",
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "Nio plans to launch the ES6 in Q2 2027 as part of its next major product cycle.",
-        "de": "Nio plant den ES6 für Q2 2027 als Teil seines nächsten großen Produktzyklus.",
-        "original": "Nio plans to launch the ES6 in Q2 2027 as part of its next major product cycle.",
-        "sourceLang": "en",
-        "method": "manual"
-      }
-    },
-    {
-      "id": "manual-onvo-unknown-q2",
-      "brand": "Onvo",
-      "brandCountry": "China",
-      "model": "Unknown model",
-      "releaseDate": {
-        "start": "2027-04-01",
-        "end": "2027-06-30",
-        "precision": "quarter",
-        "label": "Q2 2027",
-        "originalText": "Q2 2027"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "CnEVPost NIO 蔚来",
-        "url": "https://cnevpost.com/2026/12/03/nio-next-major-product-cycle-q2-2027/?ref=rss_nio"
-      },
-      "sources": [
-        {
-          "name": "CnEVPost NIO 蔚来",
-          "url": "https://cnevpost.com/2026/12/03/nio-next-major-product-cycle-q2-2027/?ref=rss_nio"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "world_premiere",
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "Nio plans to launch the Unknown model in Q2 2027 as part of its next major product cycle.",
-        "de": "Nio plant den Unknown model für Q2 2027 als Teil seines nächsten großen Produktzyklus.",
-        "original": "Onvo Unknown model: Nio plans to launch the Unknown model in Q2 2027 as part of its next major product cycle.",
-        "sourceLang": "en",
-        "method": "manual"
-      }
-    },
-    {
-      "id": "manual-geely-unknown-brussels-sedan",
-      "brand": "Geely",
-      "brandCountry": "China",
-      "model": "Unknown model",
-      "releaseDate": {
-        "start": "2027-07-01",
-        "end": "2027-12-31",
-        "precision": "half",
-        "label": "H2 2027",
-        "originalText": "Brussels Motor Show 2027 premiere, European launch H2 2027"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "Le Blog Auto",
-        "url": "https://www.leblogauto.com/actualites/geely-devoilera-deux-nouveautes-majeures-a-bruxelles/"
-      },
-      "sources": [
-        {
-          "name": "Le Blog Auto",
-          "url": "https://www.leblogauto.com/actualites/geely-devoilera-deux-nouveautes-majeures-a-bruxelles/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "market_premiere",
-      "market": {
-        "code": "EU",
-        "label": "Europe"
-      },
-      "eventPhase": "premiere",
-      "eventName": "Brussels Motor Show",
-      "eventCity": "Brussels",
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "vehicleType": "Sedan",
-        "drivetrain": "BEV + HEV",
-        "powerPs": 1113,
-        "powerKw": 819,
-        "highlights": [
-          "800V architecture"
-        ]
-      },
-      "description": {
-        "en": "Geely will present an unnamed 800V electric sedan (codename E281) at Brussels Motor Show 2027; European launch planned for H2 2027.",
-        "de": "Geely präsentiert auf dem Brüsseler Autosalon 2027 eine noch namenlose 800V-Elektrolimousine (Codename E281); Europa-Start für H2 2027 geplant.",
-        "original": "Geely will present an unnamed 800V electric sedan (codename E281) at Brussels Motor Show 2027; European launch planned for H2 2027.",
-        "sourceLang": "en",
-        "method": "manual"
-      }
-    },
-    {
-      "id": "manual-geely-unknown-brussels-suv",
-      "brand": "Geely",
-      "brandCountry": "China",
-      "model": "Unknown model",
-      "releaseDate": {
-        "start": "2027-07-01",
-        "end": "2027-12-31",
-        "precision": "half",
-        "label": "H2 2027",
-        "originalText": "Brussels Motor Show 2027 premiere, European launch H2 2027"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "Le Blog Auto",
-        "url": "https://www.leblogauto.com/actualites/geely-devoilera-deux-nouveautes-majeures-a-bruxelles/"
-      },
-      "sources": [
-        {
-          "name": "Le Blog Auto",
-          "url": "https://www.leblogauto.com/actualites/geely-devoilera-deux-nouveautes-majeures-a-bruxelles/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "market_premiere",
-      "market": {
-        "code": "EU",
-        "label": "Europe"
-      },
-      "eventPhase": "premiere",
-      "eventName": "Brussels Motor Show",
-      "eventCity": "Brussels",
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "vehicleType": "Sedan",
-        "drivetrain": "BEV + HEV",
-        "powerPs": 1113,
-        "powerKw": 819,
-        "highlights": [
-          "800V architecture"
-        ]
-      },
-      "description": {
-        "en": "Geely will present an unnamed high-performance PHEV SUV (Project KO11, 1,113 hp) at Brussels Motor Show 2027.",
-        "de": "Geely präsentiert auf dem Brüsseler Autosalon 2027 ein noch namenloses PHEV-SUV (Projekt KO11, 1.113 PS).",
-        "original": "Geely will present an unnamed high-performance PHEV SUV (Project KO11, 1,113 hp) at Brussels Motor Show 2027.",
-        "sourceLang": "en",
-        "method": "manual"
-      }
-    },
-    {
-      "id": "manual-fangchengbao-formula-sl",
-      "brand": "Fangchengbao",
-      "brandCountry": "China",
-      "model": "Formula SL",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-06-30",
-        "precision": "half",
-        "label": "H1 2027",
-        "originalText": "BYD Fang Cheng Bao plans to launch Tai 6 and Formula SL in H1 2027"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "CnEVPost BYD",
-        "url": "https://cnevpost.com/2026/12/01/byd-fang-cheng-bao-to-launch-tai-6-formula-sl-h1-2027/?ref=rss_byd"
-      },
-      "sources": [
-        {
-          "name": "CnEVPost BYD",
-          "url": "https://cnevpost.com/2026/12/01/byd-fang-cheng-bao-to-launch-tai-6-formula-sl-h1-2027/?ref=rss_byd"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "world_premiere",
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "BYD Fang Cheng Bao plans to launch the Formula SL in H1 2027.",
-        "de": "BYD Fang Cheng Bao plant den Formula SL für H1 2027.",
-        "original": "Fangchengbao Formula SL: BYD Fang Cheng Bao plans to launch the Formula SL in H1 2027.",
-        "sourceLang": "en",
-        "method": "manual"
-      }
-    },
-    {
-      "id": "manual-deepal-s05-my",
-      "brand": "Deepal",
-      "brandCountry": "China",
-      "model": "S05",
-      "releaseDate": {
-        "start": "2026-12-17",
-        "end": "2026-12-17",
-        "precision": "day",
-        "label": "17 December 2026",
-        "originalText": "Changan prepares to enter Malaysia, showcases NEVO Q05 and DEEPAL S05. Changan Automobile shared its preparations for entering the Malaysian market during its first engagement with local media in Kuala Lumpur on 17 December 2026. \n Besides introducing its Malaysian team, the manufacturer showcased the NEVO Q05 and DEEPAL S05, offering an early look at its technology and design capabilities. \n Pricing, Malaysian specifications and launch dates for both models have yet to be announced. \n Building a foundation for local operations \n According to Iwan Shafiee, Deputy Chief Representative of Changan Automobile in Malaysia, the company is studying the market, gathering consumer feedback and identifying suitable partners. \n Its plans also include developing aftersales services, establishing local partnerships and building a long-term presence in Malaysia’s automotive industry. \n Two electric SUVs on display \n\n   \n   \n\n The NEVO Q05 and DEEPAL S05 are electric SUVs developed for global markets. \n According to Changan, more than 200,000 Q05 units are currently on roads worldwide, while global S05 sales have exceeded 300,000 units. \n Both were designed by the company’s global team led by Klaus Zyciora. \n The DEEPAL S05 also received an iF DESIGN AWARD in Germany. \n Petrol, hybrid and EV technologies \n Changan’s portfolio comprises four brands with distinct focuses: \n \n CHANGAN: Practical models for everyday use \n NEVO: Family comfort and intelligent technology \n DEEPAL: Sporty designs and intelligent technology \n AVATR: Luxury vehicles with designs develo"
-      },
-      "imageUrl": "https://www.changaneurope.com/Portals/0/adam/VehicleManagement/G_cUn_9GskutHh34ogYSlg/Images/S05_Exterior_BlueB.png",
-      "imageSource": "Changan",
-      "imageCreditUrl": "https://www.changaneurope.com/gr/en/Models/Changan-Deepal-S05",
-      "imageOriginalUrl": "https://www.changaneurope.com/Portals/0/adam/VehicleManagement/G_cUn_9GskutHh34ogYSlg/Images/S05_Exterior_BlueB.png",
-      "logoUrl": null,
-      "source": {
-        "name": "Engear",
-        "url": "https://en.engear.tv/news/2026/12/17/changan-prepares-to-enter-malaysia-showcases-nevo-q05-and-deepal-s05/543354/"
-      },
-      "sources": [
-        {
-          "name": "Engear",
-          "url": "https://en.engear.tv/news/2026/12/17/changan-prepares-to-enter-malaysia-showcases-nevo-q05-and-deepal-s05/543354/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "market_premiere",
-      "market": {
-        "code": "MY",
-        "label": "Malaysia"
-      },
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "vehicleType": "SUV",
-        "drivetrain": "BEV + HEV + ICE"
-      },
-      "description": {
-        "en": "Changan prepares to enter Malaysia, showcases NEVO Q05 and DEEPAL S05. Changan Automobile shared its preparations for entering the Malaysian market during its first engagement with local media in Kuala Lumpur on 17 December 2026. Besides introducing its Malaysian team, the manufacturer showcased the NEVO Q05 and DEEPAL S05, offering an early look at its technology and design capabilities. Pricing, Malaysian specifications and launch dates for both models have yet to be announced.",
-        "de": "Changan Q05 (SUV, Elektroantrieb (BEV) + Hybridantrieb (HEV) + Verbrenner (ICE)) – Marktpremiere in Malaysia, angekündigt für 17 December 2026. Weitere Details sind noch nicht bekannt.",
-        "original": "Changan prepares to enter Malaysia, showcases NEVO Q05 and DEEPAL S05. Changan Automobile shared its preparations for entering the Malaysian market during its first engagement with local media in Kuala Lumpur on 17 December 2026. Besides introducing its Malaysian team, the manufacturer showcased the NEVO Q05 and DEEPAL S05, offering an early look at its technology and design capabilities. Pricing, Malaysian specifications and launch dates for both models have yet to be announced. Building a foundation for local operations According to Iwan Shafiee, Deputy Chief Representative of Changan Automobile in Malaysia, the company is studying the market, gathering consumer feedback and identifying suitable partners. Its plans also include developing aftersales services, establishing local partnerships and building a long-term presence in Malaysia’s automotive industry.",
-        "sourceLang": "en",
-        "method": "source+template"
-      }
     }
   ]
 }
