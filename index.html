@@ -9,7 +9,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo.svg">
-<link rel="stylesheet" href="styles.css?v=43">
+<script>/* Auto theme (default) without flash: resolve stored choice + device setting before first paint. */
+(function(){try{var t=localStorage.getItem("cwr-theme");if(t!=="auto"&&t!=="dark"&&t!=="light")t="auto";
+var eff=t==="auto"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t;
+document.documentElement.dataset.theme=eff;}catch(e){}})();</script>
+<link rel="stylesheet" href="styles.css?v=44">
 </head>
 <body>
 <header class="app-header">
@@ -127,11 +131,13 @@
       <p class="hint" data-i18n="languageHint">UI language. Release data stays in its source language for now.</p>
     </div>
     <div class="setting-card">
-      <label for="settingTheme"><span data-i18n="appearance">Appearance</span></label>
-      <select id="settingTheme">
-        <option value="dark" data-i18n="dark">Dark</option>
-        <option value="light" data-i18n="light">Light</option>
-      </select>
+      <label id="settingThemeLabel"><span data-i18n="appearance">Appearance</span></label>
+      <div class="theme-segmented" id="settingTheme" role="group" aria-labelledby="settingThemeLabel">
+        <button type="button" class="theme-option" data-theme-choice="auto" aria-pressed="true"><span aria-hidden="true">◐</span> <span data-i18n="themeAuto">Auto</span></button>
+        <button type="button" class="theme-option" data-theme-choice="light" aria-pressed="false"><span aria-hidden="true">☀</span> <span data-i18n="themeDay">Day</span></button>
+        <button type="button" class="theme-option" data-theme-choice="dark" aria-pressed="false"><span aria-hidden="true">☾</span> <span data-i18n="themeNight">Night</span></button>
+      </div>
+      <p class="hint" data-i18n="themeAutoHint">Auto follows your device's day/night setting.</p>
     </div>
     <div class="setting-card">
       <label for="settingCurrency"><span data-i18n="currency">Currency</span></label>
@@ -281,6 +287,6 @@
   <button type="button" class="tab" data-tab="archive"><span class="tab-icon" aria-hidden="true">◷</span><span data-i18n="archive">Archive</span></button>
 </nav>
 
-<script src="app.js?v=43"></script>
+<script src="app.js?v=44"></script>
 </body>
 </html>

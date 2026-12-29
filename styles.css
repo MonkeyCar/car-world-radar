@@ -394,3 +394,9 @@ button.archive-intro{margin:0;color:var(--muted);font-size:.88rem;min-width:0}
 .chart-countdown-unit strong{font-size:1.45rem;line-height:1.1;font-variant-numeric:tabular-nums}
 .chart-countdown-unit small{color:var(--muted);font-weight:650}
 .chart-countdown-today{font-size:1.2rem;font-weight:800}
+
+/* Appearance segmented control: Auto | Day | Night (2026-12-29) */
+.theme-segmented{display:flex;gap:2px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:3px}
+.theme-option{flex:1;appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.9rem;font-weight:650;padding:8px 6px;border-radius:7px;cursor:pointer;white-space:nowrap;line-height:1.25}
+.theme-option:hover,.theme-option:focus-visible{color:var(--text);outline:none}
+.theme-option.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent);box-shadow:inset 0 -2px 0 var(--accent)}
