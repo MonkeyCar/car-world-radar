@@ -2728,7 +2728,7 @@
       "id": "crawl-1170289fbb8b",
       "brand": "Genesis",
       "brandCountry": "South Korea",
-      "model": "Is Already",
+      "model": "GV90",
       "releaseDate": {
         "start": "2027-01-01",
         "end": "2027-03-31",
@@ -2752,8 +2752,11 @@
         }
       ],
       "isDemo": false,
-      "releaseKind": null,
-      "market": null,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "US",
+        "label": "United States"
+      },
       "eventPhase": "premiere",
       "eventName": null,
       "eventCity": null,
@@ -2770,7 +2773,7 @@
         "de": "Genesis baut bereits seinen Konkurrenten zum Cadillac Escalade IQ. Die Entstehung eines Flaggschiffs Eine der interessantesten Neuerscheinungen in diesem Jahr ist der Genesis GV90, vor allem angesichts der nachlassenden Nachfrage nach Elektrofahrzeugen, die es noch schwieriger machen könnte, teure Luxus-Elektroautos zu rechtfertigen.",
         "original": "Genesis Is Already Building Its Cadillac Escalade IQ Rival. The Making of a Flagship One of the most interesting releases this year is the Genesis GV90, given the slowdown in electric vehicle demand , which could make expensive luxury EVs even harder to justify. The Korean marque’s newest flagship model comes with several quirks, including rear-hinged coach doors that open to reveal an entryway without a fixed B-pillar on the range-topping Neolun variants. While the GV90 is set to arrive in the U.S. in early 2027 to compete with the Cadillac Escalade IQ, production has already begun at Hyundai’s Ulsan plant in South Korea. Under current U.S. trade policies, the full-size luxury electric SUV would be subject to import tariffs , which could make it harder for Genesis to price the model competitively.",
         "sourceLang": "en",
-        "method": "source+mymemory"
+        "method": "manual"
       }
     },
     {
@@ -3141,7 +3144,7 @@
       "id": "crawl-cce64ce078f6",
       "brand": "Lexus",
       "brandCountry": "Japan",
-      "model": "389",
+      "model": "TZ",
       "releaseDate": {
         "start": "2027-01-01",
         "end": "2027-01-31",
@@ -3176,15 +3179,19 @@
       "createdAt": "2026-12-29",
       "details": {
         "vehicleType": "SUV",
-        "powerPs": 204,
-        "powerKw": 150
+        "drivetrain": "BEV",
+        "seats": 6,
+        "price": {
+          "amount": 389900,
+          "currency": "PLN"
+        }
       },
       "description": {
         "en": "The Lexus TZ 2027 makes its debut in Poland. The conversation starts at PLN 389,900. The Japanese are entering new territory – they're starting their adventure in the large electric SUV segment. The Lexus TZ 2027 makes its debut in the brand's Polish lineup, and its price might surprise you a bit. The Japanese brand has priced its largest SUV at PLN 389,900 for the 450e Prestige version. The more powerful and better-equipped 550e Omotenashi version costs PLN 429,900.",
         "de": "Der Lexus TZ 2027 feiert sein Debüt in Polen. 389.900 Zloty sind der Einstiegspreis. Die Japaner betreten neues Terrain – sie beginnen ihr Abenteuer im Segment der großen Elektro-SUVs. Der Lexus TZ 2027 feiert sein Debüt im polnischen Angebot der Marke und sein Preis könnte Sie etwas überraschen. Die japanische Marke hat ihren größten SUV in der Version 450e Prestige mit 389.900 Zloty bewertet. Die leistungsstärkere und besser ausgestattete Version 550e Omotenashi kostet 429.900 Zloty.",
         "original": "Lexus TZ 2027 debiutuje w Polsce. 389 900 złotych rozpoczyna rozmowę. Japończycy wchodzą na nowe podwórko – zaczynają swoją przygodę w segmencie dużych elektrycznych SUV-ów. Lexus TZ 2027 debiutuje w polskiej ofercie marki , a swoją ceną może Was nieco zaskoczyć. Japońska marka wyceniła swojego największego SUV-a na 389 900 złotych w wersji 450e Prestige . Mocniejsza i lepiej wyposażona odmiana 550e Omotenashi kosztuje 429 900 złotych . Produkcja tego samochodu ruszy w styczniu 2027 roku w Japonii. W obydwu wersjach dostajemy dwa silniki elektryczne i napęd na cztery koła DIRECT4. Bazowy wariant oferuje 313 KM, co pozwala na rozpędzenie się do setki w 6,8 sekundy. Mocniejszy model oddaje w ręce kierowcy 408 KM i skraca czas sprintu do 100 km/h do 5,4 sekundy. Niezależnie od wybranej wersji dostajemy akumulator o pojemności 95,8 kWh.",
         "sourceLang": "pl",
-        "method": "mymemory"
+        "method": "manual"
       }
     },
     {

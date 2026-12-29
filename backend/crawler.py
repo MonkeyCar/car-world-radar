@@ -2700,7 +2700,7 @@ def detect_brand_prominent(title: str, summary: str,
 # Words that are never part of a model name (headline verbs, descriptors).
 _NON_MODEL_WORDS = {
     "the", "a", "an", "new", "first", "next", "all-new", "all", "electric",
-    "rmb", "rs", "top", "go", "on", "event", "january", "february",
+    "rmb", "rs", "pln", "eur", "usd", "gbp", "cny", "jpy", "krw", "top", "go", "on", "event", "january", "february",
     "march", "april", "may", "june", "july", "august", "september",
     "october", "november", "december", "ces", "year", "years",
     "stretched", "six-seat", "seven-seat", "five-seat", "joint", "brand",
@@ -2721,6 +2721,11 @@ _NON_MODEL_WORDS = {
     "lifestyle", "innovation", "factory", "considers", "hosts",
     "engineer", "expansion", "deal", "auto", "automobile",
     "makes", "takes", "goes", "times",
+    # Headline verb phrases (2026-12-29: "Genesis Is Already Building
+    # Its Cadillac Escalade IQ Rival" became model "Is Already"; the
+    # real model GV90 was named in the summary).
+    "is", "are", "was", "were", "already", "building", "builds",
+    "built", "its", "it", "this", "that",
 }
 # Clause starters: everything from here on is headline, not model name.
 _CLAUSE_CUT = re.compile(
@@ -2788,6 +2793,21 @@ def _model_candidates(text: str) -> list[tuple[int, int, str]]:
             if re.match(r"\s*(?:%|CV\b|cv\b|PS\b|hp\b|kW\b|km\b|万元|万辆|万|台\b)",
                         text[m.end():m.end() + 8]):
                 continue  # "100% hybrid", "476 CV" are specs, not models
+            if cand.isdigit() and (
+                    re.match(r"[\s.,]\d{3}(?![\dA-Za-z])",
+                             text[m.end():m.end() + 6])
+                    or re.match(
+                        r"\s*(?:złotych|zł|PLN|EUR|USD|GBP|CNY|JPY|RMB|"
+                        r"euros?|dollars?|pounds?|yuan|€|\$|£|¥|元|万円|円)",
+                        text[m.end():m.end() + 12], re.IGNORECASE)
+                    or re.search(
+                        r"(?:PLN|EUR|USD|GBP|CNY|JPY|RMB|€|\$|£|¥)\s*$",
+                        text[max(0, m.start() - 6):m.start()],
+                        re.IGNORECASE)):
+                continue  # price, not a model ("389 900 złotych" became
+                # Lexus "389" instead of TZ, 2026-12-29); grouped
+                # thousands / adjacent currency mark a price. Bare
+                # numeric models (Zeekr 009) carry neither.
             if re.fullmatch(r"V\d{1,2}|\dL|\d\.\dL", cand) \
                     or (m.start() > 0 and text[m.start() - 1] == "."):
                 continue  # engine spec ("3.0L V6"), not a model
@@ -3264,7 +3284,7 @@ _LAUNCH_NEAR = [
     "launch", "debut", "premiere", "estreno", "lanzamiento", "lancement",
     "lancio", "lançamento", "lancamento", "lancering", "premiera", "lansman",
     "marktstart", "markteinführung", "europa-start", "start in", "coming to",
-    "arrives in", "arriving in", "on sale", "market", "ships to", "출시",
+    "arrives in", "arriving in", "arrive in", "on sale", "market", "ships to", "출시",
     "上市", "発売", "初公開", "ra mắt", "meluncur", "diluncurkan",
     "peluncuran", "เปิดตัว", "tanıtım", "introductie", "wprowadzenie",
     "llega a", "chega a", "introduction in",

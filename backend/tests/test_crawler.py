@@ -3286,3 +3286,34 @@ class TestTi7LegalAndMarketGuards20261229(unittest.TestCase):
             "South Korea")
         self.assertEqual((kind, market["code"]),
                          ("market_premiere", "AU"))
+
+
+class TestPriceAndVerbPhraseModelGuards20261229(unittest.TestCase):
+    """Manual-crawl findings: Lexus TZ became "389" (price PLN 389,900)
+    and Genesis GV90 became "Is Already" (headline verb phrase)."""
+
+    def test_price_number_not_model_lexus_tz(self):
+        self.assertEqual(crawler.model_from_title(
+            "Lexus TZ 2027 debiutuje w Polsce. 389 900 złotych "
+            "rozpoczyna rozmowę", "Lexus",
+            "Lexus TZ 2027 debiutuje w polskiej ofercie marki"), "TZ")
+        self.assertEqual(crawler.model_from_title(
+            "Lexus TZ priced from PLN 389,900 in Poland", "Lexus"), "TZ")
+
+    def test_bare_numeric_model_survives(self):
+        self.assertEqual(crawler.model_from_title(
+            "Zeekr 009 debuts in Europe", "Zeekr"), "009")
+
+    def test_verb_phrase_not_model_genesis_gv90(self):
+        self.assertEqual(crawler.model_from_title(
+            "Genesis Is Already Building Its Cadillac Escalade IQ Rival",
+            "Genesis",
+            "One of the most interesting releases this year is the "
+            "Genesis GV90, given the slowdown in electric vehicle "
+            "demand. While the GV90 is set to arrive in the U.S. in "
+            "early 2027"), "GV90")
+        kind, market = crawler.classify_release(
+            "Genesis Is Already Building Its Cadillac Escalade IQ Rival",
+            "While the GV90 is set to arrive in the U.S. in early 2027 "
+            "to compete with the Cadillac Escalade IQ", "South Korea")
+        self.assertEqual((kind, market["code"]), ("market_premiere", "US"))
