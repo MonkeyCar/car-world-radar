@@ -7,7 +7,7 @@
 const I18N = {
   en: {tagline:"Upcoming car releases worldwide",demoData:"Demo data",country:"Country",manufacturer:"Manufacturer",
     clear:"Clear",allCountries:"All countries",allManufacturers:"All manufacturers",timeline:"Timeline",
-    calendar:"Calendar",archive:"Archive",news:"News",newsTitle:"News of the last 7 days",newsAnnouncements:"New announcements",newsUpdates:"Updates",newsDelays:"Delays",newsDeliveries:"Deliveries",newsEmpty:"Nothing in the last 7 days.",settings:"Settings",back:"Back",today:"Today",currency:"Currency",currencyHint:"Prices show the source currency first, with your currency converted in parentheses.",ratesAsOf:"Exchange rates as of",archiveIntro:"Releases from the last 12 months",archiveEmpty:"No past releases in the archive yet. Releases move here once their release month is over.",justAdded:"Just added",updated:"Update",delayed:"Delay",releasesTab:"Releases",favouritesTab:"Favourites",favAdd:"Add to favourites",favDone:"Favourited",favEmpty:"No favourites yet. Open a release and tap \u201c☆ Add to favourites\u201d or follow its brand in the detail view.",followAdd:"Follow {brand}",followDone:"Following {brand}",followingTag:"Following",followedBrands:"Followed brands",followedBrandsHint:"Releases from followed brands appear in the Favourites tab. Follow a brand in any release\u2019s detail view.",followedNone:"No brands followed yet.",unfollow:"Unfollow {brand}",language:"Language",languageHint:"UI language. Descriptions are translated server-side into English and German.",
+    calendar:"Calendar",charts:"Charts",chartsTitle:"🏁 Charts",chartsSub:"The next 12 months at a glance · {n} releases",chartOems:"Top 5 manufacturers",chartCountries:"Top 5 maker countries",chartDrive:"Drivetrain mix",chartTypes:"Vehicle types",chartCountdown:"Next world premiere",chartUnknown:"{n} of {total} not known yet",chartDriveNote:"Models with several drivetrains count for each. {n} of {total} not known yet.",chartDays:"Days",chartHours:"Hrs",chartMins:"Min",chartSecs:"Sec",chartToday:"Today!",chartNone:"No world premiere with a known date yet.",archive:"Archive",news:"News",newsTitle:"News of the last 7 days",newsAnnouncements:"New announcements",newsUpdates:"Updates",newsDelays:"Delays",newsDeliveries:"Deliveries",newsEmpty:"Nothing in the last 7 days.",settings:"Settings",back:"Back",today:"Today",currency:"Currency",currencyHint:"Prices show the source currency first, with your currency converted in parentheses.",ratesAsOf:"Exchange rates as of",archiveIntro:"Releases from the last 12 months",archiveEmpty:"No past releases in the archive yet. Releases move here once their release month is over.",justAdded:"Just added",updated:"Update",delayed:"Delay",releasesTab:"Releases",favouritesTab:"Favourites",favAdd:"Add to favourites",favDone:"Favourited",favEmpty:"No favourites yet. Open a release and tap \u201c☆ Add to favourites\u201d or follow its brand in the detail view.",followAdd:"Follow {brand}",followDone:"Following {brand}",followingTag:"Following",followedBrands:"Followed brands",followedBrandsHint:"Releases from followed brands appear in the Favourites tab. Follow a brand in any release\u2019s detail view.",followedNone:"No brands followed yet.",unfollow:"Unfollow {brand}",language:"Language",languageHint:"UI language. Descriptions are translated server-side into English and German.",
     appearance:"Appearance",dark:"Dark",light:"Light",region:"Home market / region",worldwide:"Worldwide",europe:"Europe",china:"China",northAmerica:"North America",asiaOther:"Asia (other)",
     regionHint:"Placeholder for now — later this can prioritise launches in your market and local pricing.",
     notifications:"Release notifications",notificationsHint:"Coming later: reminders for favourite brands/models (needs the native app or web push).",
@@ -32,7 +32,7 @@ const I18N = {
     dataUpdated:"Data generated",entries:"entries"},
   de: {tagline:"Kommende Auto-Releases weltweit",demoData:"Demo-Daten",country:"Land",manufacturer:"Hersteller",
     clear:"Zurücksetzen",allCountries:"Alle Länder",allManufacturers:"Alle Hersteller",timeline:"Timeline",
-    calendar:"Kalender",archive:"Archiv",news:"News",newsTitle:"News der letzten 7 Tage",newsAnnouncements:"Neue Ankündigungen",newsUpdates:"Updates",newsDelays:"Verschiebungen",newsDeliveries:"Auslieferungen",newsEmpty:"Nichts in den letzten 7 Tagen.",settings:"Einstellungen",back:"Zurück",today:"Heute",currency:"Währung",currencyHint:"Preise zeigen zuerst die Quellwährung, in Klammern deine Währung umgerechnet.",ratesAsOf:"Wechselkurse vom",archiveIntro:"Releases der letzten 12 Monate",archiveEmpty:"Noch keine vergangenen Releases im Archiv. Releases wechseln hierher, sobald ihr Release-Monat vorbei ist.",justAdded:"Neu hinzugefügt",updated:"Update",delayed:"Verschoben",releasesTab:"Releases",favouritesTab:"Favoriten",favAdd:"Zu Favoriten hinzufügen",favDone:"Favorit",favEmpty:"Noch keine Favoriten. Öffne ein Release und tippe in der Detailansicht auf \u201e☆ Zu Favoriten hinzufügen\u201c oder folge seiner Marke.",followAdd:"{brand} folgen",followDone:"{brand} wird gefolgt",followingTag:"Gefolgt",followedBrands:"Gefolgte Marken",followedBrandsHint:"Releases gefolgter Marken erscheinen im Favoriten-Tab. Einer Marke folgst du in der Detailansicht eines Releases.",followedNone:"Noch keiner Marke gefolgt.",unfollow:"{brand} nicht mehr folgen",language:"Sprache",languageHint:"Sprache der Oberfläche. Beschreibungen werden serverseitig auf Englisch und Deutsch übersetzt.",
+    calendar:"Kalender",charts:"Charts",chartsTitle:"🏁 Charts",chartsSub:"Die nächsten 12 Monate auf einen Blick · {n} Releases",chartOems:"Top 5 Hersteller",chartCountries:"Top 5 Herstellerländer",chartDrive:"Antriebsmix",chartTypes:"Fahrzeugtypen",chartCountdown:"Nächste Weltpremiere",chartUnknown:"{n} von {total} noch unbekannt",chartDriveNote:"Modelle mit mehreren Antrieben zählen für jeden. {n} von {total} noch unbekannt.",chartDays:"Tage",chartHours:"Std.",chartMins:"Min.",chartSecs:"Sek.",chartToday:"Heute!",chartNone:"Noch keine Weltpremiere mit bekanntem Termin.",archive:"Archiv",news:"News",newsTitle:"News der letzten 7 Tage",newsAnnouncements:"Neue Ankündigungen",newsUpdates:"Updates",newsDelays:"Verschiebungen",newsDeliveries:"Auslieferungen",newsEmpty:"Nichts in den letzten 7 Tagen.",settings:"Einstellungen",back:"Zurück",today:"Heute",currency:"Währung",currencyHint:"Preise zeigen zuerst die Quellwährung, in Klammern deine Währung umgerechnet.",ratesAsOf:"Wechselkurse vom",archiveIntro:"Releases der letzten 12 Monate",archiveEmpty:"Noch keine vergangenen Releases im Archiv. Releases wechseln hierher, sobald ihr Release-Monat vorbei ist.",justAdded:"Neu hinzugefügt",updated:"Update",delayed:"Verschoben",releasesTab:"Releases",favouritesTab:"Favoriten",favAdd:"Zu Favoriten hinzufügen",favDone:"Favorit",favEmpty:"Noch keine Favoriten. Öffne ein Release und tippe in der Detailansicht auf \u201e☆ Zu Favoriten hinzufügen\u201c oder folge seiner Marke.",followAdd:"{brand} folgen",followDone:"{brand} wird gefolgt",followingTag:"Gefolgt",followedBrands:"Gefolgte Marken",followedBrandsHint:"Releases gefolgter Marken erscheinen im Favoriten-Tab. Einer Marke folgst du in der Detailansicht eines Releases.",followedNone:"Noch keiner Marke gefolgt.",unfollow:"{brand} nicht mehr folgen",language:"Sprache",languageHint:"Sprache der Oberfläche. Beschreibungen werden serverseitig auf Englisch und Deutsch übersetzt.",
     appearance:"Erscheinungsbild",dark:"Dunkel",light:"Hell",region:"Heimatmarkt / Region",worldwide:"Weltweit",europe:"Europa",china:"China",northAmerica:"Nordamerika",asiaOther:"Asien (sonstige)",
     regionHint:"Noch ein Platzhalter — später können damit Launches in deinem Markt und lokale Preise priorisiert werden.",
     notifications:"Release-Benachrichtigungen",notificationsHint:"Kommt später: Erinnerungen für Lieblingsmarken/-modelle (braucht die native App oder Web-Push).",
@@ -771,6 +771,153 @@ function renderNews() {
     el.addEventListener("click", () => openDetail(el.dataset.releaseId)));
 }
 
+/* ---------- Charts (2026-12-29) ----------
+   Playful hit-list cards over the next 12 months, computed client-side
+   from the same releases.json (no extra data, no backend). Unknown
+   drivetrain/vehicle type is shown honestly as a footnote, never
+   silently dropped. Countdown targets the nearest world premiere with
+   an exact day (vague periods would fake a precise countdown). */
+let countdownTimer = null;
+function chartWindow() {
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  const endDate = new Date(now.getFullYear() + 1, now.getMonth(), now.getDate());
+  const end = `${endDate.getFullYear()}-${String(endDate.getMonth() + 1).padStart(2, "0")}-${String(endDate.getDate()).padStart(2, "0")}`;
+  return state.releases.filter((r) => !r.isDemo && r.releaseDate &&
+    r.releaseDate.precision !== "tba" &&
+    (r.releaseDate.end || r.releaseDate.start) >= today &&
+    r.releaseDate.start <= end);
+}
+function topCounts(items, keyFn, limit) {
+  const counts = new Map();
+  for (const r of items) {
+    const k = keyFn(r);
+    if (!k) continue;
+    if (!counts.has(k)) counts.set(k, {name: k, count: 0, sample: r});
+    counts.get(k).count++;
+  }
+  return [...counts.values()]
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+    .slice(0, limit || 5);
+}
+const CHART_COLORS = ["#b79cff", "#60a5fa", "#4ade80", "#fb923c", "#f472b6"];
+function chartCard(icon, titleKey, body, extraCls) {
+  return `<section class="chart-card${extraCls ? " " + extraCls : ""}">` +
+    `<h3 class="chart-card-title"><span class="chart-icon" aria-hidden="true">${icon}</span>${esc(t(titleKey))}</h3>${body}</section>`;
+}
+function chartBars(rows, decorate) {
+  const max = rows.length ? rows[0].count : 1;
+  const medals = ["🥇", "🥈", "🥉"];
+  return `<ol class="chart-bars">` + rows.map((row, i) =>
+    `<li class="chart-bar-row"><span class="chart-rank" aria-hidden="true">${medals[i] || (i + 1)}</span>` +
+    decorate(row) +
+    `<span class="chart-bar-name">${esc(row.label || row.name)}</span>` +
+    `<span class="chart-bar-track"><span class="chart-bar-fill" style="width:${Math.max(8, Math.round(row.count / max * 100))}%;background:${CHART_COLORS[i % CHART_COLORS.length]}"></span></span>` +
+    `<strong class="chart-bar-count">${fmtNum(row.count)}</strong></li>`).join("") + `</ol>`;
+}
+function renderCharts() {
+  const host = $("chartsList");
+  if (!host) return;
+  const items = chartWindow();
+  const sub = document.querySelector("#view-charts .charts-sub");
+  if (sub) sub.textContent = t("chartsSub").replace("{n}", fmtNum(items.length));
+
+  const oems = topCounts(items, (r) => r.brand);
+  const countries = topCounts(items, (r) => r.brandCountry)
+    .map((row) => ({...row, label: countryLabel(row.name)}));
+
+  // Drivetrain donut: each code of a combo ("BEV + PHEV") counts once,
+  // percentages over all mentions; unknown stays a footnote.
+  const driveCounts = new Map();
+  let driveUnknown = 0;
+  for (const r of items) {
+    const d = r.details && r.details.drivetrain;
+    if (!d) { driveUnknown++; continue; }
+    for (const part of d.split("+")) {
+      const code = part.trim();
+      if (code) driveCounts.set(code, (driveCounts.get(code) || 0) + 1);
+    }
+  }
+  const driveRows = [...driveCounts.entries()]
+    .map(([name, count]) => ({name, count}))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, 5);
+  const driveTotal = driveRows.reduce((s, r) => s + r.count, 0) || 1;
+  const R = 34, CIRC = 2 * Math.PI * R;
+  let offset = 0;
+  const donutSegs = driveRows.map((row, i) => {
+    const frac = row.count / driveTotal;
+    const seg = `<circle cx="45" cy="45" r="${R}" fill="none" stroke="${CHART_COLORS[i % CHART_COLORS.length]}" stroke-width="15" stroke-dasharray="${Math.max(0, frac * CIRC - 2)} ${CIRC}" stroke-dashoffset="${-offset * CIRC}" transform="rotate(-90 45 45)"/>`;
+    offset += frac;
+    return seg;
+  }).join("");
+  const driveLegend = driveRows.map((row, i) =>
+    `<li><span class="chart-dot" style="background:${CHART_COLORS[i % CHART_COLORS.length]}"></span>` +
+    `<span class="chart-legend-name">${esc(drivetrainLabel(row.name, true))}</span>` +
+    `<strong>${Math.round(row.count / driveTotal * 100)}%</strong><span class="chart-legend-count">${fmtNum(row.count)}</span></li>`).join("");
+  const driveBody = `<div class="chart-donut-wrap"><svg class="chart-donut" viewBox="0 0 90 90" role="img" aria-label="${esc(t("chartDrive"))}">${donutSegs}` +
+    `<text x="45" y="43" text-anchor="middle" class="chart-donut-num">${fmtNum(items.length - driveUnknown)}</text>` +
+    `<text x="45" y="56" text-anchor="middle" class="chart-donut-label">${esc(t("releases"))}</text></svg>` +
+    `<ul class="chart-legend">${driveLegend}</ul></div>` +
+    `<p class="chart-note">${esc(t("chartDriveNote").replace("{n}", fmtNum(driveUnknown)).replace("{total}", fmtNum(items.length)))}</p>`;
+
+  const typeRows = topCounts(items, (r) => r.details && r.details.vehicleType);
+  const typeUnknown = items.filter((r) => !(r.details && r.details.vehicleType)).length;
+  const typeIcons = {SUV: "🚙", Sedan: "🚗", Hatchback: "🚗", Wagon: "🚗", Coupe: "🏎️",
+    "Coupé": "🏎️", Convertible: "☀️", Pickup: "🛻", MPV: "🚐", Minivan: "🚐",
+    Supercar: "🏎️", "Sports car": "🏎️", Crossover: "🚙"};
+  const typesBody = chartBars(
+      typeRows.map((row) => ({...row, label: vehicleTypeLabel(row.name)})),
+      (row) => `<span class="chart-type-icon" aria-hidden="true">${typeIcons[row.name] || "🚗"}</span>`) +
+    `<p class="chart-note">${esc(t("chartUnknown").replace("{n}", fmtNum(typeUnknown)).replace("{total}", fmtNum(items.length)))}</p>`;
+
+  // Countdown: nearest world premiere with an exact future day.
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const next = state.releases
+    .filter((r) => !r.isDemo && r.releaseKind === "world_premiere" &&
+      r.releaseDate && r.releaseDate.precision === "day" && r.releaseDate.start >= todayIso)
+    .sort((a, b) => a.releaseDate.start.localeCompare(b.releaseDate.start) ||
+      a.brand.localeCompare(b.brand))[0];
+  const countdownBody = next
+    ? `<button type="button" class="chart-countdown" data-release-id="${esc(next.id)}">` +
+      `<span class="chart-countdown-model">${logoBadge(next)}<span>${esc(next.brand)} ${esc(next.model)}</span></span>` +
+      `<span class="chart-countdown-date">🌐 ${esc(dateLabel(next.releaseDate.label))}</span>` +
+      `<span class="chart-countdown-clock" id="chartCountdownClock" data-target="${esc(next.releaseDate.start)}"></span></button>`
+    : `<p class="chart-note">${esc(t("chartNone"))}</p>`;
+
+  host.innerHTML =
+    chartCard("⏳", "chartCountdown", countdownBody, "chart-card-countdown") +
+    chartCard("🏆", "chartOems", chartBars(oems, (row) => logoBadge(row.sample))) +
+    chartCard("🌍", "chartCountries", chartBars(countries,
+      (row) => `<span class="chart-flag" aria-hidden="true">${flagFor(row.name)}</span>`)) +
+    chartCard("⚡", "chartDrive", driveBody) +
+    chartCard("🚙", "chartTypes", typesBody);
+
+  host.querySelectorAll("[data-release-id]").forEach((el) =>
+    el.addEventListener("click", () => openDetail(el.dataset.releaseId)));
+  startCountdown();
+}
+function startCountdown() {
+  if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+  const clock = $("chartCountdownClock");
+  if (!clock) return;
+  const tick = () => {
+    const el = $("chartCountdownClock");
+    if (!el) { clearInterval(countdownTimer); countdownTimer = null; return; }
+    const target = parseDate(el.dataset.target);
+    const diff = target - new Date();
+    if (diff <= 0) { el.innerHTML = `<span class="chart-countdown-today">🎉 ${esc(t("chartToday"))}</span>`; return; }
+    const s = Math.floor(diff / 1000);
+    const units = [[Math.floor(s / 86400), t("chartDays")],
+      [Math.floor(s % 86400 / 3600), t("chartHours")],
+      [Math.floor(s % 3600 / 60), t("chartMins")],
+      [s % 60, t("chartSecs")]];
+    el.innerHTML = units.map(([v, label]) =>
+      `<span class="chart-countdown-unit"><strong>${v}</strong><small>${esc(label)}</small></span>`).join("");
+  };
+  tick();
+  countdownTimer = setInterval(tick, 1000);
+}
+
 /* ---------- Archive ---------- */
 function renderArchive() {
   const list = $("archiveList");
@@ -1013,20 +1160,20 @@ function fillFilters() {
     kindChipRow(`filterKind${view}`);
   }
 }
-function applyFilters() { fillFilters(); updateFilterToggle(); renderNews(); renderTimeline(); renderCalendar(); renderArchive(); renderFollowedBrands(); }
+function applyFilters() { fillFilters(); updateFilterToggle(); renderNews(); renderTimeline(); renderCalendar(); renderCharts(); renderArchive(); renderFollowedBrands(); }
 function switchTab(name) {
   state.currentTab = name;
   state.settingsOpen = false;
   updateHeader();
   document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
-  for (const view of ["news", "timeline", "calendar", "archive", "settings"])
+  for (const view of ["news", "timeline", "calendar", "charts", "archive", "settings"])
     $(`view-${view}`).hidden = view !== name;
   window.scrollTo({top: 0});
 }
 function openSettings() {
   state.settingsOpen = true;
   updateHeader();
-  for (const view of ["news", "timeline", "calendar", "archive", "settings"])
+  for (const view of ["news", "timeline", "calendar", "charts", "archive", "settings"])
     $(`view-${view}`).hidden = view !== "settings";
   window.scrollTo({top: 0});
 }

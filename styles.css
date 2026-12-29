@@ -347,3 +347,50 @@ button.archive-intro{margin:0;color:var(--muted);font-size:.88rem;min-width:0}
 .legal-card h4{margin:14px 0 4px;font-size:.88rem;color:var(--text)}
 .legal-card p{margin:4px 0;line-height:1.55;overflow-wrap:anywhere}
 .legal-card a{color:var(--accent)}
+
+/* Charts tab (2026-12-29): playful hit-list cards — same UI_V2 palette
+   and surfaces, but rounder, bouncier and more colourful than the calm
+   list views. Five tabs must fit 360px: smaller tab labels. */
+.tab{font-size:.76rem;min-width:0;padding:0 2px}
+.tab>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.charts-title{margin:2px 0 0;font-size:1.35rem}
+.charts-sub{margin:2px 0 14px;color:var(--muted);font-size:.9rem}
+.charts-grid{display:grid;gap:14px}
+@media(min-width:640px){.charts-grid{grid-template-columns:1fr 1fr}.chart-card-countdown{grid-column:1/-1}}
+.chart-card{background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),var(--surface) 55%);
+  border:1px solid var(--border);border-radius:22px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,.16)}
+.chart-card-title{margin:0 0 12px;font-size:1.02rem;display:flex;align-items:center;gap:9px}
+.chart-icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:12px;
+  background:color-mix(in srgb,var(--accent) 22%,transparent);font-size:1.15rem;transform:rotate(-4deg)}
+.chart-bars{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.chart-bar-row{display:flex;align-items:center;gap:8px;min-width:0}
+.chart-rank{flex:none;width:26px;text-align:center;font-weight:800;color:var(--muted)}
+.chart-bar-row .logo-badge{min-width:34px}
+.chart-flag,.chart-type-icon{flex:none;font-size:1.25rem;line-height:1}
+.chart-bar-name{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:650}
+.chart-bar-track{flex:1 1 40px;min-width:28px;height:12px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.chart-bar-fill{display:block;height:100%;border-radius:999px;animation:chart-grow .7s ease-out}
+@keyframes chart-grow{from{width:0}}
+.chart-bar-count{flex:none;min-width:24px;text-align:right}
+.chart-donut-wrap{display:flex;align-items:center;gap:16px}
+.chart-donut{flex:none;width:118px;height:118px}
+.chart-donut-num{fill:var(--text);font-size:19px;font-weight:800}
+.chart-donut-label{fill:var(--muted);font-size:9.5px}
+.chart-legend{list-style:none;margin:0;padding:0;display:grid;gap:7px;flex:1;min-width:0}
+.chart-legend li{display:flex;align-items:center;gap:8px}
+.chart-dot{flex:none;width:11px;height:11px;border-radius:4px}
+.chart-legend-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:650}
+.chart-legend-count{color:var(--muted);font-size:.85rem;min-width:22px;text-align:right}
+.chart-note{margin:12px 0 0;color:var(--muted);font-size:.82rem;line-height:1.45}
+.chart-card-countdown{background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 30%,var(--surface)),color-mix(in srgb,#60a5fa 16%,var(--surface)) 70%)}
+.chart-countdown{display:grid;gap:10px;width:100%;text-align:left;background:none;border:none;color:var(--text);
+  font:inherit;cursor:pointer;padding:2px}
+.chart-countdown-model{display:flex;align-items:center;gap:10px;font-size:1.18rem;font-weight:800;min-width:0}
+.chart-countdown-model>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chart-countdown-date{color:var(--muted);font-weight:650}
+.chart-countdown-clock{display:flex;gap:8px}
+.chart-countdown-unit{flex:1;display:grid;justify-items:center;gap:0;padding:9px 2px;border-radius:14px;
+  background:color-mix(in srgb,var(--surface) 72%,transparent);border:1px solid var(--border)}
+.chart-countdown-unit strong{font-size:1.45rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.chart-countdown-unit small{color:var(--muted);font-weight:650}
+.chart-countdown-today{font-size:1.2rem;font-weight:800}
