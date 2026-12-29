@@ -29,6 +29,7 @@ name: Crawl release sources (daily)
 on:
   schedule:
     - cron: "47 22 * * *" # 22:47 UTC; GitHub delays scheduled runs (observed ~3.6-6.5h), so data lands in the early morning Europe/Berlin
+    - cron: "47 17 * * *" # 17:47 UTC evening crawl (Timo 2026-12-29); with GitHub delay lands late evening Europe/Berlin
   workflow_dispatch:
 permissions:
   contents: write # only to commit data + assets/photos when changed
