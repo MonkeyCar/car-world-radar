@@ -67,12 +67,27 @@ const state = {
   currency: localStorage.getItem("cwr-currency") || "EUR",
   rates: {base:"EUR", date:"2026-12-27", source:"fallback",
           rates:{EUR:1, USD:1.08, CNY:7.8, JPY:170, GBP:0.85}},
-  currentTab: "timeline", settingsOpen: false,
+  currentTab: "news", settingsOpen: false, // News is the start tab (Timo, 2026-12-29)
+  newsCollapsed: loadNewsCollapsed(), // Set of news section keys, expanded by default
   listTab: "releases", // timeline segmented tabs: releases | favourites
   favourites: loadFavourites(), // Set of release ids, on-device only
   followedBrands: loadFollowedBrands(), // Set of brand names, on-device only
   detailId: null,
 };
+/* News sections (2026-12-29): rubrics collapsible via heading tap,
+   initially expanded; collapsed keys remembered on-device. */
+function loadNewsCollapsed() {
+  try {
+    const keys = JSON.parse(localStorage.getItem("cwr-news-collapsed") || "[]");
+    return new Set(Array.isArray(keys) ? keys.filter((x) => typeof x === "string") : []);
+  } catch { return new Set(); }
+}
+function toggleNewsSection(key) {
+  if (state.newsCollapsed.has(key)) state.newsCollapsed.delete(key);
+  else state.newsCollapsed.add(key);
+  try { localStorage.setItem("cwr-news-collapsed", JSON.stringify([...state.newsCollapsed])); } catch {}
+  renderNews();
+}
 /* Favourites: ids starred in the detail view only (list cards stay
    calm, no star). Persisted on-device; frontend stays dumb. */
 function loadFavourites() {
@@ -738,12 +753,20 @@ function newsSections(now = new Date()) {
 function renderNews() {
   const host = $("newsList");
   if (!host) return;
-  host.innerHTML = newsSections().map(([key, items]) =>
-    `<section class="news-section news-${key.replace("news","").toLowerCase()}"><h3 class="news-section-title">${esc(t(key))} <span class="news-count">${fmtNum(items.length)}</span></h3>` +
+  host.innerHTML = newsSections().map(([key, items]) => {
+    const collapsed = state.newsCollapsed.has(key);
+    return `<section class="news-section news-${key.replace("news","").toLowerCase()}${collapsed ? " collapsed" : ""}">` +
+    `<h3 class="news-section-title"><button type="button" class="news-section-toggle" data-news-toggle="${esc(key)}" aria-expanded="${!collapsed}">` +
+    `<span class="news-section-name">${esc(t(key))}</span> <span class="news-count">${fmtNum(items.length)}</span>` +
+    `<span class="news-chevron" aria-hidden="true">▾</span></button></h3>` +
+    `<div class="news-section-body"${collapsed ? " hidden" : ""}>` +
     (items.length ? items.map((r) => `<button type="button" class="cal-period-row" data-release-id="${esc(r.id)}">
         ${logoBadge(r)}<span class="cal-period-name">${esc(r.brand)} ${esc(r.model)}</span>
         <span class="cal-period-label">${esc(dateLabel(r.releaseDate.label))}</span></button>`).join("")
-      : `<p class="news-empty">${esc(t("newsEmpty"))}</p>`) + `</section>`).join("");
+      : `<p class="news-empty">${esc(t("newsEmpty"))}</p>`) + `</div></section>`;
+  }).join("");
+  host.querySelectorAll("[data-news-toggle]").forEach((el) =>
+    el.addEventListener("click", () => toggleNewsSection(el.dataset.newsToggle)));
   host.querySelectorAll("[data-release-id]").forEach((el) =>
     el.addEventListener("click", () => openDetail(el.dataset.releaseId)));
 }
@@ -1007,7 +1030,7 @@ function openSettings() {
     $(`view-${view}`).hidden = view !== "settings";
   window.scrollTo({top: 0});
 }
-function closeSettings() { switchTab(state.currentTab || "timeline"); }
+function closeSettings() { switchTab(state.currentTab || "news"); }
 function updateHeader() {
   const open = state.settingsOpen;
   $("appLogo").hidden = open;

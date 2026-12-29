@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo.svg">
-<link rel="stylesheet" href="styles.css?v=39">
+<link rel="stylesheet" href="styles.css?v=40">
 </head>
 <body>
 <header class="app-header">
@@ -27,13 +27,13 @@
 
 <main>
   <!-- NEWS -->
-  <section id="view-news" class="view" hidden aria-label="News">
+  <section id="view-news" class="view" aria-label="News">
     <h2 class="news-title" data-i18n="newsTitle">News of the last 7 days</h2>
     <div id="newsList"></div>
   </section>
 
   <!-- TIMELINE -->
-  <section id="view-timeline" class="view" aria-label="Timeline">
+  <section id="view-timeline" class="view" hidden aria-label="Timeline">
     <div class="filter-bar">
     <div class="list-tabs" role="tablist" aria-label="Releases">
       <button type="button" class="list-tab active" id="listTabReleases" role="tab" aria-selected="true"><strong id="releasesTabCount">–</strong> <span data-i18n="releasesTab">Releases</span></button>
@@ -267,12 +267,12 @@
 </div>
 
 <nav class="tab-bar" aria-label="Main">
-  <button type="button" class="tab" data-tab="news"><span class="tab-icon" aria-hidden="true">✦</span><span data-i18n="news">News</span></button>
-  <button type="button" class="tab active" data-tab="timeline"><span class="tab-icon" aria-hidden="true">≡</span><span data-i18n="timeline">Timeline</span></button>
+  <button type="button" class="tab active" data-tab="news"><span class="tab-icon" aria-hidden="true">✦</span><span data-i18n="news">News</span></button>
+  <button type="button" class="tab" data-tab="timeline"><span class="tab-icon" aria-hidden="true">≡</span><span data-i18n="timeline">Timeline</span></button>
   <button type="button" class="tab" data-tab="calendar"><span class="tab-icon" aria-hidden="true">▦</span><span data-i18n="calendar">Calendar</span></button>
   <button type="button" class="tab" data-tab="archive"><span class="tab-icon" aria-hidden="true">◷</span><span data-i18n="archive">Archive</span></button>
 </nav>
 
-<script src="app.js?v=39"></script>
+<script src="app.js?v=40"></script>
 </body>
 </html>
