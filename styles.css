@@ -332,3 +332,9 @@ button.archive-intro{margin:0;color:var(--muted);font-size:.88rem;min-width:0}
 .news-delays .news-count{background:var(--c-delay);color:var(--on-delay)}
 .news-deliveries .news-count{background:var(--c-delivery);color:var(--on-delivery)}
 .news-empty{color:var(--muted);font-size:.88rem;margin:0 2px}
+
+.legal-card details+details{margin-top:10px;border-top:1px solid var(--border);padding-top:10px}
+.legal-card summary{cursor:pointer;font-weight:650;color:var(--muted);font-size:.92rem}
+.legal-card details[open] summary{color:var(--text);margin-bottom:8px}
+.legal-address{line-height:1.55}
+.legal-placeholder{color:var(--accent);font-weight:650}
