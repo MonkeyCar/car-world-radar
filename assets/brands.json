@@ -1072,9 +1072,9 @@
    }
   },
   "Lexus": {
-   "logo": null,
+   "logo": "assets/logos/lexus.svg",
    "accent": "#8a94a6",
-   "mono": false,
+   "mono": true,
    "brandType": "official_subbrand",
    "parentBrand": "Toyota",
    "note": {

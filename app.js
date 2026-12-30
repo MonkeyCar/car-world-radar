@@ -71,12 +71,20 @@ const state = {
   detailId: null,
 };
 /* News sections (2026-12-29): rubrics collapsible via heading tap,
-   initially expanded; collapsed keys remembered on-device. */
+   initially expanded (App News collapsed); collapsed keys remembered on-device. */
 function loadNewsCollapsed() {
   try {
     const keys = JSON.parse(localStorage.getItem("cwr-news-collapsed") || "[]");
-    return new Set(Array.isArray(keys) ? keys.filter((x) => typeof x === "string") : []);
-  } catch { return new Set(); }
+    const set = new Set(Array.isArray(keys) ? keys.filter((x) => typeof x === "string") : []);
+    /* App News starts collapsed (Timo, 2026-12-30); once the user
+       toggles it, their stored choice wins. */
+    if (!localStorage.getItem("cwr-news-defaults-v2")) {
+      set.add("newsApp");
+      localStorage.setItem("cwr-news-defaults-v2", "1");
+      localStorage.setItem("cwr-news-collapsed", JSON.stringify([...set]));
+    }
+    return set;
+  } catch { return new Set(["newsApp"]); }
 }
 function toggleNewsSection(key) {
   if (state.newsCollapsed.has(key)) state.newsCollapsed.delete(key);
