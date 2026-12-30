@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T03:14:51Z",
+  "generatedAt": "2026-12-30T23:22:17Z",
   "note": "Real entries only: every entry has isDemo=false and a source link. Demo entries were removed on 2026-12-26 and are kept only as a test fixture (backend/tests/fixtures/demo_releases.json).",
   "releases": [
     {
@@ -313,6 +313,61 @@
       }
     },
     {
+      "id": "crawl-df9e7ee97f93",
+      "brand": "Stelato",
+      "brandCountry": "China",
+      "model": "G9",
+      "releaseDate": {
+        "start": "2026-11-01",
+        "end": "2026-11-30",
+        "precision": "month",
+        "label": "November 2026",
+        "originalText": "贾冰把享界G9开成了移动食堂：直接在车尾开火做起大餐. 快科技12月30日消息，演员贾冰在综艺《现在就出发4》中体验享界G9后，  近日火速提了沈腾同款的享界G9，转头就把新车的大后备箱和集成尾门厨房变成了能现洗现做招牌菜的移动食堂。 贾冰演示了整套操作：接好水管和电源后，尾门内侧的温控出水口可以调节水温，配合花洒龙头洗菜；切配完成后，再使用电陶炉小火慢焗。 此外，贾冰还在Vlog中体验了车辆的后轮转向和辅助驾驶。 他表示，大尺寸车身在后轮转向帮助下，狭窄道路掉头比预想中灵活；高速行驶时，辅助驾驶可以完成打灯、转向等操作，座椅加热和按摩也能通过语音控制。 据此前报道，享界G9是一款大型豪华硬派SUV，车身长宽高分别为5377毫米、2050毫米和1897毫米，轴距3160毫米，提供五座和六座布局，并有纯电、增程两种动力版本。 官方指导价为42.98万至54.98万元。它并非只靠方正造型营造硬派感，还搭载华为全地形途灵平台，配备空气悬架、连续可变阻尼减振器和后轮转向，后轮最大转向角度为双向12度，转弯半径可缩小至约5.2米。 动力方面，享界G9采用800V高压平台和前后双电机四驱系统，系统综合最大功率437kW。纯电版搭载120kWh电池，CLTC续航最高728公里；增程版提供不同容量电池，CLTC纯电续航最高405公里，综合续航最高1366公里。 车辆还配备华为智驾系统、鸿蒙智能座舱，并提供车载冰箱、车载制氧、卫星通信等配置。 户外拓展也是享界G9的重点。 除了尾门厨房，车辆还可选装原生电动顶帐篷和侧边天幕，顶帐展开后形成约2260升休憩空间，车内外空间可以连通；车顶平台还能拓展露营箱、自行车架等装备。 车载厨房解决吃饭问题，顶帐负责休息，整套配置明显围绕露营和长途户外场景设计。 从市场表现看，享界G9上市后已进入交付爬坡阶段。北汽新能源披露，2026年11月该车销量为6388辆，12月1日迎来第1万辆整车下线。"
+      },
+      "imageUrl": "assets/photos/crawl-df9e7ee97f93.jpg",
+      "imageSource": "Wikimedia Commons (CC0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Stelato_G9_MY2026_IMG02.jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Stelato_G9_MY2026_IMG02.jpg/1280px-Stelato_G9_MY2026_IMG02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "logoUrl": null,
+      "source": {
+        "name": "MyDrivers 快科技",
+        "url": "https://news.mydrivers.com/1/1177/1177135.htm"
+      },
+      "sources": [
+        {
+          "name": "MyDrivers 快科技",
+          "url": "https://news.mydrivers.com/1/1177/1177135.htm"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "deliveries",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-30",
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "BEV + REEV",
+        "powerPs": 594,
+        "powerKw": 437,
+        "price": {
+          "amount": 549800,
+          "currency": "CNY"
+        }
+      },
+      "description": {
+        "en": "Jia Bing turned the Luxeed R7 into a mobile canteen: He cooked a big meal right at the back of the car. According to Fast Technology on December 30, after actor Jia Bing experienced the Luxeed R7 in the variety show \"Let's Go Now 4,\" he recently quickly picked up the same Luxeed R7 as Shen Teng. He then immediately transformed the new car's large trunk and integrated tailgate kitchen into a mobile canteen where he could wash ingredients and prepare signature dishes on the spot.",
+        "de": "Jia Bing hat den Luxeed G9 in eine mobile Kantine verwandelt: Er kocht direkt am Heck des Autos ein großes Festmahl. Laut einer Meldung von Fast Technology vom 30. Dezember hat der Schauspieler Jia Bing, nachdem er den Luxeed R7 in der Variety-Show „Jetzt geht's los 4“ getestet hatte, kürzlich schnell das gleiche Modell des Luxeed R7 wie Shen Teng erworben und sofort den großen Kofferraum und die integrierte Heckklappenküche des neuen Fahrzeugs in eine mobile Kantine verwandelt, in der er seine…",
+        "original": "贾冰把享界G9开成了移动食堂：直接在车尾开火做起大餐. 快科技12月30日消息，演员贾冰在综艺《现在就出发4》中体验享界G9后， 近日火速提了沈腾同款的享界G9，转头就把新车的大后备箱和集成尾门厨房变成了能现洗现做招牌菜的移动食堂。 贾冰演示了整套操作：接好水管和电源后，尾门内侧的温控出水口可以调节水温，配合花洒龙头洗菜；切配完成后，再使用电陶炉小火慢焗。 此外，贾冰还在Vlog中体验了车辆的后轮转向和辅助驾驶。 他表示，大尺寸车身在后轮转向帮助下，狭窄道路掉头比预想中灵活；高速行驶时，辅助驾驶可以完成打灯、转向等操作，座椅加热和按摩也能通过语音控制。 据此前报道，享界G9是一款大型豪华硬派SUV，车身长宽高分别为5377毫米、2050毫米和1897毫米，轴距3160毫米，提供五座和六座布局，并有纯电、增程两种动力版本。 官方指导价为42.98万至54.98万元。它并非只靠方正造型营造硬派感，还搭载华为全地形途灵平台，配备空气悬架、连续可变阻尼减振器和后轮转向，后轮最大转向角度为双向12度，转弯半径可缩小至约5.2米。 动力方面，享界G9采用800V高压平台和前后双电机四驱系统，系统综合最大功率437kW。纯电版搭载120kWh电池，CLTC续航最高728公里；增程版提供不同容量电池，CLTC纯电续航最高405公里，综合续航最高1366公里。 车辆还配备华为智驾系统、鸿蒙智能座舱，并提供车载冰箱、车载制氧、卫星通信等配置。 户外拓展也是享界G9的重点。 除了尾门厨房，车辆还可选装原生电动顶帐篷和侧边天幕，顶帐展开后形成约2260升休憩空间，车内外空间可以连通；车顶平台还能拓展露营箱、自行车架等装备。 车载厨房解决吃饭问题，顶帐负责休息，整套配置明显围绕露营和长途户外场景设计。 从市场表现看，享界G9上市后已进入交付爬坡阶段。北汽新能源披露，2026年11月该车销量为6388辆，12月1日迎来第1万辆整车下线。",
+        "sourceLang": "zh",
+        "method": "mymemory"
+      }
+    },
+    {
       "id": "manual-us-silverado-2027",
       "brand": "Chevrolet",
       "brandCountry": "United States",
@@ -466,6 +521,62 @@
         "en": "Lynk & Co to debut 900L on November 10, adding 7-seat version to flagship 900 lineup. The Lynk & Co 900L measures 5,280 mm in length with a wheelbase of 3,170 mm, both exceeding the current 900.",
         "de": "Lynk & Co präsentiert am 10. November den 900L und erweitert damit die Flaggschiff-Modellreihe 900 um eine 7-Sitzer-Version. Der Lynk & Co 900L ist 5.280 mm lang und hat einen Radstand von 3.170 mm – beides mehr als beim aktuellen 900er.",
         "original": "Lynk & Co to debut 900L on November 10, adding 7-seat version to flagship 900 lineup. The Lynk & Co 900L measures 5,280 mm in length with a wheelbase of 3,170 mm, both exceeding the current 900.",
+        "sourceLang": "en",
+        "method": "source+mymemory"
+      }
+    },
+    {
+      "id": "crawl-f12cbaa4e478",
+      "brand": "BYD",
+      "brandCountry": "China",
+      "model": "N8",
+      "releaseDate": {
+        "start": "2026-11-12",
+        "end": "2026-11-12",
+        "precision": "day",
+        "label": "12 November 2026",
+        "originalText": "BYD Denza delivers 10,000th N8 SUV 1.5 months after revamped model's launch. Denza officially launched the updated N8 on November 12, with a starting price of 269,900 yuan ($40,290). Read the full article on  CnEVPost ."
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CnEVPost",
+        "url": "https://cnevpost.com/2026/12/30/byd-denza-delivers-10000th-n8-suv/?ref=rss"
+      },
+      "sources": [
+        {
+          "name": "CnEVPost",
+          "url": "https://cnevpost.com/2026/12/30/byd-denza-delivers-10000th-n8-suv/?ref=rss"
+        },
+        {
+          "name": "CnEVPost BYD",
+          "url": "https://cnevpost.com/2026/12/30/byd-denza-delivers-10000th-n8-suv/?ref=rss_byd"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "unknown",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-30",
+      "details": {
+        "vehicleType": "SUV",
+        "price": {
+          "amount": 40290,
+          "currency": "USD"
+        }
+      },
+      "description": {
+        "en": "BYD Denza delivers 10,000th N8 SUV 1.5 months after revamped model's launch. Denza officially launched the updated N8 on November 12, with a starting price of 269,900 yuan ($40,290).",
+        "de": "BYD Denza liefert 1,5 Monate nach der Markteinführung des überarbeiteten Modells den 10.000. SUV N8 aus. Denza hat den aktualisierten N8 am 12. November offiziell auf den Markt gebracht, mit einem Startpreis von 269.900 Yuan (40.290 US-Dollar).",
+        "original": "BYD Denza delivers 10,000th N8 SUV 1.5 months after revamped model's launch. Denza officially launched the updated N8 on November 12, with a starting price of 269,900 yuan ($40,290).",
         "sourceLang": "en",
         "method": "source+mymemory"
       }
@@ -1036,6 +1147,63 @@
       "updateKind": "update"
     },
     {
+      "id": "crawl-0c820948d8af",
+      "brand": "Fangchengbao",
+      "brandCountry": "China",
+      "model": "Shark",
+      "releaseDate": {
+        "start": "2026-12-02",
+        "end": "2026-12-02",
+        "precision": "day",
+        "label": "2 December 2026",
+        "originalText": "BYD Shark estreia na China pela metade do preço e com bateria maior. A  BYD Shark  estreou na China por cerca de R$ 183 mil (216.800 yuans). No Brasil, a mesma picape híbrida plug-in custa R$ 344.990 na tabela, ou seja, mais de R$ 161 mil acima. \n A diferença diminui neste mês, mas continua alta. Até 31 de dezembro, a marca oferece a caminhonete por R$ 313.990 em vendas diretas. Ainda assim, são R$ 130 mil a mais que na China. Em novembro,  o desconto foi maior . \n Por que a BYD Shark custa mais no Brasil? \n Parte da conta vem do imposto de importação, pois a picape é feita na China. A alíquota para híbridos plug-in está em 35% desde julho. \n Porém, essa taxa não explica tudo. O valor final inclui também outros tributos, transporte e margens da fabricante e da concessionária. \n Versão chinesa tem bateria maior \n A picape chegou às lojas chinesas em 2 de dezembro pela Fang Cheng Bao, marca da BYD voltada a modelos fora de estrada. Lá, a bateria tem 32,2 kWh, contra 29,6 kWh aqui. \n Por isso, a autonomia elétrica declarada chega a 125 km no ciclo NEDC, mais otimista que o do Inmetro. No mesmo teste, a versão australiana, que usa a bateria menor, roda 100 km. \n O motor 1.5 turbo também rende mais: 194 cv, contra 183 cv no Brasil. Os dois motores elétricos, no entanto, são iguais, com 231 cv e 204 cv. Assim, a potência combinada praticamente empata: 435 cv na China e 437 cv aqui. \n Picape vende quase nada no Brasil \n De janeiro a novembro, a BYD Shark somou 673 emplacamentos no país, queda de 33% sobre o mesmo período de 2025. Enquanto isso, a Toy"
+      },
+      "imageUrl": "assets/photos/crawl-0c820948d8af.jpg",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:2025_BYD_Shark_6_front.jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/2025_BYD_Shark_6_front.jpg/1280px-2025_BYD_Shark_6_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "logoUrl": null,
+      "source": {
+        "name": "AutoPapo",
+        "url": "https://autopapo.com.br/curta/byd-shark-estreia-china-metade-preco/"
+      },
+      "sources": [
+        {
+          "name": "AutoPapo",
+          "url": "https://autopapo.com.br/curta/byd-shark-estreia-china-metade-preco/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "CN",
+        "label": "China"
+      },
+      "eventPhase": "premiere",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-28",
+      "details": {
+        "vehicleType": "Pickup",
+        "drivetrain": "PHEV",
+        "price": {
+          "amount": 216800,
+          "currency": "CNY"
+        }
+      },
+      "description": {
+        "en": "The Shark plug-in hybrid pickup reached Chinese showrooms on 2 December 2026 through Fangchengbao, BYD's off-road sub-brand, priced from 216,800 yuan with a larger 32.2 kWh battery than the export version sold as the BYD Shark.",
+        "de": "Der Plug-in-Hybrid-Pickup Shark kam am 2. Dezember 2026 über Fangchengbao, BYDs Offroad-Submarke, in die chinesischen Autohäuser, ab 216.800 Yuan und mit größerer 32,2-kWh-Batterie als die als BYD Shark verkaufte Exportversion.",
+        "original": "BYD Shark estreia na China pela metade do preço e com bateria maior. A BYD Shark estreou na China por cerca de R$ 183 mil (216.800 yuans). No Brasil, a mesma picape híbrida plug-in custa R$ 344.990 na tabela, ou seja, mais de R$ 161 mil acima. A diferença diminui neste mês, mas continua alta. Até 31 de dezembro, a marca oferece a caminhonete por R$ 313.990 em vendas diretas. Ainda assim, são R$ 130 mil a mais que na China. Em novembro, o desconto foi maior . Por que a BYD Shark custa mais no Brasil? Parte da conta vem do imposto de importação, pois a picape é feita na China. A alíquota para híbridos plug-in está em 35% desde julho. Porém, essa taxa não explica tudo. O valor final inclui também outros tributos, transporte e margens da fabricante e da concessionária.",
+        "sourceLang": "pt",
+        "method": "manual",
+        "attempts": 3
+      }
+    },
+    {
       "id": "crawl-a527c77dca1f",
       "brand": "Honda",
       "brandCountry": "Japan",
@@ -1136,6 +1304,52 @@
         "original": "Nio Firefly unveils new 'Glow Rod' edition limited to only 3 units. The model will go on sale in China on December 12, with a price of 181,800 yuan ($27,100) — a 51.8% premium over the base model.",
         "sourceLang": "en",
         "method": "manual"
+      }
+    },
+    {
+      "id": "crawl-f01bc0fee473",
+      "brand": "Nissan",
+      "brandCountry": "Japan",
+      "model": "GT-R",
+      "releaseDate": {
+        "start": "2026-12-14",
+        "end": "2026-12-14",
+        "precision": "day",
+        "label": "14 December 2026",
+        "originalText": "日産「新型スカイライン」発表で“GT-R”級「次世代スーパーカー」に期待大！ 1360馬力＆4WD搭載で“究極の楽しさ”目指す 爆速モデル ハイパーフォースとは. 日産は2026年12月14日、新型「スカイライン」を世界初公開しました。2025年に「GT-R」が生産を終えたなか、新型スカイラインの登場によって日産のスポーツモデルの今後に改めて関心が集まっています。"
+      },
+      "imageUrl": "assets/photos/crawl-f01bc0fee473.jpg",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Nissan_GT-R_R35_at_the_2026_Adelaide_Motorsport_Festival_(DSCF2567).jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Nissan_GT-R_R35_at_the_2026_Adelaide_Motorsport_Festival_%28DSCF2567%29.jpg/1280px-Nissan_GT-R_R35_at_the_2026_Adelaide_Motorsport_Festival_%28DSCF2567%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "logoUrl": null,
+      "source": {
+        "name": "くるまのニュース Kuruma News",
+        "url": "https://kuruma-news.jp/post/1156754"
+      },
+      "sources": [
+        {
+          "name": "くるまのニュース Kuruma News",
+          "url": "https://kuruma-news.jp/post/1156754"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "world_premiere",
+      "market": null,
+      "eventPhase": "premiere",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-30",
+      "details": null,
+      "description": {
+        "en": "Nissan's announcement of the \"new Skyline\" has raised high expectations for a \"next-generation supercar\" on par with the \"GT-R\"! What is the Hyper Force, an ultra-fast model aiming for \"ultimate fun\" with 1,360 horsepower and 4WD? On December 14, 2026, Nissan unveiled the new \"Skyline\" to the world for the first time. With the end of production of the \"GT-R\" in 2025, the arrival of the new Skyline has once again drawn attention to the future of Nissan's sports models.",
+        "de": "Mit der Vorstellung des „neuen Skyline“ von Nissan werden große Erwartungen an den „Supersportwagen der nächsten Generation“ auf „GT-R“-Niveau geweckt! Was ist das ultraschnelle Modell Hyper Force, das mit 1.360 PS und Allradantrieb den „ultimativen Fahrspaß“ anstrebt? Am 14. Dezember 2026 präsentierte Nissan erstmals weltweit den neuen „Skyline“.",
+        "original": "日産「新型スカイライン」発表で“GT-R”級「次世代スーパーカー」に期待大！ 1360馬力＆4WD搭載で“究極の楽しさ”目指す 爆速モデル ハイパーフォースとは. 日産は2026年12月14日、新型「スカイライン」を世界初公開しました。2025年に「GT-R」が生産を終えたなか、新型スカイラインの登場によって日産のスポーツモデルの今後に改めて関心が集まっています。",
+        "sourceLang": "ja",
+        "method": "mymemory"
       }
     },
     {
@@ -1298,6 +1512,57 @@
       }
     },
     {
+      "id": "crawl-622254d41b35",
+      "brand": "Geely",
+      "brandCountry": "China",
+      "model": "EVs Have Arrived",
+      "releaseDate": {
+        "start": "2026-12-17",
+        "end": "2026-12-17",
+        "precision": "day",
+        "label": "17 December 2026",
+        "originalText": "Geely's EVs Have Arrived in Canada, but America May Shut Them Out. A New Market With Old Concerns   The first shipment of the Tesla Model Y-rivaling  Geely E5 has already arrived at the Port of Vancouver  in Canada, with the automaker expecting to bring in more than 1,000 units of the EV before the end of the year. This marks another step in the expansion of Chinese automakers in North America beyond Mexico, but it also brings longstanding concerns about data privacy back into focus. According to   Automotive News Canada  , Geely representatives at the Canadian launch event declined to discuss the issue of cybersecurity. The concern stems from the possibility that data collected by Chinese cars in Canada to enable features like smart navigation could end up in the hands of the Chinese government. That’s one of the reasons why the U.S. continues to effectively lock Chinese cars out of its market, but given the proximity of the two countries, questions remain over whether Canadian owners of these vehicles will be allowed to drive them across the border. Geely Auto Group/X      A Potentially Closed Border   Previously,   AutoTrader Canada   reported that Canadian-registered vehicles could generally enter the U.S. temporarily for personal use regardless of their country of manufacture, citing U.S. Customs and Border Protection. However, that clarification came before Congress passed the Connected Vehicle Security Act on December 17, 2026, which aims to keep Chinese passenger vehicles  out of the U.S. market for at least 15 year"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Autoblog",
+        "url": "https://www.autoblog.com/news/geelys-evs-have-arrived-in-canada-but-america-may-shut-them-out"
+      },
+      "sources": [
+        {
+          "name": "Autoblog",
+          "url": "https://www.autoblog.com/news/geelys-evs-have-arrived-in-canada-but-america-may-shut-them-out"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "CA",
+        "label": "Canada"
+      },
+      "eventPhase": "premiere",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-30",
+      "details": {
+        "drivetrain": "BEV"
+      },
+      "description": {
+        "en": "Geely's EVs Have Arrived in Canada, but America May Shut Them Out. A New Market With Old Concerns The first shipment of the Tesla Model Y-rivaling Geely E5 has already arrived at the Port of Vancouver in Canada, with the automaker expecting to bring in more than 1,000 units of the EV before the end of the year. This marks another step in the expansion of Chinese automakers in North America beyond Mexico, but it also brings longstanding concerns about data privacy back into focus.",
+        "de": "Geelys Elektroautos sind in Kanada angekommen, aber Amerika könnte sie ausschließen. Ein neuer Markt mit alten Bedenken Die erste Lieferung des Geely E5, der mit dem Tesla Model Y konkurriert, ist bereits im Hafen von Vancouver in Kanada eingetroffen. Der Autohersteller rechnet damit, bis Ende des Jahres mehr als 1.000 Stück des Elektroautos zu importieren.",
+        "original": "Geely's EVs Have Arrived in Canada, but America May Shut Them Out. A New Market With Old Concerns The first shipment of the Tesla Model Y-rivaling Geely E5 has already arrived at the Port of Vancouver in Canada, with the automaker expecting to bring in more than 1,000 units of the EV before the end of the year. This marks another step in the expansion of Chinese automakers in North America beyond Mexico, but it also brings longstanding concerns about data privacy back into focus. According to Automotive News Canada , Geely representatives at the Canadian launch event declined to discuss the issue of cybersecurity. The concern stems from the possibility that data collected by Chinese cars in Canada to enable features like smart navigation could end up in the hands of the Chinese government. That’s one of the reasons why the U.S.",
+        "sourceLang": "en",
+        "method": "source+mymemory"
+      }
+    },
+    {
       "id": "crawl-082536b3604b",
       "brand": "Mitsubishi",
       "brandCountry": "Japan",
@@ -1309,10 +1574,10 @@
         "label": "17 December 2026",
         "originalText": "【新型パジェロ】画像100枚で徹底チェック!! 国内納車スタートの最新状況と「いま頼むといつ届く？」. 約7年ぶりに日本へ帰ってきた三菱の新型パジェロ。2026年12月17日の発売とともに、待ちに待った国内納車が始まった。全国の販売店にも展示車や試乗車が続々と届いている。とはいえ年末年始は店も休みが多いし、「まずは写真で隅々まで見たい!!」という人も多いはず。そこで国内納車開始を記念して、画像100枚で新型パジェロを徹底チェックする企画を用意した。ハニカムグリルの顔つきから3列目シート、サスペンションの奥まで寄りに寄って眺めつつ、いま注文したらいつ届くのか、最新の納車状況もレポートしよう。実車をじっくり見たい人にお薦めの場所も紹介する。 文：ベストカーWeb編集部、画像：奥隅圭之、土屋勇人、森山良雄、ベストカーWeb編集部、三菱自動車    【画像ギャラリー】顔つきから足まわり、3列目まで!! 新型パジェロを画像100枚で徹底チェックする（100枚）   画像ギャラリー                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               jQuery(function () {                         jQuery(\"#swiper6b3473b6104d6\").attr(\"style\", \"\");                         setTimeout(function () {                             var swiper = new Swiper(\"#swiper6b3473b6104d6\", {                                 slidesPerView: 6,                                 centeredSlides: false,                                 spaceBetween: 15,                                 loop: false,                                 lazyLoading: true,                                 autoHeight: true,                                 freeMode: true"
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
+      "imageUrl": "assets/photos/crawl-082536b3604b.jpg",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:2026_Mitsubishi_Pajero_2.4_Super_Exceed_4WD_(1,_Rear).jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/2026_Mitsubishi_Pajero_2.4_Super_Exceed_4WD_%281%2C_Rear%29.jpg/1280px-2026_Mitsubishi_Pajero_2.4_Super_Exceed_4WD_%281%2C_Rear%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "logoUrl": null,
       "source": {
         "name": "Best Car Web",
@@ -1731,6 +1996,10 @@
         {
           "name": "CarNewsChina",
           "url": "https://carnewschina.com/2026/12/29/byds-denza-z-launches-in-china-from-80580-usd-racing-capped-at-65-units/"
+        },
+        {
+          "name": "Paultan.org",
+          "url": "https://paultan.org/2026/12/30/denza-z-launched-in-china-fastest-ev-on-nurburgring-1604-ps-up-to-409-km-wltp-range-rm335k-to-rm844k/"
         }
       ],
       "isDemo": false,
@@ -1763,37 +2032,86 @@
       "eventCity": null
     },
     {
-      "id": "crawl-0c820948d8af",
-      "brand": "Fangchengbao",
-      "brandCountry": "China",
-      "model": "Shark",
+      "id": "crawl-16f65bcd6a8e",
+      "brand": "Hyundai",
+      "brandCountry": "South Korea",
+      "model": "next IONIQ",
       "releaseDate": {
-        "start": "2026-12-02",
-        "end": "2026-12-02",
+        "start": "2026-12-30",
+        "end": "2026-12-30",
         "precision": "day",
-        "label": "2 December 2026",
-        "originalText": "BYD Shark estreia na China pela metade do preço e com bateria maior. A  BYD Shark  estreou na China por cerca de R$ 183 mil (216.800 yuans). No Brasil, a mesma picape híbrida plug-in custa R$ 344.990 na tabela, ou seja, mais de R$ 161 mil acima. \n A diferença diminui neste mês, mas continua alta. Até 31 de dezembro, a marca oferece a caminhonete por R$ 313.990 em vendas diretas. Ainda assim, são R$ 130 mil a mais que na China. Em novembro,  o desconto foi maior . \n Por que a BYD Shark custa mais no Brasil? \n Parte da conta vem do imposto de importação, pois a picape é feita na China. A alíquota para híbridos plug-in está em 35% desde julho. \n Porém, essa taxa não explica tudo. O valor final inclui também outros tributos, transporte e margens da fabricante e da concessionária. \n Versão chinesa tem bateria maior \n A picape chegou às lojas chinesas em 2 de dezembro pela Fang Cheng Bao, marca da BYD voltada a modelos fora de estrada. Lá, a bateria tem 32,2 kWh, contra 29,6 kWh aqui. \n Por isso, a autonomia elétrica declarada chega a 125 km no ciclo NEDC, mais otimista que o do Inmetro. No mesmo teste, a versão australiana, que usa a bateria menor, roda 100 km. \n O motor 1.5 turbo também rende mais: 194 cv, contra 183 cv no Brasil. Os dois motores elétricos, no entanto, são iguais, com 231 cv e 204 cv. Assim, a potência combinada praticamente empata: 435 cv na China e 437 cv aqui. \n Picape vende quase nada no Brasil \n De janeiro a novembro, a BYD Shark somou 673 emplacamentos no país, queda de 33% sobre o mesmo período de 2025. Enquanto isso, a Toy"
+        "label": "30 December 2026",
+        "originalText": "Toggle dark mode  \t\t\t\t\t  \t\t\t\t  \t\t\t  \t\t  \t  \t  \t\t  \t\t\t  \t    \t\t  \t\t\t  \t\t\t\t  \t\t\t  Hyundai   \t\t  \t\t\t\t\t\t\t\t\t Hyundai’s next IONIQ electric SUV is almost ready for its debut \t\t\t\t \t\t\t\t  \t\t\t\t\t\t\t\t\t\t\t  \t\t\t\t\t\t\t \t\t\t\t\t\t  \t\t\t\t\t\t  Peter Johnson   | Dec 30 2026 - 7:36 am PT\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t  \t\t\t\t\t\t\t  \t\t\t\t\t\t\t\t   \t\t\t\t\t\t\t\t1 Comment"
       },
-      "imageUrl": "assets/photos/crawl-0c820948d8af.jpg",
-      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:2025_BYD_Shark_6_front.jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/2025_BYD_Shark_6_front.jpg/1280px-2025_BYD_Shark_6_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
       "logoUrl": null,
       "source": {
-        "name": "AutoPapo",
-        "url": "https://autopapo.com.br/curta/byd-shark-estreia-china-metade-preco/"
+        "name": "Electrek",
+        "url": "https://electrek.co/2026/12/30/hyundais-next-ioniq-electric-suv-debut/"
       },
       "sources": [
         {
-          "name": "AutoPapo",
-          "url": "https://autopapo.com.br/curta/byd-shark-estreia-china-metade-preco/"
+          "name": "Electrek",
+          "url": "https://electrek.co/2026/12/30/hyundais-next-ioniq-electric-suv-debut/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "premiere",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-30",
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "BEV"
+      },
+      "description": {
+        "en": "Hyundai’s next IONIQ electric SUV is almost ready for its debut. Hyundai is gearing up to introduce the latest member of its IONIQ family, and it could bring some of the brand’s latest EV technology to a more affordable electric SUV",
+        "de": "Der nächste elektrische SUV von Hyundai aus der IONIQ-Familie steht kurz vor seiner Premiere. Hyundai bereitet sich darauf vor, das neueste Mitglied seiner IONIQ-Familie vorzustellen, und es könnte einige der neuesten Elektrofahrzeugtechnologien der Marke in einen erschwinglicheren Elektro-SUV bringen.",
+        "original": "Hyundai’s next IONIQ electric SUV is almost ready for its debut. Hyundai is gearing up to introduce the latest member of its IONIQ family, and it could bring some of the brand’s latest EV technology to a more affordable electric SUV",
+        "sourceLang": "en",
+        "method": "source+mymemory"
+      }
+    },
+    {
+      "id": "crawl-b69d275ddfe6",
+      "brand": "Tesla",
+      "brandCountry": "United States",
+      "model": "FSD",
+      "releaseDate": {
+        "start": "2026-12-30",
+        "end": "2026-12-30",
+        "precision": "day",
+        "label": "30 December 2026",
+        "originalText": "Tesla FSD (Supervised) V14 coming soon to Malaysia – city and highway driving, by subscription. FSD (Supervised) being tested in a right-hand-drive Tesla in Melbourne, Australia    Tesla’s FSD (Supervised) driver assistance software is on its way to Malaysia. Tesla Malaysia  posted on X  at noon today that V14 is “coming soon in Malaysia”. The system can drive the car on highways and city streets, but that doesn’t make the car autonomous. The driver has to watch the road the whole time and be ready to take over. FSD (Supervised) V14 coming soon in Malaysia     — Tesla Malaysia (@Tesla_Malaysia)  December 30, 2026          Tesla Thailand  made a similar announcement  at the same time, saying that V14 is coming soon to Thailand. Malaysia and Thailand are the only countries in the region where Tesla has announced this so far. There’s no launch date or price for Malaysia yet. What V14 can do         Tesla says FSD (Supervised) can set off from a parking spot, change lanes, take the right forks along your navigation route, go around other vehicles and objects, turn at junctions and stop at your destination. V14 is already in use in Australia and New Zealand, where cars also drive on the left. It  reached owners there in June . The latest release for those two countries is V14.3.13. Its  release notes  list 20% faster reactions, better handling of traffic lights at complex junctions and more accurate tracking of the driver’s eyes. In the US, Tesla has moved on to  V15 , which started rolling out in November. Which cars could get it         Which computer your Te"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Paultan.org",
+        "url": "https://paultan.org/2026/12/30/tesla-fsd-supervised-v14-coming-soon-malaysia/"
+      },
+      "sources": [
+        {
+          "name": "Paultan.org",
+          "url": "https://paultan.org/2026/12/30/tesla-fsd-supervised-v14-coming-soon-malaysia/"
         }
       ],
       "isDemo": false,
       "releaseKind": "market_premiere",
       "market": {
-        "code": "CN",
-        "label": "China"
+        "code": "MY",
+        "label": "Malaysia"
       },
       "eventPhase": "premiere",
       "eventName": null,
@@ -1801,22 +2119,14 @@
       "confidence": "likely",
       "variantKind": null,
       "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "vehicleType": "Pickup",
-        "drivetrain": "PHEV",
-        "price": {
-          "amount": 216800,
-          "currency": "CNY"
-        }
-      },
+      "createdAt": "2026-12-30",
+      "details": null,
       "description": {
-        "en": "The Shark plug-in hybrid pickup reached Chinese showrooms on 2 December 2026 through Fangchengbao, BYD's off-road sub-brand, priced from 216,800 yuan with a larger 32.2 kWh battery than the export version sold as the BYD Shark.",
-        "de": "Der Plug-in-Hybrid-Pickup Shark kam am 2. Dezember 2026 über Fangchengbao, BYDs Offroad-Submarke, in die chinesischen Autohäuser, ab 216.800 Yuan und mit größerer 32,2-kWh-Batterie als die als BYD Shark verkaufte Exportversion.",
-        "original": "BYD Shark estreia na China pela metade do preço e com bateria maior. A BYD Shark estreou na China por cerca de R$ 183 mil (216.800 yuans). No Brasil, a mesma picape híbrida plug-in custa R$ 344.990 na tabela, ou seja, mais de R$ 161 mil acima. A diferença diminui neste mês, mas continua alta. Até 31 de dezembro, a marca oferece a caminhonete por R$ 313.990 em vendas diretas. Ainda assim, são R$ 130 mil a mais que na China. Em novembro, o desconto foi maior . Por que a BYD Shark custa mais no Brasil? Parte da conta vem do imposto de importação, pois a picape é feita na China. A alíquota para híbridos plug-in está em 35% desde julho. Porém, essa taxa não explica tudo. O valor final inclui também outros tributos, transporte e margens da fabricante e da concessionária.",
-        "sourceLang": "pt",
-        "method": "manual",
-        "attempts": 3
+        "en": "Tesla FSD (Supervised) V14 coming soon to Malaysia – city and highway driving, by subscription. FSD (Supervised) being tested in a right-hand-drive Tesla in Melbourne, Australia Tesla’s FSD (Supervised) driver assistance software is on its way to Malaysia. Tesla Malaysia posted on X at noon today that V14 is “coming soon in Malaysia”. The system can drive the car on highways and city streets, but that doesn’t make the car autonomous.",
+        "de": "Tesla FSD (Supervised) V14 kommt bald nach Malaysia – Fahren in der Stadt und auf der Autobahn, per Abonnement. FSD (Supervised) wird in einem Tesla mit Rechtslenkung in Melbourne, Australien, getestet. Teslas Fahrerassistenzsoftware FSD (Supervised) ist auf dem Weg nach Malaysia. Tesla Malaysia hat heute Mittag auf X gepostet, dass V14 „bald in Malaysia verfügbar sein wird“. Das System kann das Auto auf Autobahnen und in Stadtstraßen fahren, aber das macht das Auto nicht autonom.",
+        "original": "Tesla FSD (Supervised) V14 coming soon to Malaysia – city and highway driving, by subscription. FSD (Supervised) being tested in a right-hand-drive Tesla in Melbourne, Australia Tesla’s FSD (Supervised) driver assistance software is on its way to Malaysia. Tesla Malaysia posted on X at noon today that V14 is “coming soon in Malaysia”. The system can drive the car on highways and city streets, but that doesn’t make the car autonomous. The driver has to watch the road the whole time and be ready to take over. FSD (Supervised) V14 coming soon in Malaysia — Tesla Malaysia (@Tesla_Malaysia) December 30, 2026 Tesla Thailand made a similar announcement at the same time, saying that V14 is coming soon to Thailand. Malaysia and Thailand are the only countries in the region where Tesla has announced this so far. There’s no launch date or price for Malaysia yet.",
+        "sourceLang": "en",
+        "method": "source+mymemory"
       }
     },
     {
@@ -1966,6 +2276,10 @@
         {
           "name": "MyDrivers 快科技",
           "url": "https://news.mydrivers.com/1/1176/1176924.htm"
+        },
+        {
+          "name": "CarGuy Korea",
+          "url": "https://www.carguy.kr/news/articleView.html?idxno=62633"
         }
       ],
       "isDemo": false,
@@ -2214,52 +2528,6 @@
       "eventCity": null
     },
     {
-      "id": "crawl-ae7616f15ea2",
-      "brand": "Fangchengbao",
-      "brandCountry": "China",
-      "model": "Tai 6",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-06-30",
-        "precision": "half",
-        "label": "H1 2027",
-        "originalText": "BYD Fang Cheng Bao plans to launch Tai 6 and Formula SL in H1 2027. The Tai 6 will be positioned between the Tai 3 and Tai 7, targeting urban consumers seeking light off-road capabilities. \n Read the full article on  CnEVPost ."
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "CnEVPost BYD",
-        "url": "https://cnevpost.com/2026/12/01/byd-fang-cheng-bao-to-launch-tai-6-formula-sl-h1-2027/?ref=rss_byd"
-      },
-      "sources": [
-        {
-          "name": "CnEVPost BYD",
-          "url": "https://cnevpost.com/2026/12/01/byd-fang-cheng-bao-to-launch-tai-6-formula-sl-h1-2027/?ref=rss_byd"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "launch",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "Fangchengbao (BYD's personalised sub-brand) plans to launch the Tai 6 in H1 2027. The Tai 6 will be positioned between the Tai 3 and Tai 7, targeting urban consumers seeking light off-road capabilities.",
-        "de": "Fangchengbao (BYDs Submarke für personalisierte Fahrzeuge) plant, den Tai 6 im ersten Halbjahr 2027 auf den Markt zu bringen. Der Tai 6 wird zwischen dem Tai 3 und dem Tai 7 positioniert und richtet sich an urbane Verbraucher, die leichte Offroad-Fähigkeiten suchen.",
-        "original": "BYD Fang Cheng Bao plans to launch Tai 6 and Formula SL in H1 2027. The Tai 6 will be positioned between the Tai 3 and Tai 7, targeting urban consumers seeking light off-road capabilities.",
-        "sourceLang": "en",
-        "method": "manual"
-      }
-    },
-    {
       "id": "crawl-e4954dd55d7b",
       "brand": "BYD",
       "brandCountry": "China",
@@ -2457,6 +2725,52 @@
         "en": "BYD Fang Cheng Bao plans to launch the Formula SL in H1 2027.",
         "de": "BYD Fang Cheng Bao plant den Formula SL für H1 2027.",
         "original": "Fangchengbao Formula SL: BYD Fang Cheng Bao plans to launch the Formula SL in H1 2027.",
+        "sourceLang": "en",
+        "method": "manual"
+      }
+    },
+    {
+      "id": "crawl-ae7616f15ea2",
+      "brand": "Fangchengbao",
+      "brandCountry": "China",
+      "model": "Tai 6",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-06-30",
+        "precision": "half",
+        "label": "H1 2027",
+        "originalText": "BYD Fang Cheng Bao plans to launch Tai 6 and Formula SL in H1 2027. The Tai 6 will be positioned between the Tai 3 and Tai 7, targeting urban consumers seeking light off-road capabilities. \n Read the full article on  CnEVPost ."
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CnEVPost BYD",
+        "url": "https://cnevpost.com/2026/12/01/byd-fang-cheng-bao-to-launch-tai-6-formula-sl-h1-2027/?ref=rss_byd"
+      },
+      "sources": [
+        {
+          "name": "CnEVPost BYD",
+          "url": "https://cnevpost.com/2026/12/01/byd-fang-cheng-bao-to-launch-tai-6-formula-sl-h1-2027/?ref=rss_byd"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "launch",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-28",
+      "details": null,
+      "description": {
+        "en": "Fangchengbao (BYD's personalised sub-brand) plans to launch the Tai 6 in H1 2027. The Tai 6 will be positioned between the Tai 3 and Tai 7, targeting urban consumers seeking light off-road capabilities.",
+        "de": "Fangchengbao (BYDs Submarke für personalisierte Fahrzeuge) plant, den Tai 6 im ersten Halbjahr 2027 auf den Markt zu bringen. Der Tai 6 wird zwischen dem Tai 3 und dem Tai 7 positioniert und richtet sich an urbane Verbraucher, die leichte Offroad-Fähigkeiten suchen.",
+        "original": "BYD Fang Cheng Bao plans to launch Tai 6 and Formula SL in H1 2027. The Tai 6 will be positioned between the Tai 3 and Tai 7, targeting urban consumers seeking light off-road capabilities.",
         "sourceLang": "en",
         "method": "manual"
       }
@@ -3735,6 +4049,52 @@
       }
     },
     {
+      "id": "crawl-96642f8be503",
+      "brand": "Renault",
+      "brandCountry": "France",
+      "model": "Triber Turbo",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-01-31",
+        "precision": "month",
+        "label": "January 2027",
+        "originalText": "Renault Triber Turbo CNG Launch In January 2027 – Details. Renault is launching their first-ever factory-fitted CNG kit in the form of Triber Turbo CNG and the launch is happening in January 2027   The post  Renault Triber Turbo CNG Launch In January 2027 – Details  appeared first on  RushLane ."
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "RushLane",
+        "url": "https://www.rushlane.com/renault-triber-turbo-cng-launch-in-january-2027-details-12564166.html"
+      },
+      "sources": [
+        {
+          "name": "RushLane",
+          "url": "https://www.rushlane.com/renault-triber-turbo-cng-launch-in-january-2027-details-12564166.html"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "launch",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-30",
+      "details": null,
+      "description": {
+        "en": "Renault Triber Turbo CNG Launch In January 2027 – Details. Renault is launching their first-ever factory-fitted CNG kit in the form of Triber Turbo CNG and the launch is happening in January 2027",
+        "de": "Einführung des Renault Triber Turbo CNG im Januar 2027 – Details. Renault bringt mit dem Triber Turbo CNG sein erstes werkseitig eingebautes CNG-Kit auf den Markt. Die Markteinführung erfolgt im Januar 2027.",
+        "original": "Renault Triber Turbo CNG Launch In January 2027 – Details. Renault is launching their first-ever factory-fitted CNG kit in the form of Triber Turbo CNG and the launch is happening in January 2027",
+        "sourceLang": "en",
+        "method": "source+mymemory"
+      }
+    },
+    {
       "id": "crawl-572e64ab50c9",
       "brand": "Rivian",
       "brandCountry": "United States",
@@ -3941,6 +4301,60 @@
       }
     },
     {
+      "id": "crawl-2ce79b410a2d",
+      "brand": "Tata Motors",
+      "brandCountry": "India",
+      "model": "Tata Sierra AWD",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-03-31",
+        "precision": "part_of_year",
+        "label": "Early 2027",
+        "originalText": "Tata Sierra AWD To Become A Reality In 2027 – All Key Info. GaadiWaadi -    Tata Motors could introduce all-wheel drive version of the IC-engined Sierra in 2027 while the Sierra EV already boasts a dual electric motor setup   For enthusiasts who remember the Sierra and Safari of old, Tata Motors’ plan to introduce an all-wheel drive version of the new Sierra with a combustion engine will signal a return to a type of SUV that has been absent from Tata’s range for years. Vivek Srivatsa, the company’s chief commercial officer, indicated at the Sierra’s debut in November 2025 that an early 2027 launch was planned for the variant. The Sierra’s ARGOS monocoque architecture is crucial to this project as it can accommodate a mechanical all-wheel drive system. While the current petrol and diesel models send power to the front wheels, the new platform was conceived to accommodate a variety of engine types as well as different vehicle dimensions and drive configurations. Tata Motors has not sold an all-wheel drive SUV with a combustion engine since the Hexa left the market in 2020. The diesel Harrier and Safari, despite their SUV credentials, are front-wheel drive and modifying their architecture to accommodate all-wheel drive would have necessitated extensive mechanical changes. The Sierra currently has three engine options and the 1.5-litre turbocharged diesel stands out as a potential candidate for the AWD application. It generates 118 PS and 260 Nm when linked to the six-speed manual gearbox while the six-speed automatic version ha"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "GaadiWaadi",
+        "url": "https://gaadiwaadi.com/tata-sierra-awd-to-become-a-reality-in-2027-all-key-info/"
+      },
+      "sources": [
+        {
+          "name": "GaadiWaadi",
+          "url": "https://gaadiwaadi.com/tata-sierra-awd-to-become-a-reality-in-2027-all-key-info/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "premiere",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-30",
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "BEV + ICE",
+        "powerPs": 118,
+        "powerKw": 87,
+        "highlights": [
+          "All-wheel drive"
+        ]
+      },
+      "description": {
+        "en": "Tata Sierra AWD To Become A Reality In 2027 – All Key Info. GaadiWaadi - Tata Motors could introduce all-wheel drive version of the IC-engined Sierra in 2027 while the Sierra EV already boasts a dual electric motor setup For enthusiasts who remember the Sierra and Safari of old, Tata Motors’ plan to introduce an all-wheel drive version of the new Sierra with a combustion engine will signal a return to a type of SUV that has been absent from Tata’s range for years.",
+        "de": "Der Tata Sierra AWD wird 2027 Realität – Alle wichtigen Informationen. GaadiWaadi – Tata Motors könnte 2027 eine Allradversion des Sierra mit Verbrennungsmotor auf den Markt bringen, während der Sierra EV bereits über eine Konfiguration mit zwei Elektromotoren verfügt.",
+        "original": "Tata Sierra AWD To Become A Reality In 2027 – All Key Info. GaadiWaadi - Tata Motors could introduce all-wheel drive version of the IC-engined Sierra in 2027 while the Sierra EV already boasts a dual electric motor setup For enthusiasts who remember the Sierra and Safari of old, Tata Motors’ plan to introduce an all-wheel drive version of the new Sierra with a combustion engine will signal a return to a type of SUV that has been absent from Tata’s range for years. Vivek Srivatsa, the company’s chief commercial officer, indicated at the Sierra’s debut in November 2025 that an early 2027 launch was planned for the variant. The Sierra’s ARGOS monocoque architecture is crucial to this project as it can accommodate a mechanical all-wheel drive system.",
+        "sourceLang": "en",
+        "method": "source+mymemory"
+      }
+    },
+    {
       "id": "crawl-84dd93a17b33",
       "brand": "Toyota",
       "brandCountry": "Japan",
@@ -3985,6 +4399,57 @@
         "sourceLang": "zh",
         "method": "template",
         "attempts": 3
+      }
+    },
+    {
+      "id": "crawl-9b90c8919025",
+      "brand": "Toyota",
+      "brandCountry": "Japan",
+      "model": "プロボックス",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-01-31",
+        "precision": "month",
+        "label": "January 2027",
+        "originalText": "“営業車感”が激変!? ヴァレンティ、トヨタ『プロボックス』用「ジュエルLEDテールランプ ULTRA」発売. 自動車用品メーカー・コラントのアフターパーツブランド「Valenti（ヴァレンティ）」は、トヨタ『プロボックス』用の「ジュエルLEDテールランプ ULTRA」の予約販売を、公式オンラインショップで開始した。税込み価格は9万9000円。発送は2027年1月中旬以降の予定。"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Response.jp",
+        "url": "https://response.jp/article/2026/12/30/420875.html"
+      },
+      "sources": [
+        {
+          "name": "Response.jp",
+          "url": "https://response.jp/article/2026/12/30/420875.html"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "launch",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-30",
+      "details": {
+        "price": {
+          "amount": 9000,
+          "currency": "JPY"
+        }
+      },
+      "description": {
+        "en": "A drastic change in the \"company car feel\"!? Valenti launches \"Jewel LED Tail Lamps ULTRA\" for the Toyota ProBox. \"Valenti,\" the aftermarket parts brand of automotive accessories manufacturer Kolant, has begun taking pre-orders for the \"Jewel LED Tail Lamp ULTRA\" for the Toyota Probox at its official online store. The price, including tax, is 99,000 yen. Shipping is scheduled to begin from mid-January 2027.",
+        "de": "Das „Gefühl eines Firmenwagens“ hat sich drastisch verändert!? Valenti bringt „Jewel LED-Rückleuchten ULTRA“ für den Toyota „Probox“ auf den Markt. Die Marke „Valenti“ für Aftermarket-Teile des Herstellers von Autozubehör Colant hat im offiziellen Online-Shop den Vorverkauf der „Jewel LED-Rückleuchten ULTRA“ für den Toyota „Probox“ gestartet. Der Preis inklusive Steuern beträgt 99.000 JPY. Der Versand ist ab Mitte Januar 2027 geplant.",
+        "original": "“営業車感”が激変!? ヴァレンティ、トヨタ『プロボックス』用「ジュエルLEDテールランプ ULTRA」発売. 自動車用品メーカー・コラントのアフターパーツブランド「Valenti（ヴァレンティ）」は、トヨタ『プロボックス』用の「ジュエルLEDテールランプ ULTRA」の予約販売を、公式オンラインショップで開始した。税込み価格は9万9000円。発送は2027年1月中旬以降の予定。",
+        "sourceLang": "ja",
+        "method": "mymemory"
       }
     },
     {
@@ -4554,6 +5019,100 @@
       }
     },
     {
+      "id": "crawl-54e5a82cccbb",
+      "brand": "Kia",
+      "brandCountry": "South Korea",
+      "model": "Debuting",
+      "releaseDate": {
+        "start": "2027-01-06",
+        "end": "2027-01-06",
+        "precision": "day",
+        "label": "6 January 2027",
+        "originalText": "Premiere at CES (Las Vegas)"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Carscoops",
+        "url": "https://www.carscoops.com/2357661/kia-ces-2027-pbv-concepts-easy-swap-bodies/"
+      },
+      "sources": [
+        {
+          "name": "Carscoops",
+          "url": "https://www.carscoops.com/2357661/kia-ces-2027-pbv-concepts-easy-swap-bodies/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "premiere",
+      "eventName": "CES",
+      "eventCity": "Las Vegas",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-30",
+      "details": {
+        "vehicleType": "Van"
+      },
+      "description": {
+        "en": "Kia Debuting Body-Swap Vehicle Tech And New Logistics Robotics At CES 2027. From swappable vehicle bodies to humanoid warehouse helpers, see how Kia plans to turn commercial vans into a modular logistics ecosystem.",
+        "de": "Kia präsentiert auf der CES 2027 die Technologie für Fahrzeuge mit austauschbarer Karosserie sowie neue Logistikroboter. Von austauschbaren Fahrzeugkarosserien bis hin zu humanoiden Lagerhelfern – erfahren Sie, wie Kia plant, Nutzfahrzeuge in ein modulares Logistik-Ökosystem zu verwandeln.",
+        "original": "Kia Debuting Body-Swap Vehicle Tech And New Logistics Robotics At CES 2027. From swappable vehicle bodies to humanoid warehouse helpers, see how Kia plans to turn commercial vans into a modular logistics ecosystem.",
+        "sourceLang": "en",
+        "method": "source+mymemory"
+      }
+    },
+    {
+      "id": "crawl-02431499ea61",
+      "brand": "Mini",
+      "brandCountry": "United Kingdom",
+      "model": "G3",
+      "releaseDate": {
+        "start": "2027-01-06",
+        "end": "2027-01-06",
+        "precision": "day",
+        "label": "6 January 2027",
+        "originalText": "Premiere at CES (Las Vegas)"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "IT之家",
+        "url": "https://www.ithome.com/1/050/015.htm"
+      },
+      "sources": [
+        {
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/050/015.htm"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "launch",
+      "eventName": "CES",
+      "eventCity": "Las Vegas",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-30",
+      "details": null,
+      "description": {
+        "en": "Frore Launches AirJet Mini G3 Solid-State Active Cooling Chip with 33% Increase in Cooling Capacity. According to IT Home on December 30, Frore Systems announced today, local time, the launch of its third-generation AirJet Mini all-solid-state MEMS active air-cooled cooling chip and the AirJet PAK 5C-G3 cooling module. The AirJet Mini G3 increases its total cooling capacity from 7.5W in the second generation to 10W while maintaining the same size, weight, power consumption, and noise level.",
+        "de": "Frore stellt den AirJet Mini G3 vor, einen Festkörper-Chip für aktive Kühlung, dessen Kühlleistung um ein Drittel gesteigert wurde. Laut einer Meldung von IT Home vom 30. Dezember hat Frore Systems heute Ortszeit seinen dritten AirJet Mini vorgestellt, einen vollständig festkörperbasierten MEMS-Chip für aktive luftgekühlte Wärmeableitung, sowie das Wärmeableitungsmodul AirJet PAK 5C-G3.",
+        "original": "Frore 发布 AirJet Mini G3 固态主动散热芯片，解热能力提升 1/3. IT之家 12 月 30 日消息，Frore Systems 当地时间今日发布其第三代 AirJet Mini 全固态 MEMS 主动风冷散热芯片以及 AirJet PAK 5C-G3 散热模块。 AirJet Mini G3 在相同尺寸、质量、功耗、噪声下 将总散热能力从二代的 7.5W 提升至 10W ，同时 背压从 1,750 Pa 增至 2,000 Pa ，这意味其在相同安装环境下支持更高性能释放，为无风扇紧凑型系统带来更优秀的持续表现。 AirJet Mini G3 G2 尺寸 27×41.5×2.75 (mm) 质量 7 g 总解热能力 10 W 7.5 W 最大功耗 1.2 W 背压 2,000 Pa 1,750 Pa 最大噪声 24 dB(A) 首批搭载 AirJet Mini G3 芯片的超薄笔记本电脑即将面世 。Frore Systems 将在 CES 2027 展示全新笔电设计。 AirJet PAK 5C-G3 则整合多个散热芯片，能以 7.5 W 的自身功耗去除 60 W 的热量，最大噪声 32 dB(A)，同样能提供 2,000 Pa 背压。对于单板计算机等紧凑型工业 / 边缘设备而言，其解热能力优于传统风扇。",
+        "sourceLang": "zh",
+        "method": "mymemory"
+      }
+    },
+    {
       "id": "crawl-a82f8dce5c47",
       "brand": "Mercedes-Benz",
       "brandCountry": "Germany",
@@ -4684,12 +5243,16 @@
         {
           "name": "Foro Coches Eléctricos",
           "url": "https://forococheselectricos.com/noticias/fiat-koala-presentara-por-sorpresa-en-bruselas-coche-electrico-barato-15000-euros-20261229-43223.html"
+        },
+        {
+          "name": "Somos Eléctricos",
+          "url": "https://www.somoselectricos.com/coches-electricos/fiat-esconde-coche-lona-bruselas-sera-koala-electrico-15000-euros/20261230094530066523.html"
         }
       ],
       "isDemo": false,
       "releaseKind": null,
       "market": null,
-      "eventPhase": "launch",
+      "eventPhase": "premiere",
       "eventName": null,
       "eventCity": null,
       "confidence": "likely",
@@ -4705,7 +5268,9 @@
         "original": "El Fiat Koala se presentará por sorpresa en Bruselas: así será el eléctrico barato de 15.000 euros. Fiat está preparando una sorpresa para el próximo Salón del Automóvil de Bruselas, que abrirá sus puertas el 8 de enero. La marca italiana ha publicado un adelanto digital de su espacio en la exposición, donde aparece un coche completamente cubierto por una lona. Una imagen que ha despertado rápidamente las especulaciones sobre cuál será la próxima incorporación a su gama. Aunque Fiat no ha querido desvelar de qué modelo se trata, todo apunta a que podría estar relacionado con uno de sus proyectos más interesantes de los últimos meses: el futuro Fiat Koala, un pequeño coche eléctrico que aspira a recuperar la filosofía de los urbanos sencillos y asequibles que hicieron famosa a la marca italiana.",
         "sourceLang": "es",
         "method": "mymemory"
-      }
+      },
+      "updatedAt": "2026-12-30",
+      "updateKind": "update"
     },
     {
       "id": "crawl-d27f40c1e473",
@@ -5533,8 +6098,8 @@
       },
       "imageUrl": "assets/photos/manual-mercedes-amg-gt53-india-2027.jpg",
       "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GT_53_(C590)_Auto_Zuerich_2026_IMG_8788.jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Mercedes-AMG_GT_53_%28C590%29_Auto_Zuerich_2026_IMG_8788.jpg/1280px-Mercedes-AMG_GT_53_%28C590%29_Auto_Zuerich_2026_IMG_8788.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GT_53_(C590)_Auto_Zuerich_2026_IMG_8536.jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Mercedes-AMG_GT_53_%28C590%29_Auto_Zuerich_2026_IMG_8536.jpg/1280px-Mercedes-AMG_GT_53_%28C590%29_Auto_Zuerich_2026_IMG_8536.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "logoUrl": null,
       "source": {
         "name": "RushLane",
@@ -5719,6 +6284,10 @@
         {
           "name": "16 Válvulas",
           "url": "https://www.16valvulas.com.ar/porsche-ya-tiene-fecha-para-el-debut-del-nuevo-718-boxster-electrico-sera-el-23-de-febrero/"
+        },
+        {
+          "name": "Autoblog",
+          "url": "https://www.autoblog.com/news/porsches-electric-718-boxster-is-getting-a-gts-version"
         }
       ],
       "isDemo": false,
@@ -5792,6 +6361,55 @@
         "original": "Porsche Boxster elétrico está perto de sua estreia: leva a tomada para o centro da traseira e chega em 23 de fevereiro. A Porsche marcou para 23 de fevereiro de 2027 a apresentação do primeiro Boxster elétrico, o conversível da linha 718. A data aparece em um vídeo da marca, que também deu uma boa pista sobre a traseira do carro.",
         "sourceLang": "pt",
         "method": "mymemory"
+      }
+    },
+    {
+      "id": "crawl-2ee7341e6f30",
+      "brand": "Firefly",
+      "brandCountry": "China",
+      "model": "Firefly Haven",
+      "releaseDate": {
+        "start": "2027-03-01",
+        "end": "2027-05-31",
+        "precision": "season",
+        "label": "Spring 2027",
+        "originalText": "Nio Firefly debuts Haven special edition in Oslo, plans spring 2027 launch in Europe. The vehicle is the first model in Firefly's design-driven Halo series, making its European debut in Oslo as Nio marks its fifth anniversary in Norway. \n Read the full article on  CnEVPost ."
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "CnEVPost NIO 蔚来",
+        "url": "https://cnevpost.com/2026/11/22/nio-firefly-debuts-haven-edition-oslo-spring-2027-launch-europe/?ref=rss_nio"
+      },
+      "sources": [
+        {
+          "name": "CnEVPost NIO 蔚来",
+          "url": "https://cnevpost.com/2026/11/22/nio-firefly-debuts-haven-edition-oslo-spring-2027-launch-europe/?ref=rss_nio"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "NO",
+        "label": "Norway"
+      },
+      "eventPhase": "premiere",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": "derivative",
+      "derivativeType": "special_edition",
+      "createdAt": "2026-12-28",
+      "details": null,
+      "description": {
+        "en": "Firefly, NIO's compact EV sub-brand, debuted the Haven special edition in Oslo ahead of its planned European launch in spring 2027. The vehicle is the first model in Firefly's design-driven Halo series.",
+        "de": "Firefly, NIOs Submarke für kompakte Elektroautos, präsentierte in Oslo die Sonderedition Haven vor dem geplanten Europa-Start im Frühjahr 2027. Das Fahrzeug ist das erste Modell der designorientierten Halo-Serie von Firefly.",
+        "original": "Nio Firefly debuts Haven special edition in Oslo, plans spring 2027 launch in Europe. The vehicle is the first model in Firefly's design-driven Halo series, making its European debut in Oslo as Nio marks its fifth anniversary in Norway.",
+        "sourceLang": "en",
+        "method": "manual"
       }
     },
     {
@@ -5877,55 +6495,6 @@
       },
       "eventName": null,
       "eventCity": null
-    },
-    {
-      "id": "crawl-2ee7341e6f30",
-      "brand": "Firefly",
-      "brandCountry": "China",
-      "model": "Firefly Haven",
-      "releaseDate": {
-        "start": "2027-03-01",
-        "end": "2027-05-31",
-        "precision": "season",
-        "label": "Spring 2027",
-        "originalText": "Nio Firefly debuts Haven special edition in Oslo, plans spring 2027 launch in Europe. The vehicle is the first model in Firefly's design-driven Halo series, making its European debut in Oslo as Nio marks its fifth anniversary in Norway. \n Read the full article on  CnEVPost ."
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "CnEVPost NIO 蔚来",
-        "url": "https://cnevpost.com/2026/11/22/nio-firefly-debuts-haven-edition-oslo-spring-2027-launch-europe/?ref=rss_nio"
-      },
-      "sources": [
-        {
-          "name": "CnEVPost NIO 蔚来",
-          "url": "https://cnevpost.com/2026/11/22/nio-firefly-debuts-haven-edition-oslo-spring-2027-launch-europe/?ref=rss_nio"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "market_premiere",
-      "market": {
-        "code": "NO",
-        "label": "Norway"
-      },
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": "derivative",
-      "derivativeType": "special_edition",
-      "createdAt": "2026-12-28",
-      "details": null,
-      "description": {
-        "en": "Firefly, NIO's compact EV sub-brand, debuted the Haven special edition in Oslo ahead of its planned European launch in spring 2027. The vehicle is the first model in Firefly's design-driven Halo series.",
-        "de": "Firefly, NIOs Submarke für kompakte Elektroautos, präsentierte in Oslo die Sonderedition Haven vor dem geplanten Europa-Start im Frühjahr 2027. Das Fahrzeug ist das erste Modell der designorientierten Halo-Serie von Firefly.",
-        "original": "Nio Firefly debuts Haven special edition in Oslo, plans spring 2027 launch in Europe. The vehicle is the first model in Firefly's design-driven Halo series, making its European debut in Oslo as Nio marks its fifth anniversary in Norway.",
-        "sourceLang": "en",
-        "method": "manual"
-      }
     },
     {
       "id": "crawl-d67063fac128",
@@ -7036,6 +7605,57 @@
       },
       "eventName": null,
       "eventCity": null
+    },
+    {
+      "id": "crawl-91d3d4750d4d",
+      "brand": "BMW",
+      "brandCountry": "Germany",
+      "model": "i1",
+      "releaseDate": {
+        "start": "2027-09-01",
+        "end": "2027-09-30",
+        "precision": "month",
+        "label": "September 2027",
+        "originalText": "El BMW i1 apunta a 2027: cinco versiones, tracción trasera y tecnología de 800 voltios. BMW prepara un nuevo compacto eléctrico para reforzar su presencia en el mercado europeo; el modelo utilizará la tecnología de la nueva generación de coches eléctricos de la marca y convivirá inicialmente con el Serie 1 convencional; su llegada está prevista para 2028, aunque su presentación podría producirse antes. BMW prepara un nuevo modelo eléctrico de acceso a su gama que tendrá un papel importante en su estrategia para los próximos años. La marca alemana quiere reforzar su presencia en el segmento de los compactos, especialmente en Europa, donde los coches eléctricos de dimensiones contenidas y precio más asequible tendrán cada vez más protagonismo. El proyecto, conocido internamente como NB0, apunta a un modelo que recogerá buena parte de las novedades tecnológicas de la Neue Klasse. Aunque BMW todavía no ha confirmado oficialmente su nombre comercial ni la fecha de presentación, todo apunta a que podría convertirse en uno de los lanzamientos más interesantes de la marca en 2027. Según las informaciones publicadas por BimmerToday y BMWBlog, el nuevo modelo podría presentarse en septiembre de 2027, coincidiendo con el salón IAA Mobility de Múnich. Su llegada a los concesionarios estaría prevista para 2028, momento en el que BMW ampliaría su oferta eléctrica en el segmento de acceso. La compañía ya había adelantado que incorporaría un nuevo modelo eléctrico de entrada a su catálogo en 2028. Se trata de un compacto desarrollado principalmente para el mercado europeo, aunq"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Foro Coches Eléctricos",
+        "url": "https://forococheselectricos.com/noticias/bmw-i1-electrico-presentacion-2027-traccion-trasera-20261230-43239.html"
+      },
+      "sources": [
+        {
+          "name": "Foro Coches Eléctricos",
+          "url": "https://forococheselectricos.com/noticias/bmw-i1-electrico-presentacion-2027-traccion-trasera-20261230-43239.html"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "launch",
+      "eventName": "IAA Mobility",
+      "eventCity": "Munich",
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2026-12-30",
+      "details": {
+        "drivetrain": "BEV",
+        "highlights": [
+          "800V architecture"
+        ]
+      },
+      "description": {
+        "en": "The BMW i1 is slated for 2027: five versions, rear-wheel drive and 800-volt technology. BMW is preparing a new electric compact to strengthen its presence in the European market. The model will use the technology of the brand's new generation of electric cars and will initially coexist with the conventional 1 Series. Its launch is scheduled for 2028, although it could be unveiled earlier.",
+        "de": "Der BMW i1 peilt das Jahr 2027 an: fünf Versionen, Heckantrieb und 800-Volt-Technologie. BMW bereitet einen neuen elektrischen Kompaktwagen vor, um seine Präsenz auf dem europäischen Markt zu stärken; das Modell wird die Technologie der neuen Generation von Elektroautos der Marke nutzen und zunächst neben der konventionellen 1er-Reihe existieren; seine Markteinführung ist für 2028 geplant, obwohl seine Vorstellung früher erfolgen könnte.",
+        "original": "El BMW i1 apunta a 2027: cinco versiones, tracción trasera y tecnología de 800 voltios. BMW prepara un nuevo compacto eléctrico para reforzar su presencia en el mercado europeo; el modelo utilizará la tecnología de la nueva generación de coches eléctricos de la marca y convivirá inicialmente con el Serie 1 convencional; su llegada está prevista para 2028, aunque su presentación podría producirse antes. BMW prepara un nuevo modelo eléctrico de acceso a su gama que tendrá un papel importante en su estrategia para los próximos años. La marca alemana quiere reforzar su presencia en el segmento de los compactos, especialmente en Europa, donde los coches eléctricos de dimensiones contenidas y precio más asequible tendrán cada vez más protagonismo. El proyecto, conocido internamente como NB0, apunta a un modelo que recogerá buena parte de las novedades tecnológicas de la Neue Klasse.",
+        "sourceLang": "es",
+        "method": "mymemory"
+      }
     },
     {
       "id": "manual-us-cadillac-xt5-next",
