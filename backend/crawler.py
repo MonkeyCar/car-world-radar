@@ -2249,7 +2249,10 @@ BRAND_ALIASES = {
     "gac": "GAC Group", "gac group": "GAC Group",
     # Seres Group owns Seres/AITO/AIVA; HIMA is only the Huawei alliance
     # (Timo 2026-12-30), never the entry brand/group itself.
-    "seres group": "Seres Group", "aito": "AITO", "luxeed": "Luxeed",
+    "seres group": "Seres Group", "aito": "AITO",
+    # BYD/NIO sub-brands in spaced spelling (CnEVPost: "Fang Cheng Bao")
+    "fang cheng bao": "Fangchengbao", "fangchengbao": "Fangchengbao",
+    "yangwang": "Yangwang", "firefly": "Firefly", "onvo": "Onvo", "luxeed": "Luxeed",
     "stelato": "Stelato", "maextro": "Maextro", "shangjie": "Shangjie",
     # Chinese native names (zh feeds: 比亚迪/奇瑞/特斯拉 never matched
     # the Latin registry names — 0/120 brand detections on 2026-12-26)
@@ -2444,7 +2447,9 @@ def normalize_brand_name(brand: str | None) -> str:
 # is a Denza, "长城ORA 5" is an ORA, not a BYD/Great Wall. Only these two:
 # Tank/Freelander keep their existing attribution (Great Wall/Chery) when
 # the parent leads, and dedupe canonicalises them either way.
-_SUB_BRAND_PARENTS = {"Denza": "BYD", "ORA": "Great Wall",
+_SUB_BRAND_PARENTS = {"Denza": "BYD", "Fangchengbao": "BYD",
+                      "Yangwang": "BYD", "Firefly": "NIO", "Onvo": "NIO",
+                      "ORA": "Great Wall",
                       "BMW Alpina": "BMW", "Freelander": "Chery",
                       "Tank": "Great Wall", "Mini": "BMW",
                       "Jeep": "Stellantis", "Ram": "Stellantis",
@@ -2469,6 +2474,12 @@ _SUB_BRAND_PARENTS = {"Denza": "BYD", "ORA": "Great Wall",
                       "Shangjie": ("SAIC", "HIMA")}
 _SUB_BRAND_PATTERNS = {
     "Denza": re.compile(r"\bDenza\s+(?=[A-Z0-9])|腾势\s*(?=[A-Za-z0-9])"),
+    # "BYD Fang Cheng Bao launches Tai 9" / "Nio Firefly unveils Glow Rod"
+    # are sub-brand entries, not generic BYD/NIO (audit 2026-12-30).
+    "Fangchengbao": re.compile(r"\bFang\s?Cheng\s?Bao\s+(?=[A-Za-z0-9])|方程豹\s*(?=[A-Za-z0-9])"),
+    "Yangwang": re.compile(r"\bYangwang\s+(?=[A-Za-z0-9])|仰望\s*(?=[A-Za-z0-9])"),
+    "Firefly": re.compile(r"\bFirefly\s+(?=[A-Za-z0-9])|萤火虫\s*(?=[A-Za-z0-9])"),
+    "Onvo": re.compile(r"\bOnvo\s+(?=[A-Za-z0-9])|乐道\s*(?=[A-Za-z0-9])"),
     "ORA": re.compile(r"(?<![A-Za-z0-9])ORA\s+(?=\d)|欧拉\s*(?=[A-Za-z0-9])"),
     "BMW Alpina": re.compile(r"\bALPINA\s+(?=[A-Z0-9])", re.IGNORECASE),
     "Freelander": re.compile(r"\bFreelander\s+(?=\d)|神行者\s*(?=\d)"),
@@ -4817,7 +4828,8 @@ def _normalize_model(brand: str, model: str) -> str:
     # Brand/sub-brand prefix is attribution, not model identity:
     # "BYD Ti7" == "Ti 7", "Denza Z" == "Z" (brand checked separately).
     for prefix in {_canonical_brand(brand), "denza", "ora",
-                   "freelander", "tank"}:
+                   "freelander", "tank", "fangchengbao", "yangwang",
+                   "firefly", "onvo"}:
         if prefix and norm.startswith(prefix) and len(norm) > len(prefix):
             norm = norm[len(prefix):]
             break
@@ -4828,7 +4840,8 @@ def _canonical_pair(brand: str, model: str) -> tuple[str, str]:
     """(canonical brand, normalised model) for duplicate detection."""
     canonical = _canonical_brand(brand)
     extracted = _extracted_model(brand, model).lower()
-    for sub in ("denza", "ora", "freelander", "tank"):
+    for sub in ("denza", "ora", "freelander", "tank", "fangchengbao",
+                "yangwang", "firefly", "onvo"):
         if extracted.startswith(sub) and len(extracted) > len(sub):
             canonical = sub  # model names its sub-brand (see above)
             break

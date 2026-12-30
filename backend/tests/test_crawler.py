@@ -3417,6 +3417,41 @@ class TestGacStructure20261230(unittest.TestCase):
                          "GAC Trumpchi")
 
 
+class TestBydNioSubBrands20261230(unittest.TestCase):
+    """2026-12-30 audit: Fangchengbao/Firefly models filed under the
+    parent (BYD Tai 6/Tai 9/Shark, NIO Firefly) — same class as the
+    GAC Trumpchi fix. Parent-first headlines must attribute the
+    sub-brand, incl. CnEVPost's spaced "Fang Cheng Bao"."""
+
+    SOURCES = [{"brand": b, "country": "China", "type": "oem"}
+               for b in ("BYD", "Fangchengbao", "Yangwang", "Denza",
+                         "NIO", "Firefly", "Onvo")]
+
+    def test_parent_first_sub_brand_wins(self):
+        cases = {
+            "BYD Fang Cheng Bao launches its largest SUV Tai 9":
+                "Fangchengbao",
+            "BYD Fang Cheng Bao plans to launch Tai 6 in H1 2027":
+                "Fangchengbao",
+            "Nio Firefly unveils new 'Glow Rod' edition": "Firefly",
+            "Nio Firefly debuts Haven special edition in Oslo":
+                "Firefly",
+            "BYD Yangwang U9 launches in 2027": "Yangwang",
+            "Nio Onvo L90 launches in 2027": "Onvo",
+        }
+        for title, brand in cases.items():
+            self.assertEqual(crawler.detect_brand(title, self.SOURCES),
+                             (brand, "China"), title)
+
+    def test_parent_models_stay_parent(self):
+        self.assertEqual(crawler.detect_brand(
+            "BYD launches third-gen Qin Plus EV in China", self.SOURCES),
+            ("BYD", "China"))
+        self.assertEqual(crawler.detect_brand(
+            "Nio plans to launch the ES6 in Q2 2027", self.SOURCES),
+            ("NIO", "China"))
+
+
 class TestScorpioSouthAfrica20261230(unittest.TestCase):
     """Mahindra Scorpio-N facelift: South Africa market entry, missed
     because "bringing ... to South Africa" / "South African-market"

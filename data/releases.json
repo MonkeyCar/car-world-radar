@@ -265,7 +265,7 @@
     },
     {
       "id": "crawl-53550150d37f",
-      "brand": "BYD",
+      "brand": "Fangchengbao",
       "brandCountry": "China",
       "model": "Tai 9",
       "releaseDate": {
@@ -305,11 +305,11 @@
         "drivetrain": "HEV"
       },
       "description": {
-        "en": "BYD Fang Cheng Bao launches its largest SUV Tai 9 with foldable steering wheel on top trim. The Tai 9 debuts BYD's DMS hybrid platform and features a foldable, retractable steering wheel on its top trim.",
-        "de": "BYD Fang Cheng Bao bringt sein größtes SUV, den Tai 9, mit klappbarem Lenkrad in der Top-Ausstattung auf den Markt. Der Tai 9 ist das erste Modell mit der DMS-Hybridplattform von BYD und verfügt in der Top-Ausstattung über ein klappbares, versenkbares Lenkrad.",
+        "en": "Fangchengbao (BYD's personalised sub-brand) launched its largest SUV, the Tai 9, in China. The Tai 9 debuts BYD's DMS hybrid platform and features a foldable, retractable steering wheel on its top trim.",
+        "de": "Fangchengbao (BYDs Submarke für personalisierte Fahrzeuge) hat in China sein größtes SUV, den Tai 9, eingeführt. Der Tai 9 debütiert mit BYDs DMS-Hybridplattform und hat in der Topausstattung ein faltbares, versenkbares Lenkrad.",
         "original": "BYD Fang Cheng Bao launches its largest SUV Tai 9 with foldable steering wheel on top trim. The Tai 9 debuts BYD's DMS hybrid platform and features a foldable, retractable steering wheel on its top trim.",
         "sourceLang": "en",
-        "method": "source+mymemory"
+        "method": "manual"
       }
     },
     {
@@ -1086,9 +1086,9 @@
     },
     {
       "id": "crawl-95cfe3d32d76",
-      "brand": "NIO",
+      "brand": "Firefly",
       "brandCountry": "China",
-      "model": "Firefly Glow Rod",
+      "model": "Glow Rod",
       "releaseDate": {
         "start": "2026-12-12",
         "end": "2026-12-12",
@@ -1131,11 +1131,11 @@
         }
       },
       "description": {
-        "en": "Nio Firefly unveils new 'Glow Rod' edition limited to only 3 units. The model will go on sale in China on December 12, with a price of 181,800 yuan ($27,100) — a 51.8% premium over the base model.",
-        "de": "Nio Firefly präsentiert die neue „Glow Rod“-Edition, die auf nur 3 Stück limitiert ist. Das Modell wird am 12. Dezember in China zu einem Preis von 181.800 Yuan (27.100 US-Dollar) in den Verkauf kommen – ein Aufschlag von 51,8 % gegenüber dem Basismodell.",
+        "en": "Firefly, NIO's compact EV sub-brand, unveiled the 'Glow Rod' collector edition, limited to only 3 units. It went on sale in China on 12 December 2026 at 181,800 yuan ($27,100) — a 51.8% premium over the base model.",
+        "de": "Firefly, NIOs Submarke für kompakte Elektroautos, präsentierte die auf nur 3 Stück limitierte Sammler-Edition „Glow Rod“. Sie kam am 12. Dezember 2026 in China für 181.800 Yuan (27.100 US-Dollar) in den Verkauf – ein Aufschlag von 51,8 % gegenüber dem Basismodell.",
         "original": "Nio Firefly unveils new 'Glow Rod' edition limited to only 3 units. The model will go on sale in China on December 12, with a price of 181,800 yuan ($27,100) — a 51.8% premium over the base model.",
         "sourceLang": "en",
-        "method": "source+mymemory"
+        "method": "manual"
       }
     },
     {
@@ -1764,14 +1764,14 @@
     },
     {
       "id": "crawl-0c820948d8af",
-      "brand": "BYD",
+      "brand": "Fangchengbao",
       "brandCountry": "China",
       "model": "Shark",
       "releaseDate": {
-        "start": "2026-12-31",
-        "end": "2026-12-31",
+        "start": "2026-12-02",
+        "end": "2026-12-02",
         "precision": "day",
-        "label": "31 December 2026",
+        "label": "2 December 2026",
         "originalText": "BYD Shark estreia na China pela metade do preço e com bateria maior. A  BYD Shark  estreou na China por cerca de R$ 183 mil (216.800 yuans). No Brasil, a mesma picape híbrida plug-in custa R$ 344.990 na tabela, ou seja, mais de R$ 161 mil acima. \n A diferença diminui neste mês, mas continua alta. Até 31 de dezembro, a marca oferece a caminhonete por R$ 313.990 em vendas diretas. Ainda assim, são R$ 130 mil a mais que na China. Em novembro,  o desconto foi maior . \n Por que a BYD Shark custa mais no Brasil? \n Parte da conta vem do imposto de importação, pois a picape é feita na China. A alíquota para híbridos plug-in está em 35% desde julho. \n Porém, essa taxa não explica tudo. O valor final inclui também outros tributos, transporte e margens da fabricante e da concessionária. \n Versão chinesa tem bateria maior \n A picape chegou às lojas chinesas em 2 de dezembro pela Fang Cheng Bao, marca da BYD voltada a modelos fora de estrada. Lá, a bateria tem 32,2 kWh, contra 29,6 kWh aqui. \n Por isso, a autonomia elétrica declarada chega a 125 km no ciclo NEDC, mais otimista que o do Inmetro. No mesmo teste, a versão australiana, que usa a bateria menor, roda 100 km. \n O motor 1.5 turbo também rende mais: 194 cv, contra 183 cv no Brasil. Os dois motores elétricos, no entanto, são iguais, com 231 cv e 204 cv. Assim, a potência combinada praticamente empata: 435 cv na China e 437 cv aqui. \n Picape vende quase nada no Brasil \n De janeiro a novembro, a BYD Shark somou 673 emplacamentos no país, queda de 33% sobre o mesmo período de 2025. Enquanto isso, a Toy"
       },
       "imageUrl": "assets/photos/crawl-0c820948d8af.jpg",
@@ -1790,8 +1790,11 @@
         }
       ],
       "isDemo": false,
-      "releaseKind": null,
-      "market": null,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "CN",
+        "label": "China"
+      },
       "eventPhase": "premiere",
       "eventName": null,
       "eventCity": null,
@@ -1800,20 +1803,19 @@
       "derivativeType": null,
       "createdAt": "2026-12-28",
       "details": {
-        "drivetrain": "BEV + HEV",
-        "powerPs": 194,
-        "powerKw": 143,
+        "vehicleType": "Pickup",
+        "drivetrain": "PHEV",
         "price": {
-          "amount": 344990,
-          "currency": "USD"
+          "amount": 216800,
+          "currency": "CNY"
         }
       },
       "description": {
-        "en": "BYD Shark (BEV + HEV), announced for 31 December 2026. No further details are known yet.",
-        "de": "BYD Shark (Elektroantrieb (BEV) + Hybridantrieb (HEV)), angekündigt für 31 December 2026. Weitere Details sind noch nicht bekannt.",
+        "en": "The Shark plug-in hybrid pickup reached Chinese showrooms on 2 December 2026 through Fangchengbao, BYD's off-road sub-brand, priced from 216,800 yuan with a larger 32.2 kWh battery than the export version sold as the BYD Shark.",
+        "de": "Der Plug-in-Hybrid-Pickup Shark kam am 2. Dezember 2026 über Fangchengbao, BYDs Offroad-Submarke, in die chinesischen Autohäuser, ab 216.800 Yuan und mit größerer 32,2-kWh-Batterie als die als BYD Shark verkaufte Exportversion.",
         "original": "BYD Shark estreia na China pela metade do preço e com bateria maior. A BYD Shark estreou na China por cerca de R$ 183 mil (216.800 yuans). No Brasil, a mesma picape híbrida plug-in custa R$ 344.990 na tabela, ou seja, mais de R$ 161 mil acima. A diferença diminui neste mês, mas continua alta. Até 31 de dezembro, a marca oferece a caminhonete por R$ 313.990 em vendas diretas. Ainda assim, são R$ 130 mil a mais que na China. Em novembro, o desconto foi maior . Por que a BYD Shark custa mais no Brasil? Parte da conta vem do imposto de importação, pois a picape é feita na China. A alíquota para híbridos plug-in está em 35% desde julho. Porém, essa taxa não explica tudo. O valor final inclui também outros tributos, transporte e margens da fabricante e da concessionária.",
         "sourceLang": "pt",
-        "method": "template",
+        "method": "manual",
         "attempts": 3
       }
     },
@@ -2213,7 +2215,7 @@
     },
     {
       "id": "crawl-ae7616f15ea2",
-      "brand": "BYD",
+      "brand": "Fangchengbao",
       "brandCountry": "China",
       "model": "Tai 6",
       "releaseDate": {
@@ -2250,11 +2252,11 @@
       "createdAt": "2026-12-28",
       "details": null,
       "description": {
-        "en": "BYD Fang Cheng Bao plans to launch Tai 6 and Formula SL in H1 2027. The Tai 6 will be positioned between the Tai 3 and Tai 7, targeting urban consumers seeking light off-road capabilities.",
-        "de": "BYD Fang Cheng Bao plant, im ersten Halbjahr 2027 die Modelle Tai 6 und Formula SL auf den Markt zu bringen. Der Tai 6 wird zwischen dem Tai 3 und dem Tai 7 positioniert und richtet sich an urbane Verbraucher, die leichte Offroad-Fähigkeiten suchen.",
+        "en": "Fangchengbao (BYD's personalised sub-brand) plans to launch the Tai 6 in H1 2027. The Tai 6 will be positioned between the Tai 3 and Tai 7, targeting urban consumers seeking light off-road capabilities.",
+        "de": "Fangchengbao (BYDs Submarke für personalisierte Fahrzeuge) plant, den Tai 6 im ersten Halbjahr 2027 auf den Markt zu bringen. Der Tai 6 wird zwischen dem Tai 3 und dem Tai 7 positioniert und richtet sich an urbane Verbraucher, die leichte Offroad-Fähigkeiten suchen.",
         "original": "BYD Fang Cheng Bao plans to launch Tai 6 and Formula SL in H1 2027. The Tai 6 will be positioned between the Tai 3 and Tai 7, targeting urban consumers seeking light off-road capabilities.",
         "sourceLang": "en",
-        "method": "source+mymemory"
+        "method": "manual"
       }
     },
     {
@@ -5878,9 +5880,9 @@
     },
     {
       "id": "crawl-2ee7341e6f30",
-      "brand": "NIO",
+      "brand": "Firefly",
       "brandCountry": "China",
-      "model": "Firefly",
+      "model": "Firefly Haven",
       "releaseDate": {
         "start": "2027-03-01",
         "end": "2027-05-31",
@@ -5918,11 +5920,11 @@
       "createdAt": "2026-12-28",
       "details": null,
       "description": {
-        "en": "Nio Firefly debuts Haven special edition in Oslo, plans spring 2027 launch in Europe. The vehicle is the first model in Firefly's design-driven Halo series, making its European debut in Oslo as Nio marks its fifth anniversary in Norway.",
-        "de": "Nio Firefly präsentiert die Sonderedition Haven in Oslo und plant die Markteinführung in Europa für das Frühjahr 2027. Das Fahrzeug ist das erste Modell der designorientierten Halo-Serie von Firefly und feiert sein europäisches Debüt in Oslo, während Nio sein fünfjähriges Bestehen in Norwegen begeht.",
+        "en": "Firefly, NIO's compact EV sub-brand, debuted the Haven special edition in Oslo ahead of its planned European launch in spring 2027. The vehicle is the first model in Firefly's design-driven Halo series.",
+        "de": "Firefly, NIOs Submarke für kompakte Elektroautos, präsentierte in Oslo die Sonderedition Haven vor dem geplanten Europa-Start im Frühjahr 2027. Das Fahrzeug ist das erste Modell der designorientierten Halo-Serie von Firefly.",
         "original": "Nio Firefly debuts Haven special edition in Oslo, plans spring 2027 launch in Europe. The vehicle is the first model in Firefly's design-driven Halo series, making its European debut in Oslo as Nio marks its fifth anniversary in Norway.",
         "sourceLang": "en",
-        "method": "source+mymemory"
+        "method": "manual"
       }
     },
     {
