@@ -7,13 +7,11 @@
 const I18N = {
   en: {tagline:"Upcoming car releases worldwide",demoData:"Demo data",country:"Country",manufacturer:"Manufacturer",
     clear:"Clear",allCountries:"All countries",allManufacturers:"All manufacturers",timeline:"Timeline",
-    calendar:"Calendar",charts:"Charts",chartsTitle:"🏁 Charts",chartsSub:"The next 12 months at a glance · {n} releases",chartOems:"Top 5 manufacturers",chartGroups:"Top 5 groups",chartCountries:"Top 5 maker countries",chartDrive:"Drivetrain mix",chartTypes:"Vehicle types",chartCountdown:"Next world premiere",chartUnknown:"{n} of {total} not known yet",chartDriveNote:"Models with several drivetrains count for each. {n} of {total} not known yet.",chartDays:"Days",chartHours:"Hrs",chartMins:"Min",chartSecs:"Sec",chartToday:"Today!",chartNone:"No world premiere with a known date yet.",archive:"Archive",news:"News",newsTitle:"News of the last 7 days",newsAnnouncements:"New announcements",newsUpdates:"Updates",newsDelays:"Delays",newsDeliveries:"Deliveries",newsEmpty:"Nothing in the last 7 days.",settings:"Settings",back:"Back",today:"Today",currency:"Currency",currencyHint:"Prices show the source currency first, with your currency converted in parentheses.",ratesAsOf:"Exchange rates as of",archiveIntro:"Releases from the last 12 months",archiveEmpty:"No past releases in the archive yet. Releases move here once their release month is over.",justAdded:"Just added",updated:"Update",delayed:"Delay",releasesTab:"Releases",favouritesTab:"Favourites",favAdd:"Add to favourites",favDone:"Favourited",favEmpty:"No favourites yet. Open a release and tap \u201c☆ Add to favourites\u201d or follow its brand in the detail view.",followAdd:"Follow {brand}",followDone:"Following {brand}",followingTag:"Following",followedBrands:"Followed brands",followedBrandsHint:"Releases from followed brands appear in the Favourites tab. Follow a brand in any release\u2019s detail view.",followedNone:"No brands followed yet.",unfollow:"Unfollow {brand}",language:"Language",languageHint:"UI language. Descriptions are translated server-side into English and German.",
+    calendar:"Calendar",charts:"Charts",chartsTitle:"🏁 Charts",chartsSub:"The next 12 months at a glance · {n} releases",chartOems:"Top 5 manufacturers",chartGroups:"Top 5 groups",chartCountries:"Top 5 maker countries",chartDrive:"Drivetrain mix",chartTypes:"Vehicle types",chartCountdown:"Next world premiere",chartUnknown:"{n} of {total} not known yet",chartDriveNote:"Models with several drivetrains count for each. {n} of {total} not known yet.",chartDays:"Days",chartHours:"Hrs",chartMins:"Min",chartSecs:"Sec",chartToday:"Today!",chartNone:"No world premiere with a known date yet.",archive:"Archive",news:"News",newsTitle:"News of the last 7 days",newsAnnouncements:"New announcements",newsUpdates:"Updates",newsDelays:"Delays",newsDeliveries:"Deliveries",newsApp:"App news",newsEmpty:"Nothing in the last 7 days.",settings:"Settings",back:"Back",today:"Today",currency:"Currency",currencyHint:"Prices show the source currency first, with your currency converted in parentheses.",ratesAsOf:"Exchange rates as of",archiveIntro:"Last 12 months",archiveEmpty:"No past releases in the archive yet. Releases move here once their release month is over.",justAdded:"Just added",updated:"Update",delayed:"Delay",releasesTab:"Releases",favouritesTab:"Favourites",favAdd:"Add to favourites",favDone:"Favourited",favEmpty:"No favourites yet. Open a release and tap \u201c☆ Add to favourites\u201d or follow its brand in the detail view.",followAdd:"Follow {brand}",followDone:"Following {brand}",followingTag:"Following",followedBrands:"Followed brands",followedBrandsHint:"Releases from followed brands appear in the Favourites tab. Follow a brand in any release\u2019s detail view.",followedNone:"No brands followed yet.",unfollow:"Unfollow {brand}",language:"Language",languageHint:"UI language. Descriptions are translated server-side into English and German.",
     appearance:"Appearance",dark:"Dark",light:"Light",themeAuto:"Auto",themeDay:"Day",themeNight:"Night",themeAutoHint:"Auto follows your device\u2019s day/night setting.",region:"Home market / region",worldwide:"Worldwide",europe:"Europe",china:"China",northAmerica:"North America",asiaOther:"Asia (other)",
     regionHint:"Placeholder for now — later this can prioritise launches in your market and local pricing.",
     notifications:"Release notifications",notificationsHint:"Coming later: reminders for favourite brands/models (needs the native app or web push).",
     about:"About & data sources",aboutText:"Car Radar collects upcoming release dates server-side from official OEM press portals and automotive news sources worldwide. This app only displays the collected data — no searching or AI runs on your device. Every real entry links back to its source.",
-    ideas:"Planned settings",idea1:"Favourite brands & models with a personal watchlist",idea2:"Units: km / miles, PS / kW / hp",
-    idea3:"Date precision filter (exact day only vs. including vague dates)",idea4:"Drivetrain filter (BEV, hybrid, REEV, petrol…)",
     calHint:"Tap a highlighted day to jump to its release in the Timeline. Releases without an exact day are listed under the calendar for their period.",
     kindNew:"NEW",kindShow:"Concept car",kindWorld:"World premiere",kindMarket:"Market premiere",kindShowcar:"Concept car — not buyable directly",periodReleases:"Period releases",dateTba:"Date TBA",announcedTba:"Announced · date TBA",
     phasePremiere:"Premiere",phaseLaunch:"Launch",phaseDeliveries:"Deliveries",eventPremiere:"Premiere",
@@ -32,13 +30,11 @@ const I18N = {
     dataUpdated:"Data generated",entries:"entries"},
   de: {tagline:"Kommende Auto-Releases weltweit",demoData:"Demo-Daten",country:"Land",manufacturer:"Hersteller",
     clear:"Zurücksetzen",allCountries:"Alle Länder",allManufacturers:"Alle Hersteller",timeline:"Timeline",
-    calendar:"Kalender",charts:"Charts",chartsTitle:"🏁 Charts",chartsSub:"Die nächsten 12 Monate auf einen Blick · {n} Releases",chartOems:"Top 5 Hersteller",chartGroups:"Top 5 Konzerne",chartCountries:"Top 5 Herstellerländer",chartDrive:"Antriebsmix",chartTypes:"Fahrzeugtypen",chartCountdown:"Nächste Weltpremiere",chartUnknown:"{n} von {total} noch unbekannt",chartDriveNote:"Modelle mit mehreren Antrieben zählen für jeden. {n} von {total} noch unbekannt.",chartDays:"Tage",chartHours:"Std.",chartMins:"Min.",chartSecs:"Sek.",chartToday:"Heute!",chartNone:"Noch keine Weltpremiere mit bekanntem Termin.",archive:"Archiv",news:"News",newsTitle:"News der letzten 7 Tage",newsAnnouncements:"Neue Ankündigungen",newsUpdates:"Updates",newsDelays:"Verschiebungen",newsDeliveries:"Auslieferungen",newsEmpty:"Nichts in den letzten 7 Tagen.",settings:"Einstellungen",back:"Zurück",today:"Heute",currency:"Währung",currencyHint:"Preise zeigen zuerst die Quellwährung, in Klammern deine Währung umgerechnet.",ratesAsOf:"Wechselkurse vom",archiveIntro:"Releases der letzten 12 Monate",archiveEmpty:"Noch keine vergangenen Releases im Archiv. Releases wechseln hierher, sobald ihr Release-Monat vorbei ist.",justAdded:"Neu hinzugefügt",updated:"Update",delayed:"Verschoben",releasesTab:"Releases",favouritesTab:"Favoriten",favAdd:"Zu Favoriten hinzufügen",favDone:"Favorit",favEmpty:"Noch keine Favoriten. Öffne ein Release und tippe in der Detailansicht auf \u201e☆ Zu Favoriten hinzufügen\u201c oder folge seiner Marke.",followAdd:"{brand} folgen",followDone:"{brand} wird gefolgt",followingTag:"Gefolgt",followedBrands:"Gefolgte Marken",followedBrandsHint:"Releases gefolgter Marken erscheinen im Favoriten-Tab. Einer Marke folgst du in der Detailansicht eines Releases.",followedNone:"Noch keiner Marke gefolgt.",unfollow:"{brand} nicht mehr folgen",language:"Sprache",languageHint:"Sprache der Oberfläche. Beschreibungen werden serverseitig auf Englisch und Deutsch übersetzt.",
+    calendar:"Kalender",charts:"Charts",chartsTitle:"🏁 Charts",chartsSub:"Die nächsten 12 Monate auf einen Blick · {n} Releases",chartOems:"Top 5 Hersteller",chartGroups:"Top 5 Konzerne",chartCountries:"Top 5 Herstellerländer",chartDrive:"Antriebsmix",chartTypes:"Fahrzeugtypen",chartCountdown:"Nächste Weltpremiere",chartUnknown:"{n} von {total} noch unbekannt",chartDriveNote:"Modelle mit mehreren Antrieben zählen für jeden. {n} von {total} noch unbekannt.",chartDays:"Tage",chartHours:"Std.",chartMins:"Min.",chartSecs:"Sek.",chartToday:"Heute!",chartNone:"Noch keine Weltpremiere mit bekanntem Termin.",archive:"Archiv",news:"News",newsTitle:"News der letzten 7 Tage",newsAnnouncements:"Neue Ankündigungen",newsUpdates:"Updates",newsDelays:"Verschiebungen",newsDeliveries:"Auslieferungen",newsApp:"Neu in der App",newsEmpty:"Nichts in den letzten 7 Tagen.",settings:"Einstellungen",back:"Zurück",today:"Heute",currency:"Währung",currencyHint:"Preise zeigen zuerst die Quellwährung, in Klammern deine Währung umgerechnet.",ratesAsOf:"Wechselkurse vom",archiveIntro:"Letzte 12 Monate",archiveEmpty:"Noch keine vergangenen Releases im Archiv. Releases wechseln hierher, sobald ihr Release-Monat vorbei ist.",justAdded:"Neu hinzugefügt",updated:"Update",delayed:"Verschoben",releasesTab:"Releases",favouritesTab:"Favoriten",favAdd:"Zu Favoriten hinzufügen",favDone:"Favorit",favEmpty:"Noch keine Favoriten. Öffne ein Release und tippe in der Detailansicht auf \u201e☆ Zu Favoriten hinzufügen\u201c oder folge seiner Marke.",followAdd:"{brand} folgen",followDone:"{brand} wird gefolgt",followingTag:"Gefolgt",followedBrands:"Gefolgte Marken",followedBrandsHint:"Releases gefolgter Marken erscheinen im Favoriten-Tab. Einer Marke folgst du in der Detailansicht eines Releases.",followedNone:"Noch keiner Marke gefolgt.",unfollow:"{brand} nicht mehr folgen",language:"Sprache",languageHint:"Sprache der Oberfläche. Beschreibungen werden serverseitig auf Englisch und Deutsch übersetzt.",
     appearance:"Erscheinungsbild",dark:"Dunkel",light:"Hell",themeAuto:"Auto",themeDay:"Tag",themeNight:"Nacht",themeAutoHint:"Auto folgt der Tag-/Nacht-Einstellung deines Geräts.",region:"Heimatmarkt / Region",worldwide:"Weltweit",europe:"Europa",china:"China",northAmerica:"Nordamerika",asiaOther:"Asien (sonstige)",
     regionHint:"Noch ein Platzhalter — später können damit Launches in deinem Markt und lokale Preise priorisiert werden.",
     notifications:"Release-Benachrichtigungen",notificationsHint:"Kommt später: Erinnerungen für Lieblingsmarken/-modelle (braucht die native App oder Web-Push).",
     about:"Über & Datenquellen",aboutText:"Car Radar sammelt kommende Release-Termine serverseitig aus offiziellen OEM-Presseportalen und Auto-News-Quellen weltweit. Diese App zeigt nur die gesammelten Daten an — auf deinem Gerät läuft keine Suche und keine KI. Jeder echte Eintrag verlinkt auf seine Quelle.",
-    ideas:"Geplante Einstellungen",idea1:"Lieblingsmarken & -modelle mit persönlicher Watchlist",idea2:"Einheiten: km / Meilen, PS / kW / hp",
-    idea3:"Filter für Datumsgenauigkeit (nur exakter Tag vs. inkl. vager Angaben)",idea4:"Antriebsfilter (BEV, Hybrid, REEV, Verbrenner…)",
     calHint:"Tippe auf einen hervorgehobenen Tag, um zum Release in der Timeline zu springen. Releases ohne exakten Tag stehen unter dem Kalender für ihren Zeitraum.",
     kindNew:"NEU",kindShow:"Konzeptauto",kindWorld:"Weltpremiere",kindMarket:"Marktpremiere",kindShowcar:"Konzeptauto — nicht direkt käuflich",periodReleases:"Zeitraum-Releases",dateTba:"Termin offen",announcedTba:"Angekündigt · Termin offen",
     phasePremiere:"Premiere",phaseLaunch:"Marktstart",phaseDeliveries:"Auslieferung",eventPremiere:"Premiere",
@@ -683,6 +679,61 @@ function renderFollowedBrands() {
     : `<p class="hint">${esc(t("followedNone"))}</p>`;
   bindUnfollowChips(host);
 }
+
+/* Timeline auto-scroll (Timo, 2026-12-30): opening the Timeline jumps
+   to the release nearest today, so the current month does not have to
+   be scrolled through from the 1st. Rules for vague dates:
+   1. Latest exact-day release up to today within the current month
+      wins (e.g. today 30 Dec -> the 29 Dec release).
+   2. Otherwise a vague period containing today ("December", "Q1",
+      "H1 2027"...) scrolls to its period heading, narrowest first —
+      it may still happen, so it is nearer than any past exact day.
+   3. Otherwise the latest exact-day release before today.
+   4. Otherwise the first upcoming entry, positioned by period start
+      (exact day preferred on ties).
+   Only on switching to the Timeline tab, never on filter changes.
+   Instant jump: smooth-scrolling through weeks of cards is worse. */
+function timelineScrollTarget(items, now = new Date()) {
+  const pad = (n) => String(n).padStart(2, "0");
+  const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const monthStart = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-01`;
+  const dated = items.filter((r) => r.releaseDate && r.releaseDate.precision !== "tba");
+  if (!dated.length) return null;
+  const exactPast = dated.filter((r) => r.releaseDate.precision === "day" && r.releaseDate.start <= today);
+  const latestExact = (list) => list.slice().sort((a, b) =>
+    b.releaseDate.start.localeCompare(a.releaseDate.start) || byReleaseAsc(a, b))[0];
+  const inMonth = exactPast.filter((r) => r.releaseDate.start >= monthStart);
+  if (inMonth.length) return {id: latestExact(inMonth).id, heading: false};
+  const containing = dated.filter((r) => r.releaseDate.precision !== "day" &&
+    r.releaseDate.start <= today && (r.releaseDate.end || r.releaseDate.start) >= today);
+  if (containing.length) {
+    const narrowest = containing.slice().sort((a, b) =>
+      String(a.releaseDate.end || a.releaseDate.start).localeCompare(String(b.releaseDate.end || b.releaseDate.start)) ||
+      b.releaseDate.start.localeCompare(a.releaseDate.start) || byReleaseAsc(a, b))[0];
+    return {id: narrowest.id, heading: true};
+  }
+  if (exactPast.length) return {id: latestExact(exactPast).id, heading: false};
+  const upcoming = dated.slice().sort((a, b) =>
+    a.releaseDate.start.localeCompare(b.releaseDate.start) ||
+    (a.releaseDate.precision !== "day") - (b.releaseDate.precision !== "day") ||
+    byReleaseAsc(a, b))[0];
+  return {id: upcoming.id, heading: upcoming.releaseDate.precision !== "day"};
+}
+function scrollTimelineToToday() {
+  const items = state.listTab === "favourites"
+    ? filtered("favourites").filter(inFavourites).filter((r) => archiveState(r) === "current")
+    : filtered();
+  const target = timelineScrollTarget(items.slice().sort(byReleaseAsc));
+  if (!target) return;
+  requestAnimationFrame(() => {
+    const card = document.getElementById(`release-${target.id}`);
+    if (!card) return;
+    const el = target.heading
+      ? (card.closest(".day-group")?.querySelector(".day-header") || card) : card;
+    el.scrollIntoView({behavior: "auto", block: "start"});
+  });
+}
+
 function renderTimeline() {
   const list = $("timelineList");
   const base = filtered();
@@ -756,6 +807,51 @@ function newsSections(now = new Date()) {
   return [["newsAnnouncements", announcements], ["newsUpdates", changed("update")],
           ["newsDelays", changed("delay")], ["newsDeliveries", deliveries]];
 }
+
+/* App news (2026-12-30): what's new in the app itself, in plain
+   words for normal users. Newest first; add new entries at the top.
+   The section badge shows the latest entry's date, not a count. */
+const APP_NEWS = [
+  {date: "2026-12-30",
+   en: {title: "This list, and a smarter Timeline", text: "You are reading it: below the car news you now also find what is new in the app. And when you open the Timeline, it jumps straight to the releases closest to today instead of always starting at the top of the month."},
+   de: {title: "Diese Liste und eine schlauere Timeline", text: "Du liest sie gerade: Unter den Auto-News steht jetzt auch, was in der App neu ist. Und wenn du die Timeline öffnest, springt sie direkt zu den Releases, die zeitlich am nächsten an heute liegen, statt immer oben im Monat zu starten."}},
+  {date: "2026-12-29",
+   en: {title: "New Charts tab", text: "Playful hit lists for the next 12 months: the busiest manufacturers and groups, the leading maker countries, drivetrain mix, vehicle types and a countdown to the next world premiere."},
+   de: {title: "Neuer Charts-Tab", text: "Spielerische Hitlisten für die nächsten 12 Monate: die aktivsten Hersteller und Konzerne, die führenden Herstellerländer, Antriebsmix, Fahrzeugtypen und ein Countdown zur nächsten Weltpremiere."}},
+  {date: "2026-12-29",
+   en: {title: "Follow your favourite brands", text: "Open any car and tap \u201cFollow\u201d to keep an eye on the whole brand. Its releases then show up in your Favourites, and favourites that have already launched stay visible there too."},
+   de: {title: "Lieblingsmarken folgen", text: "Öffne ein Auto und tippe auf \u201eFolgen\u201c, um die ganze Marke im Blick zu behalten. Ihre Releases erscheinen dann bei deinen Favoriten, und Favoriten, die schon erschienen sind, bleiben dort auch sichtbar."}},
+  {date: "2026-12-29",
+   en: {title: "Starts with News, follows your phone", text: "The app now opens on the News tab, its sections can be folded away, and the appearance automatically follows your phone's day/night setting (you can still pick Day or Night yourself in Settings)."},
+   de: {title: "Startet mit News, folgt deinem Handy", text: "Die App öffnet jetzt im News-Tab, dessen Bereiche sich zuklappen lassen, und das Erscheinungsbild folgt automatisch der Tag-/Nacht-Einstellung deines Handys (in den Einstellungen kannst du weiterhin selbst Tag oder Nacht wählen)."}},
+  {date: "2026-12-29",
+   en: {title: "Imprint & privacy", text: "Who is behind Car Radar and what happens with your data is now written down plainly at the bottom of Settings. Short version: your favourites and settings never leave your phone."},
+   de: {title: "Impressum & Datenschutz", text: "Wer hinter Car Radar steckt und was mit deinen Daten passiert, steht jetzt verständlich unten in den Einstellungen. Kurzfassung: Deine Favoriten und Einstellungen verlassen dein Handy nie."}},
+  {date: "2026-12-28",
+   en: {title: "News tab and favourites", text: "See at a glance what was announced, updated, delayed or delivered in the last 7 days. And star the cars you care about in their detail view to collect them under Favourites."},
+   de: {title: "News-Tab und Favoriten", text: "Sieh auf einen Blick, was in den letzten 7 Tagen angekündigt, aktualisiert, verschoben oder ausgeliefert wurde. Und markiere die Autos, die dich interessieren, in ihrer Detailansicht mit einem Stern, um sie unter Favoriten zu sammeln."}},
+];
+function appNewsHtml() {
+  const key = "newsApp";
+  const collapsed = state.newsCollapsed.has(key);
+  const latest = APP_NEWS[0] ? parseDate(APP_NEWS[0].date) : null;
+  const badge = latest ? latest.toLocaleDateString(state.lang === "de" ? "de-DE" : "en-GB",
+    {day: "numeric", month: "short", year: "numeric"}) : "";
+  const items = APP_NEWS.map((n) => {
+    const loc = n[state.lang] || n.en;
+    const when = parseDate(n.date).toLocaleDateString(state.lang === "de" ? "de-DE" : "en-GB",
+      {day: "numeric", month: "long", year: "numeric"});
+    return `<article class="app-news-item"><p class="app-news-date">${esc(when)}</p>` +
+      `<h4>${esc(loc.title)}</h4><p>${esc(loc.text)}</p></article>`;
+  }).join("");
+  return `<hr class="news-separator">` +
+    `<section class="news-section news-app${collapsed ? " collapsed" : ""}">` +
+    `<h3 class="news-section-title"><button type="button" class="news-section-toggle" data-news-toggle="${key}" aria-expanded="${!collapsed}">` +
+    `<span class="news-section-name">${esc(t(key))}</span> <span class="news-count news-date-badge">${esc(badge)}</span>` +
+    `<span class="news-chevron" aria-hidden="true">▾</span></button></h3>` +
+    `<div class="news-section-body"${collapsed ? " hidden" : ""}>${items}</div></section>`;
+}
+
 function renderNews() {
   const host = $("newsList");
   if (!host) return;
@@ -770,7 +866,7 @@ function renderNews() {
         ${logoBadge(r)}<span class="cal-period-name">${esc(r.brand)} ${esc(r.model)}</span>
         <span class="cal-period-label">${esc(dateLabel(r.releaseDate.label))}</span></button>`).join("")
       : `<p class="news-empty">${esc(t("newsEmpty"))}</p>`) + `</div></section>`;
-  }).join("");
+  }).join("") + appNewsHtml();
   host.querySelectorAll("[data-news-toggle]").forEach((el) =>
     el.addEventListener("click", () => toggleNewsSection(el.dataset.newsToggle)));
   host.querySelectorAll("[data-release-id]").forEach((el) =>
@@ -1100,7 +1196,7 @@ function renderCalendar() {
   });
 }
 function jumpToRelease(id) {
-  switchTab("timeline");
+  switchTab("timeline", {scrollToToday: false});
   requestAnimationFrame(() => {
     const el = document.getElementById(`release-${id}`);
     if (!el) return;
@@ -1244,7 +1340,7 @@ function fillFilters() {
   }
 }
 function applyFilters() { fillFilters(); updateFilterToggle(); renderNews(); renderTimeline(); renderCalendar(); renderCharts(); renderArchive(); renderFollowedBrands(); }
-function switchTab(name) {
+function switchTab(name, opts = {}) {
   state.currentTab = name;
   state.settingsOpen = false;
   updateHeader();
@@ -1252,6 +1348,7 @@ function switchTab(name) {
   for (const view of ["news", "timeline", "calendar", "charts", "archive", "settings"])
     $(`view-${view}`).hidden = view !== name;
   window.scrollTo({top: 0});
+  if (name === "timeline" && opts.scrollToToday !== false) scrollTimelineToToday();
 }
 function openSettings() {
   state.settingsOpen = true;
@@ -1260,7 +1357,7 @@ function openSettings() {
     $(`view-${view}`).hidden = view !== "settings";
   window.scrollTo({top: 0});
 }
-function closeSettings() { switchTab(state.currentTab || "news"); }
+function closeSettings() { switchTab(state.currentTab || "news", {scrollToToday: false}); }
 function updateHeader() {
   const open = state.settingsOpen;
   $("appLogo").hidden = open;

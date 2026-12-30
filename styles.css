@@ -197,7 +197,6 @@ html[data-theme="light"] .logo-badge.has-logo.plate img{filter:none}
 .setting-card select{width:100%}
 .setting-card h3{margin:0 0 8px}
 .switch-row{display:flex!important;justify-content:space-between;align-items:center}
-.ideas-list{margin:0;padding-left:18px}
 .tab-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;height:calc(var(--tabbar-h) + env(safe-area-inset-bottom));
   padding-bottom:env(safe-area-inset-bottom);display:flex;background:color-mix(in srgb,var(--surface) 94%,transparent);
   backdrop-filter:blur(12px);border-top:1px solid var(--border)}
@@ -337,6 +336,15 @@ button.archive-intro{margin:0;color:var(--muted);font-size:.88rem;min-width:0}
 .news-delays .news-count{background:var(--c-delay);color:var(--on-delay)}
 .news-deliveries .news-count{background:var(--c-delivery);color:var(--on-delivery)}
 .news-empty{color:var(--muted);font-size:.88rem;margin:0 2px}
+.news-separator{border:0;border-top:1px solid var(--border);margin:26px 2px 20px}
+.news-app .news-date-badge{background:var(--surface-2);color:var(--muted);font-weight:700;white-space:nowrap}
+.app-news-item{margin:0 2px 16px}
+.app-news-item:last-child{margin-bottom:2px}
+.app-news-date{color:var(--accent);font-size:.78rem;font-weight:700;margin:0 0 2px}
+.app-news-item h4{margin:0 0 4px;font-size:.95rem}
+.app-news-item p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
+.app-news-item .app-news-date{color:var(--accent)}
+#timelineList .release-card,#timelineList .day-header{scroll-margin-top:128px}
 
 .legal-card details+details{margin-top:10px;border-top:1px solid var(--border);padding-top:10px}
 .legal-card summary{cursor:pointer;font-weight:650;color:var(--muted);font-size:.92rem}

@@ -13,7 +13,7 @@
 (function(){try{var t=localStorage.getItem("cwr-theme");if(t!=="auto"&&t!=="dark"&&t!=="light")t="auto";
 var eff=t==="auto"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t;
 document.documentElement.dataset.theme=eff;}catch(e){}})();</script>
-<link rel="stylesheet" href="styles.css?v=47">
+<link rel="stylesheet" href="styles.css?v=48">
 </head>
 <body>
 <header class="app-header">
@@ -101,7 +101,7 @@ document.documentElement.dataset.theme=eff;}catch(e){}})();</script>
   <!-- ARCHIVE -->
   <section id="view-archive" class="view" hidden aria-label="Archive">
     <div class="filter-bar">
-      <p class="archive-intro" data-i18n="archiveIntro">Releases from the last 12 months</p>
+      <p class="archive-intro" data-i18n="archiveIntro">Last 12 months</p>
       <button type="button" class="filter-toggle" id="filterToggleArchive" aria-expanded="false" aria-controls="filtersArchive">
         <svg class="filter-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
         <span data-i18n="filters">Filters</span>
@@ -177,14 +177,6 @@ document.documentElement.dataset.theme=eff;}catch(e){}})();</script>
       <h3 data-i18n="about">About &amp; data sources</h3>
       <p class="hint" data-i18n="aboutText">Car Radar collects upcoming release dates server-side from official OEM press portals and automotive news sources worldwide. This app only displays the collected data — no searching or AI runs on your device. Every real entry links back to its source.</p>
       <p class="hint" id="dataMeta"></p>
-    </div>
-    <div class="setting-card">
-      <h3 data-i18n="ideas">Planned settings</h3>
-      <ul class="hint ideas-list">
-        <li data-i18n="idea2">Units: km / miles, PS / kW / hp</li>
-        <li data-i18n="idea3">Date precision filter (exact day only vs. including vague dates)</li>
-        <li data-i18n="idea4">Drivetrain filter (BEV, hybrid, REEV, petrol…)</li>
-      </ul>
     </div>
     <div class="setting-card legal-card">
       <div data-legal-lang="de" lang="de" hidden>
@@ -287,6 +279,6 @@ document.documentElement.dataset.theme=eff;}catch(e){}})();</script>
   <button type="button" class="tab" data-tab="archive"><span class="tab-icon" aria-hidden="true">◷</span><span data-i18n="archive">Archive</span></button>
 </nav>
 
-<script src="app.js?v=47"></script>
+<script src="app.js?v=48"></script>
 </body>
 </html>
