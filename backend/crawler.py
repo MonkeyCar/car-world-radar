@@ -1993,7 +1993,8 @@ _LISTICLE_TITLE_TERMS = ["upcoming cars", "cars in india: what to expect",
 _SOFTWARE_TITLE_TERMS = [
     "ota推送", "ota update", "over-the-air update", "software update",
     "天神之眼", "城市领航", "자율주행", "sistema v2l", "v2l function",
-    "bidirectional charging function", "función v2l",
+    "bidirectional charging function", "función v2l", "fsd", "autopilot",
+    "driver assistance software", "full self-driving", "supervised",
     "تحديث برمجي", "به روزرسانی نرم افزاری",
 ]
 # Supplier component news (2026-12-28: Tokai Rika illuminated emblem
@@ -2002,7 +2003,9 @@ _SUPPLIER_COMPONENT_TERMS = [
     "东海理化", "発光エンブレム", "illuminated emblem",
     # Topy Industries wheel launch misread as Suzuki model (2026-12-28):
     "新作ホイール", "ドレスアップホイール", "トピー実業", "全新车色",
-    "alloy wheels", "new wheels",
+    "alloy wheels", "new wheels", "tail lamp", "tail lamps", "led tail",
+    "aftermarket parts", "cooling chip", "solid-state active cooling",
+    "airjet", "mobile canteen", "body-swap", "logistics robotics",
 ]
 
 
@@ -2784,6 +2787,7 @@ _NON_MODEL_WORDS = {
     # the GLB named in the summary; "Ferrari Enzo Designer Has a New
     # Supercar" became "Enzo Designer" instead of Kode28).
     "confirms", "confirm", "confirmed", "designer", "designers",
+    "debuting", "arrived", "arrives", "coming", "evs", "fsd", "autopilot",
 }
 # Clause starters: everything from here on is headline, not model name.
 _CLAUSE_CUT = re.compile(
@@ -2912,6 +2916,7 @@ _NATIVE_MODEL_ALIASES = {
     "英仕派": "Inspire",     # Dongfeng Honda Inspire (2027款英仕派)
     "セリカ": "Celica",       # Toyota GR Celica (GRセリカ)
     "パジェロ": "Pajero",     # Mitsubishi Pajero (新型パジェロ, 2026-12-30)
+    "プロボックス": "Probox",  # Toyota Probox (2026-12-31)
     "レヴエルト": "Revuelto",  # Lamborghini Revuelto (レヴエルト SV)
     # Arabic/Persian transliterated model names (Saudi/Iran headlines
     # name the model in Arabic script: بدائل تويوتا لاندكروزر, سایپا آریانو)
@@ -2942,6 +2947,7 @@ _VERB_LEADERS = {
     "already", "building", "builds", "designer", "designers",
     "announces", "presents", "introduces", "shows", "brings",
     "opens", "makes", "takes", "goes", "gets", "has", "have", "will",
+    "debuting", "arrived", "arrives", "coming",
 }
 _GENERIC_DESCRIPTORS = {
     "city", "car", "cars", "vehicle", "vehicles", "entry-level",

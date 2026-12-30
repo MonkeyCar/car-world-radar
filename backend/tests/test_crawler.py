@@ -3530,3 +3530,27 @@ class TestSeresHimaStructure20261230(unittest.TestCase):
         for brand in ("AITO", "Luxeed", "Stelato", "Maextro", "Shangjie"):
             self.assertEqual(brands[brand].get("alliance"), "HIMA", brand)
         self.assertIn("Seres Group", brands)
+
+
+class TestRobustness20261231(unittest.TestCase):
+    """Timo screenshots 2026-12-31: verb-phrase/software/chip junk."""
+
+    def test_verb_phrase_models_rejected(self):
+        self.assertEqual(crawler._clean_model("EVs Have Arrived", "Geely"), "")
+        self.assertEqual(crawler._clean_model("Debuting", "Kia"), "")
+        self.assertEqual(crawler._clean_model("FSD", "Tesla"), "")
+
+    def test_software_and_component_rejected(self):
+        cases = [
+            ("Tesla FSD (Supervised) V14 coming soon to Malaysia", ""),
+            ("Frore Launches AirJet Mini G3 Solid-State Active Cooling Chip", ""),
+            ("Valenti launches Jewel LED Tail Lamps for Toyota ProBox", ""),
+            ("Kia Debuting Body-Swap Vehicle Tech And Logistics Robotics", ""),
+        ]
+        for title, summary in cases:
+            self.assertIsNotNone(
+                crawler.rejection_reason({"title": title, "summary": summary}),
+                title)
+
+    def test_japanese_probox_transliterated(self):
+        self.assertEqual(crawler._clean_model("プロボックス", "Toyota"), "Probox")

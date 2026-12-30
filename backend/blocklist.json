@@ -455,6 +455,41 @@
    "id": "crawl-7ceccaafad7f",
    "reason": "VW ID. Every1 old name in rename headline, duplicate of ID. Up (source merged there); \"ID. Every\" phantom model",
    "removedAt": "2026-12-30"
+  },
+  {
+   "id": "crawl-df9e7ee97f93",
+   "reason": "Luxeed R7 lifestyle/canteen story, not Stelato G9 announcement",
+   "removedAt": "2026-12-31"
+  },
+  {
+   "id": "crawl-f01bc0fee473",
+   "reason": "Skyline/Hyper Force speculation, no GT-R announcement",
+   "removedAt": "2026-12-31"
+  },
+  {
+   "id": "crawl-b69d275ddfe6",
+   "reason": "Tesla FSD software rollout, not a vehicle model",
+   "removedAt": "2026-12-31"
+  },
+  {
+   "id": "crawl-9b90c8919025",
+   "reason": "Aftermarket LED tail lamps for Probox, not a Toyota release",
+   "removedAt": "2026-12-31"
+  },
+  {
+   "id": "crawl-54e5a82cccbb",
+   "reason": "Kia body-swap/logistics robotics tech showcase, no named model",
+   "removedAt": "2026-12-31"
+  },
+  {
+   "id": "crawl-02431499ea61",
+   "reason": "Frore AirJet Mini G3 cooling chip, not a Mini vehicle",
+   "removedAt": "2026-12-31"
+  },
+  {
+   "id": "crawl-622254d41b35",
+   "reason": "Duplicate Geely E5 Canada market entry; source merged into existing",
+   "removedAt": "2026-12-31"
   }
  ]
 }
