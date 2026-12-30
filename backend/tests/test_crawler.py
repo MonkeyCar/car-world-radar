@@ -3415,3 +3415,71 @@ class TestGacStructure20261230(unittest.TestCase):
         self.assertEqual(crawler.normalize_brand_name("GAC"), "GAC Group")
         self.assertEqual(crawler.normalize_brand_name("Trumpchi"),
                          "GAC Trumpchi")
+
+
+class TestScorpioSouthAfrica20261230(unittest.TestCase):
+    """Mahindra Scorpio-N facelift: South Africa market entry, missed
+    because "bringing ... to South Africa" / "South African-market"
+    carried no launch-near signal and "Africa" shadowed "South Africa"."""
+
+    def test_bringing_to_south_africa_is_za_market_premiere(self):
+        kind, market = crawler.classify_release(
+            "Mahindra bringing facelift Scorpio-N to South Africa",
+            "Early 2027 arrival approved for facelift Mahindra "
+            "Scorpio-N. It has received approval for South Africa "
+            "from early next year. The South African-market Scorpio-N "
+            "will retain the 2.2-litre mHawk turbodiesel.")
+        self.assertEqual((kind, market["code"]),
+                         ("market_premiere", "ZA"))
+
+    def test_passing_south_africa_mention_no_market(self):
+        kind, market = crawler.classify_release(
+            "Mahindra Scorpio-N facelift revealed in India",
+            "The model was photographed testing in South Africa "
+            "last year; Indian prices follow soon.")
+        self.assertNotEqual(market and market["code"], "ZA")
+
+
+class TestSeresHimaStructure20261230(unittest.TestCase):
+    """2026-12-30: ownership vs alliance. AITO/AIVA belong to Seres
+    Group, Luxeed to Chery, Stelato to BAIC, Maextro to JAC, Shangjie
+    to SAIC; HIMA is only the Huawei alliance tag, not a group."""
+
+    SOURCES = [{"brand": b, "country": "China", "type": "oem"}
+               for b in ("Seres", "Seres Group", "AITO", "AIVA", "Chery",
+                         "Luxeed", "BAIC", "Stelato", "JAC", "Maextro",
+                         "SAIC", "Shangjie", "HIMA")]
+
+    def test_owner_leads_sub_brand_model_wins(self):
+        cases = {
+            "Seres Group to launch AITO M8 in 2027": "AITO",
+            "Seres AITO M8 launch": "AITO",
+            "赛力斯问界M8上市": "AITO",
+            "Chery Luxeed S7 debuts": "Luxeed",
+            "BAIC Stelato S9 launch": "Stelato",
+            "JAC Maextro S800 debut": "Maextro",
+            "SAIC Shangjie H5 launch": "Shangjie",
+            # Alliance lead must not become the entry brand.
+            "HIMA AITO M9 launch": "AITO",
+            "HIMA Luxeed S7 launch": "Luxeed",
+            "鸿蒙智行问界M9上市": "AITO",
+        }
+        for title, brand in cases.items():
+            self.assertEqual(crawler.detect_brand(title, self.SOURCES),
+                             (brand, "China"), title)
+
+    def test_brands_registry_ownership_and_alliance(self):
+        import json as _json
+        from pathlib import Path as _Path
+        brands = _json.loads((_Path(__file__).resolve().parents[2]
+                              / "assets" / "brands.json")
+                             .read_text(encoding="utf-8"))["brands"]
+        owners = {"AITO": "Seres Group", "AIVA": "Seres Group",
+                  "Seres": "Seres Group", "Luxeed": "Chery",
+                  "Stelato": "BAIC", "Maextro": "JAC",
+                  "Shangjie": "SAIC"}
+        for brand, owner in owners.items():
+            self.assertEqual(brands[brand]["parentBrand"], owner, brand)
+        for brand in ("AITO", "Luxeed", "Stelato", "Maextro", "Shangjie"):
+            self.assertEqual(brands[brand].get("alliance"), "HIMA", brand)
+        self.assertIn("Seres Group", brands)

@@ -722,7 +722,7 @@
    "homepageUrl": "https://hima.auto/zhijie/",
    "feedUrl": null,
    "enabled": false,
-   "note": "HIMA (Harmony Intelligent Mobility Alliance) brand; official site is marketing/model pages only, no RSS/news list found 2026-12-28. Covered via CnEVPost Huawei/partner feeds + Gasgoo."
+   "note": "Chery sub-brand, part of the HIMA alliance with Huawei; official site is marketing/model pages only, no RSS/news list found 2026-12-28. Covered via CnEVPost Huawei/Chery feeds + Gasgoo."
   },
   {
    "brand": "Soueast",
@@ -907,7 +907,7 @@
    "homepageUrl": "https://aito.auto/",
    "feedUrl": null,
    "enabled": false,
-   "note": "HIMA (Harmony Intelligent Mobility Alliance) brand; official site is marketing/model pages only, no RSS/news list found 2026-12-28. Covered via CnEVPost Huawei/partner feeds + Gasgoo."
+   "note": "Seres Group sub-brand, part of the HIMA alliance with Huawei; official site is marketing/model pages only, no RSS/news list found 2026-12-28. Covered via CnEVPost Huawei/Seres feeds + Gasgoo."
   },
   {
    "brand": "Seres",
@@ -916,6 +916,15 @@
    "homepageUrl": null,
    "feedUrl": null,
    "enabled": false
+  },
+  {
+   "brand": "Seres Group",
+   "country": "China",
+   "type": "oem",
+   "homepageUrl": null,
+   "feedUrl": null,
+   "enabled": false,
+   "note": "Manufacturer group behind Seres, AITO and AIVA; no own RSS/news list, covered via brand/partner feeds."
   },
   {
    "brand": "Onvo",
@@ -940,7 +949,7 @@
    "homepageUrl": "https://hima.auto/xiangjie/",
    "feedUrl": null,
    "enabled": false,
-   "note": "HIMA (Harmony Intelligent Mobility Alliance) brand; official site is marketing/model pages only, no RSS/news list found 2026-12-28. Covered via CnEVPost Huawei/partner feeds + Gasgoo."
+   "note": "BAIC sub-brand, part of the HIMA alliance with Huawei; official site is marketing/model pages only, no RSS/news list found 2026-12-28. Covered via CnEVPost Huawei/BAIC feeds + Gasgoo."
   },
   {
    "brand": "Maextro",
@@ -949,7 +958,7 @@
    "homepageUrl": "https://hima.auto/zunjie/",
    "feedUrl": null,
    "enabled": false,
-   "note": "HIMA (Harmony Intelligent Mobility Alliance) brand; official site is marketing/model pages only, no RSS/news list found 2026-12-28. Covered via CnEVPost Huawei/partner feeds + Gasgoo."
+   "note": "JAC sub-brand, part of the HIMA alliance with Huawei; official site is marketing/model pages only, no RSS/news list found 2026-12-28. Covered via CnEVPost Huawei/JAC feeds + Gasgoo."
   },
   {
    "brand": "Freelander",
@@ -2508,7 +2517,8 @@
    "type": "oem",
    "homepageUrl": "https://aiva.auto/",
    "feedUrl": null,
-   "enabled": false
+   "enabled": false,
+   "note": "Brand under Seres Group; official site only, no RSS/news list. Covered via Gasgoo/CnEVPost."
   },
   {
    "brand": "EMTA",
@@ -3411,7 +3421,7 @@
    "homepageUrl": "https://hima.auto/shangjie/",
    "feedUrl": null,
    "enabled": false,
-   "note": "HIMA brand built with SAIC Motor; official site is marketing/model pages only, no RSS/news list found 2026-12-28. Covered via CnEVPost Huawei/SAIC feeds + Gasgoo."
+   "note": "SAIC sub-brand, part of the HIMA alliance with Huawei; official site is marketing/model pages only, no RSS/news list found 2026-12-28. Covered via CnEVPost Huawei/SAIC feeds + Gasgoo."
   },
   {
    "brand": "HIMA",
@@ -3421,7 +3431,7 @@
    "homepageUrl": "https://hima.auto/",
    "feedUrl": null,
    "enabled": false,
-   "note": "Huawei-led alliance (AITO/Seres, Luxeed/Chery, Stelato/BAIC, Maextro/JAC, Shangjie/SAIC). hima.auto verified 2026-12-28: marketing/model pages, no RSS or news list; announcements via Weibo/WeChat (no free official interface, not scraped). Covered via CnEVPost Huawei/Seres/Chery/JAC/SAIC/BAIC category feeds + Gasgoo."
+   "note": "Huawei-led alliance (not a manufacturer/group): AITO/Seres Group, Luxeed/Chery, Stelato/BAIC, Maextro/JAC, Shangjie/SAIC. hima.auto verified 2026-12-28: marketing/model pages, no RSS or news list; announcements via Weibo/WeChat (no free official interface, not scraped). Covered via CnEVPost Huawei/partner category feeds + Gasgoo."
   },
   {
    "brand": "CnEVPost",

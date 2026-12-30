@@ -16,21 +16,22 @@
    "accent": "#1a1a1a",
    "mono": false,
    "brandType": "official_subbrand",
-   "parentBrand": "HIMA",
+   "parentBrand": "Seres Group",
    "note": {
-    "en": "HIMA (Harmony Intelligent Mobility Alliance) brand, built with Seres.",
-    "de": "Marke der HIMA (Harmony Intelligent Mobility Alliance), gebaut mit Seres."
-   }
+    "en": "Official sub-brand of Seres Group; part of the HIMA (Harmony Intelligent Mobility Alliance) with Huawei.",
+    "de": "Offizielle Untermarke der Seres Group; Teil der HIMA (Harmony Intelligent Mobility Alliance) mit Huawei."
+   },
+   "alliance": "HIMA"
   },
   "AIVA": {
    "logo": "assets/logos/aiva.svg",
    "accent": "#c4001d",
    "mono": false,
-   "brandType": "manufacturer",
-   "parentBrand": null,
+   "brandType": "official_subbrand",
+   "parentBrand": "Seres Group",
    "note": {
-    "en": "Brand of Chongqing Saidou Technology (Seres/CATL-backed), ByteDance Doubao cockpit partner.",
-    "de": "Marke von Chongqing Saidou Technology (mit Seres/CATL), ByteDance-Doubao-Cockpit-Partner."
+    "en": "Brand under Seres Group (Chongqing Saidou Technology, Seres/CATL-backed), ByteDance Doubao cockpit partner.",
+    "de": "Marke unter der Seres Group (Chongqing Saidou Technology, mit Seres/CATL), ByteDance-Doubao-Cockpit-Partner."
    }
   },
   "Abarth": {
@@ -757,8 +758,8 @@
    "brandType": "manufacturer",
    "parentBrand": null,
    "note": {
-    "en": "Huawei-led Harmony Intelligent Mobility Alliance (鸿蒙智行): AITO, Luxeed, Stelato, Maextro and Shangjie, built with Seres, Chery, BAIC, JAC and SAIC.",
-    "de": "Von Huawei geführte Harmony Intelligent Mobility Alliance (鸿蒙智行): AITO, Luxeed, Stelato, Maextro und Shangjie, gebaut mit Seres, Chery, BAIC, JAC und SAIC."
+    "en": "Huawei-led Harmony Intelligent Mobility Alliance (鸿蒙智行) — an alliance, not a manufacturer or group: AITO (Seres Group), Luxeed (Chery), Stelato (BAIC), Maextro (JAC) and Shangjie (SAIC).",
+    "de": "Von Huawei geführte Harmony Intelligent Mobility Alliance (鸿蒙智行) — eine Allianz, kein Hersteller oder Konzern: AITO (Seres Group), Luxeed (Chery), Stelato (BAIC), Maextro (JAC) und Shangjie (SAIC)."
    }
   },
   "Hamann": {
@@ -1152,11 +1153,12 @@
    "accent": "#8a94a6",
    "mono": false,
    "brandType": "official_subbrand",
-   "parentBrand": "HIMA",
+   "parentBrand": "Chery",
    "note": {
-    "en": "HIMA (Harmony Intelligent Mobility Alliance) brand, built with Chery.",
-    "de": "Marke der HIMA (Harmony Intelligent Mobility Alliance), gebaut mit Chery."
-   }
+    "en": "Official sub-brand of Chery; part of the HIMA (Harmony Intelligent Mobility Alliance) with Huawei.",
+    "de": "Offizielle Untermarke von Chery; Teil der HIMA (Harmony Intelligent Mobility Alliance) mit Huawei."
+   },
+   "alliance": "HIMA"
   },
   "Luxgen": {
    "logo": "assets/logos/luxgen.svg",
@@ -1196,11 +1198,12 @@
    "accent": "#8a94a6",
    "mono": false,
    "brandType": "official_subbrand",
-   "parentBrand": "HIMA",
+   "parentBrand": "JAC",
    "note": {
-    "en": "HIMA (Harmony Intelligent Mobility Alliance) brand, built with JAC Group.",
-    "de": "Marke der HIMA (Harmony Intelligent Mobility Alliance), gebaut mit JAC Group."
-   }
+    "en": "Official sub-brand of JAC Group; part of the HIMA (Harmony Intelligent Mobility Alliance) with Huawei.",
+    "de": "Offizielle Untermarke der JAC Group; Teil der HIMA (Harmony Intelligent Mobility Alliance) mit Huawei."
+   },
+   "alliance": "HIMA"
   },
   "Mahindra": {
    "logo": "assets/logos/mahindra.svg",
@@ -1647,11 +1650,22 @@
    "logo": "assets/logos/seres.svg",
    "accent": "#0057ff",
    "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "Seres Group",
+   "note": {
+    "en": "Brand of Seres Group.",
+    "de": "Marke der Seres Group."
+   }
+  },
+  "Seres Group": {
+   "logo": null,
+   "accent": "#0057ff",
+   "mono": false,
    "brandType": "manufacturer",
    "parentBrand": null,
    "note": {
-    "en": "Independent manufacturer.",
-    "de": "Eigenständiger Hersteller."
+    "en": "Manufacturer group behind Seres, AITO and AIVA.",
+    "de": "Herstellerkonzern hinter Seres, AITO und AIVA."
    }
   },
   "Shangjie": {
@@ -1659,11 +1673,12 @@
    "accent": "#8a94a6",
    "mono": false,
    "brandType": "official_subbrand",
-   "parentBrand": "HIMA",
+   "parentBrand": "SAIC",
    "note": {
-    "en": "HIMA (Harmony Intelligent Mobility Alliance) brand, built with SAIC Motor.",
-    "de": "Marke der HIMA (Harmony Intelligent Mobility Alliance), gebaut mit SAIC Motor."
-   }
+    "en": "Official sub-brand of SAIC Motor; part of the HIMA (Harmony Intelligent Mobility Alliance) with Huawei.",
+    "de": "Offizielle Untermarke von SAIC Motor; Teil der HIMA (Harmony Intelligent Mobility Alliance) mit Huawei."
+   },
+   "alliance": "HIMA"
   },
   "Singer": {
    "logo": null,
@@ -1758,11 +1773,12 @@
    "accent": "#8a94a6",
    "mono": false,
    "brandType": "official_subbrand",
-   "parentBrand": "HIMA",
+   "parentBrand": "BAIC",
    "note": {
-    "en": "HIMA (Harmony Intelligent Mobility Alliance) brand, built with BAIC BluePark.",
-    "de": "Marke der HIMA (Harmony Intelligent Mobility Alliance), gebaut mit BAIC BluePark."
-   }
+    "en": "Official sub-brand of BAIC (BAIC BluePark); part of the HIMA (Harmony Intelligent Mobility Alliance) with Huawei.",
+    "de": "Offizielle Untermarke von BAIC (BAIC BluePark); Teil der HIMA (Harmony Intelligent Mobility Alliance) mit Huawei."
+   },
+   "alliance": "HIMA"
   },
   "Stellantis": {
    "logo": "assets/logos/stellantis.svg",

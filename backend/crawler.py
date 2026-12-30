@@ -2247,6 +2247,10 @@ BRAND_ALIASES = {
     # (Timo 2026-12-30, GN8 PHEV is a GAC Trumpchi, not generic GAC).
     "trumpchi": "GAC Trumpchi", "gac trumpchi": "GAC Trumpchi",
     "gac": "GAC Group", "gac group": "GAC Group",
+    # Seres Group owns Seres/AITO/AIVA; HIMA is only the Huawei alliance
+    # (Timo 2026-12-30), never the entry brand/group itself.
+    "seres group": "Seres Group", "aito": "AITO", "luxeed": "Luxeed",
+    "stelato": "Stelato", "maextro": "Maextro", "shangjie": "Shangjie",
     # Chinese native names (zh feeds: 比亚迪/奇瑞/特斯拉 never matched
     # the Latin registry names — 0/120 brand detections on 2026-12-26)
     "比亚迪": "BYD", "奇瑞": "Chery", "吉利": "Geely", "长安": "Changan",
@@ -2426,7 +2430,8 @@ _BRAND_DISPLAY = {"xiaomi auto": "Xiaomi", "xiaomi": "Xiaomi",
                   # Alpina is BMW Alpina since 1 Jan 2026 (official BMW
                   # Group luxury sub-brand, Timo 2026-12-27).
                   "alpina": "BMW Alpina", "bmw alpina": "BMW Alpina",
-                  "trumpchi": "GAC Trumpchi", "gac": "GAC Group"}
+                  "trumpchi": "GAC Trumpchi", "gac": "GAC Group",
+                  "seres group": "Seres Group"}
 
 
 def normalize_brand_name(brand: str | None) -> str:
@@ -2453,7 +2458,15 @@ _SUB_BRAND_PARENTS = {"Denza": "BYD", "ORA": "Great Wall",
                       "Cadillac": "General Motors", "GMC": "General Motors",
                       "Buick": "General Motors", "Lincoln": "Ford",
                       "GAC Trumpchi": "GAC Group", "Aion": "GAC Group",
-                      "Hyptec": "GAC Group"}
+                      "Hyptec": "GAC Group",
+                      # HIMA brands belong to their owners, HIMA is the
+                      # alliance only (Timo 2026-12-30).
+                      "AITO": ("Seres", "Seres Group", "HIMA"),
+                      "AIVA": ("Seres", "Seres Group"),
+                      "Luxeed": ("Chery", "HIMA"),
+                      "Stelato": ("BAIC", "HIMA"),
+                      "Maextro": ("JAC", "HIMA"),
+                      "Shangjie": ("SAIC", "HIMA")}
 _SUB_BRAND_PATTERNS = {
     "Denza": re.compile(r"\bDenza\s+(?=[A-Z0-9])|腾势\s*(?=[A-Za-z0-9])"),
     "ORA": re.compile(r"(?<![A-Za-z0-9])ORA\s+(?=\d)|欧拉\s*(?=[A-Za-z0-9])"),
@@ -2485,6 +2498,12 @@ _SUB_BRAND_PATTERNS = {
                               r"传祺\s*(?=[A-Za-z0-9])"),
     "Aion": re.compile(r"\bAion\s+(?=[A-Za-z0-9])|埃安\s*(?=[A-Za-z0-9])"),
     "Hyptec": re.compile(r"\bHyptec\s+(?=[A-Za-z0-9])|昊铂\s*(?=[A-Za-z0-9])"),
+    "AITO": re.compile(r"\bAITO\s+(?=[A-Za-z0-9])|问界\s*(?=[A-Za-z0-9])"),
+    "AIVA": re.compile(r"\bAIVA\s+(?=[A-Za-z0-9])"),
+    "Luxeed": re.compile(r"\bLuxeed\s+(?=[A-Za-z0-9])|智界\s*(?=[A-Za-z0-9])"),
+    "Stelato": re.compile(r"\bStelato\s+(?=[A-Za-z0-9])|享界\s*(?=[A-Za-z0-9])"),
+    "Maextro": re.compile(r"\bMaextro\s+(?=[A-Za-z0-9])|尊界\s*(?=[A-Za-z0-9])"),
+    "Shangjie": re.compile(r"\bShangjie\s+(?=[A-Za-z0-9])|尚界\s*(?=[A-Za-z0-9])"),
 }
 
 
@@ -2506,7 +2525,8 @@ def _sub_brand_override(text: str, brand: str, brand_end: int,
     mention and the sub-brand ("BYD Seal 08 ..., following Denza Z")
     means the parent model is the subject, so no override."""
     for sub, parent in _SUB_BRAND_PARENTS.items():
-        if normalize_brand_name(brand) != parent:
+        parents = parent if isinstance(parent, tuple) else (parent,)
+        if normalize_brand_name(brand) not in parents:
             continue
         m = _SUB_BRAND_PATTERNS[sub].search(text)
         if not m or m.start() < brand_end:
@@ -3323,7 +3343,7 @@ _MARKETS = [
     (["taiwan"], "TW", "Taiwan"),
     (["singapore", "singapur"], "SG", "Singapore"),
     (["new zealand", "neuseeland"], "NZ", "New Zealand"),
-    (["south africa", "südafrika"], "ZA", "South Africa"),
+    (["south africa", "south african", "südafrika"], "ZA", "South Africa"),
     (["saudi arabia", "السعودية", "المملكة العربية السعودية"],
      "SA", "Saudi Arabia"),
     (["qatar", "قطر"], "QA", "Qatar"),
@@ -3355,7 +3375,8 @@ _LAUNCH_NEAR = [
     "launch", "debut", "premiere", "estreno", "lanzamiento", "lancement",
     "lancio", "lançamento", "lancamento", "lancering", "premiera", "lansman",
     "marktstart", "markteinführung", "europa-start", "start in", "coming to",
-    "arrives in", "arriving in", "arrive in", "on sale", "market", "ships to", "출시",
+    "arrives in", "arriving in", "arrive in", "on sale", "market", "ships to",
+    "bringing", "heading to", "bound for", "approved for", "approval for", "출시",
     "上市", "発売", "初公開", "ra mắt", "meluncur", "diluncurkan",
     "peluncuran", "เปิดตัว", "tanıtım", "introductie", "wprowadzenie",
     "llega a", "chega a", "introduction in",
@@ -3397,12 +3418,21 @@ def classify_release(title: str, summary: str = "",
                         (m.start() > 0 and (low[m.start() - 1].isalnum()))
                         or (m.end() < len(low) and low[m.end()].isalpha())):
                     continue  # part of a longer word, not the market name
-                window = low[max(0, m.start() - 70):m.end() + 70]
-                hits = [abs(window.find(normalize_arabic_script(t)) - 70)
-                        for t in _LAUNCH_NEAR
-                        if normalize_arabic_script(t) in window]
-                if hits and (best is None or min(hits) < best[0]):
-                    best = (min(hits), code, label)
+                # Real gap between launch term and market name; the
+                # alias length breaks ties towards the specific market
+                # ("South Africa" over the "Africa" inside it).
+                gaps = []
+                for t in _LAUNCH_NEAR:
+                    term = normalize_arabic_script(t)
+                    for tm in re.finditer(re.escape(term), low):
+                        gap = max(tm.start() - m.end(),
+                                  m.start() - tm.end(), 0)
+                        if gap <= 70:
+                            gaps.append(gap)
+                if gaps:
+                    score = min(gaps) - len(alias)
+                    if best is None or score < best[0]:
+                        best = (score, code, label)
     if best:
         return "market_premiere", {"code": best[1], "label": best[2]}
     return None, None

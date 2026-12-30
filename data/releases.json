@@ -3387,8 +3387,11 @@
         }
       ],
       "isDemo": false,
-      "releaseKind": null,
-      "market": null,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "ZA",
+        "label": "South Africa"
+      },
       "eventPhase": "launch",
       "eventName": null,
       "eventCity": null,
@@ -3398,11 +3401,11 @@
       "createdAt": "2026-12-28",
       "details": null,
       "description": {
-        "en": "Early 2027 arrival approved for facelift Mahindra Scorpio-N. Revealed back in August, the facelift Mahindra Scorpio-N has received approval for South Africa from early next year. Introduced under the tagline “Mighty Just Got Smarter” in its home market, the Scorpio-N will open Mahindra’s product catalogue for 2027, with another two models set to follow. What has changed?",
-        "de": "Mahindra Scorpio-N, angekündigt für Early 2027. Weitere Details sind noch nicht bekannt.",
+        "en": "Facelift Mahindra Scorpio-N approved for South Africa, understood to go on sale there in January 2027, opening Mahindra's South African catalogue for 2027.",
+        "de": "Das Facelift des Mahindra Scorpio-N ist für Südafrika zugelassen und soll dort im Januar 2027 in den Verkauf gehen.",
         "original": "Early 2027 arrival approved for facelift Mahindra Scorpio-N. Revealed back in August, the facelift Mahindra Scorpio-N has received approval for South Africa from early next year. Introduced under the tagline “Mighty Just Got Smarter” in its home market, the Scorpio-N will open Mahindra’s product catalogue for 2027, with another two models set to follow. What has changed? Understood to go on sale in January, the visual revisions to the Scorpio-N are limited to 18-inch diamond-cut alloy wheels on higher-end derivatives, and a revised choice of colours. More prominent are the changes inside where the dashboard has been redesigned to accommodate new air vents and, again only on range-topping variants, a new freestanding 12.3-inch infotainment display. Biggest change inside is the new freestanding 12.3-inch infotainment display.",
         "sourceLang": "en",
-        "method": "source+template"
+        "method": "manual"
       }
     },
     {

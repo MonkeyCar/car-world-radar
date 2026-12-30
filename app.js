@@ -22,7 +22,7 @@ const I18N = {
     variantDerivative:"↳ Derivative",variantNewModel:"New model",derivativeOf:"Derivative",
     brandOfficialSub:"Official sub-brand of {parent}",brandPerformanceSub:"Performance sub-brand of {parent}",
     brandTuner:"Independent tuner — not part of {parent}",brandTunerNoParent:"Independent tuner — not part of an OEM",
-    brandTunerShort:"Independent tuner",
+    brandTunerShort:"Independent tuner",brandAlliance:"part of the {alliance} alliance",
     deriv_police:"Police version",deriv_long_wheelbase:"Long-wheelbase version",deriv_performance:"Performance version",deriv_special_edition:"Special edition",deriv_facelift:"Facelift",deriv_body_variant:"Body variant",deriv_special_vehicle:"Special vehicle",
     week:"Week",releases:"releases",release:"release",noResults:"No releases match these filters.",
     loadError:"Could not load release data. Please check your connection and reload.",
@@ -47,7 +47,7 @@ const I18N = {
     variantDerivative:"↳ Derivat",variantNewModel:"Neues Modell",derivativeOf:"Derivat",
     brandOfficialSub:"Offizielle Untermarke von {parent}",brandPerformanceSub:"Performance-Untermarke von {parent}",
     brandTuner:"Unabhängiger Tuner — gehört nicht zu {parent}",brandTunerNoParent:"Unabhängiger Tuner — gehört zu keinem OEM",
-    brandTunerShort:"Unabhängiger Tuner",
+    brandTunerShort:"Unabhängiger Tuner",brandAlliance:"Teil der {alliance}-Allianz",
     deriv_police:"Polizeiversion",deriv_long_wheelbase:"Langversion",deriv_performance:"Performance-Version",deriv_special_edition:"Sondermodell",deriv_facelift:"Facelift",deriv_body_variant:"Karosserievariante",deriv_special_vehicle:"Sonderfahrzeug",
     week:"KW",releases:"Releases",release:"Release",noResults:"Keine Releases für diese Filter.",
     loadError:"Release-Daten konnten nicht geladen werden. Bitte Verbindung prüfen und neu laden.",
@@ -236,12 +236,13 @@ function dateLabel(label) {
 function brandClass(r) {
   const reg = state.brands[r.brand] || {};
   return {type: reg.brandType || "manufacturer", parent: reg.parentBrand || null,
-          note: reg.note || null};
+          alliance: reg.alliance || null, note: reg.note || null};
 }
 function brandClassLabel(r) {
-  const {type, parent} = brandClass(r);
+  const {type, parent, alliance} = brandClass(r);
+  const ally = alliance ? ", " + t("brandAlliance").replace("{alliance}", alliance) : "";
   if (type === "official_subbrand" && parent)
-    return t("brandOfficialSub").replace("{parent}", parent);
+    return t("brandOfficialSub").replace("{parent}", parent) + ally;
   if (type === "performance_subbrand" && parent)
     return t("brandPerformanceSub").replace("{parent}", parent);
   if (type === "independent_tuner")
@@ -250,11 +251,11 @@ function brandClassLabel(r) {
   return "";
 }
 function brandMarker(r) {
-  const {type, parent} = brandClass(r);
+  const {type, parent, alliance} = brandClass(r);
   const label = brandClassLabel(r);
   if (!label) return "";
   const short = type === "independent_tuner" ? t("brandTunerShort")
-    : `↳ ${parent}`;
+    : `↳ ${parent}${alliance ? " · " + alliance : ""}`;
   return `<span class="brand-marker brand-marker-${esc(type)}" title="${esc(label)}">${esc(short)}</span>`;
 }
 function brandRow(r) {
@@ -827,7 +828,9 @@ function chartBars(rows, decorate) {
    gehören zum VW-Konzern, Kia zu Hyundai-Kia, Daihatsu zu Toyota ...).
    Unabhängige Tuner zählen als eigener "Konzern", Allianzen ohne
    Mehrheitsbesitz (Renault-Nissan, Leapmotor/Stellantis-Anteil) bleiben
-   getrennt; HIMA zählt auf Timos Wunsch als eigener Konzern. */
+   getrennt. HIMA ist eine Allianz, kein Konzern (Timo 2026-12-30):
+   AITO zählt zur Seres Group, Luxeed zu Chery, Stelato zu BAIC,
+   Maextro zu JAC, Shangjie zu SAIC; HIMA bleibt nur Allianz-Tag. */
 const GROUP_DEFS = {
   vw: {en: "VW Group", de: "VW-Konzern", logo: "Volkswagen",
     brands: ["Volkswagen", "Audi", "Porsche", "Skoda", "Škoda", "SEAT", "Cupra", "Bentley", "Lamborghini", "Scout"]},
@@ -846,18 +849,17 @@ const GROUP_DEFS = {
   gm: {en: "General Motors", de: "General Motors", logo: "General Motors",
     brands: ["General Motors", "GM"]},
   ford: {en: "Ford", de: "Ford", logo: "Ford", brands: ["Ford"]},
-  saic: {en: "SAIC", de: "SAIC", logo: "SAIC", brands: ["SAIC"]},
-  chery: {en: "Chery", de: "Chery", logo: "Chery", brands: ["Chery", "Soueast"]},
+  saic: {en: "SAIC", de: "SAIC", logo: "SAIC", brands: ["SAIC", "Shangjie"]},
+  chery: {en: "Chery", de: "Chery", logo: "Chery", brands: ["Chery", "Soueast", "Luxeed"]},
   gwm: {en: "Great Wall (GWM)", de: "Great Wall (GWM)", logo: "Great Wall",
     brands: ["Great Wall", "GWM"]},
-  hima: {en: "HIMA", de: "HIMA", logo: "HIMA", brands: ["HIMA"]},
   renault: {en: "Renault Group", de: "Renault Group", logo: "Renault",
     brands: ["Renault", "Dacia"]},
   nissan: {en: "Nissan", de: "Nissan", logo: "Nissan", brands: ["Nissan"]},
   honda: {en: "Honda", de: "Honda", logo: "Honda", brands: ["Honda"]},
   dongfeng: {en: "Dongfeng", de: "Dongfeng", logo: "Dongfeng", brands: ["Dongfeng"]},
   changan: {en: "Changan", de: "Changan", logo: "Changan", brands: ["Changan"]},
-  baic: {en: "BAIC", de: "BAIC", logo: "BAIC", brands: ["BAIC"]},
+  baic: {en: "BAIC", de: "BAIC", logo: "BAIC", brands: ["BAIC", "Stelato"]},
   gac: {en: "GAC Group", de: "GAC Group", logo: "GAC Trumpchi",
     brands: ["GAC Group", "GAC", "GAC Trumpchi", "Trumpchi", "Aion", "Hyptec"]},
   faw: {en: "FAW", de: "FAW", logo: "Hongqi", brands: ["FAW", "Hongqi"]},
@@ -867,6 +869,10 @@ const GROUP_DEFS = {
   rimac: {en: "Rimac Group", de: "Rimac Group", logo: "Rimac", brands: ["Rimac"]},
   nio: {en: "NIO", de: "NIO", logo: "NIO", brands: ["NIO"]},
   suzuki: {en: "Suzuki", de: "Suzuki", logo: "Suzuki", brands: ["Suzuki"]},
+  seres: {en: "Seres Group", de: "Seres Group", logo: "Seres",
+    brands: ["Seres Group", "Seres", "AITO", "AIVA"]},
+  jac: {en: "JAC Group", de: "JAC Group", logo: "JAC",
+    brands: ["JAC", "Maextro"]},
 };
 const GROUP_OF_BRAND = {};
 for (const [key, def] of Object.entries(GROUP_DEFS))
