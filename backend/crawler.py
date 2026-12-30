@@ -2090,7 +2090,15 @@ def rejection_reason(item: dict) -> str | None:
             "physical ai", "humanoid robot launch", "robot launch",
             # 2026-12-29: prediction scorecards (Musk/Tesla 命中率 25%)
             # are company news, not a vehicle announcement.
-            "命中率", "预测兑现", "prediction scorecard")):
+            "命中率", "预测兑现", "prediction scorecard",
+            # 2026-12-30 night crawl: XPeng CEO interview on the
+            # humanoid-robot business became "XPeng 何小鹏" (CEO name
+            # as model); a Result Japan custom model evoking the RX-7
+            # became a "Mazda RX-7" release; a "4 New ... Cars To Wait
+            # For" listicle became "Maruti Suzuki Hybrid".
+            "人形机器人", "humanoid robot",
+            "cars to wait for")) \
+            or "カスタムモデル" in summary[:300]:
         return "company-news"
     if re.search(r"\b\d+\+\s+new\b.*\b(?:suvs|cars|models)\b", title):
         return "company-news"  # "10+ New Luxury SUVs..." offensive/listicle
@@ -2747,8 +2755,10 @@ _CLAUSE_CUT = re.compile(
 _MODEL_PATTERNS = [
     # Tesla-style: "Model Y L", "Model 3"
     (re.compile(r"\bModel\s+[A-Z0-9](?:\s+[A-Z])?\b"), 100),
-    # VW-style: "ID. Buzz", "ID.4", "ID. Golf"
-    (re.compile(r"(?<![A-Za-z0-9])ID\.\s?[A-Z][a-z]+|(?<![A-Za-z0-9])ID\.\d\b"), 95),
+    # VW-style: "ID. Buzz", "ID.4", "ID. Golf", "ID. Every1" (trailing
+    # digit belongs to the name; without it "Every1" truncated to the
+    # phantom model "ID. Every", 2026-12-30).
+    (re.compile(r"(?<![A-Za-z0-9])ID\.\s?[A-Z][a-z]+\d?|(?<![A-Za-z0-9])ID\.\d\b"), 95),
     # VW China JV series: "ID. AURA L5" (FAW-VW), "ID. ERA 9X"
     # (SAIC-VW), "ID. UNYX 08" (VW Anhui) — series + code, not just "L5".
     (re.compile(r"(?<![A-Za-z0-9])ID\.\s?(?:AURA|ERA|UNYX|EVO)\s?[A-Z0-9]{1,3}(?![A-Za-z0-9])"), 97),
@@ -2795,9 +2805,18 @@ def _model_candidates(text: str) -> list[tuple[int, int, str]]:
             if re.match(r"-(?:seater|seat|door|speed|inch|litre|liter)\b",
                         text[m.end():m.end() + 10], re.IGNORECASE):
                 continue  # "Beacon 7-Seater": seat count, not "Beacon 7"
-            if re.match(r"\s*(?:%|CV\b|cv\b|PS\b|hp\b|kW\b|km\b|万元|万辆|万|台\b)",
-                        text[m.end():m.end() + 8]):
-                continue  # "100% hybrid", "476 CV" are specs, not models
+            if re.match(r"\s*(?:%|CV\b|cv\b|PS\b|hp\b|kW\b|km\b|万元|万辆|万|台\b|枚)",
+                        text[m.end():m.end() + 8]) \
+                    or text[max(0, m.start() - 2):m.start()] == "画像":
+                continue  # "100% hybrid", "476 CV" are specs, not models;
+                # 画像100枚 = "100 photos" gallery count became
+                # "Mitsubishi 100" instead of Pajero (2026-12-30)
+            if re.search(r"(?:new name for|formerly|previously|"
+                         r"renamed from|old name)\s+(?:the\s+)?$",
+                         text[max(0, m.start() - 24):m.start()],
+                         re.IGNORECASE):
+                continue  # the OLD name in a rename headline ("ID. Up –
+                # new name for ID. Every1") is not the announced model
             if cand.isdigit() and (
                     re.match(r"[\s.,]\d{3}(?![\dA-Za-z])",
                              text[m.end():m.end() + 6])
@@ -2847,6 +2866,7 @@ _NATIVE_MODEL_ALIASES = {
     "汉兰达": "Highlander",  # GAC Toyota Highlander (汉兰达9X)
     "英仕派": "Inspire",     # Dongfeng Honda Inspire (2027款英仕派)
     "セリカ": "Celica",       # Toyota GR Celica (GRセリカ)
+    "パジェロ": "Pajero",     # Mitsubishi Pajero (新型パジェロ, 2026-12-30)
     "レヴエルト": "Revuelto",  # Lamborghini Revuelto (レヴエルト SV)
     # Arabic/Persian transliterated model names (Saudi/Iran headlines
     # name the model in Arabic script: بدائل تويوتا لاندكروزر, سایپا آریانو)

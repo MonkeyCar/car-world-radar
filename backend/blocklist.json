@@ -440,6 +440,21 @@
    "id": "crawl-4b326f1edede",
    "reason": "Duplicate of Volkswagen ID. Up (merged 2026-12-29; was ID.1 announcement-date entry)",
    "removedAt": "2026-12-29"
+  },
+  {
+   "id": "crawl-2e44179ff195",
+   "reason": "Result Japan NEO-7 custom model evoking the Mazda RX-7 (Tokyo Auto Salon 2027), not a Mazda RX-7 release",
+   "removedAt": "2026-12-30"
+  },
+  {
+   "id": "crawl-10c4d0f2c4a1",
+   "reason": "XPeng CEO He Xiaopeng interview on humanoid-robot business, company news, no vehicle; CEO name parsed as model",
+   "removedAt": "2026-12-30"
+  },
+  {
+   "id": "crawl-7ceccaafad7f",
+   "reason": "VW ID. Every1 old name in rename headline, duplicate of ID. Up (source merged there); \"ID. Every\" phantom model",
+   "removedAt": "2026-12-30"
   }
  ]
 }

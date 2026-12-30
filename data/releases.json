@@ -885,7 +885,7 @@
       "id": "crawl-c123c77488b1",
       "brand": "GAC",
       "brandCountry": "China",
-      "model": "GN8",
+      "model": "GN8 PHEV",
       "releaseDate": {
         "start": "2026-12-01",
         "end": "2026-12-31",
@@ -911,8 +911,8 @@
       "isDemo": false,
       "releaseKind": "market_premiere",
       "market": {
-        "code": "CN",
-        "label": "China"
+        "code": "VN",
+        "label": "Vietnam"
       },
       "eventPhase": "premiere",
       "eventName": null,
@@ -922,17 +922,16 @@
       "derivativeType": null,
       "createdAt": "2026-12-30",
       "details": {
-        "drivetrain": "BEV + PHEV + HEV",
-        "powerPs": 372,
-        "powerKw": 35,
-        "rangeKm": 170
+        "vehicleType": "MPV",
+        "drivetrain": "PHEV",
+        "powerPs": 372
       },
       "description": {
         "en": "GAC Trumpchi GN8 PHEV launched in the Vietnamese market. Gasgoo News In early December 2026, GAC Trumpchi's GN8 PHEV was launched in the Vietnamese market at a price of VND 2,399,000,000. The corresponding version of this model for the Chinese market is the Trumpchi E9, which was launched in 2023. In markets such as Malaysia and Australia, it is sold under the name GAC M8 PHEV.",
         "de": "GAC Trumpchi GN8 PHEV wird auf dem vietnamesischen Markt eingeführt. Gasgoo News: Anfang Dezember 2026 wurde der GAC Trumpchi GN8 PHEV auf dem vietnamesischen Markt eingeführt, mit einem Verkaufspreis von 2.399.000.000 Vietnamesischen Dong. Die entsprechende Version dieses Modells für den chinesischen Markt ist der Trumpchi E9, der 2023 auf den Markt kam; in Märkten wie Malaysia und Australien wird er unter dem Namen GAC M8 PHEV verkauft.",
         "original": "广汽传祺GN8 PHEV在越南市场上市. 盖世汽车讯 2026年12月初，广汽传祺GN8 PHEV在越南市场上市，售价为2,399,000,000越南盾。该车型在中国市场的对应版本为传祺E9，于2023年上市；在马来西亚和澳大利亚等市场则以GAC M8 PHEV的名称销售。 广汽传祺GN8 PHEV长宽高分别为5,229 mm、1,941 mm和1,830 mm，轴距为3,070 mm。车辆配备18英寸轮毂与225/60 R18规格轮胎，离地间隙为143 mm，整备质量为2,420 kg。动力方面，该车搭载2.0升涡轮增压汽油发动机与电动机组成的插电式混合动力系统，匹配2挡“DHT”（专用混动变速箱），采用前轮驱动形式，系统综合最大功率为372马力。 该车官方公布的综合续航里程超过1,000公里，纯电续航里程超过100公里。车辆支持最大6.6 kW交流充电与最大35 kW直流充电，并具备3.3 kW的“V2L”（对外放电）功能。 车辆第二排配备两张独立座椅，采用纳帕（Nappa）真皮材质，支持电动调节、记忆、加热、通风及腿托功能，并提供3种模式的16点按摩。座椅扶手处集成5英寸触控屏，支持“零重力”（Zero Gravity）模式与一键“SPA”模式。此外，车内还配备折叠小桌板、15.6英寸电动吸顶显示屏、天窗、遮阳帘以及三区独立空调。 在媒体测试中，越南《体育与文化》杂志在初始电量81%、保电阈值设置为12%的条件下，测得该车纯电行驶里程超过70公里后发动机介入。澳大利亚Carscoops网站为期一周的测试显示，车辆平均油耗为6.4 L/100 km，电耗为4.6 kWh/100 km。官方公布的综合油耗为1.1 L/100 km。澳大利亚Carscoops与中国车质网（Car Quality Network）的测试指出，该车底盘调校偏向舒适，配备“SDC”（电控减振器）；但在满载7人时，第三排空间表现存在不同评价。 在越南市场，广汽传祺GN8 PHEV的定价高于大众威然（Volkswagen Viloran） Luxury版111,000,000越南盾。",
         "sourceLang": "zh",
-        "method": "mymemory"
+        "method": "manual"
       }
     },
     {
@@ -984,52 +983,6 @@
         "de": "Lucid Gravity GT-S (1.070 PS): Produktion seit November 2026, Auslieferungen ab Dezember 2026.",
         "method": "manual",
         "original": "Lucid Gravity GT-S (1,070 hp) production started November 2026, deliveries from December 2026."
-      }
-    },
-    {
-      "id": "crawl-2e44179ff195",
-      "brand": "Mazda",
-      "brandCountry": "Japan",
-      "model": "RX-7",
-      "releaseDate": {
-        "start": "2026-12-01",
-        "end": "2026-12-31",
-        "precision": "month",
-        "label": "December 2026",
-        "originalText": "マツダ「RX-7」復活!? 「新たなスポーツカー」まもなく初公開！ “リトラ採用”のデザインが魅力的なロードスターベースのリザルトジャパン「NEO-7」とは. まもなく開催される「東京オートサロン2027」で、リザルトジャパンがマツダ「RX-7（FD3S型）」を彷彿とさせるカスタムモデル「NEO-7」を公開予定です。2026年12月には実車の製作風景も公開され、期待が高まっています。すでにボディキットが販売されている“現代版ハチロク”こと「NEO86」とあわせて、その魅力に迫ります。"
-      },
-      "imageUrl": "assets/photos/crawl-2e44179ff195.jpg",
-      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Mazda_RX-7_at_the_2026_Adelaide_Motorsport_Festival_(DSCF2580).jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Mazda_RX-7_at_the_2026_Adelaide_Motorsport_Festival_%28DSCF2580%29.jpg/1280px-Mazda_RX-7_at_the_2026_Adelaide_Motorsport_Festival_%28DSCF2580%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "logoUrl": null,
-      "source": {
-        "name": "くるまのニュース Kuruma News",
-        "url": "https://kuruma-news.jp/post/1153255"
-      },
-      "sources": [
-        {
-          "name": "くるまのニュース Kuruma News",
-          "url": "https://kuruma-news.jp/post/1153255"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": "Tokyo Auto Salon",
-      "eventCity": "Chiba",
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-30",
-      "details": null,
-      "description": {
-        "en": "Mazda's \"RX-7\" is making a comeback!? \"A new sports car\" will soon be unveiled for the first time! What is Result Japan's \"NEO-7,\" a roadster-based car with an appealing design featuring \"retractable headlights\"? At the upcoming \"Tokyo Auto Salon 2027,\" Result Japan plans to unveil the \"NEO-7,\" a custom model reminiscent of the Mazda \"RX-7 (FD3S model).\" In December 2026, footage of the actual car being built will also be released, and anticipation is building.",
-        "de": "Der Mazda „RX-7“ kehrt zurück!? „Ein neuer Sportwagen“ wird bald zum ersten Mal vorgestellt! Was ist der „NEO-7“ von Result Japan, ein auf dem Roadster basierendes Modell mit einem attraktiven Design, das „Klappscheinwerfer“ verwendet? Auf dem in Kürze stattfindenden „Tokyo Auto Salon 2027“ wird Result Japan das „NEO-7“ vorstellen, ein Custom-Modell, das an den Mazda „RX-7 (Typ FD3S)“ erinnert.",
-        "original": "マツダ「RX-7」復活!? 「新たなスポーツカー」まもなく初公開！ “リトラ採用”のデザインが魅力的なロードスターベースのリザルトジャパン「NEO-7」とは. まもなく開催される「東京オートサロン2027」で、リザルトジャパンがマツダ「RX-7（FD3S型）」を彷彿とさせるカスタムモデル「NEO-7」を公開予定です。2026年12月には実車の製作風景も公開され、期待が高まっています。すでにボディキットが販売されている“現代版ハチロク”こと「NEO86」とあわせて、その魅力に迫ります。",
-        "sourceLang": "ja",
-        "method": "mymemory"
       }
     },
     {
@@ -1348,7 +1301,7 @@
       "id": "crawl-082536b3604b",
       "brand": "Mitsubishi",
       "brandCountry": "Japan",
-      "model": "100",
+      "model": "Pajero",
       "releaseDate": {
         "start": "2026-12-17",
         "end": "2026-12-17",
@@ -1390,7 +1343,7 @@
         "de": "【Der neue Pajero】Eine gründliche Überprüfung mit 100 Bildern!! Aktueller Stand zum Start der Auslieferungen im Inland und „Wann wird mein Fahrzeug geliefert, wenn ich es jetzt bestelle?“ Der neue Mitsubishi Pajero kehrt nach rund sieben Jahren nach Japan zurück. Mit der Markteinführung am 17. Dezember 2026 begann die lang ersehnte Auslieferung im Inland. Auch bei den Händlern im ganzen Land treffen nach und nach Ausstellungs- und Vorführfahrzeuge ein.",
         "original": "【新型パジェロ】画像100枚で徹底チェック!! 国内納車スタートの最新状況と「いま頼むといつ届く？」. 約7年ぶりに日本へ帰ってきた三菱の新型パジェロ。2026年12月17日の発売とともに、待ちに待った国内納車が始まった。全国の販売店にも展示車や試乗車が続々と届いている。とはいえ年末年始は店も休みが多いし、「まずは写真で隅々まで見たい!!」という人も多いはず。そこで国内納車開始を記念して、画像100枚で新型パジェロを徹底チェックする企画を用意した。ハニカムグリルの顔つきから3列目シート、サスペンションの奥まで寄りに寄って眺めつつ、いま注文したらいつ届くのか、最新の納車状況もレポートしよう。実車をじっくり見たい人にお薦めの場所も紹介する。 文：ベストカーWeb編集部、画像：奥隅圭之、土屋勇人、森山良雄、ベストカーWeb編集部、三菱自動車 【画像ギャラリー】顔つきから足まわり、3列目まで!! 新型パジェロを画像100枚で徹底チェックする（100枚） 画像ギャラリー jQuery(function () { jQuery(\"#swiper6b3473b6104d6\").attr(\"style\", \"\"); setTimeout(function () { var swiper = new Swiper(\"#swiper6b3473b6104d6\", { slidesPerView: 6, centeredSlides: false, spaceBetween: 15, loop: false, lazyLoading: true, autoHeight: true, freeMode: true",
         "sourceLang": "ja",
-        "method": "mymemory"
+        "method": "manual"
       }
     },
     {
@@ -4030,61 +3983,6 @@
       }
     },
     {
-      "id": "crawl-7ceccaafad7f",
-      "brand": "Volkswagen",
-      "brandCountry": "Germany",
-      "model": "ID. Every",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-12-31",
-        "precision": "year",
-        "label": "2027",
-        "originalText": "2027 Volkswagen ID. Up – new name for ID. Every1 city EV; 95 PS, at least 250 km range, fr RM89k in Europe. Last year, Volkswagen showcased the  ID. Every1 , a concept city EV that – like the larger  ID.2all  – presaged the future of Wolfsburg’s  then-floundering  ID. EV line. And just as that car ditched the ID.2 moniker in favour of  ID. Polo , so too will its smaller sibling adopt an established nameplate, this time reviving a fan favourite. Yes, the ID. Every1 will become the ID. Up – note the uppercase U and the lack of an exclamation mark, to the joy of linguists everywhere – when it is revealed next year, joining not only the aforementioned ID. Polo but also the  ID. Cross  and  ID. Tiguan  (née  ID.4 ). Like those cars, it will embody a “True Volkswagen” philosophy, according to CEO Thomas Schäfer. What does that mean? Essentially, the ID. Up will eschew the prior ID. lineup’s fussy styling, plasticky cabins and over-reliance on touch interfaces, in favour of simple, clear-cut lines, quality materials and physical buttons – exactly what the ID. Every1 espoused. Bringing that ethos into a budget segment – one already teaming with cheap and cheerful rivals like the  Renault Twingo  and  Geely EX2  (known to you and me as the  Proton eMas 5 ) – will be quite the challenge for VW, however. That’s especially true given that the new car is expected to start from just €20,000 (RM88,700). Visibly lower with a more clearly-defined two-box profile than the one-box  up! , the ID. Up will measure around 3,880 mm long, slotting in between the original (3,600 mm) an"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "Paultan.org",
-        "url": "https://paultan.org/2026/12/30/2027-volkswagen-id-up-new-name-for-id-every1-city-ev-95-ps-at-least-250-km-range-fr-rm89k-in-europe/"
-      },
-      "sources": [
-        {
-          "name": "Paultan.org",
-          "url": "https://paultan.org/2026/12/30/2027-volkswagen-id-up-new-name-for-id-every1-city-ev-95-ps-at-least-250-km-range-fr-rm89k-in-europe/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-30",
-      "details": {
-        "drivetrain": "BEV",
-        "powerPs": 95,
-        "powerKw": 70,
-        "rangeKm": 250,
-        "price": {
-          "amount": 20000,
-          "currency": "EUR"
-        }
-      },
-      "description": {
-        "en": "2027 Volkswagen ID. Up – new name for ID. Every1 city EV; 95 PS, at least 250 km range, fr RM89k in Europe. Last year, Volkswagen showcased the ID. Every1 , a concept city EV that – like the larger ID.2all – presaged the future of Wolfsburg’s then-floundering ID. EV line. And just as that car ditched the ID.2 moniker in favour of ID. Polo , so too will its smaller sibling adopt an established nameplate, this time reviving a fan favourite. Yes, the ID. Every1 will become the ID.",
-        "de": "2027 Volkswagen ID. Up – neuer Name für den ID. Every1 Elektroauto für die Stadt; 95 PS, mindestens 250 km Reichweite, ab 89.000 RM in Europa. Im vergangenen Jahr präsentierte Volkswagen den ID. Every1, ein Konzept-Elektroauto für die Stadt, das – wie das größere ID.2all – die Zukunft der damals ins Stocken geratenen ID.-Elektrofahrzeugreihe von Wolfsburg vorwegnahm. EV-Reihe. Und genau wie dieses Auto die Bezeichnung ID.2 zugunsten von ID.",
-        "original": "2027 Volkswagen ID. Up – new name for ID. Every1 city EV; 95 PS, at least 250 km range, fr RM89k in Europe. Last year, Volkswagen showcased the ID. Every1 , a concept city EV that – like the larger ID.2all – presaged the future of Wolfsburg’s then-floundering ID. EV line. And just as that car ditched the ID.2 moniker in favour of ID. Polo , so too will its smaller sibling adopt an established nameplate, this time reviving a fan favourite. Yes, the ID. Every1 will become the ID. Up – note the uppercase U and the lack of an exclamation mark, to the joy of linguists everywhere – when it is revealed next year, joining not only the aforementioned ID. Polo but also the ID. Cross and ID. Tiguan (née ID.4 ). Like those cars, it will embody a “True Volkswagen” philosophy, according to CEO Thomas Schäfer. What does that mean? Essentially, the ID. Up will eschew the prior ID.",
-        "sourceLang": "en",
-        "method": "source+mymemory"
-      }
-    },
-    {
       "id": "crawl-931f7198bdf1",
       "brand": "Volkswagen",
       "brandCountry": "Germany",
@@ -4349,56 +4247,6 @@
         "original": "Xpeng GX confirmed for NZ: flagship SUV coming in 2027. Xpeng flagship expected to offer Range Rover pizzaz for a mainstream price when it arrives in the country.",
         "sourceLang": "en",
         "method": "source+template"
-      }
-    },
-    {
-      "id": "crawl-10c4d0f2c4a1",
-      "brand": "XPeng",
-      "brandCountry": "China",
-      "model": "何小鹏",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-03-31",
-        "precision": "quarter",
-        "label": "Q1 2027",
-        "originalText": "何小鹏：三到四年后，小鹏人形机器人业务将比汽车更赚钱. IT之家 12 月 30 日消息，小鹏汽车创始人兼 CEO 何小鹏在接受外媒 TechCrunch 采访时提出预测，再过三到四年，公司的人形机器人业务就能比汽车业务赚更多钱。 北京时间今天（30 日）凌晨公开的采访提到，小鹏早在 2018 年就开始布局机器人领域，至今开发了多代四足和双足机器人。过去三到四年，小鹏在研发自动驾驶技术的同时，也开发了一套供汽车和人形机器人共用的物理 AI 架构。 自动驾驶领域的技术积累让公司在研发人形机器人时占据一定优势。不过，何小鹏预计，随着人形机器人技术日趋成熟，未来几年这种关系将反过来。两者共用视觉-语言-动作（VLA）系统和算力基础设施等底层技术，训练所需的数据却有所不同。 何小鹏以导航、避障和 AI 计算等能力为例说：“实际上， 75% 的汽车技术都能用在人形机器人上。 ”  人形机器人要学会走路、拿取物品，还要与人互动，需要掌握的本领比汽车多得多。未来，机器人领域取得的技术突破也有望反过来用于汽车。 谈到自研 AI 芯片，何小鹏透露，小鹏会根据 汽车和人形机器人各自的算力需求 定制芯片，以加快研发进度、提升性能。 IRON 计划明年 1 月启动量产。早在近两年前，何小鹏就认为 2027 年实现量产切实可行，因为按照他的判断，届时人形机器人的运动控制系统和软件在安全性、可靠性方面都能达到足够高的水平。 何小鹏预测：“人形机器人将成为我们的第三大增长动力。”  小鹏汽车的核心业务仍是造车，其次是拓展海外市场。 在何小鹏看来，小鹏与宇树科技、智元机器人、特斯拉等同行的区别在于，AI、数据系统、硬件和软件都由公司同步研发。 按照设计， IRON 无须人工遥控，也不用提前编好指令 ，就能自主完成日常任务。为了方便在商业场所与人互动，IRON 的身体也更加柔软，更接近真人。 不过，要让机器人具备这样的自主能力仍有不少难关。何小鹏认为，即使量产启动，机器人的软件、运动控制和训练数据也需要持续改进。“很多人看到人形机器人时，都忽略了一点，机器人的硬件比汽车更复杂、更难做。我觉得这跟汽车行业很不一样。汽车从量产到交付通常最快只要八周，机器人可不是这样。”  小鹏计划 先打开企业市场，再面向个人消费者 。公司正与潜在客户洽谈，有意引进 IRON 的客户希望让机器人在服装店、药店、博物馆等场所承担迎宾、导购和咨询工作。 何小鹏透露，上个月，多家海外经销商到访小鹏广州总部，表达了引进人形机器人的兴趣。公司正为满足各地监管和认证要求做准备，计划到 2027 年第一季度让 IRON  支持 30 至 40 种语言 ，即使不联网也能用多种语言与人交流。 谈及人形机器人会不会抢走人类的工作，何小鹏坦言，自己也曾为此纠结。IT之家从报道中获悉，他预计，未来 20 年内许多工作岗位会消失，机器人有望接手更多重复性工作，让人们 少花些时间上班，多花些时间陪伴家人 。不过，随着技术进步，政府监管也可能发挥作用。"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "IT之家",
-        "url": "https://www.ithome.com/1/049/446.htm"
-      },
-      "sources": [
-        {
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/049/446.htm"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "deliveries",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-30",
-      "details": {
-        "highlights": [
-          "AI"
-        ]
-      },
-      "description": {
-        "en": "He Xiaopeng: In three to four years, XPeng's humanoid robot business will be more profitable than its automotive business. According to a report from IT Home on December 30, He Xiaopeng, founder and CEO of XPeng Motors, predicted in an interview with TechCrunch that in three to four years, the company's humanoid robot business will generate more revenue than its automotive business.",
-        "de": "He Xiaopeng: In drei bis vier Jahren wird das Geschäft mit humanoiden Robotern von XPeng profitabler sein als das mit Autos. Laut einer Meldung von IT Home vom 30. Dezember prognostizierte He Xiaopeng, Gründer und CEO von XPeng Motors, in einem Interview mit dem ausländischen Medienunternehmen TechCrunch, dass das Geschäft mit humanoiden Robotern in drei bis vier Jahren mehr Gewinn einbringen wird als das Automobilgeschäft des Unternehmens.",
-        "original": "何小鹏：三到四年后，小鹏人形机器人业务将比汽车更赚钱. IT之家 12 月 30 日消息，小鹏汽车创始人兼 CEO 何小鹏在接受外媒 TechCrunch 采访时提出预测，再过三到四年，公司的人形机器人业务就能比汽车业务赚更多钱。 北京时间今天（30 日）凌晨公开的采访提到，小鹏早在 2018 年就开始布局机器人领域，至今开发了多代四足和双足机器人。过去三到四年，小鹏在研发自动驾驶技术的同时，也开发了一套供汽车和人形机器人共用的物理 AI 架构。 自动驾驶领域的技术积累让公司在研发人形机器人时占据一定优势。不过，何小鹏预计，随着人形机器人技术日趋成熟，未来几年这种关系将反过来。两者共用视觉-语言-动作（VLA）系统和算力基础设施等底层技术，训练所需的数据却有所不同。 何小鹏以导航、避障和 AI 计算等能力为例说：“实际上， 75% 的汽车技术都能用在人形机器人上。 ” 人形机器人要学会走路、拿取物品，还要与人互动，需要掌握的本领比汽车多得多。未来，机器人领域取得的技术突破也有望反过来用于汽车。 谈到自研 AI 芯片，何小鹏透露，小鹏会根据 汽车和人形机器人各自的算力需求 定制芯片，以加快研发进度、提升性能。 IRON 计划明年 1 月启动量产。早在近两年前，何小鹏就认为 2027 年实现量产切实可行，因为按照他的判断，届时人形机器人的运动控制系统和软件在安全性、可靠性方面都能达到足够高的水平。 何小鹏预测：“人形机器人将成为我们的第三大增长动力。” 小鹏汽车的核心业务仍是造车，其次是拓展海外市场。 在何小鹏看来，小鹏与宇树科技、智元机器人、特斯拉等同行的区别在于，AI、数据系统、硬件和软件都由公司同步研发。 按照设计， IRON 无须人工遥控，也不用提前编好指令 ，就能自主完成日常任务。为了方便在商业场所与人互动，IRON 的身体也更加柔软，更接近真人。 不过，要让机器人具备这样的自主能力仍有不少难关。何小鹏认为，即使量产启动，机器人的软件、运动控制和训练数据也需要持续改进。“很多人看到人形机器人时，都忽略了一点，机器人的硬件比汽车更复杂、更难做。",
-        "sourceLang": "zh",
-        "method": "mymemory"
       }
     },
     {
@@ -5619,13 +5467,13 @@
       "id": "crawl-57f00d1d4b14",
       "brand": "Maruti Suzuki",
       "brandCountry": "India",
-      "model": "Hybrid",
+      "model": "YMC",
       "releaseDate": {
         "start": "2027-02-01",
         "end": "2027-02-28",
         "precision": "month",
         "label": "February 2027",
-        "originalText": "4 New Maruti Suzuki Hybrid & Electric Cars To Wait For In 2027. GaadiWaadi -    Maruti Suzuki could introduce a series hybrid version of the Fronx and two new EVs while an updated Grand Vitara is also on the cards   Maruti Suzuki stepped into the pure electric car market in 2026 with the e Vitara and it could enter two distinct EV segments next year. For its volume-selling compact cars, the company could introduce Suzuki’s own series hybrid technology at a substantially lower price than the full hybrid SUVs it sells at present. 1. Maruti Suzuki YMC Electric MPV   The electric MPV internally known as YMC could be unveiled at the Auto Expo in February 2027 ahead of its market launch later in the year. Its tall roof and extended rear section should facilitate a third row of seats while the Heartect-e architecture will be shared with the e Vitara. Image Source: CarIndiaNews    The 49 kWh and 61 kWh batteries in the e Vitara are expected to find their way into the YMC alongside a front-mounted electric motor. The larger of the two batteries enables the e Vitara to travel a claimed 543 km between charges but the heavier MPV could have a lower certified range. It will more likely reach Nexa outlets and compete against the Kia Carens Clavis EV. Also Read:  Maruti And Tata To Launch 4 New Compact SUVs Under Rs. 10 Lakh    2. Maruti Suzuki Fronx Hybrid     Image Source: 91Wheels    The facelifted Fronx could introduce the 1.2-litre Z12E three-cylinder petrol engine to the crossover and Suzuki’s series hybrid system is expected to debut on t"
+        "originalText": "Maruti Suzuki YMC Electric MPV. The electric MPV internally known as YMC could be unveiled at the Auto Expo in February 2027 ahead of its market launch later in the year. Its tall roof and extended rear section should facilitate a third row of seats while the Heartect-e architecture will be shared with the e Vitara."
       },
       "imageUrl": null,
       "imageSource": null,
@@ -5643,8 +5491,11 @@
         }
       ],
       "isDemo": false,
-      "releaseKind": null,
-      "market": null,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "IN",
+        "label": "India"
+      },
       "eventPhase": "launch",
       "eventName": "Bharat Mobility Global Expo",
       "eventCity": "New Delhi",
@@ -5653,15 +5504,14 @@
       "derivativeType": "facelift",
       "createdAt": "2026-12-30",
       "details": {
-        "vehicleType": "SUV",
-        "drivetrain": "BEV + HEV + ICE"
+        "vehicleType": "MPV",
+        "drivetrain": "BEV"
       },
       "description": {
-        "en": "4 New Maruti Suzuki Hybrid & Electric Cars To Wait For In 2027. GaadiWaadi - Maruti Suzuki could introduce a series hybrid version of the Fronx and two new EVs while an updated Grand Vitara is also on the cards Maruti Suzuki stepped into the pure electric car market in 2026 with the e Vitara and it could enter two distinct EV segments next year.",
-        "de": "4 neue Hybrid- und Elektroautos von Maruti Suzuki, auf die man sich im Jahr 2027 freuen kann. GaadiWaadi – Maruti Suzuki könnte eine Serien-Hybridversion des Fronx und zwei neue Elektrofahrzeuge auf den Markt bringen, während auch ein überarbeiteter Grand Vitara geplant ist. Maruti Suzuki ist 2026 mit dem e Vitara in den Markt für reine Elektroautos eingestiegen und könnte im nächsten Jahr in zwei verschiedene Segmente für Elektrofahrzeuge einsteigen.",
-        "original": "4 New Maruti Suzuki Hybrid & Electric Cars To Wait For In 2027. GaadiWaadi - Maruti Suzuki could introduce a series hybrid version of the Fronx and two new EVs while an updated Grand Vitara is also on the cards Maruti Suzuki stepped into the pure electric car market in 2026 with the e Vitara and it could enter two distinct EV segments next year. For its volume-selling compact cars, the company could introduce Suzuki’s own series hybrid technology at a substantially lower price than the full hybrid SUVs it sells at present. 1. Maruti Suzuki YMC Electric MPV The electric MPV internally known as YMC could be unveiled at the Auto Expo in February 2027 ahead of its market launch later in the year. Its tall roof and extended rear section should facilitate a third row of seats while the Heartect-e architecture will be shared with the e Vitara.",
-        "sourceLang": "en",
-        "method": "source+mymemory"
+        "en": "Maruti Suzuki's electric MPV, internally known as YMC, could be unveiled at the Auto Expo in February 2027 ahead of its market launch later in the year. It shares the Heartect-e architecture with the e Vitara and should offer a third row of seats.",
+        "de": "Maruti Suzukis elektrischer MPV, intern als YMC bekannt, könnte auf der Auto Expo im Februar 2027 enthüllt werden, vor dem Marktstart später im Jahr. Er teilt die Heartect-e-Architektur mit dem e Vitara und soll eine dritte Sitzreihe bieten.",
+        "original": "Maruti Suzuki YMC Electric MPV. The electric MPV internally known as YMC could be unveiled at the Auto Expo in February 2027 ahead of its market launch later in the year. Its tall roof and extended rear section should facilitate a third row of seats while the Heartect-e architecture will be shared with the e Vitara.",
+        "method": "manual"
       }
     },
     {
@@ -7274,6 +7124,10 @@
         {
           "name": "Autocar",
           "url": "https://www.autocar.co.uk/car-news/new-cars/volkswagens-new-electric-city-car-will-revive-name"
+        },
+        {
+          "name": "Paultan.org",
+          "url": "https://paultan.org/2026/12/30/2027-volkswagen-id-up-new-name-for-id-every1-city-ev-95-ps-at-least-250-km-range-fr-rm89k-in-europe/"
         }
       ],
       "isDemo": false,

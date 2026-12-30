@@ -3349,3 +3349,39 @@ class TestConfirmsDesignerDescriptorGuards20261229(unittest.TestCase):
         # A single descriptor word can be a real model.
         self.assertEqual(crawler.model_from_title(
             "Honda City debuts in Thailand", "Honda"), "City")
+
+
+class TestNightCrawl20261230Guards(unittest.TestCase):
+    """2026-12-30 night crawl: XPeng CEO/robot interview, Result Japan
+    RX-7-evoking custom model, Maruti listicle, Mitsubishi gallery
+    count, VW rename headline with the old name."""
+
+    def test_humanoid_robot_company_news_rejected(self):
+        item = {"title": "何小鹏：三到四年后，小鹏人形机器人业务将比汽车更赚钱",
+                "summary": "小鹏人形机器人 IRON 计划明年1月启动量产"}
+        self.assertEqual(crawler.rejection_reason(item), "company-news")
+
+    def test_custom_model_evoking_classic_rejected(self):
+        item = {"title": "マツダ「RX-7」復活!? 「新たなスポーツカー」まもなく初公開！",
+                "summary": "リザルトジャパンがマツダ「RX-7（FD3S型）」を"
+                           "彷彿とさせるカスタムモデル「NEO-7」を公開予定です"}
+        self.assertEqual(crawler.rejection_reason(item), "company-news")
+
+    def test_cars_to_wait_for_listicle_rejected(self):
+        item = {"title": "4 New Maruti Suzuki Hybrid & Electric Cars "
+                         "To Wait For In 2027",
+                "summary": "Maruti Suzuki could introduce a series "
+                           "hybrid version of the Fronx"}
+        self.assertEqual(crawler.rejection_reason(item), "company-news")
+
+    def test_gallery_photo_count_not_model_pajero(self):
+        self.assertEqual(crawler.model_from_title(
+            "【新型パジェロ】画像100枚で徹底チェック!! 国内納車スタート",
+            "Mitsubishi",
+            "約7年ぶりに日本へ帰ってきた三菱の新型パジェロ"), "Pajero")
+
+    def test_rename_headline_old_name_not_model(self):
+        self.assertEqual(crawler.model_from_title(
+            "2027 Volkswagen ID. Up – new name for ID. Every1 city EV",
+            "Volkswagen",
+            "the ID. Every1 will become the ID. Up next year"), "ID. Up")
