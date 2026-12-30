@@ -1318,6 +1318,18 @@ class TestCurrentDataQualityGate(unittest.TestCase):
         self.assertIn("audi.com/en/media-releases",
                       nuvolari["imageCreditUrl"])
 
+    def test_gate_accepts_parent_brand_for_sub_brand(self):
+        # "BYD Shark" headline, Fangchengbao entry (2026-12-30):
+        # naming the parent is correct attribution, not a mismatch.
+        # An unrelated detected brand still mismatches.
+        self.assertTrue(crawler._is_parent_brand("Fangchengbao", "BYD"))
+        self.assertTrue(crawler._is_parent_brand("Firefly", "NIO"))
+        self.assertTrue(crawler._is_parent_brand("AITO", "HIMA"))
+        self.assertTrue(crawler._is_parent_brand("Nevo", "Changan"))
+        self.assertFalse(crawler._is_parent_brand("Fangchengbao",
+                                                  "Toyota"))
+        self.assertFalse(crawler._is_parent_brand("BYD", "Fangchengbao"))
+
     def test_no_duplicates_in_current_data(self):
         _deduped, merged = crawler.dedupe_releases(self.releases)
         self.assertEqual(merged, 0)

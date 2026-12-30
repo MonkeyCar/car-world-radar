@@ -5132,6 +5132,26 @@ def dedupe_releases(releases: list[dict],
 
 
 
+# Parent brands the gate accepts for a sub-brand entry whose headline
+# names only the parent. _SUB_BRAND_PARENTS covers the sub-brands with
+# a headline override pattern; these have none (no override needed),
+# plus Ken Okuyama Design, an independent studio whose headlines name
+# Ferrari (Enzo designer, 2026-12-29).
+_GATE_EXTRA_PARENTS = {"Nevo": "Changan", "Deepal": "Changan",
+                       "Mercedes-AMG": "Mercedes-Benz",
+                       "Ken Okuyama Design": "Ferrari"}
+
+
+def _is_parent_brand(brand: str | None, detected: str) -> bool:
+    parent = _SUB_BRAND_PARENTS.get(brand or "",
+                                    _GATE_EXTRA_PARENTS.get(brand or ""))
+    if parent is None:
+        return False
+    parents = parent if isinstance(parent, tuple) else (parent,)
+    return normalize_brand_name(detected) in {
+        normalize_brand_name(p) for p in parents}
+
+
 def gate_violations(entry: dict, sources: list[dict] | None = None,
                     for_sanitation: bool = False) -> list[str]:
     """Per-entry data-quality-gate checks (single source of truth).
@@ -5206,18 +5226,13 @@ def gate_violations(entry: dict, sources: list[dict] | None = None,
         detected = detect_brand(original[:160], sources)
         if detected is None:
             violations.append("brand-undetectable")
-        elif detected[0] != entry.get("brand") and not (
-                (entry.get("brand") in ("Nevo", "Deepal")
-                 and detected[0] == "Changan")
-                or (entry.get("brand") == "Mercedes-AMG"
-                    and detected[0] == "Mercedes-Benz")
-                or (entry.get("brand") == "Ken Okuyama Design"
-                    and detected[0] == "Ferrari")):
-            # Nevo/Deepal are Changan sub-brands, Mercedes-AMG the
-            # performance sub-brand, Ken Okuyama Design an independent
-            # studio whose headlines name Ferrari (Enzo designer);
-            # headlines naming the parent first are correct
-            # attribution (2026-12-29).
+        elif detected[0] != entry.get("brand") and not _is_parent_brand(
+                entry.get("brand"), detected[0]):
+            # Headlines naming the parent are correct attribution for
+            # a sub-brand entry ("BYD Shark" is a Fangchengbao,
+            # 2026-12-30); _is_parent_brand covers _SUB_BRAND_PARENTS
+            # plus Nevo/Deepal (Changan), Mercedes-AMG and the
+            # Ken Okuyama Design studio (Ferrari headlines).
             violations.append(f"brand-mismatch:{detected[0]}")
     return violations
 
