@@ -1029,7 +1029,8 @@ def _commons_photo(brand: str, model: str, fetch_json_fn=None,
     # Sub-brand filenames count for the parent ("2026 Nevo Q05" is a
     # Changan; "AITO M7" files carry no Seres/Huawei token).
     _sub = {"changan": ("nevo", "deepal"), "byd": ("denza", "yangwang",
-            "fangchengbao"), "gac": ("aion", "hyptec"),
+            "fangchengbao"), "gac": ("aion", "hyptec", "trumpchi"),
+            "gac trumpchi": ("trumpchi", "gac"), "gac group": ("gac",),
             "saic": ("mg", "roewe", "maxus"), "geely": ("zeekr", "lynk"),
             "chery": ("jaecoo", "omoda", "exeed", "jetour"),
             "great wall": ("haval", "tank", "ora", "wey"),
@@ -2241,7 +2242,11 @@ BRAND_ALIASES = {
     "alpina": "BMW Alpina", "freelander": "Freelander", "aiva": "AIVA", "emta": "EMTA", "emt": "EMTA", "gwm": "Great Wall",
     "great wall motors": "Great Wall", "saic motor": "SAIC", "mg motor": "MG",
     "lynk&co": "Lynk & Co", "lynk and co": "Lynk & Co",
-    "chang'an": "Changan", "gac aion": "Aion",
+    "chang'an": "Changan", "gac aion": "Aion", "gac hyptec": "Hyptec",
+    # GAC Group is the parent; Trumpchi/Aion/Hyptec are its sub-brands
+    # (Timo 2026-12-30, GN8 PHEV is a GAC Trumpchi, not generic GAC).
+    "trumpchi": "GAC Trumpchi", "gac trumpchi": "GAC Trumpchi",
+    "gac": "GAC Group", "gac group": "GAC Group",
     # Chinese native names (zh feeds: 比亚迪/奇瑞/特斯拉 never matched
     # the Latin registry names — 0/120 brand detections on 2026-12-26)
     "比亚迪": "BYD", "奇瑞": "Chery", "吉利": "Geely", "长安": "Changan",
@@ -2255,8 +2260,10 @@ BRAND_ALIASES = {
     "问界": "AITO", "智界": "Luxeed", "享界": "Stelato", "尊界": "Maextro",
     "尚界": "Shangjie",  # 鸿蒙智行 (HIMA) is the alliance, not a brand
     "零跑": "Leapmotor", "哪吒": "Neta", "阿维塔": "Avatr", "深蓝": "Deepal",
-    "启源": "Changan Nevo", "星途": "Exeed", "捷途": "Jetour", "广汽": "GAC",
-    "埃安": "Aion", "上汽": "SAIC", "名爵": "MG", "荣威": "Roewe",
+    "启源": "Changan Nevo", "星途": "Exeed", "捷途": "Jetour",
+    "广汽传祺": "GAC Trumpchi", "传祺": "GAC Trumpchi",
+    "广汽集团": "GAC Group", "广汽": "GAC Group",
+    "埃安": "Aion", "昊铂": "Hyptec", "上汽": "SAIC", "名爵": "MG", "荣威": "Roewe",
     "五菱": "Wuling", "宝骏": "Baojun", "智己": "IM Motors", "大通": "Maxus",
     "北汽": "BAIC", "极狐": "Arcfox", "一汽": "FAW", "奔腾": "Bestune",
     "江淮": "JAC", "赛力斯": "Seres", "乐道": "Onvo", "萤火虫": "Firefly",
@@ -2418,7 +2425,8 @@ _BRAND_DISPLAY = {"xiaomi auto": "Xiaomi", "xiaomi": "Xiaomi",
                   "ora": "ORA", "denza": "Denza",
                   # Alpina is BMW Alpina since 1 Jan 2026 (official BMW
                   # Group luxury sub-brand, Timo 2026-12-27).
-                  "alpina": "BMW Alpina", "bmw alpina": "BMW Alpina"}
+                  "alpina": "BMW Alpina", "bmw alpina": "BMW Alpina",
+                  "trumpchi": "GAC Trumpchi", "gac": "GAC Group"}
 
 
 def normalize_brand_name(brand: str | None) -> str:
@@ -2443,7 +2451,9 @@ _SUB_BRAND_PARENTS = {"Denza": "BYD", "ORA": "Great Wall",
                       "DS Automobiles": "Stellantis",
                       "Chevrolet": "General Motors",
                       "Cadillac": "General Motors", "GMC": "General Motors",
-                      "Buick": "General Motors", "Lincoln": "Ford"}
+                      "Buick": "General Motors", "Lincoln": "Ford",
+                      "GAC Trumpchi": "GAC Group", "Aion": "GAC Group",
+                      "Hyptec": "GAC Group"}
 _SUB_BRAND_PATTERNS = {
     "Denza": re.compile(r"\bDenza\s+(?=[A-Z0-9])|腾势\s*(?=[A-Za-z0-9])"),
     "ORA": re.compile(r"(?<![A-Za-z0-9])ORA\s+(?=\d)|欧拉\s*(?=[A-Za-z0-9])"),
@@ -2471,6 +2481,10 @@ _SUB_BRAND_PATTERNS = {
     "GMC": re.compile(r"\bGMC\s+(?=[A-Za-z0-9])"),
     "Buick": re.compile(r"\bBuick\s+(?=[A-Za-z0-9])|别克\s*(?=[A-Za-z0-9])|(?<![A-Za-z0-9])GL8(?![A-Za-z0-9])"),
     "Lincoln": re.compile(r"\bLincoln\s+(?=[A-Za-z0-9])"),
+    "GAC Trumpchi": re.compile(r"\bTrumpchi\s+(?=[A-Za-z0-9])|"
+                              r"传祺\s*(?=[A-Za-z0-9])"),
+    "Aion": re.compile(r"\bAion\s+(?=[A-Za-z0-9])|埃安\s*(?=[A-Za-z0-9])"),
+    "Hyptec": re.compile(r"\bHyptec\s+(?=[A-Za-z0-9])|昊铂\s*(?=[A-Za-z0-9])"),
 }
 
 

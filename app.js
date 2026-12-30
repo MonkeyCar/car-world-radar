@@ -109,7 +109,12 @@ function toggleFavourite(id) {
 function loadFollowedBrands() {
   try {
     const names = JSON.parse(localStorage.getItem("cwr-followed-brands") || "[]");
-    return new Set(Array.isArray(names) ? names.filter((x) => typeof x === "string" && x) : []);
+    // Brand renames keep existing follows (GAC/Trumpchi -> GAC Trumpchi,
+    // 2026-12-30 company-structure fix).
+    const renamed = {"GAC": "GAC Trumpchi", "Trumpchi": "GAC Trumpchi"};
+    return new Set(Array.isArray(names)
+      ? names.filter((x) => typeof x === "string" && x).map((x) => renamed[x] || x)
+      : []);
   } catch { return new Set(); }
 }
 function isFollowedBrand(r) { return state.followedBrands.has(r.brand); }
@@ -853,7 +858,8 @@ const GROUP_DEFS = {
   dongfeng: {en: "Dongfeng", de: "Dongfeng", logo: "Dongfeng", brands: ["Dongfeng"]},
   changan: {en: "Changan", de: "Changan", logo: "Changan", brands: ["Changan"]},
   baic: {en: "BAIC", de: "BAIC", logo: "BAIC", brands: ["BAIC"]},
-  gac: {en: "GAC", de: "GAC", logo: "Trumpchi", brands: ["GAC", "Trumpchi"]},
+  gac: {en: "GAC Group", de: "GAC Group", logo: "GAC Trumpchi",
+    brands: ["GAC Group", "GAC", "GAC Trumpchi", "Trumpchi", "Aion", "Hyptec"]},
   faw: {en: "FAW", de: "FAW", logo: "Hongqi", brands: ["FAW", "Hongqi"]},
   jlr: {en: "Jaguar Land Rover", de: "Jaguar Land Rover", logo: "Land Rover",
     brands: ["Jaguar", "Land Rover"]},

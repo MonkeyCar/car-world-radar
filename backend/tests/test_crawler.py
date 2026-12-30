@@ -3385,3 +3385,33 @@ class TestNightCrawl20261230Guards(unittest.TestCase):
             "2027 Volkswagen ID. Up – new name for ID. Every1 city EV",
             "Volkswagen",
             "the ID. Every1 will become the ID. Up next year"), "ID. Up")
+
+
+class TestGacStructure20261230(unittest.TestCase):
+    """2026-12-30: GAC Group is the parent, GAC Trumpchi/Aion/Hyptec
+    are sub-brands; the GN8 PHEV is a GAC Trumpchi, not generic GAC."""
+
+    SOURCES = [{"brand": b, "country": "China", "type": "oem"}
+               for b in ("GAC Group", "GAC Trumpchi", "Aion", "Hyptec")]
+
+    def test_trumpchi_attribution_latin_and_native(self):
+        for title in ("GAC Trumpchi GN8 PHEV launches in Vietnam",
+                      "Trumpchi GN8 PHEV launches in Vietnam",
+                      "广汽传祺GN8 PHEV在越南市场上市",
+                      "传祺E9即将上市"):
+            self.assertEqual(crawler.detect_brand(title, self.SOURCES),
+                             ("GAC Trumpchi", "China"), title)
+
+    def test_group_leads_sub_brand_model_wins(self):
+        self.assertEqual(crawler.detect_brand(
+            "GAC Group to launch Trumpchi GN8 in 2027", self.SOURCES),
+            ("GAC Trumpchi", "China"))
+        self.assertEqual(crawler.detect_brand(
+            "GAC Aion RT debuts in 2027", self.SOURCES), ("Aion", "China"))
+        self.assertEqual(crawler.detect_brand(
+            "广汽昊铂HT上市", self.SOURCES), ("Hyptec", "China"))
+
+    def test_bare_gac_is_the_group(self):
+        self.assertEqual(crawler.normalize_brand_name("GAC"), "GAC Group")
+        self.assertEqual(crawler.normalize_brand_name("Trumpchi"),
+                         "GAC Trumpchi")

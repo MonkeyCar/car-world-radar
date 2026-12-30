@@ -72,10 +72,10 @@
    "mono": false,
    "plate": true,
    "brandType": "official_subbrand",
-   "parentBrand": "GAC",
+   "parentBrand": "GAC Group",
    "note": {
-    "en": "Official sub-brand of GAC.",
-    "de": "Offizielle Untermarke von GAC."
+    "en": "Official sub-brand of GAC Group.",
+    "de": "Offizielle Untermarke der GAC Group."
    }
   },
   "Aiways": {
@@ -629,6 +629,28 @@
     "de": "Offizielle Untermarke von Chery."
    }
   },
+  "GAC Group": {
+   "logo": null,
+   "accent": "#004b8d",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Manufacturer group (parent of GAC Trumpchi, Aion and Hyptec).",
+    "de": "Herstellergruppe (Mutter von GAC Trumpchi, Aion und Hyptec)."
+   }
+  },
+  "GAC Trumpchi": {
+   "logo": "assets/logos/trumpchi.svg",
+   "accent": "#004b8d",
+   "mono": false,
+   "brandType": "official_subbrand",
+   "parentBrand": "GAC Group",
+   "note": {
+    "en": "Official sub-brand of GAC Group.",
+    "de": "Offizielle Untermarke der GAC Group."
+   }
+  },
   "GM": {
    "logo": "assets/logos/generalmotors.svg",
    "accent": "#2ea3d8",
@@ -800,10 +822,10 @@
    "accent": "#6c3483",
    "mono": false,
    "brandType": "official_subbrand",
-   "parentBrand": "GAC",
+   "parentBrand": "GAC Group",
    "note": {
-    "en": "Official sub-brand of GAC.",
-    "de": "Offizielle Untermarke von GAC."
+    "en": "Official sub-brand of GAC Group.",
+    "de": "Offizielle Untermarke der GAC Group."
    }
   },
   "Hyundai": {
@@ -1872,17 +1894,6 @@
    "note": {
     "en": "Official performance sub-brand of Toyota.",
     "de": "Offizielle Performance-Untermarke von Toyota."
-   }
-  },
-  "Trumpchi": {
-   "logo": "assets/logos/trumpchi.svg",
-   "accent": "#004b8d",
-   "mono": false,
-   "brandType": "manufacturer",
-   "parentBrand": null,
-   "note": {
-    "en": "Independent manufacturer.",
-    "de": "Eigenständiger Hersteller."
    }
   },
   "Vauxhall": {
