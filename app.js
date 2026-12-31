@@ -554,10 +554,6 @@ function isJustAdded(r, now = new Date()) {
   const added = Date.parse(r.createdAt);
   return !Number.isNaN(added) && added >= today - 6 * day && added <= today;
 }
-function justAddedBadge(r) {
-  return isJustAdded(r)
-    ? `<span class="pill just-added" title="${esc(t("justAdded"))}">✦ ${esc(t("justAdded"))}</span>` : "";
-}
 /* Update/Delay (2026-12-28): crawler-only updatedAt/updateKind, 7-day
    expiry like just-added; just-added wins (already new). */
 function updateKind(r, now = new Date()) {
@@ -569,16 +565,18 @@ function updateKind(r, now = new Date()) {
   return !Number.isNaN(at) && at >= today - 6 * day && at <= today
     ? r.updateKind : null;
 }
-function updateBadge(r) {
+/* Card corner marker (Timo, 2026-12-31): one marker top-left, never
+   two. Just-added (last 7 days) = pulsing purple dot only, no label.
+   Otherwise an update/delay within the last 7 days (same window as
+   the News tab) = filled corner badge in the News colour (blue /
+   orange). Just-added wins over update/delay, matching News. */
+function cardMarker(r) {
+  if (isJustAdded(r))
+    return `<span class="just-added-dot" role="img" aria-label="${esc(t("justAdded"))}" title="${esc(t("justAdded"))}"></span>`;
   const kind = updateKind(r);
   if (!kind) return "";
   const label = kind === "delay" ? t("delayed") : t("updated");
-  return `<span class="pill ${kind === "delay" ? "delayed" : "updated"}" title="${esc(label)}">${kind === "delay" ? "◷" : "↻"} ${esc(label)}</span>`;
-}
-function cardDot(r) {
-  if (isJustAdded(r)) return `<span class="just-added-dot" aria-hidden="true"></span>`;
-  const kind = updateKind(r);
-  return kind ? `<span class="just-added-dot ${kind === "delay" ? "delayed" : "updated"}" aria-hidden="true"></span>` : "";
+  return `<span class="corner-badge ${kind === "delay" ? "delayed" : "updated"}" title="${esc(label)}">${kind === "delay" ? "◷" : "↻"} ${esc(label)}</span>`;
 }
 function filtered(scope = "current") {
   return state.releases.filter((r) => {
@@ -623,12 +621,12 @@ function followingTag(r) {
 }
 function cardHtml(r) {
   const det = r.details || {};
-  return `<button type="button" class="release-card${isJustAdded(r) ? " is-just-added" : ""}" id="release-${esc(r.id)}" data-release-id="${esc(r.id)}">${cardDot(r)}
+  return `<button type="button" class="release-card${isJustAdded(r) ? " is-just-added" : ""}" id="release-${esc(r.id)}" data-release-id="${esc(r.id)}">${cardMarker(r)}
       ${thumbHtml(r)}
       <span class="card-body">
         ${brandRow(r)}
         <span class="card-model">${esc(r.model)}</span>
-        <span class="card-meta">${followingTag(r)}${justAddedBadge(r)}${updateBadge(r)}${kindBadge(r)}${phaseBadge(r)}${variantBadge(r)}${confidenceBadge(r)}${det.vehicleType ? `<span class="pill">${esc(vehicleTypeLabel(det.vehicleType))}</span>` : ""}${det.drivetrain ? `<span class="pill">${esc(drivetrainLabel(det.drivetrain, true))}</span>` : ""}${det.seats ? `<span class="pill">${esc(det.seats)} ${esc(t("seatUnit"))}</span>` : ""}${det.powerPs ? `<span class="pill">${esc(fmtNum(det.powerPs))} PS</span>` : ""}${r.isDemo ? `<span class="pill">${esc(t("demoData"))}</span>` : ""}</span>
+        <span class="card-meta">${followingTag(r)}${kindBadge(r)}${phaseBadge(r)}${variantBadge(r)}${confidenceBadge(r)}${det.vehicleType ? `<span class="pill">${esc(vehicleTypeLabel(det.vehicleType))}</span>` : ""}${det.drivetrain ? `<span class="pill">${esc(drivetrainLabel(det.drivetrain, true))}</span>` : ""}${det.seats ? `<span class="pill">${esc(det.seats)} ${esc(t("seatUnit"))}</span>` : ""}${det.powerPs ? `<span class="pill">${esc(fmtNum(det.powerPs))} PS</span>` : ""}${r.isDemo ? `<span class="pill">${esc(t("demoData"))}</span>` : ""}</span>
       </span></button>`;
 }
 const byReleaseAsc = (a, b) =>
@@ -831,8 +829,13 @@ function newsSections(now = new Date()) {
 
 /* App news (2026-12-30): what's new in the app itself, in plain
    words for normal users. Newest first; add new entries at the top.
-   The section badge shows the latest entry's date, not a count. */
+   Only the most recent day that actually had feature changes is
+   shown (Timo, 2026-12-31), not the whole history. The section
+   badge shows that day's date, not a count. */
 const APP_NEWS = [
+  {date: "2026-12-31",
+   en: {title: "Calmer list, clearer markers", text: "New cars in the list now only carry a small purple dot in the corner instead of a label. If a car was updated or its launch was delayed, a blue or orange badge sits in that corner for a week. And this App news list now only shows the latest day with changes, instead of everything ever."},
+   de: {title: "Ruhigere Liste, klarere Markierungen", text: "Neue Autos in der Liste haben jetzt nur noch einen kleinen lila Punkt in der Ecke statt eines Labels. Wurde ein Auto aktualisiert oder sein Start verschoben, sitzt dort eine Woche lang ein blaues oder oranges Abzeichen. Und diese App-News zeigen jetzt nur noch den letzten Tag mit Änderungen statt allem, was je war."}},
   {date: "2026-12-31",
    en: {title: "Tell us what is wrong", text: "Found a wrong date, a missing car or something that looks broken? There is now a feedback address in Settings — just tap it and write us a short email. Sharing Car Radar also looks nicer now when you send the link to friends."},
    de: {title: "Sag uns, was nicht stimmt", text: "Falsches Datum, fehlendes Auto oder etwas sieht kaputt aus? In den Einstellungen gibt es jetzt eine Feedback-Adresse – einfach antippen und uns eine kurze E-Mail schreiben. Und wenn du den Car-Radar-Link an Freunde schickst, sieht die Vorschau jetzt auch schöner aus."}},
@@ -864,10 +867,11 @@ const APP_NEWS = [
 function appNewsHtml() {
   const key = "newsApp";
   const collapsed = state.newsCollapsed.has(key);
-  const latest = APP_NEWS[0] ? parseDate(APP_NEWS[0].date) : null;
+  const latestDay = APP_NEWS.reduce((max, n) => n.date > max ? n.date : max, "");
+  const latest = latestDay ? parseDate(latestDay) : null;
   const badge = latest ? latest.toLocaleDateString(state.lang === "de" ? "de-DE" : "en-GB",
     {day: "numeric", month: "short", year: "numeric"}) : "";
-  const items = APP_NEWS.map((n) => {
+  const items = APP_NEWS.filter((n) => n.date === latestDay).map((n) => {
     const loc = n[state.lang] || n.en;
     const when = parseDate(n.date).toLocaleDateString(state.lang === "de" ? "de-DE" : "en-GB",
       {day: "numeric", month: "long", year: "numeric"});
@@ -1148,12 +1152,12 @@ function renderArchive() {
       lastKey = key;
     }
     const det = r.details || {};
-    html += `<button type="button" class="release-card${isJustAdded(r) ? " is-just-added" : ""}" id="release-${esc(r.id)}" data-release-id="${esc(r.id)}">${cardDot(r)}
+    html += `<button type="button" class="release-card${isJustAdded(r) ? " is-just-added" : ""}" id="release-${esc(r.id)}" data-release-id="${esc(r.id)}">${cardMarker(r)}
       ${thumbHtml(r)}
       <span class="card-body">
         ${brandRow(r)}
         <span class="card-model">${esc(r.model)}</span>
-        <span class="card-meta">${justAddedBadge(r)}${updateBadge(r)}${kindBadge(r)}${phaseBadge(r)}${variantBadge(r)}${confidenceBadge(r)}${det.vehicleType ? `<span class="pill">${esc(vehicleTypeLabel(det.vehicleType))}</span>` : ""}${det.drivetrain ? `<span class="pill">${esc(drivetrainLabel(det.drivetrain, true))}</span>` : ""}${det.seats ? `<span class="pill">${esc(det.seats)} ${esc(t("seatUnit"))}</span>` : ""}${det.powerPs ? `<span class="pill">${esc(fmtNum(det.powerPs))} PS</span>` : ""}</span>
+        <span class="card-meta">${kindBadge(r)}${phaseBadge(r)}${variantBadge(r)}${confidenceBadge(r)}${det.vehicleType ? `<span class="pill">${esc(vehicleTypeLabel(det.vehicleType))}</span>` : ""}${det.drivetrain ? `<span class="pill">${esc(drivetrainLabel(det.drivetrain, true))}</span>` : ""}${det.seats ? `<span class="pill">${esc(det.seats)} ${esc(t("seatUnit"))}</span>` : ""}${det.powerPs ? `<span class="pill">${esc(fmtNum(det.powerPs))} PS</span>` : ""}</span>
       </span></button>`;
   }
   list.innerHTML = html + "</div>";

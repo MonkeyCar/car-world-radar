@@ -315,16 +315,14 @@ button.archive-intro{margin:0;color:var(--muted);font-size:.88rem;min-width:0}
   animation:just-added-pulse 1.8s ease-in-out infinite;z-index:2}
 @keyframes just-added-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.75}}
 @media (prefers-reduced-motion:reduce){.just-added-dot{animation:none}}
-.pill.just-added{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 65%,transparent);
-  background:color-mix(in srgb,var(--accent) 14%,transparent);font-weight:800}
-/* Update (blue) / Delay (orange) badges, calmer than just-added purple;
-   same category colours as the News count badges. */
-.pill.updated{color:var(--c-update);border-color:color-mix(in srgb,var(--c-update) 60%,transparent);
-  background:color-mix(in srgb,var(--c-update) 12%,transparent);font-weight:800}
-.pill.delayed{color:var(--c-delay);border-color:color-mix(in srgb,var(--c-delay) 60%,transparent);
-  background:color-mix(in srgb,var(--c-delay) 12%,transparent);font-weight:800}
-.just-added-dot.updated{background:var(--c-update);box-shadow:0 0 0 3px color-mix(in srgb,var(--c-update) 28%,transparent)}
-.just-added-dot.delayed{background:var(--c-delay);box-shadow:0 0 0 3px color-mix(in srgb,var(--c-delay) 28%,transparent)}
+/* Update (blue) / Delay (orange) corner badge (2026-12-31): filled,
+   same category colours as the News count badges, top-left corner of
+   the card where the just-added dot sits for new entries. */
+.corner-badge{position:absolute;top:8px;left:8px;z-index:2;display:inline-flex;align-items:center;gap:4px;
+  border-radius:999px;padding:3px 9px;font-size:.72rem;font-weight:800;line-height:1.35;white-space:nowrap;
+  box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.corner-badge.updated{background:var(--c-update);color:var(--on-update)}
+.corner-badge.delayed{background:var(--c-delay);color:var(--on-delay)}
 .cal-nav button:disabled{opacity:.35;cursor:default}
 
 .header-icon-btn svg{display:block;flex:none}
