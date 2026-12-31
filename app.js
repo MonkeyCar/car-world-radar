@@ -11,7 +11,7 @@ const I18N = {
     appearance:"Appearance",dark:"Dark",light:"Light",themeAuto:"Auto",themeDay:"Day",themeNight:"Night",themeAutoHint:"Auto follows your device\u2019s day/night setting.",region:"Home market / region",worldwide:"Worldwide",europe:"Europe",china:"China",northAmerica:"North America",asiaOther:"Asia (other)",
     regionHint:"Placeholder for now — later this can prioritise launches in your market and local pricing.",
     notifications:"Release notifications",notificationsHint:"Coming later: reminders for favourite brands/models (needs the native app or web push).",
-    about:"About & data sources",aboutText:"Car Radar collects upcoming release dates server-side from official OEM press portals and automotive news sources worldwide. This app only displays the collected data — no searching or AI runs on your device. Every real entry links back to its source.",
+    about:"About & data sources",feedback:"Feedback",feedbackHint:"Spotted a wrong date, a missing model or a bug? Tell us — every hint helps make Car Radar better.",feedbackSubject:"Car Radar feedback",aboutText:"Car Radar collects upcoming release dates server-side from official OEM press portals and automotive news sources worldwide. This app only displays the collected data — no searching or AI runs on your device. Every real entry links back to its source.",
     calHint:"Tap a highlighted day to jump to its release in the Timeline. Releases without an exact day are listed under the calendar for their period.",
     kindNew:"NEW",kindShow:"Concept car",kindWorld:"World premiere",kindMarket:"Market premiere",kindShowcar:"Concept car — not buyable directly",periodReleases:"Period releases",dateTba:"Date TBA",announcedTba:"Announced · date TBA",
     phasePremiere:"Premiere",phaseLaunch:"Launch",phaseDeliveries:"Deliveries",eventPremiere:"Premiere",
@@ -34,7 +34,7 @@ const I18N = {
     appearance:"Erscheinungsbild",dark:"Dunkel",light:"Hell",themeAuto:"Auto",themeDay:"Tag",themeNight:"Nacht",themeAutoHint:"Auto folgt der Tag-/Nacht-Einstellung deines Geräts.",region:"Heimatmarkt / Region",worldwide:"Weltweit",europe:"Europa",china:"China",northAmerica:"Nordamerika",asiaOther:"Asien (sonstige)",
     regionHint:"Noch ein Platzhalter — später können damit Launches in deinem Markt und lokale Preise priorisiert werden.",
     notifications:"Release-Benachrichtigungen",notificationsHint:"Kommt später: Erinnerungen für Lieblingsmarken/-modelle (braucht die native App oder Web-Push).",
-    about:"Über & Datenquellen",aboutText:"Car Radar sammelt kommende Release-Termine serverseitig aus offiziellen OEM-Presseportalen und Auto-News-Quellen weltweit. Diese App zeigt nur die gesammelten Daten an — auf deinem Gerät läuft keine Suche und keine KI. Jeder echte Eintrag verlinkt auf seine Quelle.",
+    about:"Über & Datenquellen",feedback:"Feedback",feedbackHint:"Falsches Datum, fehlendes Modell oder ein Fehler entdeckt? Schreib uns – jeder Hinweis macht Car Radar besser.",feedbackSubject:"Car Radar Feedback",aboutText:"Car Radar sammelt kommende Release-Termine serverseitig aus offiziellen OEM-Presseportalen und Auto-News-Quellen weltweit. Diese App zeigt nur die gesammelten Daten an — auf deinem Gerät läuft keine Suche und keine KI. Jeder echte Eintrag verlinkt auf seine Quelle.",
     calHint:"Tippe auf einen hervorgehobenen Tag, um zum Release in der Timeline zu springen. Releases ohne exakten Tag stehen unter dem Kalender für ihren Zeitraum.",
     kindNew:"NEU",kindShow:"Konzeptauto",kindWorld:"Weltpremiere",kindMarket:"Marktpremiere",kindShowcar:"Konzeptauto — nicht direkt käuflich",periodReleases:"Zeitraum-Releases",dateTba:"Termin offen",announcedTba:"Angekündigt · Termin offen",
     phasePremiere:"Premiere",phaseLaunch:"Marktstart",phaseDeliveries:"Auslieferung",eventPremiere:"Premiere",
@@ -834,6 +834,9 @@ function newsSections(now = new Date()) {
    The section badge shows the latest entry's date, not a count. */
 const APP_NEWS = [
   {date: "2026-12-31",
+   en: {title: "Tell us what is wrong", text: "Found a wrong date, a missing car or something that looks broken? There is now a feedback address in Settings — just tap it and write us a short email. Sharing Car Radar also looks nicer now when you send the link to friends."},
+   de: {title: "Sag uns, was nicht stimmt", text: "Falsches Datum, fehlendes Auto oder etwas sieht kaputt aus? In den Einstellungen gibt es jetzt eine Feedback-Adresse – einfach antippen und uns eine kurze E-Mail schreiben. Und wenn du den Car-Radar-Link an Freunde schickst, sieht die Vorschau jetzt auch schöner aus."}},
+  {date: "2026-12-31",
    en: {title: "Anonymous visitor statistics", text: "Car Radar now counts anonymously how many people visit, so we can see whether the app is used and make it better. No cookies, no profiles, and your favourites and settings still never leave your phone. Details are in the privacy notice in Settings."},
    de: {title: "Anonyme Besucherstatistik", text: "Car Radar zählt jetzt anonym mit, wie viele Menschen die App besuchen, damit wir sehen, ob sie genutzt wird, und sie besser machen können. Keine Cookies, keine Profile – und deine Favoriten und Einstellungen verlassen dein Handy weiterhin nie. Details stehen in der Datenschutzerklärung in den Einstellungen."}},
   {date: "2026-12-31",
@@ -1403,6 +1406,7 @@ function applyI18n() {
   document.documentElement.lang = state.lang;
   document.querySelectorAll("[data-i18n]").forEach((el) => { const v = t(el.dataset.i18n); if (v) el.textContent = v; });
   document.querySelectorAll("[data-legal-lang]").forEach((el) => { el.hidden = el.dataset.legalLang !== state.lang; });
+  const fb = $("feedbackLink"); if (fb) fb.href = "mailto:carradar@mail.de?subject=" + encodeURIComponent(t("feedbackSubject"));
   $("settingLanguage").value = state.lang;
   $("settingCurrency").value = state.currency;
   updateRatesMeta();

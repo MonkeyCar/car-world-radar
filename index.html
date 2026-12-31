@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Car Radar — Upcoming Car Releases Worldwide</title>
 <meta name="description" content="Worldwide upcoming car releases, premieres and launch dates — from Europe, China, Japan, Korea, the US and beyond.">
+<link rel="canonical" href="https://monkeycar.github.io/car-world-radar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Car Radar">
+<meta property="og:title" content="Car Radar — Upcoming Car Releases Worldwide">
+<meta property="og:description" content="Worldwide upcoming car releases, premieres and launch dates — from Europe, China, Japan, Korea, the US and beyond.">
+<meta property="og:url" content="https://monkeycar.github.io/car-world-radar/">
+<meta property="og:image" content="https://monkeycar.github.io/car-world-radar/assets/logo.svg">
+<meta property="og:image:alt" content="Car Radar logo: a globe with a car orbiting it">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Car Radar — Upcoming Car Releases Worldwide">
+<meta name="twitter:description" content="Worldwide upcoming car releases, premieres and launch dates — from Europe, China, Japan, Korea, the US and beyond.">
+<meta name="twitter:image" content="https://monkeycar.github.io/car-world-radar/assets/logo.svg">
+<meta name="robots" content="index,follow">
 <meta name="theme-color" content="#17171c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
@@ -13,7 +26,7 @@
 (function(){try{var t=localStorage.getItem("cwr-theme");if(t!=="auto"&&t!=="dark"&&t!=="light")t="auto";
 var eff=t==="auto"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t;
 document.documentElement.dataset.theme=eff;}catch(e){}})();</script>
-<link rel="stylesheet" href="styles.css?v=52">
+<link rel="stylesheet" href="styles.css?v=53">
 <!-- Umami Cloud: cookieless, aggregated visitor statistics; only counts on the live domain. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="5e17965c-0409-448c-8a1d-8c2511979a9c" data-domains="monkeycar.github.io"></script>
 </head>
@@ -180,6 +193,11 @@ document.documentElement.dataset.theme=eff;}catch(e){}})();</script>
       <p class="hint" data-i18n="aboutText">Car Radar collects upcoming release dates server-side from official OEM press portals and automotive news sources worldwide. This app only displays the collected data — no searching or AI runs on your device. Every real entry links back to its source.</p>
       <p class="hint" id="dataMeta"></p>
     </div>
+    <div class="setting-card">
+      <h3 data-i18n="feedback">Feedback</h3>
+      <p class="hint" data-i18n="feedbackHint">Spotted a wrong date, a missing model or a bug? Tell us — every hint helps make Car Radar better.</p>
+      <p class="hint"><a id="feedbackLink" href="mailto:carradar@mail.de?subject=Car%20Radar%20feedback">carradar@mail.de</a></p>
+    </div>
     <div class="setting-card legal-card">
       <div data-legal-lang="de" lang="de" hidden>
       <details>
@@ -283,6 +301,6 @@ document.documentElement.dataset.theme=eff;}catch(e){}})();</script>
   <button type="button" class="tab" data-tab="archive"><span class="tab-icon" aria-hidden="true">◷</span><span data-i18n="archive">Archive</span></button>
 </nav>
 
-<script src="app.js?v=52"></script>
+<script src="app.js?v=53"></script>
 </body>
 </html>
