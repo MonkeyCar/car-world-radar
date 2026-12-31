@@ -834,6 +834,9 @@ function newsSections(now = new Date()) {
    The section badge shows the latest entry's date, not a count. */
 const APP_NEWS = [
   {date: "2026-12-31",
+   en: {title: "Anonymous visitor statistics", text: "Car Radar now counts anonymously how many people visit, so we can see whether the app is used and make it better. No cookies, no profiles, and your favourites and settings still never leave your phone. Details are in the privacy notice in Settings."},
+   de: {title: "Anonyme Besucherstatistik", text: "Car Radar zählt jetzt anonym mit, wie viele Menschen die App besuchen, damit wir sehen, ob sie genutzt wird, und sie besser machen können. Keine Cookies, keine Profile – und deine Favoriten und Einstellungen verlassen dein Handy weiterhin nie. Details stehen in der Datenschutzerklärung in den Einstellungen."}},
+  {date: "2026-12-31",
    en: {title: "Honest placeholder photos", text: "Sometimes only a photo of the previous model or the concept car exists so far. Those pictures are now labelled as placeholder images, so you can see at a glance that the real car may look different."},
    de: {title: "Ehrliche Platzhalterbilder", text: "Manchmal gibt es bisher nur ein Foto vom Vorgängermodell oder vom Konzeptauto. Solche Bilder sind jetzt als Platzhalterbild gekennzeichnet, damit du auf einen Blick siehst, dass das echte Auto anders aussehen kann."}},
   {date: "2026-12-30",
