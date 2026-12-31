@@ -856,8 +856,8 @@ def _photo_wrong_generation(entry: dict,
     checks (all entries, Timo 2026-12-28; facelift entries keep
     the stricter pre-facelift rejection). Filename-only here —
     caption/category evidence is re-checked by the resolver when
-    it re-resolves the entry, and the photo is only dropped when
-    nothing with positive evidence is found."""
+    it re-resolves the entry. The existing photo is only ever
+    replaced by a better find, never nulled out (2026-12-31)."""
     chosen = _wikimedia_photo_url(entry, url)
     if not chosen:
         return False
@@ -1374,29 +1374,20 @@ def backfill_press_photos(releases: list[dict], sources: list[dict],
             found = (resolver_fn or resolve_entry_photo)(entry, sources)
             if found:
                 image, credit, brand = found
-        if not image and _photo_wrong_generation(
-                entry, entry.get("imageOriginalUrl")
-                or entry.get("imageUrl")):
-            # Wrong generation / no year evidence and nothing
-            # better found: logo beats showing the predecessor
-            # (Timo 2026-12-28).
-            entry["imageUrl"] = None
-            entry["imageSource"] = None
-            entry["imageCreditUrl"] = None
-            entry["imageOriginalUrl"] = None
-            updated += 1
-            continue
+        # Nothing better found: keep the existing photo references,
+        # never null them out (night crawl 2026-12-31 reset Cupra
+        # Raval / Leapmotor Lafa 5 / Tesla Cybercab / AITO M7 to
+        # null although their image files exist in the repo). A
+        # wrong-generation/suspect photo stays a re-resolve
+        # candidate via the todo filter above until a better one
+        # is actually found.
         if image and image == entry.get("imageOriginalUrl"):
             image = None  # same suspect motif re-found: keep, no churn
         if image and image != entry.get("imageUrl"):
-            # Crawler-added photo on an existing entry = Update badge
-            # (not on the day it was just added).
-            today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-            if entry.get("createdAt") != today:
-                entry["updatedAt"] = today
-                entry.setdefault("updateKind", "update")
-                if entry.get("updateKind") != "delay":
-                    entry["updateKind"] = "update"
+            # A pure photo change is not a content update: no
+            # Update badge / updatedAt stamp (a photo swap on the
+            # Mercedes-AMG GT 53 created a false update date
+            # 2026-12-31).
             entry["imageUrl"] = image
             entry["imageSource"] = brand or entry.get("brand")
             entry["imageCreditUrl"] = credit
@@ -2452,6 +2443,10 @@ def normalize_brand_name(brand: str | None) -> str:
 # the parent leads, and dedupe canonicalises them either way.
 _SUB_BRAND_PARENTS = {"Denza": "BYD", "Fangchengbao": "BYD",
                       "Yangwang": "BYD", "Firefly": "NIO", "Onvo": "NIO",
+                      # "Geely's Lynk & Co to launch ..." is a Lynk & Co
+                      # entry, not generic Geely (night crawl
+                      # 2026-12-31); registry: official Geely sub-brand.
+                      "Lynk & Co": "Geely",
                       "ORA": "Great Wall",
                       "BMW Alpina": "BMW", "Freelander": "Chery",
                       "Tank": "Great Wall", "Mini": "BMW",
@@ -2483,6 +2478,11 @@ _SUB_BRAND_PATTERNS = {
     "Yangwang": re.compile(r"\bYangwang\s+(?=[A-Za-z0-9])|仰望\s*(?=[A-Za-z0-9])"),
     "Firefly": re.compile(r"\bFirefly\s+(?=[A-Za-z0-9])|萤火虫\s*(?=[A-Za-z0-9])"),
     "Onvo": re.compile(r"\bOnvo\s+(?=[A-Za-z0-9])|乐道\s*(?=[A-Za-z0-9])"),
+    # Unnamed model counts too: "Geely's Lynk & Co to launch its
+    # first battery-swap model in 2027" (2026-12-31) — the word
+    # after the sub-brand is the launch clause, not a model code.
+    "Lynk & Co": re.compile(r"\bLynk\s*&\s*Co\s+(?=[A-Za-z0-9])|"
+                            r"领克\s*(?=[A-Za-z0-9])"),
     "ORA": re.compile(r"(?<![A-Za-z0-9])ORA\s+(?=\d)|欧拉\s*(?=[A-Za-z0-9])"),
     "BMW Alpina": re.compile(r"\bALPINA\s+(?=[A-Z0-9])", re.IGNORECASE),
     "Freelander": re.compile(r"\bFreelander\s+(?=\d)|神行者\s*(?=\d)"),
@@ -3046,6 +3046,17 @@ def _clean_model(model: str, brand: str = "") -> str:
     s = re.split(r"\s+and\s+", s, flags=re.IGNORECASE)[0]  # "Silverado and GMC"
     if s.lower() in {"racing", "strategic", "bespoke strategic"}:
         return ""
+    if re.match(r"\S+['’]s\s", s):
+        return ""  # possessive-led fragment ("Geely's Lynk & Co" was
+        # the model of an unnamed Lynk & Co, night crawl 2026-12-31)
+    canonical = normalize_brand_name(brand)
+    if canonical and canonical.lower() not in _KEEP_BRAND_PREFIX \
+            and re.search(r"(?<![A-Za-z0-9])" + re.escape(canonical)
+                          + r"(?![A-Za-z0-9])", s, re.IGNORECASE):
+        return ""  # the brand itself is not the model ("Lynk & Co"
+        # as model of a Lynk & Co entry; word boundaries keep codes
+        # like MG4 for brand MG); keep-prefix sub-brands
+        # (Denza Z, ORA 5) are exempt
     if _NATIVE_RE.search(s) and brand and \
             normalize_brand_name(brand).lower() in s.lower():
         return ""  # "东风Honda" is the JV name, not a model
@@ -4862,7 +4873,9 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
                 # 2026-12-28): keep as "Unknown model", never invent a
                 # name from the headline fragment (Timo).
                 unnamed_announced = bool(re.search(
-                    r"\b(?:two|2|new|unnamed|yet unnamed)\b[^.]{0,40}"
+                    # "first battery-swap model" (Lynk & Co,
+                    # 2026-12-31) is an unnamed announcement too.
+                    r"\b(?:two|2|new|first|unnamed|yet unnamed)\b[^.]{0,40}"
                     r"\b(?:models?|sedan|suv|hatchback|estate)\b",
                     item["title"].lower())) and bool(
                     show_premiere(item["title"])
@@ -5142,6 +5155,40 @@ def _entry_sources(entry: dict) -> list[dict]:
     return [dict(s) for s in sources if s]
 
 
+# Query params that identify the feed/campaign, not the article. The
+# same CnEVPost article arrived via two brand feeds with different
+# ?ref= values and counted as a "second source", promoting a
+# score-60 entry out of quarantine (night crawl 2026-12-31).
+_TRACKING_PARAMS = {"ref", "fbclid", "gclid", "dclid", "msclkid",
+                    "mc_cid", "mc_eid", "igshid", "_ga", "output"}
+
+
+def _canonical_source_url(url: str | None) -> str:
+    """Article identity for source counting/dedupe: scheme/host
+    lowercased (www. dropped), fragment and tracking params
+    (ref/utm_*/click ids) stripped, remaining params sorted,
+    trailing slash dropped. Non-URL values pass through stripped."""
+    raw = (url or "").strip()
+    if not raw:
+        return ""
+    parts = urllib.parse.urlparse(raw)
+    if not parts.netloc:
+        return raw
+    host = parts.hostname or ""
+    if host.startswith("www."):
+        host = host[4:]
+    if parts.port:
+        host = f"{host}:{parts.port}"
+    query = urllib.parse.urlencode(sorted(
+        (k, v) for k, v in urllib.parse.parse_qsl(
+            parts.query, keep_blank_values=True)
+        if k.lower() not in _TRACKING_PARAMS
+        and not k.lower().startswith("utm_")))
+    path = parts.path.rstrip("/") or "/"
+    return urllib.parse.urlunparse(
+        (parts.scheme.lower() or "https", host, path, "", query, ""))
+
+
 _CONFIDENCE_RANK = {None: 0, "rumour": 1, "likely": 2, "confirmed": 3}
 _PRECISION_RANK = {"day": 6, "month": 5, "quarter": 4, "season": 3,
                    "part_of_year": 3, "half": 2, "year": 1}
@@ -5153,12 +5200,17 @@ def _merge_pair(primary: dict, other: dict) -> dict:
     id/source stay stable for links and the blocklist. Brand/model adopt
     the cleaner twin (Denza over BYD for a Denza Z, a clean model over a
     headline fragment) so merging also repairs legacy entries."""
-    seen = {(s.get("name"), s.get("url")) for s in _entry_sources(primary)}
+    # Same article via two feeds (only ?ref= differs) is one source,
+    # not two (2026-12-31): dedupe on the canonical article URL.
+    def source_key(s):
+        return _canonical_source_url(s.get("url")) \
+            or f"name:{s.get('name')}"
+    seen = {source_key(s) for s in _entry_sources(primary)}
     sources = _entry_sources(primary)
     for source in _entry_sources(other):
-        if (source.get("name"), source.get("url")) not in seen:
+        if source_key(source) not in seen:
             sources.append(source)
-            seen.add((source.get("name"), source.get("url")))
+            seen.add(source_key(source))
     if sources:
         primary["sources"] = sources
         primary["source"] = sources[0]  # singular field kept for compat
@@ -5288,7 +5340,10 @@ def _is_delay(old: dict | None, new: dict | None) -> bool:
         return False
 
 
-_UPDATE_FIELDS = ("releaseDate", "imageUrl", "description", "details",
+# Image fields deliberately excluded: a pure photo change/swap is
+# not a content update and must not stamp an Update badge or a
+# false updatedAt date (Mercedes-AMG GT 53, 2026-12-31).
+_UPDATE_FIELDS = ("releaseDate", "description", "details",
                   "model", "confidence", "eventName", "releaseKind",
                   "market", "eventPhase", "variantKind")
 
@@ -5459,7 +5514,10 @@ def gate_violations(entry: dict, sources: list[dict] | None = None,
 # grandfathered and never demoted.
 
 def _entry_source_urls(entry: dict) -> set[str]:
-    return {s.get("url") for s in _entry_sources(entry) if s.get("url")}
+    """Canonical article URLs (tracking params stripped), so the
+    same article via two feeds never counts as a second source."""
+    return {_canonical_source_url(s.get("url"))
+            for s in _entry_sources(entry) if s.get("url")}
 
 
 def _quarantine_wrap(entry: dict, reason: str, today: str) -> dict:

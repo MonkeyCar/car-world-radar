@@ -2630,6 +2630,21 @@ class TestUpdateDelayBadges(unittest.TestCase):
              self.entry("crawl-b", start="2027-05-01", end="2027-05-31")])
         self.assertNotIn("updatedAt", deduped[0])
 
+    def test_photo_only_change_no_badge(self):
+        # A pure photo fill/swap is not a content update
+        # (Mercedes-AMG GT 53 false update date, 2026-12-31).
+        kept = self.merge(
+            self.entry("crawl-a", imageUrl=None, imageSource=None,
+                       imageCreditUrl=None, imageOriginalUrl=None),
+            self.entry("crawl-b",
+                       imageUrl="assets/photos/crawl-b.jpg",
+                       imageSource="BYD",
+                       imageCreditUrl="https://example.com/b",
+                       imageOriginalUrl="https://cdn.example/b.jpg"))
+        self.assertEqual(kept["imageUrl"], "assets/photos/crawl-b.jpg")
+        self.assertNotIn("updatedAt", kept)
+        self.assertNotIn("updateKind", kept)
+
     def test_is_delay_precision_edges(self):
         d = lambda s, e, p="month": {"start": s, "end": e, "precision": p}
         self.assertTrue(crawler._is_delay(d("2027-02-01", "2027-02-28"),
@@ -3690,6 +3705,43 @@ class TestQuarantine20261231(unittest.TestCase):
         self.assertEqual(publish, [])
         self.assertEqual([e["id"] for e in pending], ["crawl-first"])
 
+    def test_same_article_ref_params_not_second_source(self):
+        # Night crawl 2026-12-31: the same CnEVPost article via two
+        # brand feeds (?ref=rss_geely vs another ref) promoted a
+        # score-60 entry out of quarantine as a "second source".
+        held = crawler._quarantine_wrap(
+            self.entry(
+                "crawl-first", score=60,
+                source_url="https://cnevpost.com/2026/12/31/lynk/"
+                           "?ref=rss_geely"),
+            "below-publish-score", "2026-12-31")
+        publish, pending, funnel = crawler.partition_new_entries(
+            [self.entry(
+                "crawl-again", score=60,
+                source_url="https://www.cnevpost.com/2026/12/31/lynk"
+                           "?ref=rss_all&utm_source=feed")],
+            [], [held], set(), today="2027-01-01")
+        self.assertEqual(publish, [])
+        self.assertEqual([e["id"] for e in pending], ["crawl-first"])
+        self.assertEqual(funnel["promotedSecondSource"], 0)
+        # Same crawl, both twins held: still one article, one entry.
+        publish, pending, funnel = crawler.partition_new_entries(
+            [self.entry("crawl-a", score=60,
+                        source_url="https://cnevpost.com/x?ref=rss_geely"),
+             self.entry("crawl-b", score=60,
+                        source_url="https://cnevpost.com/x?ref=rss_all")],
+            [], [], set(), today="2026-12-31")
+        self.assertEqual(publish, [])
+        self.assertEqual([e["id"] for e in pending], ["crawl-a"])
+        self.assertEqual(funnel["promotedSecondSource"], 0)
+        # A genuinely different article still promotes.
+        publish, pending, funnel = crawler.partition_new_entries(
+            [self.entry("crawl-other", score=60,
+                        source_url="https://cnevpost.com/other-story")],
+            [], [held], set(), today="2027-01-01")
+        self.assertEqual(funnel["promotedSecondSource"], 1)
+        self.assertEqual(pending, [])
+
     def test_promote_and_reject_are_data_only(self):
         held = crawler._quarantine_wrap(
             self.entry("crawl-held", score=55),
@@ -3727,3 +3779,98 @@ class TestQuarantine20261231(unittest.TestCase):
         self.assertFalse(live_ids & set(pending_ids))
         for entry in quarantine["entries"]:
             self.assertIn("quarantine", entry)
+
+
+class TestNightCrawl20261231(unittest.TestCase):
+    """Night-crawl audit 2026-12-31: photo references nulled although
+    the image files exist, photo swap stamped a false update date,
+    and "Geely's Lynk & Co ..." filed as Geely / model "Lynk & Co" /
+    Date TBA instead of Lynk & Co / Unknown model / 2027."""
+
+    def test_backfill_never_nulls_existing_photo(self):
+        entry = {
+            "id": "crawl-raval", "brand": "Cupra", "model": "Raval",
+            "isDemo": False, "createdAt": "2026-12-20",
+            "releaseDate": {"start": "2027-03-01"},
+            "imageUrl": "assets/photos/crawl-raval.jpg",
+            "imageSource": "Wikimedia Commons",
+            "imageCreditUrl": "https://commons.wikimedia.org/wiki/"
+                              "File:2024_Cupra_Raval.jpg",
+            "imageOriginalUrl": "https://upload.wikimedia.org/"
+                                "2024_Cupra_Raval.jpg",
+            "source": {"name": "Outlet",
+                       "url": "https://news.example/raval"},
+            "sources": [{"name": "Outlet",
+                         "url": "https://news.example/raval"}]}
+        before = dict(entry)
+        n = crawler.backfill_press_photos(
+            [entry], [], og_image_fn=lambda s, i: None,
+            adapter_items_fn=lambda s: [],
+            resolver_fn=lambda e, s: None)
+        self.assertEqual(n, 0)
+        self.assertEqual(entry, before)  # references kept, no stamp
+
+    def test_backfill_photo_fill_no_update_badge(self):
+        entry = {
+            "id": "crawl-gt53", "brand": "Mercedes-AMG",
+            "model": "GT 53", "isDemo": False,
+            "createdAt": "2026-12-20",
+            "releaseDate": {"start": "2027-03-01"},
+            "imageUrl": None, "imageSource": None,
+            "imageCreditUrl": None, "imageOriginalUrl": None,
+            "source": {"name": "Outlet",
+                       "url": "https://news.example/gt53"},
+            "sources": [{"name": "Outlet",
+                         "url": "https://news.example/gt53"}]}
+        n = crawler.backfill_press_photos(
+            [entry], [], og_image_fn=lambda s, i: None,
+            adapter_items_fn=lambda s: [],
+            resolver_fn=lambda e, s: (
+                "https://cdn.example/gt53.jpg",
+                "https://news.example/gt53", "Mercedes-AMG"))
+        self.assertEqual(n, 1)
+        self.assertEqual(entry["imageUrl"],
+                         "https://cdn.example/gt53.jpg")
+        self.assertNotIn("updatedAt", entry)
+        self.assertNotIn("updateKind", entry)
+
+    def test_geely_possessive_lynk_unnamed_2027(self):
+        sources = [{"brand": b, "country": "China", "type": "oem"}
+                   for b in ("Geely", "Lynk & Co")]
+        title = ("Geely's Lynk & Co to launch first battery-swap "
+                 "model in 2027")
+        self.assertEqual(crawler.detect_brand(title, sources),
+                         ("Lynk & Co", "China"))
+        self.assertEqual(crawler.model_from_title(title, "Lynk & Co"),
+                         "")
+        self.assertEqual(
+            crawler._clean_model("Geely's Lynk & Co", "Lynk & Co"), "")
+        self.assertEqual(crawler._clean_model("Denza Z", "Denza"),
+                         "Denza Z")  # keep-prefix sub-brand unaffected
+        # End to end: unnamed announced model, year precision.
+        feed = ("<?xml version=\"1.0\"?><rss version=\"2.0\">"
+                "<channel><item><title>"
+                + title.replace("&", "&amp;") + "</title>"
+                "<link>https://cnevpost.com/lynk?ref=rss_geely</link>"
+                "<description>The new model will support battery "
+                "swapping.</description></item></channel></rss>"
+                ).encode()
+        news = {"brand": "CnEVPost", "country": "China",
+                "type": "news", "enabled": True,
+                "feedUrl": "https://cnevpost.com/feed"}
+        original_fetch = crawler.fetch
+        crawler.fetch = lambda url, cache: (feed, {})
+        try:
+            entries, _ = crawler.crawl(
+                [news] + sources, {}, delay=0,
+                translate_fn=lambda t, a, b: "Übersetzt.",
+                og_image_fn=None, article_date_fn=None)
+        finally:
+            crawler.fetch = original_fetch
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["brand"], "Lynk & Co")
+        self.assertEqual(entries[0]["model"], "Unknown model")
+        self.assertEqual(
+            (entries[0]["releaseDate"]["start"],
+             entries[0]["releaseDate"]["precision"]),
+            ("2027-01-01", "year"))
