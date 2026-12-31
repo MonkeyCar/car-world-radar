@@ -1880,55 +1880,6 @@
    "eventCity": null
   },
   {
-   "id": "crawl-16f65bcd6a8e",
-   "brand": "Hyundai",
-   "brandCountry": "South Korea",
-   "model": "Unknown model",
-   "releaseDate": {
-    "start": "2026-12-30",
-    "end": "2026-12-30",
-    "precision": "day",
-    "label": "30 December 2026",
-    "originalText": "Toggle dark mode  \t\t\t\t\t  \t\t\t\t  \t\t\t  \t\t  \t  \t  \t\t  \t\t\t  \t    \t\t  \t\t\t  \t\t\t\t  \t\t\t  Hyundai   \t\t  \t\t\t\t\t\t\t\t\t Hyundai’s next IONIQ electric SUV is almost ready for its debut \t\t\t\t \t\t\t\t  \t\t\t\t\t\t\t\t\t\t\t  \t\t\t\t\t\t\t \t\t\t\t\t\t  \t\t\t\t\t\t  Peter Johnson   | Dec 30 2026 - 7:36 am PT\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t  \t\t\t\t\t\t\t  \t\t\t\t\t\t\t\t   \t\t\t\t\t\t\t\t1 Comment"
-   },
-   "imageUrl": null,
-   "imageSource": null,
-   "imageCreditUrl": null,
-   "imageOriginalUrl": null,
-   "logoUrl": null,
-   "source": {
-    "name": "Electrek",
-    "url": "https://electrek.co/2026/12/30/hyundais-next-ioniq-electric-suv-debut/"
-   },
-   "sources": [
-    {
-     "name": "Electrek",
-     "url": "https://electrek.co/2026/12/30/hyundais-next-ioniq-electric-suv-debut/"
-    }
-   ],
-   "isDemo": false,
-   "releaseKind": null,
-   "market": null,
-   "eventPhase": "premiere",
-   "eventName": null,
-   "eventCity": null,
-   "confidence": "rumour",
-   "variantKind": null,
-   "derivativeType": null,
-   "createdAt": "2026-12-30",
-   "details": {
-    "vehicleType": "SUV",
-    "drivetrain": "BEV"
-   },
-   "description": {
-    "en": "Hyundai’s next IONIQ electric SUV is almost ready for its debut. Hyundai is gearing up to introduce the latest member of its IONIQ family, and it could bring some of the brand’s latest EV technology to a more affordable electric SUV",
-    "de": "Der nächste elektrische SUV von Hyundai aus der IONIQ-Familie steht kurz vor seiner Premiere. Hyundai bereitet sich darauf vor, das neueste Mitglied seiner IONIQ-Familie vorzustellen, und es könnte einige der neuesten Elektrofahrzeugtechnologien der Marke in einen erschwinglicheren Elektro-SUV bringen.",
-    "original": "Hyundai’s next IONIQ electric SUV is almost ready for its debut. Hyundai is gearing up to introduce the latest member of its IONIQ family, and it could bring some of the brand’s latest EV technology to a more affordable electric SUV",
-    "sourceLang": "en",
-    "method": "source+mymemory"
-   }
-  },
-  {
    "id": "crawl-713c536060df",
    "brand": "AIVA",
    "brandCountry": "China",
@@ -3879,8 +3830,11 @@
     }
    ],
    "isDemo": false,
-   "releaseKind": null,
-   "market": null,
+   "releaseKind": "market_premiere",
+   "market": {
+    "code": "IN",
+    "label": "India"
+   },
    "eventPhase": "launch",
    "eventName": null,
    "eventCity": null,
@@ -3888,13 +3842,22 @@
    "variantKind": null,
    "derivativeType": null,
    "createdAt": "2026-12-30",
-   "details": null,
+   "details": {
+    "vehicleType": "MPV",
+    "drivetrain": "CNG",
+    "seats": 7,
+    "powerPs": 100,
+    "highlights": [
+     "Factory-fitted CNG (natural gas)",
+     "1.0L turbo petrol, 100 PS"
+    ]
+   },
    "description": {
-    "en": "Renault Triber Turbo CNG Launch In January 2027 – Details. Renault is launching their first-ever factory-fitted CNG kit in the form of Triber Turbo CNG and the launch is happening in January 2027",
-    "de": "Einführung des Renault Triber Turbo CNG im Januar 2027 – Details. Renault bringt mit dem Triber Turbo CNG sein erstes werkseitig eingebautes CNG-Kit auf den Markt. Die Markteinführung erfolgt im Januar 2027.",
-    "original": "Renault Triber Turbo CNG Launch In January 2027 – Details. Renault is launching their first-ever factory-fitted CNG kit in the form of Triber Turbo CNG and the launch is happening in January 2027",
+    "en": "Renault India launches the Triber Turbo CNG in January 2027 (likely 21 or 22 January), its first factory-fitted CNG (natural gas) vehicle. The sub-4m seven-seat MPV pairs the CNG kit with the 1.0L turbo petrol engine (100 PS).",
+    "de": "Renault Indien bringt im Januar 2027 (vermutlich 21. oder 22. Januar) den Triber Turbo CNG – sein erstes werkseitig mit CNG (Erdgas) ausgestattetes Modell. Der siebensitzige MPV unter 4 m kombiniert das CNG-Kit mit dem 1,0-Liter-Turbobenziner (100 PS).",
+    "original": "Renault India is set to launch their first ever factory-fitted CNG vehicle in January 2027. Launch date is likely to be 21st or 22nd of January 2027 and the company looks like they are offering CNG only with Turbo variants of Triber. (RushLane)",
     "sourceLang": "en",
-    "method": "source+mymemory"
+    "method": "manual"
    }
   },
   {
@@ -7752,13 +7715,13 @@
    "id": "crawl-8f884d373535",
    "brand": "Hyundai",
    "brandCountry": "South Korea",
-   "model": "Ioniq P",
+   "model": "IONIQ P",
    "releaseDate": {
-    "start": "2026-12-26",
-    "end": "2027-12-26",
-    "precision": "tba",
-    "label": "Date TBA",
-    "originalText": "Hyundai Ioniq P Testing Continues Ahead Of Launch – New Details"
+    "start": "2027-01-16",
+    "end": "2027-01-16",
+    "precision": "day",
+    "label": "16 January 2027",
+    "originalText": "The new IONIQ P is set to make its debut in India on January 16, 2027, where it will become Hyundai’s first locally produced electric vehicle. (Electrek) Hyundai Ioniq P is scheduled to launch on 16th January 2027. (RushLane)"
    },
    "imageUrl": null,
    "imageSource": null,
@@ -7773,25 +7736,36 @@
     {
      "name": "RushLane",
      "url": "https://www.rushlane.com/hyundai-ioniq-p-testing-continues-ahead-of-launch-new-details-12563982.html"
+    },
+    {
+     "name": "Electrek",
+     "url": "https://electrek.co/2026/12/30/hyundais-next-ioniq-electric-suv-debut/"
     }
    ],
    "isDemo": false,
-   "releaseKind": null,
-   "market": null,
-   "eventPhase": "unknown",
+   "releaseKind": "market_premiere",
+   "market": {
+    "code": "IN",
+    "label": "India"
+   },
+   "eventPhase": "premiere",
    "confidence": "likely",
    "variantKind": "new_model",
    "derivativeType": null,
    "createdAt": "2026-12-27",
    "details": {
+    "vehicleType": "SUV",
+    "drivetrain": "BEV",
     "highlights": [
-     "Level 2 autonomy"
+     "Pleos Connect infotainment",
+     "Level 2 autonomy",
+     "First locally produced Hyundai EV in India"
     ]
    },
    "description": {
-    "en": "Upcoming Ioniq P spotted in testing ahead of its launch, with the Pleos infotainment setup and Level 2 driver assistance reported. No launch date has been announced yet.",
-    "de": "Kommender Ioniq P bei Testfahrten vor der Markteinführung gesichtet; berichtet werden das Pleos-Infotainment und Fahrerassistenz auf Level 2. Ein Starttermin ist noch nicht bekannt.",
-    "original": "Hyundai Ioniq P Testing Continues Ahead Of Launch – New Details. In addition to the advanced Pleos setup, Ioniq P will also get other premium features including Level 2 ADAS",
+    "en": "Hyundai IONIQ P, a compact electric SUV developed for India, debuts there on 16 January 2027 as Hyundai’s first locally produced EV. Built on the E-GMP platform with Pleos Connect infotainment and Level 2 driver assistance; sales follow in early 2027.",
+    "de": "Der Hyundai IONIQ P, ein für Indien entwickelter kompakter Elektro-SUV, feiert dort am 16. Januar 2027 Premiere – als erstes in Indien produziertes Hyundai-Elektroauto. E-GMP-Plattform, Pleos-Connect-Infotainment und Fahrerassistenz auf Level 2; Verkaufsstart Anfang 2027.",
+    "original": "The new IONIQ P is set to make its debut in India on January 16, 2027, where it will become Hyundai’s first locally produced electric vehicle. (Electrek) Hyundai will start the new year with the Ioniq P, which is scheduled to launch on 16th January 2027. (RushLane)",
     "sourceLang": "en",
     "method": "manual"
    },

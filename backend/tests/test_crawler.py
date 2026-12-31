@@ -1029,6 +1029,16 @@ class TestExtractDetails(unittest.TestCase):
         self.assertEqual(d["price"], {"amount": 199900, "currency": "CNY"})
         self.assertEqual(d["highlights"], ["LiDAR"])
 
+    def test_cng_natural_gas_drivetrain(self):
+        # Timo 2026-12-31: Renault Triber Turbo CNG (India) — CNG is
+        # natural gas; the petrol mention is the same bi-fuel engine.
+        d = crawler.extract_details(
+            "Renault Triber Turbo CNG Launch In January 2027",
+            "factory-fitted CNG kit with the Turbo Petrol engine")
+        self.assertEqual(d["drivetrain"], "CNG")
+        d = crawler.extract_details("Erdgas-Version angekündigt")
+        self.assertEqual(d["drivetrain"], "CNG")
+
     def test_chinese_reev_phev_and_electric_range(self):
         self.assertEqual(
             crawler.extract_details("增程版与插混版同时发布")["drivetrain"],

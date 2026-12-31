@@ -4020,6 +4020,10 @@ _DRIVETRAINS = [
              r" variant| model| car| SUV)?\b", r"Hybridantrieb",
              r"Vollhybrid", r"混动", r"하이브리드", r"\bhíbrid[oa]\b",
              r"\bhybride\b", r"\bibrid[oa]\b"]),
+    # CNG (compressed natural gas, Timo 2026-12-31 Renault Triber Turbo
+    # CNG): bi-fuel petrol engines, but CNG is the distinguishing fuel.
+    ("CNG", [r"(?<![A-Za-z])CNG(?![A-Za-z0-9])", r"\bnatural gas\b",
+             r"\bErdgas\b", r"\bgas natural\b", r"\bgaz naturel\b"]),
     ("ICE", [r"\bpetrol\b", r"\bgasoline\b", r"\bdiesel\b", r"\bBenziner\b",
              r"\bVerbrenner\b", r"\bcombustion engine\b", r"燃油车",
              r"内燃机", r"\bgasolina\b", r"\bessence\b"]),
@@ -4039,7 +4043,11 @@ def _drivetrain(text: str) -> str | None:
                 break
     if not found:
         return None
-    order = ["BEV", "PHEV", "REEV", "HEV", "FCEV", "ICE"]
+    if "CNG" in found and "ICE" in found:
+        # A CNG variant's petrol mention is the same bi-fuel engine
+        # (Triber Turbo CNG), not a separate petrol drivetrain.
+        found.remove("ICE")
+    order = ["BEV", "PHEV", "REEV", "HEV", "FCEV", "CNG", "ICE"]
     return " + ".join(sorted(found, key=order.index))
 
 

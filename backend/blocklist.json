@@ -490,6 +490,11 @@
    "id": "crawl-622254d41b35",
    "reason": "Duplicate Geely E5 Canada market entry; source merged into existing",
    "removedAt": "2026-12-31"
+  },
+  {
+   "id": "crawl-16f65bcd6a8e",
+   "reason": "Hyundai Unknown model (Electrek) is the IONIQ P India debut 16 Jan 2027; duplicate merged into crawl-8f884d373535",
+   "removedAt": "2026-12-31"
   }
  ]
 }

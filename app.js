@@ -379,6 +379,7 @@ const DRIVE_LABEL = {
   HEV:{en:"Hybrid (HEV)",de:"Hybridantrieb (HEV)"},
   REEV:{en:"Range-extended EV (REEV)",de:"Range-Extender-EV (REEV)"},
   ICE:{en:"Combustion (ICE)",de:"Verbrenner (ICE)"},
+  CNG:{en:"Natural gas (CNG)",de:"Erdgas (CNG)"},
   FCEV:{en:"Fuel cell (FCEV)",de:"Brennstoffzelle (FCEV)"},
   "Electric (BEV)":{en:"Electric (BEV)",de:"Elektroantrieb (BEV)"},
   "Petrol (ICE)":{en:"Petrol (ICE)",de:"Benziner (ICE)"},
