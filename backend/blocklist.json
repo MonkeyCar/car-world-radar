@@ -1,505 +1,555 @@
 {
- "note": "Editorially removed crawl entries. The crawler excludes these ids on every merge, so removed false positives do not return on the next run (also once crawler state persists via actions/cache, the blocklist stays the editorial record).",
- "blocked": [
-  {
-   "id": "crawl-3d98a4a94ce4",
-   "reason": "Used-car price index (Korea, Dec 2026), not a new-model release; BMW only mentioned among brands",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-f67bc24679e4",
-   "reason": "Honda SH 350i is a scooter/motorcycle, not a car",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-bbd7d412e1f2",
-   "reason": "Toyota Robotics organisation launch, corporate news, no vehicle",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-89c786a91bbc",
-   "reason": "GR Celica Rally1 WRC race car unveil, motorsport, not a production release",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-f007c4c7b0e8",
-   "reason": "Auction of a 1994 Bugatti EB110 SS, not a new release",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-7c1785265e15",
-   "reason": "Hyundai Pleos 27 developer conference, tech event, no vehicle model",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-f8a0205c00a0",
-   "reason": "Alpine F1 A527 livery launch misattributed to Ferrari; Formula 1, not a road car",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-e83377931c6f",
-   "reason": "Ken Okuyama Kode28 misattributed to Ferrari (designer formerly at Ferrari); not a Ferrari/OEM release",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-47b6b62b26e5",
-   "reason": "Hyundai autonomous-driving tech roadmap (H1 2028), no vehicle model",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-680e5be386d9",
-   "reason": "ORA 5 HEV already launched in Malaysia 20 Nov 2026; 31 Dec was rebate deadline",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-b65cb9e531f3",
-   "reason": "Kia PV5 Cargo High Roof contracts opened 22 Dec 2026, no future milestone",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-8ddfa75d6cc0",
-   "reason": "Toyota GR Celica Rally1 WRC race car, motorsport not production release",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-4fe3cc1df169",
-   "reason": "Rolls-Royce Black Badge Spectre Airspeed unveiled 8 Dec 2026; March date was 1956 record",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-abb44a96d872",
-   "reason": "Rolls-Royce Noosa Ghost retrospective, event 18 Jul 2026 past",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-860e7188b798",
-   "reason": "Toyota Scion brand launch 9 Nov 2026, no vehicle",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-d48849a5ebc7",
-   "reason": "BYD Ti7 court ruling news, not a release",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-9a90da17b695",
-   "reason": "VW ID. Era 9X already launched Vietnam 24 Dec 2026",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-33828b771cc5",
-   "reason": "Wey Lanshan II launched 30 Nov 2026",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-0476afad7a35",
-   "reason": "Hyundai Motional/Atlas teaser, no model or date",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-a0f137320b49",
-   "reason": "duplicate Denza Z launch (merged into kept entry)",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-40f9875d4537",
-   "reason": "duplicate Freelander 8 Middle East launch (merged into kept entry)",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-21b9fa8f6209",
-   "reason": "duplicate Kia PV7 H2 2027 launch (merged into kept entry)",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-f855ac12192a",
-   "reason": "duplicate VW ID. Tiguan early 2027 launch (merged into kept entry)",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-f1550a6f6228",
-   "reason": "duplicate Zeekr 001 8 Jan launch (merged into kept entry)",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-a7c7cd2c0a57",
-   "reason": "duplicate Mahindra Beacon unveil (merged into kept entry)",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-a2d89170153a",
-   "reason": "same NIO ET5T gen2, Dec 2026 launch merged into Mar 2027 milestone (merged into kept entry)",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-2965ce7f34fa",
-   "reason": "duplicate Geely E5 Canada launch (merged into kept entry)",
-   "removedAt": "2026-12-26"
-  },
-  {
-   "id": "crawl-7f0253059cf4",
-   "reason": "BYD 3000th flash-charging highway station opening, infrastructure not a car release",
-   "removedAt": "2026-12-27"
-  },
-  {
-   "id": "crawl-a993154af262",
-   "reason": "Hyundai Mobis CES 2027 technology showcase, supplier tech no vehicle model",
-   "removedAt": "2026-12-27"
-  },
-  {
-   "id": "crawl-387d89faf7b5",
-   "reason": "Jeep India upcoming-cars listicle/roadmap roundup, no specific dated model",
-   "removedAt": "2026-12-27"
-  },
-  {
-   "id": "crawl-6dce19015938",
-   "reason": "BYD K90 is a REDMI phone in a general-tech digest (IT之家早报), not a BYD car",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-60525888fc71",
-   "reason": "Chevrolet Silverado/GMC Sierra AI-assistant software rollout, no new model",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-86aed679eb2e",
-   "reason": "Lamborghini hotel/debt lifestyle story, no vehicle release",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-55ded9f21039",
-   "reason": "Toyota India SUV roadmap listicle, no specific dated model",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-24bcaf386849",
-   "reason": "Toyota solid-state battery technology story, no vehicle model",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-7f7406a33a11",
-   "reason": "Maserati Brussels show attendance, no model named",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-6bc234b4ea2a",
-   "reason": "duplicate Mahindra Beacon 11 Jan 2027 (merged into kept entry)",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-cdf4fbf7fc95",
-   "reason": "Classic IROC-Z Camaro at Mecum auction 15 Jan, not a new release",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-60b0a2c44681",
-   "reason": "GR Celica Rally1 WRC race car, motorsport not production release",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-eb3d802a5c15",
-   "reason": "BYD L3 autonomous-driving regulation story, L3 is not a model",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-a178d9f9d3d7",
-   "reason": "Maruti/Tata compact-SUV listicle, no specific dated model",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-dbee7d040e8f",
-   "reason": "Deepal L07/S07 launched at Guangzhou show Nov 2026; 2027 date was past-edition anchor error",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-20befb9c5c53",
-   "reason": "GAC 启境 brand-logo event at Guangzhou Nov 2026, no dated model release",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-463ca61b62e3",
-   "reason": "Dongfeng Nissan NX7 launched at Guangzhou show Nov 2026; 2027 date was past-edition anchor error",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-1fd450d3e18f",
-   "reason": "Xiaomi SU7 Ultra regulatory filing Nov 2026, no launch date; Guangzhou 2027 anchor was spurious",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-c273b5fe7874",
-   "reason": "Honda new-president personnel announcement, no vehicle",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-13918be003cf",
-   "reason": "Aston Martin AMR Dreadnought motorsport campaign, not a road car",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-d0d65b7e86de",
-   "reason": "Skoda year-in-review 2026, no specific model or date",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-2a91d33089c4",
-   "reason": "Duplicate of Subaru Uncharted Wilderness (crawl-4cb83faeb82f): Wilderness trim of the Uncharted EV, same 5 Jan 2027 debut (Car and Driver); merged 2026-12-28",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-fadebac93d1b",
-   "reason": "Duplicate of Mazda 3 Hot Hatch Prototype (same Tokyo Auto Salon car)",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-d57572257217",
-   "reason": "Topy Industries wheel launch, Suzuki Jimny Nomad demo car only - supplier junk",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-476cf3cc32fa",
-   "reason": "Hyundai Pleos 27 developer conference, no vehicle release",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-e5c62c699d9a",
-   "reason": "BMW iX production-end news, not a release",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-21587db2fc55",
-   "reason": "Seres-backed AIVA battery-swap news, not a car",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-cc49ca991f62",
-   "reason": "beVisioneers summit event, not a car",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-5aa2adf6f031",
-   "reason": "Motoring Newsmaker listicle (Toyota Fortuner spied), no release date/model entry",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-5037f89a1437",
-   "reason": "Bentley Lifestyle collaboration/capsule, not a car",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-adaa0ca9ae06",
-   "reason": "Bentley digital commissioning ecosystem news",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-f6edcb62a758",
-   "reason": "Bentley factory tour/visitor experience, not a car",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-3709bfae42ad",
-   "reason": "Chery local-production consideration, company news",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-8db154cd1636",
-   "reason": "MG South Africa roll-out company news, no model",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-ee22f31e684c",
-   "reason": "XPeng ADAS/FSD-rival software news, not a model",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-0a51358146e1",
-   "reason": "Tech Mahindra book prize, not a car",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-03553dc35c8f",
-   "reason": "Ferrari F40 classic/news item, no new release",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-ede980194564",
-   "reason": "Daihatsu TAS2027 show preview without a model",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-983edab96de4",
-   "reason": "Honda TAS2027 show preview without a model",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-5103b7f86d9b",
-   "reason": "Jetour bakkie newsmaker listicle, unnamed model",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-9880847b6756",
-   "reason": "Mazda CX-3 duplicate of crawl-887c4f36fab1",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-0120c10f395d",
-   "reason": "Mazda Spirit Racing 3 duplicate of 3 Hot Hatch Prototype TAS entry",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-c5a22be44bc7",
-   "reason": "Nissan Skyline duplicate/wrong US market; JP entry kept",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-ea8adfa665f1",
-   "reason": "EMTA Kei EV duplicate of TAS entry",
-   "removedAt": "2026-12-28"
-  },
-  {
-   "id": "crawl-e6e511cfb16e",
-   "reason": "Xiaomi voice LLM, not a car"
-  },
-  {
-   "id": "crawl-9f7f46147b66",
-   "reason": "Tesla engineer tip"
-  },
-  {
-   "id": "crawl-63548c3b2ccb",
-   "reason": "luxury SUV listicle/product offensive"
-  },
-  {
-   "id": "crawl-deaba6fe9532",
-   "reason": "XPeng AI/robot"
-  },
-  {
-   "id": "crawl-e1508483e011",
-   "reason": "Leapmotor-Opel deal"
-  },
-  {
-   "id": "crawl-e9626a7ae1c5",
-   "reason": "Li Auto expansion company news"
-  },
-  {
-   "id": "crawl-b4b6f776264a",
-   "reason": "stale/mismatched Z20 date"
-  },
-  {
-   "id": "crawl-df07d6b2616f",
-   "reason": "comparison-brand duplicate of Chery Arrizo 7"
-  },
-  {
-   "id": "crawl-3e790ec4256e",
-   "reason": "duplicate of Mazda CX-3"
-  },
-  {
-   "id": "crawl-8ce5a44f52cc",
-   "reason": "duplicate of NIO ET5 Touring"
-  },
-  {
-   "id": "crawl-0d305f046656",
-   "reason": "replaced by Li Mega Thailand"
-  },
-  {
-   "id": "crawl-8b5e66565264",
-   "reason": "split into ET5 Touring/ES6/Onvo"
-  },
-  {
-   "id": "crawl-d00927f000d8",
-   "reason": "split into two Geely Unknown model"
-  },
-  {
-   "id": "crawl-765dfd98cc36",
-   "reason": "split into Zeekr 7GT/9X/8X"
-  },
-  {
-   "id": "crawl-2eabfbf99924",
-   "reason": "Duplicate of Zeekr 009 Grand/Guanghui (same refreshed car); merged 2026-12-28."
-  },
-  {
-   "id": "crawl-d7977817215a",
-   "reason": "GWM GT3 race car (Jun-Jul 2027) misattributed to Ferrari, the comparison target (目标超越法拉利); motorsport, civilian GWM supercar still unnamed/undated",
-   "removedAt": "2026-12-29"
-  },
-  {
-   "id": "crawl-bfb20e5626a0",
-   "reason": "Musk/Tesla prediction scorecard (命中率 25%), company news, no vehicle model",
-   "removedAt": "2026-12-29"
-  },
-  {
-   "id": "crawl-ff52f60c9db8",
-   "reason": "duplicate Mahindra Beacon 11 Jan 2027 (headline fragment 'Beacon Teased', merged into kept entry)",
-   "removedAt": "2026-12-29"
-  },
-  {
-   "id": "crawl-f476932eaa5f",
-   "reason": "Duplicate of Volkswagen ID. Up (merged 2026-12-29; generic descriptor \"electric city car\")",
-   "removedAt": "2026-12-29"
-  },
-  {
-   "id": "crawl-4b326f1edede",
-   "reason": "Duplicate of Volkswagen ID. Up (merged 2026-12-29; was ID.1 announcement-date entry)",
-   "removedAt": "2026-12-29"
-  },
-  {
-   "id": "crawl-2e44179ff195",
-   "reason": "Result Japan NEO-7 custom model evoking the Mazda RX-7 (Tokyo Auto Salon 2027), not a Mazda RX-7 release",
-   "removedAt": "2026-12-30"
-  },
-  {
-   "id": "crawl-10c4d0f2c4a1",
-   "reason": "XPeng CEO He Xiaopeng interview on humanoid-robot business, company news, no vehicle; CEO name parsed as model",
-   "removedAt": "2026-12-30"
-  },
-  {
-   "id": "crawl-7ceccaafad7f",
-   "reason": "VW ID. Every1 old name in rename headline, duplicate of ID. Up (source merged there); \"ID. Every\" phantom model",
-   "removedAt": "2026-12-30"
-  },
-  {
-   "id": "crawl-df9e7ee97f93",
-   "reason": "Luxeed R7 lifestyle/canteen story, not Stelato G9 announcement",
-   "removedAt": "2026-12-31"
-  },
-  {
-   "id": "crawl-f01bc0fee473",
-   "reason": "Skyline/Hyper Force speculation, no GT-R announcement",
-   "removedAt": "2026-12-31"
-  },
-  {
-   "id": "crawl-b69d275ddfe6",
-   "reason": "Tesla FSD software rollout, not a vehicle model",
-   "removedAt": "2026-12-31"
-  },
-  {
-   "id": "crawl-9b90c8919025",
-   "reason": "Aftermarket LED tail lamps for Probox, not a Toyota release",
-   "removedAt": "2026-12-31"
-  },
-  {
-   "id": "crawl-54e5a82cccbb",
-   "reason": "Kia body-swap/logistics robotics tech showcase, no named model",
-   "removedAt": "2026-12-31"
-  },
-  {
-   "id": "crawl-02431499ea61",
-   "reason": "Frore AirJet Mini G3 cooling chip, not a Mini vehicle",
-   "removedAt": "2026-12-31"
-  },
-  {
-   "id": "crawl-622254d41b35",
-   "reason": "Duplicate Geely E5 Canada market entry; source merged into existing",
-   "removedAt": "2026-12-31"
-  },
-  {
-   "id": "crawl-16f65bcd6a8e",
-   "reason": "Hyundai Unknown model (Electrek) is the IONIQ P India debut 16 Jan 2027; duplicate merged into crawl-8f884d373535",
-   "removedAt": "2026-12-31"
-  },
-  {
-   "id": "crawl-825de6eb664f",
-   "reason": "Duplicate Porsche Boxster; same car/date as 718 Boxster Electric crawl-73c390c4bc5d, source merged",
-   "removedAt": "2026-12-31"
-  }
- ]
+  "note": "Editorially removed crawl entries. The crawler excludes these ids on every merge, so removed false positives do not return on the next run (also once crawler state persists via actions/cache, the blocklist stays the editorial record).",
+  "blocked": [
+    {
+      "id": "crawl-3d98a4a94ce4",
+      "reason": "Used-car price index (Korea, Dec 2026), not a new-model release; BMW only mentioned among brands",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-f67bc24679e4",
+      "reason": "Honda SH 350i is a scooter/motorcycle, not a car",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-bbd7d412e1f2",
+      "reason": "Toyota Robotics organisation launch, corporate news, no vehicle",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-89c786a91bbc",
+      "reason": "GR Celica Rally1 WRC race car unveil, motorsport, not a production release",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-f007c4c7b0e8",
+      "reason": "Auction of a 1994 Bugatti EB110 SS, not a new release",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-7c1785265e15",
+      "reason": "Hyundai Pleos 27 developer conference, tech event, no vehicle model",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-f8a0205c00a0",
+      "reason": "Alpine F1 A527 livery launch misattributed to Ferrari; Formula 1, not a road car",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-e83377931c6f",
+      "reason": "Ken Okuyama Kode28 misattributed to Ferrari (designer formerly at Ferrari); not a Ferrari/OEM release",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-47b6b62b26e5",
+      "reason": "Hyundai autonomous-driving tech roadmap (H1 2028), no vehicle model",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-680e5be386d9",
+      "reason": "ORA 5 HEV already launched in Malaysia 20 Nov 2026; 31 Dec was rebate deadline",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-b65cb9e531f3",
+      "reason": "Kia PV5 Cargo High Roof contracts opened 22 Dec 2026, no future milestone",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-8ddfa75d6cc0",
+      "reason": "Toyota GR Celica Rally1 WRC race car, motorsport not production release",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-4fe3cc1df169",
+      "reason": "Rolls-Royce Black Badge Spectre Airspeed unveiled 8 Dec 2026; March date was 1956 record",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-abb44a96d872",
+      "reason": "Rolls-Royce Noosa Ghost retrospective, event 18 Jul 2026 past",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-860e7188b798",
+      "reason": "Toyota Scion brand launch 9 Nov 2026, no vehicle",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-d48849a5ebc7",
+      "reason": "BYD Ti7 court ruling news, not a release",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-9a90da17b695",
+      "reason": "VW ID. Era 9X already launched Vietnam 24 Dec 2026",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-33828b771cc5",
+      "reason": "Wey Lanshan II launched 30 Nov 2026",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-0476afad7a35",
+      "reason": "Hyundai Motional/Atlas teaser, no model or date",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-a0f137320b49",
+      "reason": "duplicate Denza Z launch (merged into kept entry)",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-40f9875d4537",
+      "reason": "duplicate Freelander 8 Middle East launch (merged into kept entry)",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-21b9fa8f6209",
+      "reason": "duplicate Kia PV7 H2 2027 launch (merged into kept entry)",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-f855ac12192a",
+      "reason": "duplicate VW ID. Tiguan early 2027 launch (merged into kept entry)",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-f1550a6f6228",
+      "reason": "duplicate Zeekr 001 8 Jan launch (merged into kept entry)",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-a7c7cd2c0a57",
+      "reason": "duplicate Mahindra Beacon unveil (merged into kept entry)",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-a2d89170153a",
+      "reason": "same NIO ET5T gen2, Dec 2026 launch merged into Mar 2027 milestone (merged into kept entry)",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-2965ce7f34fa",
+      "reason": "duplicate Geely E5 Canada launch (merged into kept entry)",
+      "removedAt": "2026-12-26"
+    },
+    {
+      "id": "crawl-7f0253059cf4",
+      "reason": "BYD 3000th flash-charging highway station opening, infrastructure not a car release",
+      "removedAt": "2026-12-27"
+    },
+    {
+      "id": "crawl-a993154af262",
+      "reason": "Hyundai Mobis CES 2027 technology showcase, supplier tech no vehicle model",
+      "removedAt": "2026-12-27"
+    },
+    {
+      "id": "crawl-387d89faf7b5",
+      "reason": "Jeep India upcoming-cars listicle/roadmap roundup, no specific dated model",
+      "removedAt": "2026-12-27"
+    },
+    {
+      "id": "crawl-6dce19015938",
+      "reason": "BYD K90 is a REDMI phone in a general-tech digest (IT之家早报), not a BYD car",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-60525888fc71",
+      "reason": "Chevrolet Silverado/GMC Sierra AI-assistant software rollout, no new model",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-86aed679eb2e",
+      "reason": "Lamborghini hotel/debt lifestyle story, no vehicle release",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-55ded9f21039",
+      "reason": "Toyota India SUV roadmap listicle, no specific dated model",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-24bcaf386849",
+      "reason": "Toyota solid-state battery technology story, no vehicle model",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-7f7406a33a11",
+      "reason": "Maserati Brussels show attendance, no model named",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-6bc234b4ea2a",
+      "reason": "duplicate Mahindra Beacon 11 Jan 2027 (merged into kept entry)",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-cdf4fbf7fc95",
+      "reason": "Classic IROC-Z Camaro at Mecum auction 15 Jan, not a new release",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-60b0a2c44681",
+      "reason": "GR Celica Rally1 WRC race car, motorsport not production release",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-eb3d802a5c15",
+      "reason": "BYD L3 autonomous-driving regulation story, L3 is not a model",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-a178d9f9d3d7",
+      "reason": "Maruti/Tata compact-SUV listicle, no specific dated model",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-dbee7d040e8f",
+      "reason": "Deepal L07/S07 launched at Guangzhou show Nov 2026; 2027 date was past-edition anchor error",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-20befb9c5c53",
+      "reason": "GAC 启境 brand-logo event at Guangzhou Nov 2026, no dated model release",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-463ca61b62e3",
+      "reason": "Dongfeng Nissan NX7 launched at Guangzhou show Nov 2026; 2027 date was past-edition anchor error",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-1fd450d3e18f",
+      "reason": "Xiaomi SU7 Ultra regulatory filing Nov 2026, no launch date; Guangzhou 2027 anchor was spurious",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-c273b5fe7874",
+      "reason": "Honda new-president personnel announcement, no vehicle",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-13918be003cf",
+      "reason": "Aston Martin AMR Dreadnought motorsport campaign, not a road car",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-d0d65b7e86de",
+      "reason": "Skoda year-in-review 2026, no specific model or date",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-2a91d33089c4",
+      "reason": "Duplicate of Subaru Uncharted Wilderness (crawl-4cb83faeb82f): Wilderness trim of the Uncharted EV, same 5 Jan 2027 debut (Car and Driver); merged 2026-12-28",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-fadebac93d1b",
+      "reason": "Duplicate of Mazda 3 Hot Hatch Prototype (same Tokyo Auto Salon car)",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-d57572257217",
+      "reason": "Topy Industries wheel launch, Suzuki Jimny Nomad demo car only - supplier junk",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-476cf3cc32fa",
+      "reason": "Hyundai Pleos 27 developer conference, no vehicle release",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-e5c62c699d9a",
+      "reason": "BMW iX production-end news, not a release",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-21587db2fc55",
+      "reason": "Seres-backed AIVA battery-swap news, not a car",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-cc49ca991f62",
+      "reason": "beVisioneers summit event, not a car",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-5aa2adf6f031",
+      "reason": "Motoring Newsmaker listicle (Toyota Fortuner spied), no release date/model entry",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-5037f89a1437",
+      "reason": "Bentley Lifestyle collaboration/capsule, not a car",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-adaa0ca9ae06",
+      "reason": "Bentley digital commissioning ecosystem news",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-f6edcb62a758",
+      "reason": "Bentley factory tour/visitor experience, not a car",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-3709bfae42ad",
+      "reason": "Chery local-production consideration, company news",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-8db154cd1636",
+      "reason": "MG South Africa roll-out company news, no model",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-ee22f31e684c",
+      "reason": "XPeng ADAS/FSD-rival software news, not a model",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-0a51358146e1",
+      "reason": "Tech Mahindra book prize, not a car",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-03553dc35c8f",
+      "reason": "Ferrari F40 classic/news item, no new release",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-ede980194564",
+      "reason": "Daihatsu TAS2027 show preview without a model",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-983edab96de4",
+      "reason": "Honda TAS2027 show preview without a model",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-5103b7f86d9b",
+      "reason": "Jetour bakkie newsmaker listicle, unnamed model",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-9880847b6756",
+      "reason": "Mazda CX-3 duplicate of crawl-887c4f36fab1",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-0120c10f395d",
+      "reason": "Mazda Spirit Racing 3 duplicate of 3 Hot Hatch Prototype TAS entry",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-c5a22be44bc7",
+      "reason": "Nissan Skyline duplicate/wrong US market; JP entry kept",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-ea8adfa665f1",
+      "reason": "EMTA Kei EV duplicate of TAS entry",
+      "removedAt": "2026-12-28"
+    },
+    {
+      "id": "crawl-e6e511cfb16e",
+      "reason": "Xiaomi voice LLM, not a car"
+    },
+    {
+      "id": "crawl-9f7f46147b66",
+      "reason": "Tesla engineer tip"
+    },
+    {
+      "id": "crawl-63548c3b2ccb",
+      "reason": "luxury SUV listicle/product offensive"
+    },
+    {
+      "id": "crawl-deaba6fe9532",
+      "reason": "XPeng AI/robot"
+    },
+    {
+      "id": "crawl-e1508483e011",
+      "reason": "Leapmotor-Opel deal"
+    },
+    {
+      "id": "crawl-e9626a7ae1c5",
+      "reason": "Li Auto expansion company news"
+    },
+    {
+      "id": "crawl-b4b6f776264a",
+      "reason": "stale/mismatched Z20 date"
+    },
+    {
+      "id": "crawl-df07d6b2616f",
+      "reason": "comparison-brand duplicate of Chery Arrizo 7"
+    },
+    {
+      "id": "crawl-3e790ec4256e",
+      "reason": "duplicate of Mazda CX-3"
+    },
+    {
+      "id": "crawl-8ce5a44f52cc",
+      "reason": "duplicate of NIO ET5 Touring"
+    },
+    {
+      "id": "crawl-0d305f046656",
+      "reason": "replaced by Li Mega Thailand"
+    },
+    {
+      "id": "crawl-8b5e66565264",
+      "reason": "split into ET5 Touring/ES6/Onvo"
+    },
+    {
+      "id": "crawl-d00927f000d8",
+      "reason": "split into two Geely Unknown model"
+    },
+    {
+      "id": "crawl-765dfd98cc36",
+      "reason": "split into Zeekr 7GT/9X/8X"
+    },
+    {
+      "id": "crawl-2eabfbf99924",
+      "reason": "Duplicate of Zeekr 009 Grand/Guanghui (same refreshed car); merged 2026-12-28."
+    },
+    {
+      "id": "crawl-d7977817215a",
+      "reason": "GWM GT3 race car (Jun-Jul 2027) misattributed to Ferrari, the comparison target (目标超越法拉利); motorsport, civilian GWM supercar still unnamed/undated",
+      "removedAt": "2026-12-29"
+    },
+    {
+      "id": "crawl-bfb20e5626a0",
+      "reason": "Musk/Tesla prediction scorecard (命中率 25%), company news, no vehicle model",
+      "removedAt": "2026-12-29"
+    },
+    {
+      "id": "crawl-ff52f60c9db8",
+      "reason": "duplicate Mahindra Beacon 11 Jan 2027 (headline fragment 'Beacon Teased', merged into kept entry)",
+      "removedAt": "2026-12-29"
+    },
+    {
+      "id": "crawl-f476932eaa5f",
+      "reason": "Duplicate of Volkswagen ID. Up (merged 2026-12-29; generic descriptor \"electric city car\")",
+      "removedAt": "2026-12-29"
+    },
+    {
+      "id": "crawl-4b326f1edede",
+      "reason": "Duplicate of Volkswagen ID. Up (merged 2026-12-29; was ID.1 announcement-date entry)",
+      "removedAt": "2026-12-29"
+    },
+    {
+      "id": "crawl-2e44179ff195",
+      "reason": "Result Japan NEO-7 custom model evoking the Mazda RX-7 (Tokyo Auto Salon 2027), not a Mazda RX-7 release",
+      "removedAt": "2026-12-30"
+    },
+    {
+      "id": "crawl-10c4d0f2c4a1",
+      "reason": "XPeng CEO He Xiaopeng interview on humanoid-robot business, company news, no vehicle; CEO name parsed as model",
+      "removedAt": "2026-12-30"
+    },
+    {
+      "id": "crawl-7ceccaafad7f",
+      "reason": "VW ID. Every1 old name in rename headline, duplicate of ID. Up (source merged there); \"ID. Every\" phantom model",
+      "removedAt": "2026-12-30"
+    },
+    {
+      "id": "crawl-df9e7ee97f93",
+      "reason": "Luxeed R7 lifestyle/canteen story, not Stelato G9 announcement",
+      "removedAt": "2026-12-31"
+    },
+    {
+      "id": "crawl-f01bc0fee473",
+      "reason": "Skyline/Hyper Force speculation, no GT-R announcement",
+      "removedAt": "2026-12-31"
+    },
+    {
+      "id": "crawl-b69d275ddfe6",
+      "reason": "Tesla FSD software rollout, not a vehicle model",
+      "removedAt": "2026-12-31"
+    },
+    {
+      "id": "crawl-9b90c8919025",
+      "reason": "Aftermarket LED tail lamps for Probox, not a Toyota release",
+      "removedAt": "2026-12-31"
+    },
+    {
+      "id": "crawl-54e5a82cccbb",
+      "reason": "Kia body-swap/logistics robotics tech showcase, no named model",
+      "removedAt": "2026-12-31"
+    },
+    {
+      "id": "crawl-02431499ea61",
+      "reason": "Frore AirJet Mini G3 cooling chip, not a Mini vehicle",
+      "removedAt": "2026-12-31"
+    },
+    {
+      "id": "crawl-622254d41b35",
+      "reason": "Duplicate Geely E5 Canada market entry; source merged into existing",
+      "removedAt": "2026-12-31"
+    },
+    {
+      "id": "crawl-16f65bcd6a8e",
+      "reason": "Hyundai Unknown model (Electrek) is the IONIQ P India debut 16 Jan 2027; duplicate merged into crawl-8f884d373535",
+      "removedAt": "2026-12-31"
+    },
+    {
+      "id": "crawl-825de6eb664f",
+      "reason": "Duplicate Porsche Boxster; same car/date as 718 Boxster Electric crawl-73c390c4bc5d, source merged",
+      "removedAt": "2026-12-31"
+    },
+    {
+      "id": "crawl-43388cfbf0d2",
+      "reason": "Duplicate of live Fangchengbao Tai 6 (H1 2027): Ti 6 is the same car under Fang Cheng Bao marque, positioned between Tai 3 and Tai 7; 31 Dec 2026 was the article date, source merged into crawl-ae7616f15ea2",
+      "removedAt": "2026-12-31"
+    },
+    {
+      "id": "crawl-c8c50c4256aa",
+      "reason": "Duplicate of live Lynk & Co Unknown model battery-swap 2027 (crawl-6d396c0885f4, same CnEVPost report); source merged into existing entry",
+      "removedAt": "2026-12-31"
+    },
+    {
+      "id": "crawl-b12ae541ff73",
+      "reason": "Duplicate of live Lynk & Co Unknown model battery-swap 2027 (crawl-6d396c0885f4, same CnEVPost report); source merged into existing entry",
+      "removedAt": "2026-12-31"
+    },
+    {
+      "id": "crawl-affc68660089",
+      "reason": "Duplicate Nissan Skyline: 14 Dec 2026 was the unveiling, Japan launch spring 2027 already live as crawl-d67063fac128; source merged",
+      "removedAt": "2026-12-31"
+    },
+    {
+      "id": "crawl-c1144f7ca5b2",
+      "reason": "Mazda cyberattack news, not a vehicle announcement; model name was a headline fragment",
+      "removedAt": "2026-12-31"
+    },
+    {
+      "id": "crawl-80e8579d6ebb",
+      "reason": "Duplicate Xiaomi SU7 Ultra Q2 2027 (crawl-feca52799911); 26 Dec 2026 was the announcement date, source merged",
+      "removedAt": "2026-12-31"
+    },
+    {
+      "id": "crawl-d4661506b733",
+      "reason": "Listicle of 10 upcoming 4WD cars/SUVs, not a single Maruti Suzuki model announcement",
+      "removedAt": "2026-12-31"
+    },
+    {
+      "id": "crawl-5944f850c32d",
+      "reason": "Duplicate Renault Triber Turbo CNG January 2027 India (crawl-96642f8be503); source merged",
+      "removedAt": "2026-12-31"
+    },
+    {
+      "id": "crawl-c6b3511a0762",
+      "reason": "Peugeot E-T16 concept: production not approved (waiting for green light), no release date; summer 2027 was Stellantis' Formula E exit",
+      "removedAt": "2026-12-31"
+    },
+    {
+      "id": "crawl-d127397f1394",
+      "reason": "Duplicate BMW i1 September 2027 (crawl-91d3d4750d4d); 12 Sep 2027 was the Munich show end date, source merged",
+      "removedAt": "2026-12-31"
+    }
+  ]
 }

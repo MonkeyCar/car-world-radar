@@ -1317,65 +1317,6 @@
       }
     },
     {
-      "id": "crawl-affc68660089",
-      "brand": "Nissan",
-      "brandCountry": "Japan",
-      "model": "Skyline",
-      "releaseDate": {
-        "start": "2026-12-14",
-        "end": "2026-12-14",
-        "precision": "day",
-        "label": "14 December 2026",
-        "originalText": "Is de nieuwe Nissan Skyline echt kansloos in Europa?. Bron:  Is de nieuwe Nissan Skyline echt kansloos in Europa? | Eerst gepubliceerd op  AutoRAI.nl . Gelukkig, ze bestaan nog! Soms presenteert een autofabrikant een model waarbij je denkt: gelukkig, ze bestaan nog. Auto’s die niet uitsluitend zijn ontwikkeld om zo zuinig mogelijk van A naar B te rijden, maar vooral om de bestuurder een grote glimlach te bezorgen. De nieuwe Nissan Skyline is er zo eentje. Nissan onthulde de veertiende generatie van de Skyline op 14 december 2026. Het recept klinkt heerlijk ouderwets: een 3,0-liter V6 twin-turbo, achterwielaandrijving en de keuze tussen een negentrapsautomaat en een handgeschakelde zesversnellingsbak. Geen elektrische ondersteuning die alle aandacht opeist, maar een klassieke sportsedan waarin de bestuurder centraal staat. Nissan heeft het vermogen en koppel nog niet bekendgemaakt. Die informatie volgt in het voorjaar van 2027, wanneer het model in Japan op de markt komt. Een Skyline met een knipoog naar het verleden   De Skyline is een van de beroemdste namen uit de Japanse autogeschiedenis. Vooral dankzij de legendarische GT-R-uitvoeringen heeft het model wereldwijd een enorme groep liefhebbers opgebouwd. De nieuwe Skyline is geen directe opvolger van de GT-R, maar ademt wel dezelfde sportieve traditie. Dat zie je terug in het design. De vier ronde achterlichten zijn een duidelijke verwijzing naar eerdere generaties, terwijl de twee verticale lichtsignaturen aan de voorkant zijn geïnspireerd op e"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "AutoRAI.nl",
-        "url": "https://autorai.nl/is-de-nieuwe-nissan-skyline-echt-kansloos-in-europa/"
-      },
-      "sources": [
-        {
-          "name": "AutoRAI.nl",
-          "url": "https://autorai.nl/is-de-nieuwe-nissan-skyline-echt-kansloos-in-europa/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "confidenceScore": 80,
-      "scoreReasons": [
-        "base:40",
-        "single-news-source:-5",
-        "model-in-title:+20",
-        "brand-in-title:+10",
-        "explicit-date:+10",
-        "specs-stated:+5"
-      ],
-      "officialSource": false,
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-31",
-      "details": {
-        "vehicleType": "Van",
-        "drivetrain": "BEV"
-      },
-      "description": {
-        "en": "Does the new Nissan Skyline really stand no chance in Europe? Source: Is the new Nissan Skyline really without a chance in Europe? | First published on AutoRAI.nl . Fortunately, they still exist! Sometimes a car manufacturer presents a model that makes you think: Thankfully, they still exist. Cars that haven't been developed solely to drive from A to B as efficiently as possible, but primarily to put a big smile on the driver's face.",
-        "de": "Hat der neue Nissan Skyline in Europa wirklich keine Chance? Quelle: Hat der neue Nissan Skyline in Europa wirklich keine Chance? | Erstveröffentlichung auf AutoRAI.nl . Zum Glück gibt es sie noch! Manchmal präsentiert ein Autohersteller ein Modell, bei dem man denkt: Zum Glück gibt es sie noch. Autos, die nicht nur entwickelt wurden, um so sparsam wie möglich von A nach B zu fahren, sondern vor allem, um dem Fahrer ein breites Lächeln ins Gesicht zu zaubern.",
-        "original": "Is de nieuwe Nissan Skyline echt kansloos in Europa?. Bron: Is de nieuwe Nissan Skyline echt kansloos in Europa? | Eerst gepubliceerd op AutoRAI.nl . Gelukkig, ze bestaan nog! Soms presenteert een autofabrikant een model waarbij je denkt: gelukkig, ze bestaan nog. Auto’s die niet uitsluitend zijn ontwikkeld om zo zuinig mogelijk van A naar B te rijden, maar vooral om de bestuurder een grote glimlach te bezorgen. De nieuwe Nissan Skyline is er zo eentje. Nissan onthulde de veertiende generatie van de Skyline op 14 december 2026. Het recept klinkt heerlijk ouderwets: een 3,0-liter V6 twin-turbo, achterwielaandrijving en de keuze tussen een negentrapsautomaat en een handgeschakelde zesversnellingsbak. Geen elektrische ondersteuning die alle aandacht opeist, maar een klassieke sportsedan waarin de bestuurder centraal staat. Nissan heeft het vermogen en koppel nog niet bekendgemaakt.",
-        "sourceLang": "nl",
-        "method": "mymemory"
-      }
-    },
-    {
       "id": "crawl-52a6c95229bf",
       "brand": "AITO",
       "brandCountry": "China",
@@ -1855,133 +1796,6 @@
         "de": "Slate Auto hat am 21. Dezember 2026 in Warsaw, Indiana die Produktion seines günstigen Elektro-Pickups gestartet, ab 24.950 US-Dollar; erste Auslieferungen waren bis Ende 2026 versprochen.",
         "method": "manual",
         "original": "Slate Auto started production of its low-cost electric pickup in Warsaw, Indiana on 21 December 2026, priced from $24,950; first deliveries were promised by the end of 2026."
-      }
-    },
-    {
-      "id": "crawl-c1144f7ca5b2",
-      "brand": "Mazda",
-      "brandCountry": "Japan",
-      "model": "Cyberattack Disrupts",
-      "releaseDate": {
-        "start": "2026-12-24",
-        "end": "2026-12-24",
-        "precision": "day",
-        "label": "24 December 2026",
-        "originalText": "Mazda Cyberattack Disrupts Dealerships and Puts Thousands of Accounts at Risk. Cyberattacks Can Have Far-Reaching Consequences   Cyberattacks and automakers? Never a good mix. Just ask Jaguar Land Rover, which had  its world turned upside down last year  when hackers brought production to a screeching halt. It’s a harsh reminder that a digital headache can quickly turn into a real-world mess for car companies. Now it’s Mazda’s turn in the cybersecurity hot seat, though the fallout looks a bit different this time. In an official announcement, Mazda revealed that someone managed to sneak into one of its internal authentication servers. The kicker? This isn’t just a Japan-only problem. Mazda     Thousands Of Accounts Could Have Been Exposed   According to Mazda, an external party  exploited a vulnerability  in its authentication server between December 24 and 25, attempting to retrieve account information referenced by the system. The company discovered the incident on December 25, blocked external access, and began investigating. Up to 10,831 records could be in the wild, including names, emails, user IDs, and passwords. We’re talking Mazda employees, folks at subsidiaries both in Japan and abroad, dealerships, business partners, and contractors. Mazda says that number is their best guess for now, and it might change as they dig deeper. So, if you’re working for Mazda outside Japan, or you’re at a dealership or partner company, you might want to pay attention. This isn’t just a local glitch. Mazda      Mazda Resets Pa"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "Autoblog",
-        "url": "https://www.autoblog.com/news/mazda-cyberattack-disrupts-dealerships-and-puts-thousands-of-accounts-at-risk"
-      },
-      "sources": [
-        {
-          "name": "Autoblog",
-          "url": "https://www.autoblog.com/news/mazda-cyberattack-disrupts-dealerships-and-puts-thousands-of-accounts-at-risk"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "confidenceScore": 75,
-      "scoreReasons": [
-        "base:40",
-        "single-news-source:-5",
-        "model-in-title:+20",
-        "brand-in-title:+10",
-        "explicit-date:+10"
-      ],
-      "officialSource": false,
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-31",
-      "details": null,
-      "description": {
-        "en": "Mazda Cyberattack Disrupts Dealerships and Puts Thousands of Accounts at Risk. Cyberattacks Can Have Far-Reaching Consequences Cyberattacks and automakers? Never a good mix. Just ask Jaguar Land Rover, which had its world turned upside down last year when hackers brought production to a screeching halt. It’s a harsh reminder that a digital headache can quickly turn into a real-world mess for car companies.",
-        "de": "Cyberangriff auf Mazda stört den Betrieb von Autohäusern und gefährdet Tausende von Konten. Cyberangriffe können weitreichende Folgen haben Cyberangriffe und Automobilhersteller? Das ist nie eine gute Kombination. Fragen Sie einfach Jaguar Land Rover, dessen Welt im vergangenen Jahr auf den Kopf gestellt wurde, als Hacker die Produktion zum Stillstand brachten.",
-        "original": "Mazda Cyberattack Disrupts Dealerships and Puts Thousands of Accounts at Risk. Cyberattacks Can Have Far-Reaching Consequences Cyberattacks and automakers? Never a good mix. Just ask Jaguar Land Rover, which had its world turned upside down last year when hackers brought production to a screeching halt. It’s a harsh reminder that a digital headache can quickly turn into a real-world mess for car companies. Now it’s Mazda’s turn in the cybersecurity hot seat, though the fallout looks a bit different this time. In an official announcement, Mazda revealed that someone managed to sneak into one of its internal authentication servers. The kicker? This isn’t just a Japan-only problem.",
-        "sourceLang": "en",
-        "method": "source+mymemory"
-      }
-    },
-    {
-      "id": "crawl-80e8579d6ebb",
-      "brand": "Xiaomi",
-      "brandCountry": "China",
-      "model": "SU7",
-      "releaseDate": {
-        "start": "2026-12-26",
-        "end": "2026-12-26",
-        "precision": "day",
-        "label": "26 December 2026",
-        "originalText": "Xiaomi SU7 Ultra รุ่นปี 2027 เตรียมเปิดตัวที่จีนปีหน้า รูปลักษณ์ใหม่ ขุมพลังเดิม. ประธานของ Xiaomi Auto อย่าง Li Xiaoshuang ได้ประกาศในงาน Ultra Club Annual Night เมื่อวันที่ 26 ธันวาคม 2026 ซึ่งจัดขึ้นที่ประเทศจีนว่า Xiaomi SU7 Ultra จะมีรุ่นปี 2027 ตามมาเสริมทัพในไตรมาส 2 ของปีหน้า ซึ่งมาพร้อมกับการปรับรูปลักษณ์ใหม่ ให้มีประสิทธิภาพการรีดลมตามหลักอากาศพลศาสตร์ได้ดีขึ้น ในส่วนของมิติตัวถัง มีรายละเอียดดังต่อไปนี้     ยาว x กว้าง x สูง: 5,114 x 2,000 x 1,744 มิลลิเมตร   ระยะฐานล้อ: 3,165 มิลลิเมตร           Xiaomi SU7 Ultra รุ่นปี 2027 ปรับดีไซน์ด้านหน้าใหม่ ทั้งช่องลมกันชนหน้าและครีบรีดอากาศใต้กันชน ที่แก้มคู่หน้าเพิ่มครีบรีดอากาศสไตล์ฉลาม ช่วยเพิ่มการรีดลมและลดอาการหน้ายกขณะใช้ความเร็วสูง ฝากระโปรงหน้ายังมีช่องระบายอากาศตามเดิม ล้อเปลี่ยนลายใหม่เป็นล้อ Forged น้ำหนักเบาตัดกับคาลิปเปอร์เบรกสีแดง พร้อมระบบเบรก Carbon Ceramic เป็นอุปกรณ์มาตรฐาน ระบายความร้อนได้ดีขึ้น ด้านท้ายเปลี่ยนสปอยเลอร์หลังให้มีขนาดใหญ่ขึ้น พร้อมกับปรับดิฟฟิวเซอร์ใหม่ให้รีดลมได้ดีกว่าเดิม   Xiaomi SU7 Ultra รุ่นปี 2027 ยังมีชุดแต่งเต็มเพิ่มอีกด้วย ห้องโดยสารยังไม่เป็นที่เปิดเผย แต่มีการระบุเรื่องขุมพลังว่ายังคงเป็น EV มอเตอร์ไฟฟ้า 3 ตัว ขับเคลื่อนสี่ล้อ แบ่งเป็นมอเตอร์เดี่ยวด้านหน้า 386 แรงม้า ส่วนด้านหลังเป็นมอเตอร์คู่ ตัวละ 570 แรงม้า พละกำลังรวมสูงสุด 1,526 แรงม้า เร่ง 0 – 100 กิโลเมตร/ชั่วโมง ใน 1.98 วินาที ความเร็วสูงสุดเคลมไว้เกิน 350 กิโลเมตร/ชั่วโมง ด้านแบตเตอรี่เป็นแบบ Ternary Lithium จาก CATL มีขนาด 93.7 kWh ขับขี่ได้ไกลสุดเป็นระยะทาง 475 – 630 กิโลเมตร           ที่มา:  autohome ,  carnewschina    The post  Xiaomi SU7 Ultra รุ่นปี 2027 เตรียมเปิดตัวที่จีนปีหน้า รูปลักษณ์ใหม่"
-      },
-      "imageUrl": "assets/photos/crawl-80e8579d6ebb.jpg",
-      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Xiaomi_SU7_Ultra_yellow_showroom_side_view_2026_dllu.jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Xiaomi_SU7_Ultra_yellow_showroom_side_view_2026_dllu.jpg/1280px-Xiaomi_SU7_Ultra_yellow_showroom_side_view_2026_dllu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "logoUrl": null,
-      "source": {
-        "name": "HeadLight Magazine",
-        "url": "https://www.headlightmag.com/news-xiaomi-su7-ultra-2027-my-previewed/"
-      },
-      "sources": [
-        {
-          "name": "HeadLight Magazine",
-          "url": "https://www.headlightmag.com/news-xiaomi-su7-ultra-2027-my-previewed/"
-        },
-        {
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/050/658.htm"
-        },
-        {
-          "name": "MyDrivers 快科技",
-          "url": "https://news.mydrivers.com/1/1177/1177439.htm"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "confidenceScore": 80,
-      "scoreReasons": [
-        "base:40",
-        "single-news-source:-5",
-        "model-in-title:+20",
-        "brand-in-title:+10",
-        "explicit-date:+10",
-        "specs-stated:+5"
-      ],
-      "officialSource": false,
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-31",
-      "details": {
-        "price": {
-          "amount": 7000,
-          "currency": "CNY"
-        },
-        "highlights": [
-          "LiDAR"
-        ]
-      },
-      "description": {
-        "en": "Xiaomi SU7's annual limited-edition color, \"Lavender Purple,\" goes on sale at midnight: It's lighter than Aurora Purple. According to a report from IT Home on December 31, Xiaomi Auto announced that the Xiaomi SU7's annual limited-edition color, \"Lavender Purple,\" will officially go on sale at midnight on January 1, 2027. The price for this optional color has not yet been announced, but currently, all premium paint options available for purchase are priced at 7,000 yuan.",
-        "de": "Die jährliche limitierte Farbe „Lavendelviolett“ des Xiaomi SU7 ist ab 0 Uhr erhältlich: Sie ist heller als das Dämmerungsviolett. Laut einer Meldung von IT Home vom 31. Dezember gab Xiaomi Automobile bekannt, dass die jährliche Sonderfarbe „Lavendelviolett“ für den Xiaomi SU7 ab dem 1. Januar 2027 um 0 Uhr offiziell erhältlich sein wird. Der Preis für diese Option wurde noch nicht bekannt gegeben, während derzeit alle kostenpflichtigen Lackierungen für 7.000 Yuan erhältlich sind.",
-        "original": "小米 SU7 年度限定色“薰衣草紫”0 点开售：比霞光紫更淡. IT之家 12 月 31 日消息，小米汽车宣布，小米 SU7 的年度限定色“薰衣草紫”将于 2027 年 1 月 1 日 0 点正式开售，选装价格暂未公布，而当前所有在售的付费车漆均为 7000 元。 这款新色与 SU7 现有的紫色系形成了明确区隔。根据汽车博主反馈，这款薰衣草紫比在售的“霞光紫”色调更淡，并搭配了同色系的“光环轮毂”，视觉上更偏轻盈。 作为参照，SU7 现有的付费车漆选装价格普遍在 7000 元至 9000 元区间，其中霞光紫的选装价为 7000 元。 新一代 SU7 于 2026 年 3 月上市，提供标准版、Pro 版、Max 版三个版本，起售价分别为 21.99 万元、24.99 万元和 30.39 万元。",
-        "sourceLang": "zh",
-        "method": "mymemory"
       }
     },
     {
@@ -2759,6 +2573,10 @@
         {
           "name": "CnEVPost BYD",
           "url": "https://cnevpost.com/2026/12/01/byd-fang-cheng-bao-to-launch-tai-6-formula-sl-h1-2027/?ref=rss_byd"
+        },
+        {
+          "name": "CarNewsChina",
+          "url": "https://carnewschina.com/2026/12/31/byds-ti-6-suv-spotted-in-china-with-possible-725-km-ev-trims-ahead-of-2027-h1-launch/"
         }
       ],
       "isDemo": false,
@@ -2771,14 +2589,21 @@
       "variantKind": null,
       "derivativeType": null,
       "createdAt": "2026-12-28",
-      "details": null,
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "BEV + PHEV",
+        "highlights": [
+          "76/92 kWh EV trims rumoured, up to 725 km CLTC"
+        ]
+      },
       "description": {
         "en": "Fangchengbao (BYD's personalised sub-brand) plans to launch the Tai 6 in H1 2027. The Tai 6 will be positioned between the Tai 3 and Tai 7, targeting urban consumers seeking light off-road capabilities.",
         "de": "Fangchengbao (BYDs Submarke für personalisierte Fahrzeuge) plant, den Tai 6 im ersten Halbjahr 2027 auf den Markt zu bringen. Der Tai 6 wird zwischen dem Tai 3 und dem Tai 7 positioniert und richtet sich an urbane Verbraucher, die leichte Offroad-Fähigkeiten suchen.",
         "original": "BYD Fang Cheng Bao plans to launch Tai 6 and Formula SL in H1 2027. The Tai 6 will be positioned between the Tai 3 and Tai 7, targeting urban consumers seeking light off-road capabilities.",
         "sourceLang": "en",
         "method": "manual"
-      }
+      },
+      "updatedAt": "2026-12-31"
     },
     {
       "id": "manual-us-bronco-rtr",
@@ -3660,6 +3485,10 @@
         {
           "name": "CnEVPost Geely",
           "url": "https://cnevpost.com/2026/12/31/geely-lynk-co-launch-first-battery-swap-model-2027/?ref=rss_geely"
+        },
+        {
+          "name": "CarNewsChina",
+          "url": "https://carnewschina.com/2026/12/31/geelys-lynk-co-to-launch-its-first-battery-swap-model-in-2027-report-says/"
         }
       ],
       "isDemo": false,
@@ -3805,7 +3634,7 @@
       "id": "crawl-e85771b77757",
       "brand": "Mahindra",
       "brandCountry": "India",
-      "model": "Vision",
+      "model": "Vision S",
       "releaseDate": {
         "start": "2027-01-01",
         "end": "2027-03-31",
@@ -3830,8 +3659,11 @@
       ],
       "isDemo": false,
       "releaseKind": null,
-      "market": null,
-      "eventPhase": "unknown",
+      "market": {
+        "code": "IN",
+        "label": "India"
+      },
+      "eventPhase": "launch",
       "eventName": null,
       "eventCity": null,
       "confidence": "likely",
@@ -3847,76 +3679,18 @@
       "variantKind": null,
       "derivativeType": null,
       "createdAt": "2026-12-31",
-      "details": null,
-      "description": {
-        "en": "Mahindra Vision S Interior Black / Brown Theme Spied Before Launch. Ahead of its expected Q1 2027 launch, Mahindra Vision S latest spy shots show its Black / Brown interior theme and other features",
-        "de": "Das schwarz-braune Interieur-Design des Mahindra Vision S wurde vor der Markteinführung gesichtet. Vor der erwarteten Markteinführung im ersten Quartal 2027 zeigen die neuesten Erlkönig-Bilder des Mahindra Vision S das schwarz-braune Interieur-Design und weitere Ausstattungsmerkmale.",
-        "original": "Mahindra Vision S Interior Black / Brown Theme Spied Before Launch. Ahead of its expected Q1 2027 launch, Mahindra Vision S latest spy shots show its Black / Brown interior theme and other features",
-        "sourceLang": "en",
-        "method": "source+mymemory"
-      }
-    },
-    {
-      "id": "crawl-d4661506b733",
-      "brand": "Maruti Suzuki",
-      "brandCountry": "India",
-      "model": "4WD",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-03-31",
-        "precision": "part_of_year",
-        "label": "Early 2027",
-        "originalText": "10 Upcoming 4WD Cars & SUVs In 2027 You Should Wait For. GaadiWaadi -    Tata, Maruti Suzuki, Mahindra and Toyota have new 4WD and AWD models in the pipeline while luxury EVs will also join the list   The four-wheel drive system is no longer restricted to traditional off-roaders in India as dual-motor electric SUVs become more prevalent. Tata Motors, for instance, will revive the option on an ICE SUV in 2027 while Maruti Suzuki has revisions in store for its all-wheel-drive models. Here is a look at the major launches and debuts we expect next year, including part-time 4WD SUVs and electric cars capable of driving all four wheels. 1. Tata Sierra AWD       Tata Motors previously confirmed plans to introduce a mechanical AWD system on the Sierra in early 2027. Its ARGOS architecture can accommodate mechanical drive to the rear wheels but the existing petrol and diesel versions are front-wheel drive. It will become the first non-electric Tata SUV with four-wheel drive since the Hexa. The diesel and turbo-petrol engines of 1.5 litres each are potential candidates for the AWD configuration. 2. Tata Safari EV     Tata Safari EV Rendering    The electric Safari is due to reach showrooms soon as its prices are expected to be announced on January 13. Tata Motors could borrow the 65 kWh and 75 kWh batteries from the Harrier EV and reserve the dual-motor QWD configuration for the larger battery. The three-row SUV will also more likely have a rear-wheel-drive version. Spy shots indicate subtle exterior changes while a three-screen cabin la"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "GaadiWaadi",
-        "url": "https://gaadiwaadi.com/10-upcoming-4wd-cars-suvs-in-2027-you-should-wait-for/"
-      },
-      "sources": [
-        {
-          "name": "GaadiWaadi",
-          "url": "https://gaadiwaadi.com/10-upcoming-4wd-cars-suvs-in-2027-you-should-wait-for/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "confidenceScore": 70,
-      "scoreReasons": [
-        "base:40",
-        "single-news-source:-5",
-        "model-in-title:+20",
-        "brand-in-summary-lead:+5",
-        "period-date:+5",
-        "specs-stated:+5"
-      ],
-      "officialSource": false,
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-31",
       "details": {
         "vehicleType": "SUV",
-        "drivetrain": "BEV + ICE",
-        "highlights": [
-          "All-wheel drive"
-        ]
+        "drivetrain": "ICE"
       },
       "description": {
-        "en": "10 Upcoming 4WD Cars & SUVs In 2027 You Should Wait For. GaadiWaadi - Tata, Maruti Suzuki, Mahindra and Toyota have new 4WD and AWD models in the pipeline while luxury EVs will also join the list The four-wheel drive system is no longer restricted to traditional off-roaders in India as dual-motor electric SUVs become more prevalent. Tata Motors, for instance, will revive the option on an ICE SUV in 2027 while Maruti Suzuki has revisions in store for its all-wheel-drive models.",
-        "de": "10 bevorstehende Allrad-Pkw und -SUVs im Jahr 2027, auf die Sie warten sollten. GaadiWaadi – Tata, Maruti Suzuki, Mahindra und Toyota haben neue 4WD- und AWD-Modelle in der Pipeline, während auch Luxus-Elektrofahrzeuge auf die Liste kommen werden. Das Allradantriebssystem ist in Indien nicht mehr auf traditionelle Offroader beschränkt, da Elektro-SUVs mit zwei Motoren immer häufiger werden.",
-        "original": "10 Upcoming 4WD Cars & SUVs In 2027 You Should Wait For. GaadiWaadi - Tata, Maruti Suzuki, Mahindra and Toyota have new 4WD and AWD models in the pipeline while luxury EVs will also join the list The four-wheel drive system is no longer restricted to traditional off-roaders in India as dual-motor electric SUVs become more prevalent. Tata Motors, for instance, will revive the option on an ICE SUV in 2027 while Maruti Suzuki has revisions in store for its all-wheel-drive models. Here is a look at the major launches and debuts we expect next year, including part-time 4WD SUVs and electric cars capable of driving all four wheels. 1. Tata Sierra AWD Tata Motors previously confirmed plans to introduce a mechanical AWD system on the Sierra in early 2027. Its ARGOS architecture can accommodate mechanical drive to the rear wheels but the existing petrol and diesel versions are front-wheel drive.",
+        "en": "Mahindra's production version of the Vision S concept, a sub-4m SUV for India, is expected to launch in Q1 2027. Spy shots show a black/brown interior; 1.2L turbo petrol and 1.5L turbo diesel engines are expected.",
+        "de": "Die Serienversion des Mahindra Vision S, ein SUV unter 4 m für Indien, soll im 1. Quartal 2027 starten. Erlkönigfotos zeigen ein schwarz-braunes Interieur; erwartet werden ein 1,2-Liter-Turbobenziner und ein 1,5-Liter-Turbodiesel.",
+        "original": "Mahindra Vision S Interior Black / Brown Theme Spied Before Launch. Ahead of its expected Q1 2027 launch, Mahindra Vision S latest spy shots show its Black / Brown interior theme and other features",
         "sourceLang": "en",
-        "method": "source+mymemory"
-      }
+        "method": "manual"
+      },
+      "updatedAt": "2026-12-31"
     },
     {
       "id": "crawl-917e34c2c77a",
@@ -4243,71 +4017,6 @@
       }
     },
     {
-      "id": "crawl-5944f850c32d",
-      "brand": "Renault",
-      "brandCountry": "France",
-      "model": "Triber",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-01-31",
-        "precision": "month",
-        "label": "January 2027",
-        "originalText": "Renault Triber CNG To Be Launched In January 2027. GaadiWaadi -    Renault Triber CNG to be the first sub-4-metre MPV with a factory-fitted CNG kit, aimed at customers looking for a budget MPV with low running cost   Nearly two years after introducing a CNG retrofitment kit for the Triber, Renault is set to introduce a factory-fitted solution. The French automaker has confirmed plans to launch the Triber CNG in India in January 2027. Currently, Renault offers the CNG retrofitment kit only for the 1.0-litre ‘energy’ naturally aspirated three-cylinder petrol engine that produces 72 PS (71 hp) and 96 Nm of torque running on petrol. Moreover, while the company gives a choice of 5-speed manual and automated manual transmissions with this engine, it allows retrofitting the CNG kit only in configurations equipped with the former. The Renault Triber CNG that will be launched next month will have the more powerful ‘turbo TCe 100’ engine under the hood. This is a 1.0-litre turbocharged three-cylinder petrol engine that produces 100 PS (99 hp) and 180 Nm of torque running on petrol. Renault offers 5-speed manual and automated manual transmission options in the petrol variant with this engine. However, in the petrol-CNG variant, it may only offer the 5-speed manual transmission. Also Read:  Renault Bridger Arriving In 2027 – Top 10 Things We Know So Far        The Renault Triber CNG will likely feature two CNG cylinders placed under the boot floor. This layout should ensure the vehicle does not compromise on the boot space, which c"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "GaadiWaadi",
-        "url": "https://gaadiwaadi.com/renault-triber-cng-to-be-launched-in-january-2027/"
-      },
-      "sources": [
-        {
-          "name": "GaadiWaadi",
-          "url": "https://gaadiwaadi.com/renault-triber-cng-to-be-launched-in-january-2027/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "market_premiere",
-      "market": {
-        "code": "IN",
-        "label": "India"
-      },
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "confidenceScore": 85,
-      "scoreReasons": [
-        "base:40",
-        "single-news-source:-5",
-        "model-in-title:+20",
-        "brand-in-title:+10",
-        "explicit-date:+10",
-        "release-kind-known:+5",
-        "specs-stated:+5"
-      ],
-      "officialSource": false,
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-31",
-      "details": {
-        "vehicleType": "MPV",
-        "drivetrain": "CNG",
-        "powerPs": 72,
-        "powerKw": 53
-      },
-      "description": {
-        "en": "Renault Triber CNG To Be Launched In January 2027. GaadiWaadi - Renault Triber CNG to be the first sub-4-metre MPV with a factory-fitted CNG kit, aimed at customers looking for a budget MPV with low running cost Nearly two years after introducing a CNG retrofitment kit for the Triber, Renault is set to introduce a factory-fitted solution. The French automaker has confirmed plans to launch the Triber CNG in India in January 2027.",
-        "de": "Der Renault Triber CNG wird im Januar 2027 auf den Markt kommen. GaadiWaadi – Der Renault Triber CNG wird der erste MPV unter 4 Metern mit werkseitig eingebautem CNG-Kit sein, der sich an Kunden richtet, die einen preisgünstigen MPV mit niedrigen Betriebskosten suchen. Fast zwei Jahre nach der Einführung eines CNG-Nachrüstkits für den Triber wird Renault eine werkseitig eingebaute Lösung einführen.",
-        "original": "Renault Triber CNG To Be Launched In January 2027. GaadiWaadi - Renault Triber CNG to be the first sub-4-metre MPV with a factory-fitted CNG kit, aimed at customers looking for a budget MPV with low running cost Nearly two years after introducing a CNG retrofitment kit for the Triber, Renault is set to introduce a factory-fitted solution. The French automaker has confirmed plans to launch the Triber CNG in India in January 2027. Currently, Renault offers the CNG retrofitment kit only for the 1.0-litre ‘energy’ naturally aspirated three-cylinder petrol engine that produces 72 PS (71 hp) and 96 Nm of torque running on petrol. Moreover, while the company gives a choice of 5-speed manual and automated manual transmissions with this engine, it allows retrofitting the CNG kit only in configurations equipped with the former.",
-        "sourceLang": "en",
-        "method": "source+mymemory"
-      }
-    },
-    {
       "id": "crawl-96642f8be503",
       "brand": "Renault",
       "brandCountry": "France",
@@ -4332,6 +4041,10 @@
         {
           "name": "RushLane",
           "url": "https://www.rushlane.com/renault-triber-turbo-cng-launch-in-january-2027-details-12564166.html"
+        },
+        {
+          "name": "GaadiWaadi",
+          "url": "https://gaadiwaadi.com/renault-triber-cng-to-be-launched-in-january-2027/"
         }
       ],
       "isDemo": false,
@@ -5964,13 +5677,13 @@
       "id": "crawl-6c9f29c54fd5",
       "brand": "Nissan",
       "brandCountry": "Japan",
-      "model": "Fairlady",
+      "model": "Fairlady Z Special Custom",
       "releaseDate": {
-        "start": "2027-01-17",
-        "end": "2027-01-17",
+        "start": "2027-01-15",
+        "end": "2027-01-15",
         "precision": "day",
-        "label": "17 January 2027",
-        "originalText": "Nissan Fairlady Z Special Custom, verde e oro con interni rétro e parti Nismo. Peccato non sia in vendita. Carrozzeria verde e nera, cerchi color oro e cofano rivestito con una pellicola nera opaca. La Nissan Fairlady Z Special Custom ha l’aria di un’auto preparata da un appassionato con buon gusto e molto tempo libero, invece l’ha allestita direttamente il marchio giapponese. Si vedrà al Tokyo Auto Salon, dal 15 al 17 gennaio 2027, e chi se ne innamora dovrà accontentarsi delle foto. È un esemplare unico, realizzato apposta per la fiera giapponese dedicata alle auto elaborate. Pelle rétro dentro, Nismo sotto Nissan la presenta come un esempio di quanto ci si possa divertire a personalizzare la propria Z. ..."
+        "label": "15 January 2027",
+        "originalText": "Tokyo Auto Salon, 15-17 January 2027; one-off Fairlady Z Special Custom, not for sale (MotorBox)"
       },
       "imageUrl": null,
       "imageSource": null,
@@ -5988,9 +5701,9 @@
         }
       ],
       "isDemo": false,
-      "releaseKind": null,
+      "releaseKind": "showcar",
       "market": null,
-      "eventPhase": "launch",
+      "eventPhase": "premiere",
       "eventName": "Tokyo Auto Salon",
       "eventCity": "Chiba",
       "confidence": "likely",
@@ -6004,8 +5717,8 @@
         "auto-show-anchored:+5"
       ],
       "officialSource": false,
-      "variantKind": null,
-      "derivativeType": null,
+      "variantKind": "derivative",
+      "derivativeType": "special_edition",
       "createdAt": "2026-12-31",
       "details": null,
       "description": {
@@ -6014,7 +5727,8 @@
         "original": "Nissan Fairlady Z Special Custom, verde e oro con interni rétro e parti Nismo. Peccato non sia in vendita. Carrozzeria verde e nera, cerchi color oro e cofano rivestito con una pellicola nera opaca. La Nissan Fairlady Z Special Custom ha l’aria di un’auto preparata da un appassionato con buon gusto e molto tempo libero, invece l’ha allestita direttamente il marchio giapponese. Si vedrà al Tokyo Auto Salon, dal 15 al 17 gennaio 2027, e chi se ne innamora dovrà accontentarsi delle foto. È un esemplare unico, realizzato apposta per la fiera giapponese dedicata alle auto elaborate. Pelle rétro dentro, Nismo sotto Nissan la presenta come un esempio di quanto ci si possa divertire a personalizzare la propria Z. ...",
         "sourceLang": "it",
         "method": "mymemory"
-      }
+      },
+      "updatedAt": "2026-12-31"
     },
     {
       "id": "crawl-51a3e58b16ae",
@@ -6697,13 +6411,13 @@
       "id": "crawl-dc7664a7e509",
       "brand": "Ford",
       "brandCountry": "United States",
-      "model": "Drops Two",
+      "model": "Mustang Cobra",
       "releaseDate": {
-        "start": "2027-03-01",
-        "end": "2027-05-31",
-        "precision": "season",
-        "label": "Spring 2027",
-        "originalText": "New Mustang Cobra: Ford Drops Two Conflicting Clues About Its Arrival. Ford’s own Mustang Cobra teaser mixes “late 2027” and “spring 2027,” leaving shoppers guessing about the car’s true arrival window."
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "precision": "year",
+        "label": "2027",
+        "originalText": "Ford's Mustang Cobra teaser mixes 'late 2027' and 'spring 2027' arrival clues (Motor1)"
       },
       "imageUrl": null,
       "imageSource": null,
@@ -6723,7 +6437,7 @@
       "isDemo": false,
       "releaseKind": null,
       "market": null,
-      "eventPhase": "unknown",
+      "eventPhase": "launch",
       "eventName": null,
       "eventCity": null,
       "confidence": "likely",
@@ -6736,17 +6450,18 @@
         "period-date:+5"
       ],
       "officialSource": false,
-      "variantKind": null,
-      "derivativeType": null,
+      "variantKind": "derivative",
+      "derivativeType": "performance",
       "createdAt": "2026-12-31",
       "details": null,
       "description": {
-        "en": "New Mustang Cobra: Ford Drops Two Conflicting Clues About Its Arrival. Ford’s own Mustang Cobra teaser mixes “late 2027” and “spring 2027,” leaving shoppers guessing about the car’s true arrival window.",
-        "de": "Neuer Mustang Cobra: Ford gibt zwei widersprüchliche Hinweise auf sein Erscheinen. Fords eigener Teaser für den Mustang Cobra mischt „Ende 2027“ und „Frühjahr 2027“, sodass potenzielle Käufer nur raten können, wann das Auto tatsächlich auf den Markt kommen wird.",
+        "en": "Ford has teased a new Mustang Cobra for 2027; its own clues conflict between spring 2027 and late 2027, so no firmer window is confirmed yet.",
+        "de": "Ford hat einen neuen Mustang Cobra für 2027 angeteasert; die eigenen Hinweise widersprechen sich zwischen Frühjahr 2027 und Ende 2027, ein genaueres Zeitfenster ist noch nicht bestätigt.",
         "original": "New Mustang Cobra: Ford Drops Two Conflicting Clues About Its Arrival. Ford’s own Mustang Cobra teaser mixes “late 2027” and “spring 2027,” leaving shoppers guessing about the car’s true arrival window.",
         "sourceLang": "en",
-        "method": "source+mymemory"
-      }
+        "method": "manual"
+      },
+      "updatedAt": "2026-12-31"
     },
     {
       "id": "crawl-9bb69ea065a5",
@@ -6857,6 +6572,10 @@
         {
           "name": "Nissan",
           "url": "http://global.nissannews.com/en/releases/the-gt-spirit-lives-on_nissan-unveils-the-new-skyline"
+        },
+        {
+          "name": "AutoRAI.nl",
+          "url": "https://autorai.nl/is-de-nieuwe-nissan-skyline-echt-kansloos-in-europa/"
         }
       ],
       "isDemo": false,
@@ -7380,6 +7099,10 @@
         {
           "name": "盖世汽车 Gasgoo 新车",
           "url": "https://auto.gasgoo.com/news/202611/26I70479176C107.shtml"
+        },
+        {
+          "name": "HeadLight Magazine",
+          "url": "https://www.headlightmag.com/news-xiaomi-su7-ultra-2027-my-previewed/"
         }
       ],
       "isDemo": false,
@@ -7459,64 +7182,6 @@
       },
       "eventName": null,
       "eventCity": null
-    },
-    {
-      "id": "crawl-c6b3511a0762",
-      "brand": "Peugeot",
-      "brandCountry": "France",
-      "model": "T16",
-      "releaseDate": {
-        "start": "2027-06-01",
-        "end": "2027-08-31",
-        "precision": "season",
-        "label": "Summer 2027",
-        "originalText": "“We hebben alle techniek voor de Peugeot E-T16 in huis” – Lichten op groen voor hyperhatch?. Bron:  “We hebben alle techniek voor de Peugeot E-T16 in huis” – Lichten op groen voor hyperhatch? | Eerst gepubliceerd op  AutoRAI.nl . Grote veranderingen bij Stellantis   Er staan grote veranderingen op stapel bij Stellantis. Het autoconcern stopt met zijn officiële deelname aan de FIA-wereldkampioenschappen. Eind 2026 valt het doek voor het World Endurance Championship (WEC), waarin Peugeot met de 9X8 Hypercar actief is. In de zomer van 2027 trekt Stellantis na het dertiende seizoen eveneens de stekker uit zijn Formule E-programma. Dat betekent niet dat Stellantis Motorsport overbodig wordt. Integendeel. Het concern wil zijn autosportkennis voortaan directer inzetten voor klantenracerij en de ontwikkeling van sportieve productieauto’s. Oftewel: minder geld uitgeven aan officiële fabrieksteams en meer investeren in auto’s die daadwerkelijk aan klanten kunnen worden verkocht. Want dat levert geld op. Bij klantenracerij moet je denken aan rallyauto’s die Stellantis aan privérijders en raceteams verkoopt. Ingenieurs richten zich op exclusieve sportmodellen van Alfa Romeo en Maserati en op sportieve uitvoeringen van bestaande modellen. Denk aan Veloce, GTi, HF en GSE voor respectievelijk Alfa Romeo, Peugeot, Lancia en Opel. Hoe spectaculair die nieuwe koers kan uitpakken, bewijst Peugeot met de E-T16. De auto werd in oktober 2026 op de Autosalon van Parijs onthuld en werd lovend ontvangen. Jean-Philippe Delaire, projectleider van de Peugeot E-T16 Concep"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "AutoRAI.nl",
-        "url": "https://autorai.nl/peugeot-e-t16-in-productie/"
-      },
-      "sources": [
-        {
-          "name": "AutoRAI.nl",
-          "url": "https://autorai.nl/peugeot-e-t16-in-productie/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "confidenceScore": 75,
-      "scoreReasons": [
-        "base:40",
-        "single-news-source:-5",
-        "model-in-title:+20",
-        "brand-in-title:+10",
-        "period-date:+5",
-        "specs-stated:+5"
-      ],
-      "officialSource": false,
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-31",
-      "details": {
-        "vehicleType": "Van"
-      },
-      "description": {
-        "en": "“We have all the technology for the Peugeot E-T16 in-house” – Green light for a hyperhatch? Source: “We have all the technology for the Peugeot E-T16 in-house” – Green light for a hyperhatch? | First published on AutoRAI.nl . Major changes at Stellantis Major changes are in the pipeline at Stellantis. The automotive group is ending its official participation in the FIA World Championships.",
-        "de": "„Wir haben die gesamte Technik für den Peugeot E-T16 im Haus“ – Grünes Licht für einen Hyperhatch? Quelle: „Wir haben die gesamte Technik für den Peugeot E-T16 im Haus“ – Grünes Licht für einen Hyperhatch? | Erstveröffentlichung auf AutoRAI.nl. Große Veränderungen bei Stellantis Bei Stellantis stehen große Veränderungen an. Der Automobilkonzern beendet seine offizielle Teilnahme an den FIA-Weltmeisterschaften.",
-        "original": "“We hebben alle techniek voor de Peugeot E-T16 in huis” – Lichten op groen voor hyperhatch?. Bron: “We hebben alle techniek voor de Peugeot E-T16 in huis” – Lichten op groen voor hyperhatch? | Eerst gepubliceerd op AutoRAI.nl . Grote veranderingen bij Stellantis Er staan grote veranderingen op stapel bij Stellantis. Het autoconcern stopt met zijn officiële deelname aan de FIA-wereldkampioenschappen. Eind 2026 valt het doek voor het World Endurance Championship (WEC), waarin Peugeot met de 9X8 Hypercar actief is. In de zomer van 2027 trekt Stellantis na het dertiende seizoen eveneens de stekker uit zijn Formule E-programma. Dat betekent niet dat Stellantis Motorsport overbodig wordt. Integendeel. Het concern wil zijn autosportkennis voortaan directer inzetten voor klantenracerij en de ontwikkeling van sportieve productieauto’s.",
-        "sourceLang": "nl",
-        "method": "mymemory"
-      }
     },
     {
       "id": "manual-e4d20b291e5a",
@@ -8218,6 +7883,10 @@
         {
           "name": "Foro Coches Eléctricos",
           "url": "https://forococheselectricos.com/noticias/bmw-i1-electrico-presentacion-2027-traccion-trasera-20261230-43239.html"
+        },
+        {
+          "name": "Híbridos y Eléctricos",
+          "url": "https://www.hibridosyelectricos.com/coches/el-bmw-serie-1-que-muchos-echaban-de-menos-podria-volver-en-2027-con-traccion-trasera-y-un-importante-cambio-bajo-el-capo_91558_102.html"
         }
       ],
       "isDemo": false,
@@ -8424,64 +8093,6 @@
       "updateKind": "update"
     },
     {
-      "id": "crawl-d127397f1394",
-      "brand": "BMW",
-      "brandCountry": "Germany",
-      "model": "Serie 1",
-      "releaseDate": {
-        "start": "2027-09-12",
-        "end": "2027-09-12",
-        "precision": "day",
-        "label": "12 September 2027",
-        "originalText": "El BMW Serie 1 que muchos echaban de menos podría volver en 2027 con tracción trasera y un importante cambio bajo el capó. Cuando BMW presentó la tercera generación del Serie 1 en 2019, tomó una de las decisiones más controvertidas de la historia de su compacto. Después de 15 años comercializando un automóvil que se diferenciaba de prácticamente todos sus competidores por ofrecer tracción trasera, el fabricante alemán decidió adoptar una arquitectura de tracción delantera. Ahora, curiosamente, podría ser la electrificación la que permitiera recuperar esta característica gracias a un nuevo modelo que todo apunta a que se denominará BMW i1. El propio presidente del Grupo BMW, Milan Nedeljković, confirmó durante la presentación de los resultados del tercer trimestre de 2026 que la compañía lanzará en 2028 un nuevo coche eléctrico destinado al segmento de acceso premium, con Europa como principal mercado. El BMW Serie 1 perdió la tracción trasera en 2019. Sin embargo, su presentación podría producirse bastante antes. Según adelanta el medio especializado BMWBlog, el escenario elegido podría ser el Salón del Automóvil de Múnich, que se celebrará del 7 al 12 de septiembre de 2027. La tracción trasera volvería al BMW más pequeño Desde su lanzamiento en 2004, el BMW Serie 1 presumió de una configuración mecánica poco habitual entre los compactos, con el motor colocado longitudinalmente en posición delantera y la potencia transmitida al eje posterior. Esta combinación alcanzó una de sus máximas expresiones con el BMW M140i de segunda generación, equipado con un motor de gasolina de seis cilindros en línea"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "Híbridos y Eléctricos",
-        "url": "https://www.hibridosyelectricos.com/coches/el-bmw-serie-1-que-muchos-echaban-de-menos-podria-volver-en-2027-con-traccion-trasera-y-un-importante-cambio-bajo-el-capo_91558_102.html"
-      },
-      "sources": [
-        {
-          "name": "Híbridos y Eléctricos",
-          "url": "https://www.hibridosyelectricos.com/coches/el-bmw-serie-1-que-muchos-echaban-de-menos-podria-volver-en-2027-con-traccion-trasera-y-un-importante-cambio-bajo-el-capo_91558_102.html"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "launch",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "confidenceScore": 80,
-      "scoreReasons": [
-        "base:40",
-        "single-news-source:-5",
-        "model-in-title:+20",
-        "brand-in-title:+10",
-        "explicit-date:+10",
-        "specs-stated:+5"
-      ],
-      "officialSource": false,
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-31",
-      "details": {
-        "drivetrain": "BEV + ICE"
-      },
-      "description": {
-        "en": "The BMW 1 Series that many have been missing could return in 2027 with rear-wheel drive and a major change under the hood. When BMW unveiled the third-generation 1 Series in 2019, it made one of the most controversial decisions in the history of its compact car.",
-        "de": "Der BMW 1er, den viele vermisst haben, könnte 2027 mit Heckantrieb und einer wichtigen Änderung unter der Motorhaube zurückkehren. Als BMW 2019 die dritte Generation des 1er präsentierte, traf das Unternehmen eine der umstrittensten Entscheidungen in der Geschichte seines Kompaktwagens.",
-        "original": "El BMW Serie 1 que muchos echaban de menos podría volver en 2027 con tracción trasera y un importante cambio bajo el capó. Cuando BMW presentó la tercera generación del Serie 1 en 2019, tomó una de las decisiones más controvertidas de la historia de su compacto. Después de 15 años comercializando un automóvil que se diferenciaba de prácticamente todos sus competidores por ofrecer tracción trasera, el fabricante alemán decidió adoptar una arquitectura de tracción delantera. Ahora, curiosamente, podría ser la electrificación la que permitiera recuperar esta característica gracias a un nuevo modelo que todo apunta a que se denominará BMW i1.",
-        "sourceLang": "es",
-        "method": "mymemory"
-      }
-    },
-    {
       "id": "manual-us-ford-fathom",
       "brand": "Ford",
       "brandCountry": "United States",
@@ -8589,7 +8200,7 @@
       "id": "crawl-61d437f9cf10",
       "brand": "Ford",
       "brandCountry": "United States",
-      "model": "200",
+      "model": "Unknown model",
       "releaseDate": {
         "start": "2028-01-01",
         "end": "2028-03-31",
@@ -8633,18 +8244,17 @@
       "derivativeType": "performance",
       "createdAt": "2026-12-31",
       "details": {
-        "vehicleType": "SUV",
-        "drivetrain": "BEV",
-        "powerPs": 200,
-        "powerKw": 160
+        "vehicleType": "Hatchback",
+        "drivetrain": "BEV"
       },
       "description": {
-        "en": "The former hot hatch is making a comeback! The Ford Fiesta ST is set to become an all-electric vehicle: with over 200 horsepower. According to a report by Electrek on December 31, Ford Europe President Jim Baumbick recently stated in an interview with Autocar that he did not rule out the possibility of reintroducing the Fiesta ST, or even the RS performance model. This iconic hot hatch is expected to make a comeback as a fully electric vehicle.",
-        "de": "Der ehemalige kleine Flitzer soll wiederbelebt werden! Der Ford Fiesta ST wird zu einem vollelektrischen Fahrzeug: Leistung von über 200 PS. Laut einer Meldung von Fast Technology vom 31. Dezember und einem Bericht von Electrek hat der Präsident von Ford Europa, Jim Baumbick, in einem kürzlichen Interview mit Autocar die Möglichkeit einer Wiedereinführung des Fiesta ST und sogar der RS-Performance-Modelle nicht ausgeschlossen.",
+        "en": "Ford's first of two Europe EVs developed with Renault (AmpR Small platform) is due in showrooms in early 2028. The name is unconfirmed; Ford Europe did not rule out reviving the Fiesta ST or RS badge for a performance version.",
+        "de": "Fords erstes von zwei mit Renault entwickelten Europa-Elektroautos (AmpR-Small-Plattform) soll Anfang 2028 in die Autohäuser kommen. Der Name ist unbestätigt; Ford Europa schloss eine Rückkehr der Fiesta-ST- oder RS-Bezeichnung für eine Performance-Version nicht aus.",
         "original": "昔日小钢炮要复活！福特嘉年华ST将变身纯电车：动力超200马力. 快科技12月31日消息，据Electrek报道， 福特欧洲总裁Jim Baumbick近日在接受Autocar采访时，没有排除重新推出嘉年华ST甚至RS性能车型的可能性，这款经典小钢炮有望以纯电动车的身份回归。 福特已经与雷诺集团达成合作，将共同开发两款面向欧洲市场的纯电动车，首款车型计划于2028年初到店。 福特将负责新车的设计和驾驶动态调校，雷诺则提供技术平台及法国本土生产能力。 新一代小型掀背车预计采用雷诺AmpR Small平台，这套架构除了支撑雷诺5 E-Tech，还已经诞生了高性能车型Alpine A290，为福特开发纯电小钢炮提供了现成的技术基础。 作为参考，Alpine A290高性能版本的电机最大功率为160kW，峰值扭矩300牛·米，搭载52kWh电池，零百加速仅需6.4秒。如果福特采用类似动力方案，新车的功率将超过200马力。 相比之下，上一代欧洲版嘉年华ST搭载1.5T三缸发动机，最大功率147kW，峰值扭矩320牛·米，零百加速为6.5秒。 2023年7月，最后一辆嘉年华在德国科隆工厂下线，整个嘉年华车系此前已在全球累计售出超过2200万辆。 福特并未确定新车是否沿用嘉年华名称，也没有公布ST版本的具体上市时间。其欧洲产品负责人此前表示，未来的产品阵容需要包含真正具备性能特色的车型。 今年10月，福特还宣布将于2028年以厂商车队身份重返世界汽车拉力锦标赛（WRC），继续与合作多年的M-Sport联手参赛，并计划于2029年推出一款全新WRC赛车，其设计灵感将来自即将推出的欧洲量产车型之一。 按照福特今年公布的欧洲产品规划，到2029年底将推出五款新乘用车，包括小型纯电掀背车、紧凑型纯电SUV、两款采用多种动力形式的跨界车，以及一款Bronco家族新成员。",
-        "sourceLang": "zh",
-        "method": "mymemory"
-      }
+        "sourceLang": "en",
+        "method": "manual"
+      },
+      "updatedAt": "2026-12-31"
     },
     {
       "id": "manual-us-scout-terra",
