@@ -1613,6 +1613,132 @@ def localize_images(releases: list[dict], photos_dir: Path,
     return changed
 
 
+# --- OG share image (1200x630 PNG) -------------------------------------------
+# WhatsApp/Facebook ignore SVG og:images, and binary files cannot be
+# pushed through the Muse GitHub App — but the Actions crawl commits
+# assets/photos/, so the crawler renders the share image itself from
+# assets/logo.svg (WebP embedded as base64) with Pillow. Idempotent:
+# the source hash is stored in a PNG tEXt chunk; regeneration happens
+# only when the logo (or OG_IMAGE_VERSION, bump on layout changes)
+# changed. Strictly optional like the photo localisation: no Pillow
+# or any failure simply skips, the crawl never breaks over this.
+OG_IMAGE_VERSION = 1
+OG_IMAGE_NAME = "car-radar-og.png"
+_OG_FONT_CANDIDATES = (
+    ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+    ("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+     "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"),
+    ("/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+     "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf"),
+)
+
+
+def _og_font(bold: bool, size: int):
+    from PIL import ImageFont
+    for bold_path, regular_path in _OG_FONT_CANDIDATES:
+        path = bold_path if bold else regular_path
+        if Path(path).exists():
+            return ImageFont.truetype(path, size)
+    try:
+        return ImageFont.load_default(size=size)
+    except TypeError:  # very old Pillow
+        return ImageFont.load_default()
+
+
+def _render_og_image(logo_bytes: bytes) -> bytes | None:
+    """Render the 1200x630 share image (dark UI_V2 purple, logo left,
+    title/tagline right) from the logo artwork bytes; None on failure."""
+    try:
+        import io
+        from PIL import Image, ImageDraw, ImageFilter
+    except Exception:
+        return None
+    try:
+        width, height = 1200, 630
+        img = Image.new("RGB", (width, height), (23, 23, 28))
+        # Soft purple glow top-right (small radial, scaled up + blurred).
+        glow = Image.new("L", (256, 256), 0)
+        gd = ImageDraw.Draw(glow)
+        for r in range(128, 0, -1):
+            gd.ellipse([128 - r, 128 - r, 128 + r, 128 + r],
+                       fill=round(110 * (1 - r / 128) ** 2))
+        glow = glow.resize((900, 900)).filter(ImageFilter.GaussianBlur(60))
+        purple = Image.new("RGB", (width, height), (88, 44, 160))
+        mask = Image.new("L", (width, height), 0)
+        mask.paste(glow, (width - 620, -470))
+        img = Image.composite(purple, img, mask)
+        draw = ImageDraw.Draw(img)
+        # Logo left, rounded corners like the app icon.
+        with Image.open(io.BytesIO(logo_bytes)) as logo:
+            logo = logo.convert("RGB").resize((410, 410), Image.LANCZOS)
+        corner = Image.new("L", (410, 410), 0)
+        ImageDraw.Draw(corner).rounded_rectangle(
+            [0, 0, 409, 409], radius=92, fill=255)
+        img.paste(logo, (80, 110), corner)
+        draw.rounded_rectangle([80, 110, 489, 519], radius=92,
+                               outline=(124, 92, 200), width=2)
+        # Title, accent bar, tagline, tab line.
+        x = 575
+        draw.text((x, 140), "Car Radar", font=_og_font(True, 96),
+                  fill=(245, 245, 250))
+        draw.rounded_rectangle([x + 2, 278, x + 132, 289], radius=5,
+                               fill=(139, 92, 246))
+        tagline = _og_font(False, 44)
+        draw.text((x, 325), "Upcoming car releases", font=tagline,
+                  fill=(198, 194, 214))
+        draw.text((x, 385), "worldwide", font=tagline,
+                  fill=(198, 194, 214))
+        draw.text((x, 492), "News  ·  Timeline  ·  Calendar  ·  Charts",
+                  font=_og_font(False, 30), fill=(178, 152, 240))
+        out = io.BytesIO()
+        img.save(out, "PNG", optimize=True)
+        return out.getvalue()
+    except Exception:
+        return None
+
+
+def ensure_og_image(photos_dir: Path, logo_svg: Path) -> bool:
+    """Generate assets/photos/car-radar-og.png from assets/logo.svg if
+    missing or the logo/layout changed. Returns True if (re)generated.
+    Never raises: Pillow is optional and a share image must not break
+    the crawl."""
+    try:
+        import base64
+        import hashlib
+        import io
+        svg = logo_svg.read_bytes()
+        source_hash = hashlib.sha256(
+            svg + f"|og-v{OG_IMAGE_VERSION}".encode()).hexdigest()
+        target = photos_dir / OG_IMAGE_NAME
+        if target.exists() and target.stat().st_size > 0:
+            try:
+                from PIL import Image
+                with Image.open(target) as existing:
+                    if (existing.size == (1200, 630)
+                            and existing.text.get("car-radar-og-source")
+                            == source_hash):
+                        return False  # up to date
+            except Exception:
+                pass  # unreadable/corrupt: regenerate below
+        match = re.search(rb"data:image/[a-z]+;base64,([A-Za-z0-9+/=]+)", svg)
+        if not match:
+            return False
+        png = _render_og_image(base64.b64decode(match.group(1)))
+        if not png:
+            return False
+        from PIL import Image
+        from PIL.PngImagePlugin import PngInfo
+        info = PngInfo()
+        info.add_text("car-radar-og-source", source_hash)
+        with Image.open(io.BytesIO(png)) as rendered:
+            photos_dir.mkdir(parents=True, exist_ok=True)
+            rendered.save(target, "PNG", optimize=True, pnginfo=info)
+        return True
+    except Exception:
+        return False
+
+
 def parse_feed(xml_bytes: bytes) -> list[dict]:
     """Parse RSS 2.0 or Atom into [{title, link, summary, published, image}]."""
     root = ET.fromstring(xml_bytes.lstrip())  # Aston Martin feed has leading space
@@ -6149,6 +6275,12 @@ def main() -> int:
         localised = localize_images(merged["releases"], Path(args.photos))
         if localised:
             print(f"Press photos localised/resized: {localised}")
+        # OG share image into assets/photos/ (the workflow commits that
+        # directory; og:image in index.html switches to the PNG once
+        # the file is live, so platforms never cache a 404).
+        if ensure_og_image(Path(args.photos),
+                           root / "assets" / "logo.svg"):
+            print(f"OG share image generated: assets/photos/{OG_IMAGE_NAME}")
     if not args.dry_run:
         rates = fetch_exchange_rates()
         rates_path = output_path.parent / "rates.json"

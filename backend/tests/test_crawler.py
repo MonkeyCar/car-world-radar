@@ -3973,3 +3973,60 @@ class TestPhotoPlaceholder20261231(unittest.TestCase):
         self.assertIn("photo-placeholder",
                       crawler.gate_violations(entry))
 
+
+
+class TestOgImage20261231(unittest.TestCase):
+    """OG share PNG auto-generation (Timo 2026-12-31): the crawl
+    renders assets/photos/car-radar-og.png from the logo so og:image
+    can switch from SVG (ignored by WhatsApp/Facebook) to PNG."""
+
+    def logo_svg(self, tmp, colour=(90, 40, 180)):
+        import base64
+        import io
+        from PIL import Image
+        buf = io.BytesIO()
+        Image.new("RGB", (512, 512), colour).save(buf, "PNG")
+        svg = Path(tmp) / "logo.svg"
+        svg.write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">'
+            '<image xlink:href="data:image/png;base64,'
+            + base64.b64encode(buf.getvalue()).decode() + '"/></svg>',
+            encoding="utf-8")
+        return svg
+
+    def test_generates_1200x630_and_is_idempotent(self):
+        import tempfile
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            photos = Path(tmp) / "photos"
+            logo = self.logo_svg(tmp)
+            self.assertTrue(crawler.ensure_og_image(photos, logo))
+            target = photos / crawler.OG_IMAGE_NAME
+            with Image.open(target) as img:
+                self.assertEqual(img.size, (1200, 630))
+            before = target.read_bytes()
+            self.assertFalse(crawler.ensure_og_image(photos, logo))
+            self.assertEqual(target.read_bytes(), before)
+
+    def test_regenerates_when_logo_changes_or_file_corrupt(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            photos = Path(tmp) / "photos"
+            self.assertTrue(crawler.ensure_og_image(
+                photos, self.logo_svg(tmp)))
+            self.assertTrue(crawler.ensure_og_image(
+                photos, self.logo_svg(tmp, colour=(20, 120, 60))))
+            (photos / crawler.OG_IMAGE_NAME).write_bytes(b"not a png")
+            self.assertTrue(crawler.ensure_og_image(
+                photos, self.logo_svg(tmp, colour=(20, 120, 60))))
+
+    def test_missing_logo_or_artwork_never_raises(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            photos = Path(tmp) / "photos"
+            self.assertFalse(crawler.ensure_og_image(
+                photos, Path(tmp) / "nope.svg"))
+            plain = Path(tmp) / "plain.svg"
+            plain.write_text("<svg></svg>", encoding="utf-8")
+            self.assertFalse(crawler.ensure_og_image(photos, plain))
+            self.assertFalse((photos / crawler.OG_IMAGE_NAME).exists())
