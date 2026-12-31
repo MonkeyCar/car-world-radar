@@ -3554,3 +3554,166 @@ class TestRobustness20261231(unittest.TestCase):
 
     def test_japanese_probox_transliterated(self):
         self.assertEqual(crawler._clean_model("プロボックス", "Toyota"), "Probox")
+
+
+class TestQuarantine20261231(unittest.TestCase):
+    """Check first, then live (Timo 2026-12-31): uncertain new
+    entries wait in data/quarantine.json; official sources bypass;
+    a second source or the daily check promotes them (data-only)."""
+
+    def entry(self, id_, brand="BYD", model="Seal 08", score=80,
+              official=False, source_url=None, original=None, **extra):
+        original = original or (
+            f"{brand} {model} world premiere in September 2027. "
+            "Launch details.")
+        entry = {
+            "id": id_, "brand": brand, "brandCountry": "China",
+            "model": model, "isDemo": False,
+            "releaseDate": {"start": "2027-09-01", "end": "2027-09-30",
+                            "precision": "month",
+                            "label": "September 2027"},
+            "imageUrl": None, "imageSource": None,
+            "imageCreditUrl": None, "imageOriginalUrl": None,
+            "logoUrl": None,
+            "source": {"name": "Outlet",
+                       "url": source_url or f"https://example.com/{id_}"},
+            "releaseKind": "world_premiere", "market": None,
+            "eventPhase": "premiere", "eventName": None,
+            "eventCity": None,
+            "confidence": "confirmed" if official else "likely",
+            "confidenceScore": score, "scoreReasons": ["base:40"],
+            "officialSource": official,
+            "variantKind": None, "derivativeType": None,
+            "createdAt": "2026-12-31", "details": None,
+            "description": {"en": original, "de": original,
+                            "original": original, "method": "manual"},
+        }
+        entry["sources"] = [dict(entry["source"])]
+        entry.update(extra)
+        return entry
+
+    def test_score_real_vs_junk_shapes(self):
+        real = self.entry("crawl-real")
+        score, _ = crawler.score_new_entry(
+            real, "BYD Seal 08 world premiere in September 2027",
+            "Launch details.", source_type="news")
+        self.assertGreaterEqual(score, crawler.QUARANTINE_PUBLISH_SCORE)
+        for brand, model, title in (
+                ("Geely", "EVs Have Arrived",
+                 "Geely EVs have arrived in Canada"),
+                ("Kia", "Debuting", "Kia debuting body-swap robot"),
+                ("Tesla", "FSD", "Tesla FSD rolls out in Malaysia"),
+                ("Mercedes-Benz", "Confirms 5",
+                 "Mercedes-Benz confirms 5 launches in India"),
+                ("Genesis", "Is Already",
+                 "Genesis is already building the GV90"),
+                ("Maruti Suzuki", "Hybrid",
+                 "Maruti Suzuki hybrid MPV coming in 2027")):
+            junk = self.entry("crawl-junk", brand=brand, model=model)
+            score, reasons = crawler.score_new_entry(
+                junk, title, "", source_type="news")
+            self.assertLess(score, crawler.QUARANTINE_LOW_SCORE,
+                            (brand, model, score, reasons))
+
+    def test_score_native_script_not_penalised(self):
+        entry = self.entry("crawl-pajero", brand="Mitsubishi",
+                           model="Pajero")
+        score, reasons = crawler.score_new_entry(
+            entry, "【新型パジェロ】国内納車スタート",
+            "三菱の新型パジェロ。2026年12月17日の発売とともに納車が始まった。",
+            source_type="news")
+        self.assertIn("model-native-script:+10", reasons)
+        self.assertGreaterEqual(score, 40)
+
+    def test_partition_publish_quarantine_official_hard_reject(self):
+        live = [self.entry("crawl-live", model="Ti7")]
+        publish, pending, funnel = crawler.partition_new_entries(
+            [self.entry("crawl-good", score=85),
+             self.entry("crawl-weak", model="Whale", score=55),
+             self.entry("crawl-official", model="Unknown model",
+                        score=30, official=True),
+             self.entry("crawl-twin", model="Ti7", score=40),
+             self.entry("crawl-blocked", model="Shark", score=90),
+             self.entry("crawl-software", brand="Tesla", model="FSD",
+                        score=90,
+                        original="Tesla FSD (Supervised) V14 coming "
+                                 "soon to Malaysia. Software rollout.")],
+            live, [], {"crawl-blocked"}, today="2026-12-31")
+        self.assertEqual({e["id"] for e in publish},
+                         {"crawl-good", "crawl-official", "crawl-twin"})
+        self.assertEqual([e["id"] for e in pending], ["crawl-weak"])
+        self.assertEqual(pending[0]["quarantine"]["tier"], "uncertain")
+        self.assertEqual(pending[0]["quarantine"]["quarantinedAt"],
+                         "2026-12-31")
+        self.assertEqual(funnel["rejectedBlocked"], 1)
+        self.assertEqual(funnel["rejectedHard"], 1)
+        self.assertEqual(funnel["officialBypass"], 1)
+        self.assertEqual(funnel["duplicateOfLive"], 1)
+        self.assertEqual(funnel["quarantinePending"], 1)
+
+    def test_second_source_promotes_quarantine(self):
+        held = crawler._quarantine_wrap(
+            self.entry("crawl-first", score=55,
+                       source_url="https://a.example/seal"),
+            "below-publish-score", "2026-12-31")
+        publish, pending, funnel = crawler.partition_new_entries(
+            [self.entry("crawl-second", score=55,
+                        source_url="https://b.example/seal")],
+            [], [held], set(), today="2027-01-01")
+        self.assertEqual({e["id"] for e in publish},
+                         {"crawl-first", "crawl-second"})
+        self.assertEqual(pending, [])
+        self.assertEqual(funnel["promotedSecondSource"], 1)
+        first = next(e for e in publish if e["id"] == "crawl-first")
+        self.assertEqual(first["promotedBy"], "second-source")
+        self.assertNotIn("quarantine", first)
+
+    def test_same_source_twin_stays_quarantined(self):
+        held = crawler._quarantine_wrap(
+            self.entry("crawl-first", score=55,
+                       source_url="https://a.example/seal"),
+            "below-publish-score", "2026-12-31")
+        publish, pending, _funnel = crawler.partition_new_entries(
+            [self.entry("crawl-again", score=55,
+                        source_url="https://a.example/seal")],
+            [], [held], set(), today="2027-01-01")
+        self.assertEqual(publish, [])
+        self.assertEqual([e["id"] for e in pending], ["crawl-first"])
+
+    def test_promote_and_reject_are_data_only(self):
+        held = crawler._quarantine_wrap(
+            self.entry("crawl-held", score=55),
+            "below-publish-score", "2026-12-31")
+        junk = crawler._quarantine_wrap(
+            self.entry("crawl-junk", model="Whale", score=45),
+            "below-publish-score", "2026-12-31")
+        quarantine = crawler.quarantine_document([held, junk])
+        merged, remaining, report = crawler.promote_quarantine(
+            {"schemaVersion": 1, "releases": []}, quarantine,
+            ids=["crawl-held", "crawl-missing"], today="2027-01-01")
+        self.assertEqual(report["promoted"], ["crawl-held"])
+        self.assertEqual(report["skipped"],
+                         {"crawl-missing": ["not-in-quarantine"]})
+        self.assertEqual([r["id"] for r in merged["releases"]],
+                         ["crawl-held"])
+        self.assertEqual(merged["releases"][0]["promotedBy"],
+                         "daily-check")
+        self.assertNotIn("quarantine", merged["releases"][0])
+        remaining, rejected = crawler.reject_quarantine(
+            remaining, ["crawl-junk"])
+        self.assertEqual([e["id"] for e in rejected], ["crawl-junk"])
+        self.assertEqual(remaining["entries"], [])
+
+    def test_quarantine_file_disjoint_from_live(self):
+        import json as _json
+        root = Path(__file__).resolve().parents[2]
+        quarantine = crawler.load_quarantine(
+            root / "data" / "quarantine.json")
+        live_ids = {r["id"] for r in _json.loads(
+            (root / "data" / "releases.json").read_text(
+                encoding="utf-8"))["releases"]}
+        pending_ids = [e["id"] for e in quarantine["entries"]]
+        self.assertEqual(len(pending_ids), len(set(pending_ids)))
+        self.assertFalse(live_ids & set(pending_ids))
+        for entry in quarantine["entries"]:
+            self.assertIn("quarantine", entry)

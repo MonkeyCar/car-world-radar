@@ -3618,6 +3618,183 @@ def classify_confidence(source_type: str | None, title: str,
     return "likely" if has_date else "rumour"
 
 
+# --- Confidence score + quarantine tiers (Timo 2026-12-31) -----------------
+# Check first, then live (docs/ROBUSTNESS.md): every NEW crawl entry is
+# scored 0-100 from deterministic semantic signals. Official sources
+# (oem/social registry entries, confidence "confirmed") bypass
+# quarantine; proven non-vehicles are hard-rejected by
+# rejection_reason() before scoring ever matters. Everything else
+# below QUARANTINE_PUBLISH_SCORE waits in data/quarantine.json (not in
+# the app) until a second source confirms it or the daily check
+# promotes it (backend/promote_quarantine.py). Score alone never
+# deletes: even a very low score is quarantined for a human/agent
+# verdict, so recall is preserved while junk stays out of the app.
+# Entries already live when this shipped are grandfathered: merge()
+# never re-scores or demotes existing releases.
+QUARANTINE_PUBLISH_SCORE = 70
+QUARANTINE_LOW_SCORE = 40
+
+# Model strings that are headline fragments, not cars ("Geely EVs Have
+# Arrived", "Kia Debuting", "Mercedes Confirms 5", "Genesis Is Already",
+# "Maruti Suzuki Hybrid", "Tesla FSD" -- Timo's 2026-12-30/31 finds).
+# A model made only of generic words, or containing a headline verb,
+# is scored down hard; it can still be promoted after a check if a
+# real car hides behind it (Honda "City" is one generic word, hence
+# quarantine, not rejection).
+_GENERIC_MODEL_WORDS = {
+    "electric", "city", "car", "cars", "suv", "suvs", "hybrid",
+    "concept", "model", "models", "new", "next", "flagship", "sedan",
+    "hatchback", "crossover", "mpv", "pickup", "wagon", "coupe",
+    "coupé", "ev", "evs", "bev", "phev", "hev", "vehicle", "vehicles",
+}
+_HEADLINE_VERB_WORDS = {
+    "debuting", "debuts", "arrived", "arrives", "confirms",
+    "confirmed", "already", "have", "has", "is", "will", "coming",
+    "launches", "launching", "unveils", "unveiling", "reveals",
+    "revealed", "teased", "spied", "gets", "goes", "set",
+}
+_SOFTWARE_MODEL_WORDS = {
+    "fsd", "autopilot", "ota", "software", "infotainment",
+}
+
+
+def _model_is_generic(model: str) -> bool:
+    words = [w for w in re.split(r"[^A-Za-zÀ-ÿ0-9]+", (model or "").lower())
+             if w]
+    if not words:
+        return True
+    if any(w in _HEADLINE_VERB_WORDS or w in _SOFTWARE_MODEL_WORDS
+           for w in words):
+        return True
+    return all(w in _GENERIC_MODEL_WORDS for w in words)
+
+
+def _text_contains(text_low: str, needle: str) -> bool:
+    needle = (needle or "").strip().lower()
+    if not needle:
+        return False
+    if needle.isascii() and re.search(r"[a-z0-9]", needle):
+        return re.search(r"(?<![a-z0-9])" + re.escape(needle)
+                         + r"(?![a-z0-9])", text_low) is not None
+    return needle in text_low
+
+
+
+def _model_squashed_in(text_low: str, model: str) -> bool:
+    """Spacing/punctuation-insensitive model match: "Ti7" in a
+    headline that writes "Ti 7", "ID.Up" vs "ID Up"."""
+    squashed_model = re.sub(r"[^a-z0-9]", "", (model or "").lower())
+    if len(squashed_model) < 3:
+        return False
+    return squashed_model in re.sub(r"[^a-z0-9]", "", text_low)
+
+def score_new_entry(entry: dict, title: str = "", summary: str = "",
+                    source_type: str | None = None,
+                    official: bool = False, published=None
+                    ) -> tuple[int, list[str]]:
+    """Semantic confidence score (0-100) + reasons for a NEW entry.
+
+    Signals (docs/ROBUSTNESS.md): model verbatim in title/summary,
+    brand as subject, official source, explicit date, known release
+    kind/show, stated specs; penalties for generic/verb-phrase
+    models, unnamed models, rumour wording, TBA dates, a release
+    date that is just the article date, and single weak (news)
+    sources. Deterministic, no LLM."""
+    if not title and not summary:
+        original = (entry.get("description") or {}).get("original", "")
+        title, _, summary = original.partition(". ")
+    title_low, summary_low = title.lower(), summary.lower()
+    score, reasons = 40, ["base:40"]
+    model = (entry.get("model") or "").strip()
+    if official or source_type in ("oem", "social"):
+        score += 30
+        reasons.append("official-source:+30")
+    elif source_type == "news":
+        score -= 5
+        reasons.append("single-news-source:-5")
+    if model.lower() == "unknown model":
+        score -= 20
+        reasons.append("unnamed-model:-20")
+    elif _model_is_generic(model):
+        score -= 30
+        reasons.append("generic-or-verb-model:-30")
+    elif _text_contains(title_low, model) or _model_squashed_in(
+            title_low, model):
+        score += 20
+        reasons.append("model-in-title:+20")
+    elif _text_contains(summary_low, model) or _model_squashed_in(
+            summary_low, model):
+        score += 10
+        reasons.append("model-in-summary:+10")
+    elif len(re.findall(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af"
+                        r"\u0400-\u04ff\u0600-\u06ff\u0e00-\u0e7f]",
+                        title + summary)) >= 10:
+        # Non-Latin source (パジェロ, 海鲸, 猛禽): the Latin model name
+        # is a transliteration of a name the article does state, so
+        # verbatim matching must not penalise exactly the global
+        # coverage Car Radar exists for.
+        score += 10
+        reasons.append("model-native-script:+10")
+    else:
+        # Editorial/transliterated name not verbatim in a Latin
+        # source: check before publishing.
+        score -= 10
+        reasons.append("model-not-verbatim:-10")
+    brand_names = _brand_aliases(entry.get("brand") or "")
+    parent = _SUB_BRAND_PARENTS.get(entry.get("brand") or "")
+    if parent:
+        brand_names += [parent] if isinstance(parent, str) \
+            else list(parent)
+    if any(_text_contains(title_low, b) for b in brand_names):
+        score += 10
+        reasons.append("brand-in-title:+10")
+    elif any(_text_contains(summary_low[:300], b) for b in brand_names):
+        score += 5
+        reasons.append("brand-in-summary-lead:+5")
+    else:
+        score -= 10
+        reasons.append("brand-not-prominent:-10")
+    confidence = entry.get("confidence")
+    if confidence == "confirmed":
+        score += 5
+        reasons.append("confidence-confirmed:+5")
+    elif confidence == "rumour":
+        score -= 10
+        reasons.append("rumour-wording:-10")
+    release = entry.get("releaseDate") or {}
+    precision = release.get("precision")
+    if precision in ("day", "month"):
+        score += 10
+        reasons.append("explicit-date:+10")
+    elif precision in ("quarter", "season", "part_of_year"):
+        score += 5
+        reasons.append("period-date:+5")
+    elif precision == "tba":
+        score -= 10
+        reasons.append("date-tba:-10")
+    if published is not None and precision == "day" \
+            and release.get("start") == published.isoformat() \
+            and not official:
+        # A "release" on the article's own day from a news source is
+        # usually the announcement/deadline date, not a launch.
+        score -= 10
+        reasons.append("date-equals-article-date:-10")
+    if entry.get("releaseKind") in ("world_premiere",
+                                    "market_premiere", "showcar"):
+        score += 5
+        reasons.append("release-kind-known:+5")
+    if entry.get("eventName"):
+        score += 5
+        reasons.append("auto-show-anchored:+5")
+    if entry.get("details"):
+        score += 5
+        reasons.append("specs-stated:+5")
+    if "/" in model:
+        score -= 5
+        reasons.append("multi-model-headline:-5")
+    return max(0, min(100, score)), reasons
+
+
 # --- Variant kind (new model vs derivative of an existing model) -------------
 # Timo 2026-12-26: special derivatives of already-released cars (police
 # version, "L" long-wheelbase, performance/sport versions, special
@@ -4703,6 +4880,18 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
                     image_credit_url = item["link"]
             variant_kind, derivative_type = classify_variant(
                 item["title"], item["summary"], model)
+            official_source = source.get("type") in ("oem", "social")
+            confidence_score, score_reasons = score_new_entry(
+                {"brand": brand, "model": model,
+                 "releaseDate": release_date,
+                 "confidence": confidence,
+                 "releaseKind": release_kind,
+                 "eventName": show["name"] if show else None,
+                 "details": extract_details(item["title"],
+                                            item["summary"])},
+                item["title"], item["summary"],
+                source_type=source.get("type"),
+                official=official_source, published=published)
             entry = {
                 "id": f"crawl-{h[:12]}",
                 "brand": brand,
@@ -4735,6 +4924,12 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
                 "eventName": show["name"] if show else None,
                 "eventCity": show["city"] if show else None,
                 "confidence": confidence,
+                # Quarantine scoring (2026-12-31): official sources
+                # bypass; uncertain news entries wait in
+                # data/quarantine.json (partition_new_entries).
+                "confidenceScore": confidence_score,
+                "scoreReasons": score_reasons,
+                "officialSource": official_source,
                 # New model vs derivative of an existing model
                 # (police/L/performance/facelift/...), see classify_variant.
                 "variantKind": variant_kind,
@@ -5243,6 +5438,211 @@ def gate_violations(entry: dict, sources: list[dict] | None = None,
     return violations
 
 
+# --- Quarantine: check first, then live (Timo 2026-12-31) ------------------
+# New entries below the publish score (and not official, not a twin of
+# a live entry, not confirmed by a second source) wait in
+# data/quarantine.json -- same entry shape as releases.json plus a
+# "quarantine" audit block -- instead of reaching the app. The daily
+# check reviews them semantically against their source and promotes
+# or rejects them with backend/promote_quarantine.py; promotion is a
+# data-only change (releases.json + quarantine.json), no code update.
+# A second, different source reporting the same release promotes
+# automatically on the next crawl. Existing live entries are
+# grandfathered and never demoted.
+
+def _entry_source_urls(entry: dict) -> set[str]:
+    return {s.get("url") for s in _entry_sources(entry) if s.get("url")}
+
+
+def _quarantine_wrap(entry: dict, reason: str, today: str) -> dict:
+    entry = copy.deepcopy(entry)
+    entry["quarantine"] = {
+        "score": entry.get("confidenceScore"),
+        "reasons": entry.get("scoreReasons") or [],
+        "tier": ("low" if (entry.get("confidenceScore") or 0)
+                 < QUARANTINE_LOW_SCORE else "uncertain"),
+        "reason": reason,
+        "quarantinedAt": today,
+    }
+    return entry
+
+
+def partition_new_entries(new_entries: list[dict],
+                          existing_releases: list[dict],
+                          quarantine_entries: list[dict] | None = None,
+                          blocked_ids: set[str] | None = None,
+                          today: str | None = None
+                          ) -> tuple[list[dict], list[dict], dict]:
+    """Split new crawl entries into (publish, quarantine, funnel).
+
+    Publish: official sources, score >= QUARANTINE_PUBLISH_SCORE,
+    twins of live entries (updates/delays to a verified release),
+    and entries a second different source confirms. Hard-reject:
+    blocklisted ids and proven non-vehicles (rejection_reason).
+    Everything else quarantines; score alone never deletes.
+    `quarantine` returned is the full pending list (previous
+    pending minus promoted, plus newly quarantined)."""
+    today = today or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    blocked = blocked_ids or set()
+    pending = [copy.deepcopy(e) for e in (quarantine_entries or [])
+               if e.get("id") not in blocked]
+    publish: list[dict] = []
+    funnel = {"candidates": len(new_entries), "published": 0,
+              "quarantined": 0, "promotedSecondSource": 0,
+              "rejectedHard": 0, "rejectedBlocked": 0,
+              "duplicateOfLive": 0, "officialBypass": 0}
+    held: list[dict] = []
+    for entry in new_entries:
+        entry = copy.deepcopy(entry)
+        entry.pop("quarantine", None)
+        if entry.get("id") in blocked:
+            funnel["rejectedBlocked"] += 1
+            continue
+        original = (entry.get("description") or {}).get("original", "")
+        reason = rejection_reason({"title": original[:160],
+                                   "summary": original})
+        if reason:
+            funnel["rejectedHard"] += 1
+            print(f"  - hard reject {entry.get('brand')} "
+                  f"{entry.get('model')}: {reason}")
+            continue
+        if any(is_duplicate(live, entry) for live in existing_releases):
+            funnel["duplicateOfLive"] += 1
+            publish.append(entry)  # merge() folds it into the live twin
+            continue
+        if entry.get("officialSource") or _official_entry(entry):
+            funnel["officialBypass"] += 1
+            publish.append(entry)
+            continue
+        if (entry.get("confidenceScore") or 0) >= QUARANTINE_PUBLISH_SCORE:
+            publish.append(entry)
+            continue
+        held.append(entry)
+    # Second-source confirmation: a held entry reported by a
+    # different source than a pending quarantine entry (or another
+    # held entry from this crawl) is verified enough to publish;
+    # merge() dedupes the pair and collects both sources.
+    still_held: list[dict] = []
+    for entry in held:
+        urls = _entry_source_urls(entry)
+        twin_pending = next(
+            (q for q in pending if is_duplicate(q, entry)
+             and not (_entry_source_urls(q) & urls)), None)
+        twin_held = next(
+            (h for h in held if h is not entry
+             and is_duplicate(h, entry)
+             and not (_entry_source_urls(h) & urls)), None)
+        if twin_pending is not None:
+            pending.remove(twin_pending)
+            promoted = copy.deepcopy(twin_pending)
+            promoted.pop("quarantine", None)
+            promoted["promotedAt"] = today
+            promoted["promotedBy"] = "second-source"
+            publish.append(promoted)
+            publish.append(entry)
+            funnel["promotedSecondSource"] += 1
+        elif twin_held is not None:
+            publish.append(entry)
+            funnel["promotedSecondSource"] += 1
+        elif any(q.get("id") == entry.get("id") for q in pending):
+            pass  # same item re-crawled; already pending, keep first
+        elif any(is_duplicate(q, entry) for q in pending + still_held):
+            pass  # same-source twin of a pending entry: no new signal
+        else:
+            still_held.append(entry)
+    for entry in still_held:
+        pending.append(_quarantine_wrap(
+            entry, "below-publish-score", today))
+        funnel["quarantined"] += 1
+        print(f"  ? quarantine {entry.get('brand')} "
+              f"{entry.get('model')} "
+              f"(score {entry.get('confidenceScore')})")
+    funnel["published"] = len(publish)
+    funnel["quarantinePending"] = len(pending)
+    return publish, pending, funnel
+
+
+def load_quarantine(path: Path) -> dict:
+    """data/quarantine.json, or an empty quarantine when absent."""
+    if not path.exists():
+        return {"schemaVersion": 1, "generatedAt": None,
+                "note": QUARANTINE_NOTE, "entries": []}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data.setdefault("entries", [])
+    return data
+
+
+QUARANTINE_NOTE = (
+    "Uncertain new crawl entries awaiting verification (Timo "
+    "2026-12-31: check first, then live). Not shown in the app. "
+    "Promote/reject with backend/promote_quarantine.py after "
+    "checking each entry against its source.")
+
+
+def quarantine_document(entries: list[dict],
+                        generated_at: str | None = None) -> dict:
+    return {"schemaVersion": 1,
+            "generatedAt": generated_at or datetime.now(
+                timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "note": QUARANTINE_NOTE,
+            "entries": sorted(entries, key=lambda e: (
+                e.get("quarantine", {}).get("quarantinedAt") or "",
+                e.get("brand") or "", e.get("model") or ""))}
+
+
+def promote_quarantine(releases_data: dict, quarantine_data: dict,
+                       ids: list[str] | None = None,
+                       blocked_ids: set[str] | None = None,
+                       sources: list[dict] | None = None,
+                       today: str | None = None
+                       ) -> tuple[dict, dict, dict]:
+    """Move verified quarantine entries into releases (data-only).
+
+    ids=None promotes every pending entry; the daily check passes
+    the ids it verified against their sources. Entries failing the
+    quality gate stay quarantined and are reported, never silently
+    dropped or published. Returns (releases, quarantine, report)."""
+    today = today or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    pending = quarantine_data.get("entries", [])
+    wanted = None if ids is None else set(ids)
+    promote, keep, report = [], [], {"promoted": [], "skipped": {}}
+    for entry in pending:
+        if wanted is not None and entry.get("id") not in wanted:
+            keep.append(entry)
+            continue
+        clean = copy.deepcopy(entry)
+        clean.pop("quarantine", None)
+        violations = gate_violations(clean, sources)
+        if violations and (clean.get("description") or {}).get(
+                "method") != "manual":
+            keep.append(entry)
+            report["skipped"][entry.get("id")] = violations
+            continue
+        clean["promotedAt"] = today
+        clean["promotedBy"] = "daily-check"
+        promote.append(clean)
+        report["promoted"].append(entry.get("id"))
+    if wanted is not None:
+        for missing in sorted(wanted - {e.get("id") for e in pending}):
+            report["skipped"][missing] = ["not-in-quarantine"]
+    merged = merge(releases_data, promote, blocked_ids,
+                   sources=sources)
+    return merged, quarantine_document(keep), report
+
+
+def reject_quarantine(quarantine_data: dict, ids: list[str]
+                      ) -> tuple[dict, list[dict]]:
+    """Remove rejected entries; returns (quarantine, rejected) so the
+    caller can append the rejected ids to backend/blocklist.json
+    (otherwise the next crawl would re-quarantine them)."""
+    wanted = set(ids)
+    keep = [e for e in quarantine_data.get("entries", [])
+            if e.get("id") not in wanted]
+    rejected = [e for e in quarantine_data.get("entries", [])
+                if e.get("id") in wanted]
+    return quarantine_document(keep), rejected
+
+
 def merge(existing: dict, new_entries: list[dict],
           blocked_ids: set[str] | None = None,
           sources: list[dict] | None = None) -> dict:
@@ -5531,6 +5931,9 @@ def main() -> int:
     ap.add_argument("--output", default=str(root / "data" / "releases.json"))
     ap.add_argument("--state", default=str(root / "backend" / ".cache" / "state.json"))
     ap.add_argument("--blocklist", default=str(root / "backend" / "blocklist.json"))
+    ap.add_argument("--quarantine", default=str(root / "data" / "quarantine.json"),
+                    help="uncertain new entries awaiting verification "
+                         "(not published to the app)")
     ap.add_argument("--photos", default=str(root / "assets" / "photos"),
                     help="directory for localised/resized press photos")
     ap.add_argument("--dry-run", action="store_true", help="fetch/parse but write nothing")
@@ -5548,8 +5951,19 @@ def main() -> int:
     output_path = Path(args.output)
     existing = json.loads(output_path.read_text(encoding="utf-8")) if output_path.exists() \
         else {"schemaVersion": 1, "releases": []}
-    merged = merge(existing, new_entries,
-                   load_blocklist(Path(args.blocklist)), sources=sources)
+    # Quarantine (Timo 2026-12-31, check first then live): uncertain
+    # new entries do not reach releases.json/app; they wait in
+    # data/quarantine.json for the daily check / a second source.
+    # Existing live entries are grandfathered, never demoted.
+    quarantine_path = Path(args.quarantine)
+    quarantine_before = load_quarantine(quarantine_path)
+    blocked_ids = load_blocklist(Path(args.blocklist))
+    publish_entries, quarantine_entries, funnel = partition_new_entries(
+        new_entries, existing.get("releases", []),
+        quarantine_before.get("entries", []), blocked_ids)
+    print(f"Quarantine funnel: {funnel}")
+    merged = merge(existing, publish_entries, blocked_ids,
+                   sources=sources)
     if not args.dry_run:
         # Backfill/retry descriptions for older entries (cached in the
         # data file; template fallbacks get a few retries across runs).
@@ -5575,7 +5989,13 @@ def main() -> int:
                               encoding="utf-8")
         print(f"Exchange rates: {rates['date']} ({rates['source']})")
     changed = merged["releases"] != existing.get("releases")
-    print(f"{len(new_entries)} new entr{'y' if len(new_entries) == 1 else 'ies'}; "
+    quarantine_doc = quarantine_document(quarantine_entries,
+                                         merged["generatedAt"])
+    quarantine_changed = (quarantine_doc["entries"]
+                          != quarantine_before.get("entries", []))
+    print(f"{len(new_entries)} new entr{'y' if len(new_entries) == 1 else 'ies'} "
+          f"({funnel['published']} publish, {funnel['quarantined']} "
+          f"quarantined, {funnel['quarantinePending']} pending); "
           f"total {len(merged['releases'])}; changed={changed}")
     if args.dry_run:
         print("Dry run: nothing written.")
@@ -5586,6 +6006,10 @@ def main() -> int:
     # healthy quiet day looks like a missed run.
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(merged, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    quarantine_path.parent.mkdir(parents=True, exist_ok=True)
+    quarantine_path.write_text(
+        json.dumps(quarantine_doc, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8")
     # Crawl status for monitoring (backend/healthcheck.py): last run,
     # entry count and feed health incl. chronic failures, committed
     # with the data so it is readable without Actions-log sign-in.
@@ -5603,9 +6027,22 @@ def main() -> int:
              if h["status"] in ("empty", "robots_blocked")]
     status = {
         "lastRunAt": merged["generatedAt"],
+        # Completion signal: generatedAt changes on every successful
+        # crawl (even a quiet one), so a watcher can detect "crawl
+        # done" and, via newQuarantine/quarantinePending, whether
+        # the check-then-live review has work waiting.
+        "generatedAt": merged["generatedAt"],
         "entries": len(merged["releases"]),
         "newEntries": len(new_entries),
+        "newPublished": funnel["published"],
+        "newQuarantine": funnel["quarantined"],
+        "quarantinePending": funnel["quarantinePending"],
+        "quarantineIds": [e["id"] for e in quarantine_entries],
+        "promotedSecondSource": funnel["promotedSecondSource"],
+        "rejectedHard": funnel["rejectedHard"],
+        "funnel": funnel,
         "entriesChanged": changed,
+        "quarantineChanged": quarantine_changed,
         "feedsEnabled": len(health),
         "feedsOk": len(health) - len(failed) - len(empty),
         "feedsEmpty": empty,

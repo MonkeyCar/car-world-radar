@@ -17,7 +17,9 @@ Checks:
   or more than half of the enabled feeds failed in the last run.
 - WARN: crawl-status.json missing/stale, chronic feed failures
   (>=3 runs) or chronic empty feeds (>=7 runs), exchange rates
-  older than 7 days (ECB publishes on business days only).
+  older than 7 days (ECB publishes on business days only), or
+  quarantine entries awaiting verification (check first, then
+  live; never a FAIL, pending review must not block publishing).
 
 Exit code 0 = OK/WARN, 1 = FAIL. Stdlib only.
 Usage: python3 backend/healthcheck.py [--data-dir data]
@@ -104,6 +106,12 @@ def check(data_dir: Path, max_age_hours: float = 36.0,
             warnings.append(
                 f"feed empty {feed['consecutiveEmpty']} runs in a row: "
                 f"{feed['label']}")
+        pending = status.get("quarantinePending") or 0
+        if pending:
+            warnings.append(
+                f"{pending} quarantine entr"
+                f"{'y' if pending == 1 else 'ies'} awaiting "
+                "verification (backend/promote_quarantine.py list)")
 
     rates_path = data_dir / "rates.json"
     if rates_path.exists():

@@ -10,6 +10,11 @@
 #     entries expire automatically. The cache is only saved after a
 #     successful run, so a blocked/failed crawl reprocesses its items
 #     once the cause is fixed instead of silently swallowing them.
+#  2b. Quarantine (2026-12-31, check first then live): uncertain new
+#     entries land in data/quarantine.json instead of the app; the
+#     commit step must add it too or pending entries are lost
+#     between runs. crawl-status.json carries generatedAt +
+#     newQuarantine/quarantinePending as the completion signal.
 #  2. Commit step also adds data/rates.json (exchange rates; this was
 #     still missing live) and data/crawl-status.json (last run, entry
 #     count, feed health — readable without Actions-log sign-in).
@@ -72,7 +77,7 @@ jobs:
         run: python -m unittest discover -s backend/tests -k TestCurrentDataQualityGate -v
       - name: Commit data changes (only if changed)
         run: |
-          git add data/releases.json data/rates.json data/crawl-status.json assets/photos 2>/dev/null || git add data/releases.json data/rates.json data/crawl-status.json
+          git add data/releases.json data/rates.json data/crawl-status.json data/quarantine.json assets/photos 2>/dev/null || git add data/releases.json data/rates.json data/crawl-status.json data/quarantine.json
           if git diff --cached --quiet; then
             echo "No data changes."
           else
