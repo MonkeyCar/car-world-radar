@@ -5985,6 +5985,10 @@
     {
      "name": "Autoblog",
      "url": "https://www.autoblog.com/news/porsches-electric-718-boxster-is-getting-a-gts-version"
+    },
+    {
+     "name": "Notícias Automotivas",
+     "url": "https://www.noticiasautomotivas.com.br/porsche-boxster-eletrico-esta-perto-de-sua-estreia-leva-a-tomada-para-o-centro-da-traseira-e-chega-em-23-de-fevereiro/"
     }
    ],
    "isDemo": false,
@@ -6011,54 +6015,6 @@
    },
    "eventName": null,
    "eventCity": null
-  },
-  {
-   "id": "crawl-825de6eb664f",
-   "brand": "Porsche",
-   "brandCountry": "Germany",
-   "model": "Boxster",
-   "releaseDate": {
-    "start": "2027-02-23",
-    "end": "2027-02-23",
-    "precision": "day",
-    "label": "23 February 2027",
-    "originalText": "Porsche Boxster elétrico está perto de sua estreia: leva a tomada para o centro da traseira e chega em 23 de fevereiro. A Porsche marcou para 23 de fevereiro de 2027 a apresentação do primeiro Boxster elétrico, o conversível da linha 718. A data aparece em um vídeo da marca, que também deu uma boa pista sobre a traseira do carro."
-   },
-   "imageUrl": null,
-   "imageSource": null,
-   "imageCreditUrl": null,
-   "imageOriginalUrl": null,
-   "logoUrl": null,
-   "source": {
-    "name": "Notícias Automotivas",
-    "url": "https://www.noticiasautomotivas.com.br/porsche-boxster-eletrico-esta-perto-de-sua-estreia-leva-a-tomada-para-o-centro-da-traseira-e-chega-em-23-de-fevereiro/"
-   },
-   "sources": [
-    {
-     "name": "Notícias Automotivas",
-     "url": "https://www.noticiasautomotivas.com.br/porsche-boxster-eletrico-esta-perto-de-sua-estreia-leva-a-tomada-para-o-centro-da-traseira-e-chega-em-23-de-fevereiro/"
-    }
-   ],
-   "isDemo": false,
-   "releaseKind": null,
-   "market": null,
-   "eventPhase": "premiere",
-   "eventName": null,
-   "eventCity": null,
-   "confidence": "likely",
-   "variantKind": null,
-   "derivativeType": null,
-   "createdAt": "2026-12-29",
-   "details": {
-    "drivetrain": "BEV"
-   },
-   "description": {
-    "en": "The electric Porsche Boxster is nearing its debut: it has a centrally located charging port at the rear and will be unveiled on February 23. Porsche has scheduled February 23, 2027 for the unveiling of the first electric Boxster, the convertible from the 718 line. The date appears in a video from the brand, which also gave a good glimpse of the car's rear end.",
-    "de": "Der elektrische Porsche Boxster steht kurz vor seiner Premiere: Er hat die Steckdose in der Mitte des Hecks und kommt am 23. Februar auf den Markt. Porsche hat für den 23. Februar 2027 die Präsentation des ersten elektrischen Boxsters, des Cabriolets der Baureihe 718, angekündigt. Das Datum ist in einem Video der Marke zu sehen, das auch einen guten Hinweis auf das Heck des Fahrzeugs gibt.",
-    "original": "Porsche Boxster elétrico está perto de sua estreia: leva a tomada para o centro da traseira e chega em 23 de fevereiro. A Porsche marcou para 23 de fevereiro de 2027 a apresentação do primeiro Boxster elétrico, o conversível da linha 718. A data aparece em um vídeo da marca, que também deu uma boa pista sobre a traseira do carro.",
-    "sourceLang": "pt",
-    "method": "mymemory"
-   }
   },
   {
    "id": "crawl-2ee7341e6f30",
@@ -8106,6 +8062,333 @@
    },
    "eventName": null,
    "eventCity": null
+  },
+  {
+   "id": "manual-89e2ac542968",
+   "brand": "BMW",
+   "brandCountry": "Germany",
+   "model": "X5",
+   "releaseDate": {
+    "start": "2026-11-28",
+    "end": "2026-11-28",
+    "precision": "day",
+    "label": "28 November 2026",
+    "originalText": "Petrol and diesel models go on sale from 28 November 2026; PHEV and electric iX5 follow 6 March 2027."
+   },
+   "imageUrl": null,
+   "imageSource": null,
+   "imageCreditUrl": null,
+   "imageOriginalUrl": null,
+   "logoUrl": null,
+   "source": {
+    "name": "AutoNext",
+    "url": "https://www.autonext.co/news/2027-bmw-x5-g65-full-reveal-specs-prices"
+   },
+   "sources": [
+    {
+     "name": "AutoNext",
+     "url": "https://www.autonext.co/news/2027-bmw-x5-g65-full-reveal-specs-prices"
+    },
+    {
+     "name": "BMW Syndikat",
+     "url": "https://www.bmw-syndikat.de/bmwsyndikatforum/bmw_news_blog_t408827_Neuer_BMW_X5_G65_2026__iX5__Hybrid__Diesel___Daten_Automobil-_und_BMW_News-Blog.html"
+    }
+   ],
+   "isDemo": false,
+   "releaseKind": "market_premiere",
+   "market": {
+    "code": "DE",
+    "label": "Germany"
+   },
+   "eventPhase": "launch",
+   "eventName": null,
+   "eventCity": null,
+   "confidence": "confirmed",
+   "variantKind": null,
+   "derivativeType": null,
+   "createdAt": "2026-12-31",
+   "details": {
+    "vehicleType": "SUV",
+    "seats": 5,
+    "price": {
+     "amount": 94800,
+     "currency": "EUR"
+    },
+    "highlights": [
+     "Fifth generation (G65)",
+     "Five powertrains: petrol, diesel, PHEV, electric iX5, hydrogen later",
+     "iX5 and PHEV from 6 March 2027"
+    ]
+   },
+   "description": {
+    "en": "The fifth-generation BMW X5 (G65) went on sale in Germany on 28 November 2026 with petrol and diesel models from 94,800 euros; the plug-in hybrids and electric iX5 follow on 6 March 2027. It is the first BMW offered with five powertrain types.",
+    "de": "Die fünfte Generation des BMW X5 (G65) ist seit 28. November 2026 in Deutschland erhältlich, Benziner und Diesel ab 94.800 Euro; Plug-in-Hybride und der elektrische iX5 folgen am 6. März 2027. Er ist der erste BMW mit fünf Antriebsarten.",
+    "original": "The fifth-generation BMW X5 (G65) went on sale in Germany on 28 November 2026 with petrol and diesel models from 94,800 euros; the plug-in hybrids and electric iX5 follow on 6 March 2027. It is the first BMW offered with five powertrain types.",
+    "sourceLang": "en",
+    "method": "manual"
+   }
+  },
+  {
+   "id": "manual-fd11308949ab",
+   "brand": "BMW",
+   "brandCountry": "Germany",
+   "model": "iX4",
+   "releaseDate": {
+    "start": "2027-03-01",
+    "end": "2027-03-31",
+    "precision": "month",
+    "label": "March 2027",
+    "originalText": "Zum Marktstart im März 2027 stehen zwei Antriebsvarianten bereit."
+   },
+   "imageUrl": null,
+   "imageSource": null,
+   "imageCreditUrl": null,
+   "imageOriginalUrl": null,
+   "logoUrl": null,
+   "source": {
+    "name": "BMW Group",
+    "url": "https://www.bmwgroup.com/de/news/allgemein/2026/bmw-ix4.html"
+   },
+   "sources": [
+    {
+     "name": "BMW Group",
+     "url": "https://www.bmwgroup.com/de/news/allgemein/2026/bmw-ix4.html"
+    },
+    {
+     "name": "electrive.net",
+     "url": "https://www.electrive.net/2026/10/08/der-bmw-ix4-ist-da-suv-coupe-ab-70-900-euro/"
+    }
+   ],
+   "isDemo": false,
+   "releaseKind": "market_premiere",
+   "market": {
+    "code": "DE",
+    "label": "Germany"
+   },
+   "eventPhase": "launch",
+   "eventName": null,
+   "eventCity": null,
+   "confidence": "confirmed",
+   "variantKind": null,
+   "derivativeType": null,
+   "createdAt": "2026-12-31",
+   "details": {
+    "vehicleType": "SUV",
+    "drivetrain": "BEV",
+    "seats": 5,
+    "powerPs": 374,
+    "rangeKm": 828,
+    "price": {
+     "amount": 70900,
+     "currency": "EUR"
+    },
+    "highlights": [
+     "Third Neue Klasse model",
+     "800V architecture",
+     "Up to 828 km WLTP (iX4 50 xDrive)",
+     "M60 xDrive 612 PS follows"
+    ]
+   },
+   "description": {
+    "en": "The BMW iX4 is the third Neue Klasse model, an electric SUV coupé launching in Germany in March 2027 from 70,900 euros, with up to 828 km WLTP range; the 612 PS M60 xDrive follows shortly after.",
+    "de": "Der BMW iX4 ist das dritte Modell der Neuen Klasse, ein elektrisches SUV-Coupé mit Marktstart im März 2027 in Deutschland ab 70.900 Euro und bis zu 828 km WLTP-Reichweite; der M60 xDrive mit 612 PS folgt kurz darauf.",
+    "original": "The BMW iX4 is the third Neue Klasse model, an electric SUV coupé launching in Germany in March 2027 from 70,900 euros, with up to 828 km WLTP range; the 612 PS M60 xDrive follows shortly after.",
+    "sourceLang": "en",
+    "method": "manual"
+   }
+  },
+  {
+   "id": "manual-6f5a4d20e9bd",
+   "brand": "Jaguar",
+   "brandCountry": "United Kingdom",
+   "model": "Type 01",
+   "releaseDate": {
+    "start": "2027-07-01",
+    "end": "2027-12-31",
+    "precision": "half",
+    "label": "H2 2027",
+    "originalText": "Orders open in early 2027, with first client deliveries expected in the second half of the year."
+   },
+   "imageUrl": null,
+   "imageSource": null,
+   "imageCreditUrl": null,
+   "imageOriginalUrl": null,
+   "logoUrl": null,
+   "source": {
+    "name": "Jaguar",
+    "url": "https://www.jaguar.com/en-ae/press-release.html"
+   },
+   "sources": [
+    {
+     "name": "Jaguar",
+     "url": "https://www.jaguar.com/en-ae/press-release.html"
+    },
+    {
+     "name": "FIA Formula E",
+     "url": "https://www.fiaformulae.com/en/news/evs/jaguar-unveils-its-first-next-gen-ev-the-type-01"
+    }
+   ],
+   "isDemo": false,
+   "releaseKind": "world_premiere",
+   "market": null,
+   "eventPhase": "premiere",
+   "eventName": null,
+   "eventCity": null,
+   "confidence": "confirmed",
+   "variantKind": null,
+   "derivativeType": null,
+   "createdAt": "2026-12-31",
+   "details": {
+    "vehicleType": "Sedan",
+    "drivetrain": "BEV",
+    "seats": 4,
+    "powerPs": 1030,
+    "rangeKm": 720,
+    "highlights": [
+     "First production Jaguar of the electric era",
+     "Tri-motor, 1,030 PS",
+     "118 kWh, up to 720 km WLTP",
+     "850V, 350 kW charging"
+    ]
+   },
+   "description": {
+    "en": "The Jaguar Type 01 is the brand's first all-electric production car, a four-door GT with 1,030 PS and up to 720 km WLTP range. Orders open in early 2027, first deliveries follow in the second half of 2027.",
+    "de": "Der Jaguar Type 01 ist das erste vollelektrische Serienauto der Marke, ein viertüriger GT mit 1.030 PS und bis zu 720 km WLTP-Reichweite. Bestellstart ist Anfang 2027, erste Auslieferungen folgen in der zweiten Jahreshälfte 2027.",
+    "original": "The Jaguar Type 01 is the brand's first all-electric production car, a four-door GT with 1,030 PS and up to 720 km WLTP range. Orders open in early 2027, first deliveries follow in the second half of 2027.",
+    "sourceLang": "en",
+    "method": "manual"
+   }
+  },
+  {
+   "id": "manual-e4d20b291e5a",
+   "brand": "Suzuki",
+   "brandCountry": "Japan",
+   "model": "Ignis",
+   "releaseDate": {
+    "start": "2027-06-01",
+    "end": "2027-08-31",
+    "precision": "season",
+    "label": "Summer 2027",
+    "originalText": "Markteinführung des alltagstauglichen BEV im A-Segment ab Sommer 2027."
+   },
+   "imageUrl": null,
+   "imageSource": null,
+   "imageCreditUrl": null,
+   "imageOriginalUrl": null,
+   "logoUrl": null,
+   "source": {
+    "name": "Suzuki Deutschland",
+    "url": "https://presse.suzuki.de/cms/api/delivery/file/portal_1/page_2902/widget_19350/de/Suzuki_Deutschland_Weltpremiere_Ignis_BEV.original.pdf"
+   },
+   "sources": [
+    {
+     "name": "Suzuki Deutschland",
+     "url": "https://presse.suzuki.de/cms/api/delivery/file/portal_1/page_2902/widget_19350/de/Suzuki_Deutschland_Weltpremiere_Ignis_BEV.original.pdf"
+    },
+    {
+     "name": "autoflotte.de",
+     "url": "https://www.autoflotte.de/nachrichten/fahrberichte/fahrbericht-suzuki-ignis-prototyp-raum-fuer-alles-ausser-firlefanz-3952930"
+    }
+   ],
+   "isDemo": false,
+   "releaseKind": "market_premiere",
+   "market": {
+    "code": "DE",
+    "label": "Germany"
+   },
+   "eventPhase": "launch",
+   "eventName": null,
+   "eventCity": null,
+   "confidence": "confirmed",
+   "variantKind": null,
+   "derivativeType": null,
+   "createdAt": "2026-12-31",
+   "details": {
+    "vehicleType": "Hatchback",
+    "drivetrain": "BEV",
+    "seats": 4,
+    "powerPs": 91,
+    "rangeKm": 220,
+    "highlights": [
+     "Fully electric new generation",
+     "26 kWh LFP battery",
+     "3,570 mm long, four seats"
+    ]
+   },
+   "description": {
+    "en": "The new Suzuki Ignis is a fully electric city car launching in Germany from summer 2027, with 91 PS, a 26 kWh LFP battery and around 220 km of range.",
+    "de": "Der neue Suzuki Ignis ist ein vollelektrischer Kleinstwagen mit Marktstart in Deutschland ab Sommer 2027, 91 PS, 26-kWh-LFP-Akku und rund 220 km Reichweite.",
+    "original": "The new Suzuki Ignis is a fully electric city car launching in Germany from summer 2027, with 91 PS, a 26 kWh LFP battery and around 220 km of range.",
+    "sourceLang": "en",
+    "method": "manual"
+   }
+  },
+  {
+   "id": "manual-11452b8a5d08",
+   "brand": "Smart",
+   "brandCountry": "Germany",
+   "model": "#2",
+   "releaseDate": {
+    "start": "2027-04-01",
+    "end": "2027-06-30",
+    "precision": "quarter",
+    "label": "Q2 2027",
+    "originalText": "Die ersten Fahrzeuge werden im zweiten Quartal 2027 an Kunden ausgeliefert."
+   },
+   "imageUrl": null,
+   "imageSource": null,
+   "imageCreditUrl": null,
+   "imageOriginalUrl": null,
+   "logoUrl": null,
+   "source": {
+    "name": "smart Europe",
+    "url": "https://media.smart.com/en-CEU/272954-smart-2-early-ordering-for-europe-starts-right-after-world-premiere/"
+   },
+   "sources": [
+    {
+     "name": "smart Europe",
+     "url": "https://media.smart.com/en-CEU/272954-smart-2-early-ordering-for-europe-starts-right-after-world-premiere/"
+    },
+    {
+     "name": "electrive.net",
+     "url": "https://www.electrive.net/2026/11/02/smart-2-sonderedition-noch-vor-marktstart-vergriffen/"
+    }
+   ],
+   "isDemo": false,
+   "releaseKind": "market_premiere",
+   "market": {
+    "code": "DE",
+    "label": "Germany"
+   },
+   "eventPhase": "launch",
+   "eventName": null,
+   "eventCity": null,
+   "confidence": "confirmed",
+   "variantKind": null,
+   "derivativeType": null,
+   "createdAt": "2026-12-31",
+   "details": {
+    "vehicleType": "Hatchback",
+    "drivetrain": "BEV",
+    "seats": 2,
+    "rangeKm": 290,
+    "price": {
+     "amount": 19990,
+     "currency": "EUR"
+    },
+    "highlights": [
+     "Electric Fortwo successor",
+     "35.8 kWh LFP battery",
+     "From 19,990 euros in Germany"
+    ]
+   },
+   "description": {
+    "en": "The Smart #2 electric two-seater arrives in Germany in Q2 2027 from 19,990 euros, with a 35.8 kWh battery and up to 290 km WLTP range.",
+    "de": "Der elektrische Smart #2 Zweisitzer kommt im zweiten Quartal 2027 nach Deutschland, ab 19.990 Euro, mit 35,8-kWh-Akku und bis zu 290 km WLTP-Reichweite.",
+    "original": "The Smart #2 electric two-seater arrives in Germany in Q2 2027 from 19,990 euros, with a 35.8 kWh battery and up to 290 km WLTP range.",
+    "sourceLang": "en",
+    "method": "manual"
+   }
   }
  ]
 }
