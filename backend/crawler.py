@@ -879,6 +879,80 @@ def _photo_wrong_generation(entry: dict,
                             for t in _FACELIFT_PHOTO_TERMS))
 
 
+# --- Placeholder-photo labelling (Timo, 2026-12-31) ------------------------
+# When we KNOW the kept photo shows the previous generation (or the
+# concept car) and no better photo exists yet, the photo stays (it
+# beats the logo for recognition) but is labelled as a placeholder
+# in the app instead of silently pretending to be the new car:
+#   photoIsPlaceholder: true, photoNote: "previous_generation"|"concept"
+# The frontend renders the localised caption; the fields are absent
+# for a correct photo. Only positive evidence counts as "known
+# wrong" — a Wikimedia photo merely lacking model-year evidence in
+# its filename (Cupra Raval, Leapmotor Lafa 5, Tesla Cybercab all
+# pass once Commons caption/category metadata is checked) is NOT a
+# placeholder. Placeholder entries stay in the resolver todo list,
+# so every crawl retries for a proper photo; a successful
+# replacement clears the label.
+_PLACEHOLDER_PREVIOUS_REASONS = (
+    "generation-ended", "generation-ordinal-mismatch",
+    "generation-introduced-too-old", "model-year-mismatch",
+    "pre-facelift-photo")
+
+
+def _photo_placeholder_note(entry: dict,
+                            url: str | None = None) -> str | None:
+    """Placeholder note code for the entry's current photo, or None
+    when there is no positive evidence it shows the wrong car."""
+    chosen = url or entry.get("imageOriginalUrl")         or entry.get("imageUrl")
+    if not chosen or not (entry.get("imageUrl")
+                          or entry.get("imageOriginalUrl")):
+        return None
+    name = urllib.parse.unquote(urllib.parse.urlparse(chosen).path)
+    ctx = _entry_photo_context(entry)
+    if _wikimedia_photo_url(entry, chosen):
+        reasons = _photo_year_reasons(
+            ctx["release_year"], name, concept=ctx["concept"],
+            require_evidence=True, brand=entry.get("brand") or "",
+            model=entry.get("model") or "",
+            expect_new_generation=ctx["expect_new_generation"],
+            generation_ordinals=ctx["generation_ordinals"])
+        if "concept-photo-for-non-concept-entry" in reasons:
+            return "concept"
+        if any(r.startswith(_PLACEHOLDER_PREVIOUS_REASONS)
+               for r in reasons):
+            return "previous_generation"
+    low = re.sub(r"[_-]+", " ", name.lower())
+    if not ctx["concept"] and any(
+            re.search(rf"\b{re.escape(term)}\b", low)
+            for term in ("concept", "prototype", "show car",
+                         "showcar")):  # not "teaser": a teaser shot
+        return "concept"  # e.g. official Corolla Concept press shot
+    # Facelift/refresh entry illustrated by a photo dated before the
+    # facelift window (any host): the pre-facelift car, e.g. the
+    # refreshed 2027 Zeekr 001 with a 2025_08 model-page photo.
+    # Widths like 1920 are not years here.
+    min_year = _facelift_min_year(entry)
+    if min_year is not None:
+        years = [y for y in _photo_years(name.lower()) if y >= 1990]
+        if years and max(years) < min_year and not any(
+                t in name.lower() for t in _FACELIFT_PHOTO_TERMS):
+            return "previous_generation"
+    return None
+
+
+def _mark_photo_placeholder(entry: dict, note: str | None) -> bool:
+    """Set/clear the placeholder label; True when the entry changed."""
+    if note:
+        changed = not entry.get("photoIsPlaceholder") \
+            or entry.get("photoNote") != note
+        entry["photoIsPlaceholder"] = True
+        entry["photoNote"] = note
+        return changed
+    changed = bool(entry.pop("photoIsPlaceholder", None))
+    changed = bool(entry.pop("photoNote", None)) or changed
+    return changed
+
+
 def _commons_page_metadata(page: dict, info: dict) -> dict:
     """Caption/description, categories, taken and upload dates
     from a Commons API page+imageinfo pair."""
@@ -1281,7 +1355,9 @@ def backfill_press_photos(releases: list[dict], sources: list[dict],
                                            or e.get("imageUrl"))
                    or _photo_wrong_generation(
                        e, e.get("imageOriginalUrl")
-                       or e.get("imageUrl")))),
+                       or e.get("imageUrl"))
+                   or e.get("photoIsPlaceholder")
+                   or _photo_placeholder_note(e))),
                   key=_todo_key)[:limit]
     if not todo:
         return 0
@@ -1392,7 +1468,22 @@ def backfill_press_photos(releases: list[dict], sources: list[dict],
             entry["imageSource"] = brand or entry.get("brand")
             entry["imageCreditUrl"] = credit
             entry["imageOriginalUrl"] = None
+            # Proper photo found: the placeholder label goes. (If
+            # the new find itself is a known placeholder, e.g. an
+            # official concept shot, it is labelled as such.)
+            _mark_photo_placeholder(
+                entry, _photo_placeholder_note(entry, image))
             updated += 1
+        elif entry.get("imageUrl") or entry.get("imageOriginalUrl"):
+            # No better photo: a kept photo we know shows the
+            # previous generation / concept is labelled, never
+            # silently passed off as the new car (Timo 2026-12-31).
+            # An existing label is kept while the photo is unchanged
+            # (its evidence may live in Commons metadata, not the
+            # filename); only a replacement clears it.
+            note = _photo_placeholder_note(entry)
+            if note and _mark_photo_placeholder(entry, note):
+                updated += 1
     return updated
 
 
@@ -4963,6 +5054,8 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
             # the frontend only renders the selected UI language.
             original = f"{item['title']}. {item['summary']}".strip()
             source_lang = translate.detect_language(original, source.get("language"))
+            _mark_photo_placeholder(
+                entry, _photo_placeholder_note(entry))
             entry["description"] = translate.build_description(
                 entry, original, source_lang, translate_fn)
             if entry["description"]["method"] == "template":
@@ -5232,7 +5325,8 @@ def _merge_pair(primary: dict, other: dict) -> dict:
     if (primary.get("description") or {}).get("method") == "manual":
         if not primary.get("imageUrl") and other.get("imageUrl"):
             for f in ("imageUrl", "imageSource", "imageCreditUrl",
-                      "imageOriginalUrl"):
+                      "imageOriginalUrl", "photoIsPlaceholder",
+                      "photoNote"):
                 primary[f] = other.get(f)
         return primary
     primary["brand"] = normalize_brand_name(primary.get("brand", ""))
@@ -5307,6 +5401,9 @@ def _merge_pair(primary: dict, other: dict) -> dict:
         primary["imageSource"] = other.get("imageSource")
         primary["imageCreditUrl"] = other.get("imageCreditUrl")
         primary["imageOriginalUrl"] = other.get("imageOriginalUrl")
+        _mark_photo_placeholder(
+            primary, other.get("photoNote")
+            if other.get("photoIsPlaceholder") else None)
     # Richest phase wins: premiere over launch over deliveries.
     phase_rank = {None: 0, "unknown": 0, "deliveries": 1, "launch": 2,
                   "premiere": 3}
@@ -5473,6 +5570,11 @@ def gate_violations(entry: dict, sources: list[dict] | None = None,
     if entry.get("imageUrl") and not str(
             entry.get("imageCreditUrl") or "").startswith("http"):
         violations.append("image-credit")
+    if entry.get("photoIsPlaceholder") and (
+            not entry.get("imageUrl")
+            or entry.get("photoNote") not in (
+                "previous_generation", "concept")):
+        violations.append("photo-placeholder")
     if not for_sanitation and not (desc.get("en") and desc.get("de")):
         violations.append("description-languages")
     reason = rejection_reason({"title": original[:160],

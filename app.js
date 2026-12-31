@@ -26,7 +26,7 @@ const I18N = {
     loadError:"Could not load release data. Please check your connection and reload.",
     noInfo:"No further information known yet.",source:"Source",announcedAs:"Announced as",originalAnnouncement:"Original announcement",
     vehicleType:"Vehicle type",drivetrain:"Drivetrain",seats:"Seats",power:"Power",range:"Range",
-    dimensions:"Dimensions",price:"Price",highlights:"Highlights",seatUnit:"seats",imageCredit:"Photo",demoNote:"Demo entry — illustrative only, not a verified announcement.",
+    dimensions:"Dimensions",price:"Price",highlights:"Highlights",seatUnit:"seats",imageCredit:"Photo",photoPlaceholderPrev:"Placeholder image (previous generation)",photoPlaceholderConcept:"Placeholder image (concept car)",photoPlaceholderShort:"Placeholder",demoNote:"Demo entry — illustrative only, not a verified announcement.",
     dataUpdated:"Data generated",entries:"entries"},
   de: {tagline:"Kommende Auto-Releases weltweit",demoData:"Demo-Daten",country:"Land",manufacturer:"Hersteller",
     clear:"Zurücksetzen",allCountries:"Alle Länder",allManufacturers:"Alle Hersteller",timeline:"Timeline",
@@ -49,7 +49,7 @@ const I18N = {
     loadError:"Release-Daten konnten nicht geladen werden. Bitte Verbindung prüfen und neu laden.",
     noInfo:"Noch keine weiteren Informationen bekannt.",source:"Quelle",announcedAs:"Angekündigt als",originalAnnouncement:"Originalmeldung",
     vehicleType:"Fahrzeugtyp",drivetrain:"Antrieb",seats:"Sitze",power:"Leistung",range:"Reichweite",
-    dimensions:"Maße",price:"Preis",highlights:"Highlights",seatUnit:"Sitze",imageCredit:"Foto",demoNote:"Demo-Eintrag — nur zur Veranschaulichung, keine verifizierte Ankündigung.",
+    dimensions:"Maße",price:"Preis",highlights:"Highlights",seatUnit:"Sitze",imageCredit:"Foto",photoPlaceholderPrev:"Platzhalterbild (Vorgängermodell)",photoPlaceholderConcept:"Platzhalterbild (Konzeptauto)",photoPlaceholderShort:"Platzhalter",demoNote:"Demo-Eintrag — nur zur Veranschaulichung, keine verifizierte Ankündigung.",
     dataUpdated:"Daten erstellt",entries:"Einträge"}
 };
 
@@ -487,10 +487,22 @@ function imageFallback(img, id) {
   const host = img.closest(".thumb, .detail-hero");
   if (r && host) host.innerHTML = logoStage(r, host.classList.contains("detail-hero"));
 }
+/* Placeholder photo (Timo, 2026-12-31): the kept photo is known to
+   show the previous generation (or the concept car) and no better
+   photo exists yet — say so instead of passing it off as the new
+   car. Small badge on the card thumb, full caption in the detail
+   hero next to the credit. */
+function photoPlaceholderLabel(r) {
+  if (!r.photoIsPlaceholder || !photoSrc(r)) return "";
+  return t(r.photoNote === "concept"
+    ? "photoPlaceholderConcept" : "photoPlaceholderPrev");
+}
 function thumbHtml(r) {
   if (photoSrc(r)) {
+    const label = photoPlaceholderLabel(r);
     return `<div class="thumb"><img src="${esc(photoSrc(r))}" alt="${esc(r.brand)} ${esc(r.model)}" loading="lazy"
-      onerror="imageFallback(this,'${esc(r.id)}')"></div>`;
+      onerror="imageFallback(this,'${esc(r.id)}')">${label
+      ? `<span class="photo-placeholder-badge" title="${esc(label)}">${esc(t("photoPlaceholderShort"))}</span>` : ""}</div>`;
   }
   return `<div class="thumb">${logoStage(r, false)}</div>`;
 }
@@ -821,6 +833,9 @@ function newsSections(now = new Date()) {
    words for normal users. Newest first; add new entries at the top.
    The section badge shows the latest entry's date, not a count. */
 const APP_NEWS = [
+  {date: "2026-12-31",
+   en: {title: "Honest placeholder photos", text: "Sometimes only a photo of the previous model or the concept car exists so far. Those pictures are now labelled as placeholder images, so you can see at a glance that the real car may look different."},
+   de: {title: "Ehrliche Platzhalterbilder", text: "Manchmal gibt es bisher nur ein Foto vom Vorgängermodell oder vom Konzeptauto. Solche Bilder sind jetzt als Platzhalterbild gekennzeichnet, damit du auf einen Blick siehst, dass das echte Auto anders aussehen kann."}},
   {date: "2026-12-30",
    en: {title: "This list, and a smarter Timeline", text: "You are reading it: below the car news you now also find what is new in the app. And when you open the Timeline, it jumps straight to the releases closest to today instead of always starting at the top of the month."},
    de: {title: "Diese Liste und eine schlauere Timeline", text: "Du liest sie gerade: Unter den Auto-News steht jetzt auch, was in der App neu ist. Und wenn du die Timeline öffnest, springt sie direkt zu den Releases, die zeitlich am nächsten an heute liegen, statt immer oben im Monat zu starten."}},
@@ -1265,9 +1280,12 @@ function openDetail(id) {
   $("detailContent").innerHTML = `
     <div class="detail-hero">${photoSrc(r)
       ? `<img src="${esc(photoSrc(r))}" alt="${esc(r.brand)} ${esc(r.model)}" onerror="imageFallback(this,'${esc(r.id)}')">` +
-        (r.imageSource ? `<p class="image-credit">${esc(t("imageCredit"))}: ${r.imageCreditUrl
-          ? `<a href="${esc(r.imageCreditUrl)}" target="_blank" rel="noopener">${esc(r.imageSource)}</a>`
-          : esc(r.imageSource)}</p>` : "")
+        ((r.imageSource || photoPlaceholderLabel(r))
+          ? `<p class="image-credit">${photoPlaceholderLabel(r)
+              ? `<span class="photo-placeholder-note">${esc(photoPlaceholderLabel(r))}</span>${r.imageSource ? " · " : ""}` : ""}${r.imageSource
+              ? `${esc(t("imageCredit"))}: ${r.imageCreditUrl
+                ? `<a href="${esc(r.imageCreditUrl)}" target="_blank" rel="noopener">${esc(r.imageSource)}</a>`
+                : esc(r.imageSource)}` : ""}</p>` : "")
       : logoStage(r, true)}</div>
     ${brandRow(r)}
     ${brandClassLabel(r) ? `<p class="brand-class brand-class-${esc(brandClass(r).type)}">${esc(brandClassLabel(r))}${brandClass(r).note && brandClass(r).note[state.lang] && brandClass(r).note[state.lang] !== brandClassLabel(r) ? ` <span class="hint">${esc(brandClass(r).note[state.lang])}</span>` : ""}</p>` : ""}

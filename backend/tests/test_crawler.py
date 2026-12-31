@@ -3807,8 +3807,15 @@ class TestNightCrawl20261231(unittest.TestCase):
             [entry], [], og_image_fn=lambda s, i: None,
             adapter_items_fn=lambda s: [],
             resolver_fn=lambda e, s: None)
-        self.assertEqual(n, 0)
-        self.assertEqual(entry, before)  # references kept, no stamp
+        # Photo references kept and no update stamp; the known
+        # previous-generation photo (2024 file, 2027 release) is
+        # labelled as a placeholder instead (Timo, 2026-12-31).
+        self.assertEqual(n, 1)
+        for key, value in before.items():
+            self.assertEqual(entry[key], value, key)
+        self.assertTrue(entry["photoIsPlaceholder"])
+        self.assertEqual(entry["photoNote"], "previous_generation")
+        self.assertNotIn("updatedAt", entry)
 
     def test_backfill_photo_fill_no_update_badge(self):
         entry = {
@@ -3874,3 +3881,95 @@ class TestNightCrawl20261231(unittest.TestCase):
             (entries[0]["releaseDate"]["start"],
              entries[0]["releaseDate"]["precision"]),
             ("2027-01-01", "year"))
+
+class TestPhotoPlaceholder20261231(unittest.TestCase):
+    """Timo: a kept photo known to show the previous generation /
+    concept car is labelled "Placeholder image", not passed off as
+    the new car; a proper replacement clears the label."""
+
+    def entry(self, **kw):
+        base = {"id": "crawl-x", "brand": "Zeekr", "model": "001",
+                "isDemo": False, "createdAt": "2026-12-24",
+                "variantKind": "derivative",
+                "derivativeType": "facelift",
+                "releaseDate": {"start": "2027-01-08"},
+                "imageUrl": "assets/photos/crawl-x.jpg",
+                "imageSource": "Zeekr",
+                "imageCreditUrl": "https://www.zeekr.eu/models/001",
+                "imageOriginalUrl": "https://cdn.example/"
+                                    "2025_08_zeekr001_0001.jpg?w=1920",
+                "source": {"name": "Outlet",
+                           "url": "https://news.example/001"},
+                "sources": [{"name": "Outlet",
+                             "url": "https://news.example/001"}]}
+        base.update(kw)
+        return base
+
+    def test_known_wrong_evidence_only(self):
+        # Pre-facelift photo on a facelift entry (any host).
+        self.assertEqual(
+            crawler._photo_placeholder_note(self.entry()),
+            "previous_generation")
+        # Official concept shot on a non-concept entry.
+        corolla = self.entry(
+            brand="Toyota", model="Corolla", variantKind=None,
+            derivativeType=None,
+            imageOriginalUrl="https://global.toyota/images/"
+                             "TOYOTA_COROLLA_CONCEPT_001.png")
+        self.assertEqual(crawler._photo_placeholder_note(corolla),
+                         "concept")
+        # A teaser shot is not a concept car.
+        emta = self.entry(
+            brand="EMTA", model="Kei EV", variantKind="new_model",
+            derivativeType=None,
+            imageOriginalUrl="https://www.emtacar.com/lineup/"
+                             "teaser/gallery-02.jpg")
+        self.assertIsNone(crawler._photo_placeholder_note(emta))
+        # No model-year evidence alone is not "known wrong": the
+        # Cupra Raval show photo passes with Commons metadata.
+        raval = self.entry(
+            brand="Cupra", model="Raval", variantKind=None,
+            derivativeType=None,
+            releaseDate={"start": "2026-09-01"},
+            imageOriginalUrl="https://thumb.wikimedia.org/"
+                             "Cupra_Raval_Sindelfingen_2026_IMG.jpg")
+        self.assertIsNone(crawler._photo_placeholder_note(raval))
+        # Widths are not years (1920px press photo, facelift entry).
+        wide = self.entry(
+            imageOriginalUrl="https://cdn.example/1920_zeekr001.jpg")
+        self.assertIsNone(crawler._photo_placeholder_note(wide))
+
+    def test_backfill_labels_kept_and_clears_on_replacement(self):
+        entry = self.entry()
+        n = crawler.backfill_press_photos(
+            [entry], [], og_image_fn=lambda s, i: None,
+            adapter_items_fn=lambda s: [],
+            resolver_fn=lambda e, s: None)
+        self.assertEqual(n, 1)
+        self.assertTrue(entry["photoIsPlaceholder"])
+        self.assertEqual(entry["photoNote"], "previous_generation")
+        # Placeholder entries stay in the resolver todo list; a
+        # proper replacement clears the label.
+        n = crawler.backfill_press_photos(
+            [entry], [], og_image_fn=lambda s, i: None,
+            adapter_items_fn=lambda s: [],
+            resolver_fn=lambda e, s: (
+                "https://cdn.example/2027_zeekr001_front.jpg",
+                "https://news.example/001", "Zeekr"))
+        self.assertEqual(n, 1)
+        self.assertNotIn("photoIsPlaceholder", entry)
+        self.assertNotIn("photoNote", entry)
+
+    def test_gate_rejects_label_without_photo(self):
+        entry = self.entry(imageUrl=None, imageSource=None,
+                           imageCreditUrl=None,
+                           photoIsPlaceholder=True,
+                           photoNote="previous_generation",
+                           confidence="likely", eventPhase="launch",
+                           releaseKind="market_premiere",
+                           description={"en": "x", "de": "y",
+                                        "original": "Zeekr 001 launch",
+                                        "method": "manual"})
+        self.assertIn("photo-placeholder",
+                      crawler.gate_violations(entry))
+

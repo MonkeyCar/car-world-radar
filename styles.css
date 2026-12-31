@@ -245,6 +245,14 @@ html[data-theme="light"] .pill.kind-show{color:#fff} /* white on brown --accent-
 .card-meta .pill{margin-right:0}
 .image-credit{margin:0;padding:6px 12px;font-size:.75rem;color:#b8b3c9;background:#1b1b22}
 .image-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+/* Placeholder-photo label: calm, neutral, readable on any photo in
+   both themes (dark chip, light text — the thumb/hero stage is dark
+   in day and night mode alike). */
+.photo-placeholder-badge{position:absolute;left:6px;bottom:6px;max-width:calc(100% - 12px);
+  padding:2px 7px;border-radius:999px;background:rgba(20,18,28,.78);color:#e8e4f2;
+  font-size:.62rem;font-weight:650;letter-spacing:.02em;line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.photo-placeholder-note{font-weight:650;color:#d8d2ea}
 /* Calendar: release days strongly highlighted (full-cell tint). */
 .cal-day.has-release{background:color-mix(in srgb,var(--accent) 20%,var(--surface));
   border:1.5px solid var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent)}
