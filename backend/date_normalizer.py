@@ -821,6 +821,10 @@ def normalize_date(text: str, reference: date | None = None) -> dict | None:
     # Bare year in launch context inside a snippet: "ahead of 2027 launch",
     # "2027年上市", "2027년 출시", "launches in 2027", "coming in 2027".
     # "2027 model year" deliberately does not match (not a release date).
+    # Launch verb + object + "in YYYY" also counts: "to launch its
+    # first battery-swap model in 2027" (Lynk & Co, night crawl
+    # 2026-12-31) fell through to Date TBA — same clause only
+    # (no sentence/clause break, bounded), explicit "in" year.
     m = re.search(rf"(?:اطلاق|تدشین|طرح|عرضه|رونمایی|معرفی)[^.]{{0,30}}?"
                   rf"{_YEAR}(?!\d)", s) or \
         re.search(rf"{_YEAR}\s*(?:launch|debut|premiere|上市|发布|首发|"
@@ -829,6 +833,10 @@ def normalize_date(text: str, reference: date | None = None) -> dict | None:
                   rf"coming|arrives?|arriving|on sale|goes on sale|"
                   rf"scheduled for|set for|planned for|due in)\s+"
                   rf"(?:in\s+)?{_YEAR}\b", s) or \
+        re.search(rf"\b(?:launch(?:es|ing)?|debut(?:s|ing)?|"
+                  rf"unveil(?:s|ing)?|introduc(?:e|es|ing)|"
+                  rf"releas(?:e|es|ing))\b[^.,;:]{{0,80}}?"
+                  rf"\bin\s+{_YEAR}\b", s) or \
         re.search(rf"\b{_YEAR}年\s*(?:上市|发布|首发|亮相|交付)", s) or \
         re.search(rf"\b{_YEAR}년\s*(?:출시|공개|발표)", s)
     if m:

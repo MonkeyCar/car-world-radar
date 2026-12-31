@@ -220,6 +220,22 @@ class TestRelativeAndBareYear(unittest.TestCase):
         # Model year is not a release date.
         self.assertIsNone(normalize_date("2027 model year", self.REF))
 
+    def test_launch_object_in_year(self):
+        # Night crawl 2026-12-31: "launch <object> in 2027" fell
+        # through to Date TBA (only verb-adjacent years matched).
+        for text in ("Geely's Lynk & Co to launch first battery-swap "
+                     "model in 2027",
+                     "to launch its first battery-swappable model "
+                     "in 2027, report says",
+                     "BYD will unveil a new flagship SUV in 2028"):
+            year = text.rsplit("in ", 1)[1][:4]
+            self.check(text, f"{year}-01-01", f"{year}-12-31", "year")
+        # No launch verb / past tense: no invented year date.
+        self.assertIsNone(normalize_date("sales target in 2027",
+                                         self.REF))
+        self.assertIsNone(normalize_date(
+            "the model launched in China, sales in 2027", self.REF))
+
 
 class TestMonthDayWithoutYearSanity(unittest.TestCase):
     """Dec-2027 cluster (2026-12-26): articles published in late Dec 2026
