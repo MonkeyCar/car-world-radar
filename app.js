@@ -834,8 +834,8 @@ function newsSections(now = new Date()) {
    badge shows that day's date, not a count. */
 const APP_NEWS = [
   {date: "2027-01-01",
-   en: {title: "Clearer icons, drivetrains explained", text: "The Denza logo now shows in its real colours, the icons at the bottom and the settings gear look tidier, and on the Charts page a small i button on the drivetrain card explains what BEV, PHEV and friends actually mean."},
-   de: {title: "Klarere Icons, Antriebe erklärt", text: "Das Denza-Logo erscheint jetzt in seinen echten Farben, die Icons unten und das Einstellungs-Zahnrad wirken aufgeräumter, und auf der Charts-Seite erklärt ein kleiner i-Knopf an der Antriebs-Kachel, was BEV, PHEV und Co. eigentlich bedeuten."}},
+   en: {title: "Clearer icons, drivetrains explained", text: "The Denza logo and several other brand logos now show properly and bigger, the icons at the bottom and the settings gear look tidier, and on the Charts page a small i button on the drivetrain card explains what BEV, PHEV and friends actually mean."},
+   de: {title: "Klarere Icons, Antriebe erklärt", text: "Das Denza-Logo und mehrere andere Markenlogos erscheinen jetzt richtig und größer, die Icons unten und das Einstellungs-Zahnrad wirken aufgeräumter, und auf der Charts-Seite erklärt ein kleiner i-Knopf an der Antriebs-Kachel, was BEV, PHEV und Co. eigentlich bedeuten."}},
   {date: "2026-12-31",
    en: {title: "Calmer list, clearer markers", text: "New cars in the list now only carry a small purple dot in the corner instead of a label. If a car was updated or its launch was delayed, a blue or orange badge sits in that corner for a week. And this App news list now only shows the latest day with changes, instead of everything ever."},
    de: {title: "Ruhigere Liste, klarere Markierungen", text: "Neue Autos in der Liste haben jetzt nur noch einen kleinen lila Punkt in der Ecke statt eines Labels. Wurde ein Auto aktualisiert oder sein Start verschoben, sitzt dort eine Woche lang ein blaues oder oranges Abzeichen. Und diese App-News zeigen jetzt nur noch den letzten Tag mit Änderungen statt allem, was je war."}},
