@@ -590,6 +590,21 @@
       "id": "crawl-fbf46e2b4e98",
       "reason": "Duplicate of BYD Haijing (crawl-4023c31c2d65): Whale is the English translation of Haijing (海鲸), same Ocean flagship MPV unveiled Guangzhou 27 Nov 2026, China launch Q1 2027; CnEVPost source merged into Haijing",
       "removedAt": "2027-01-01"
+    },
+    {
+      "id": "crawl-58c78a57e15a",
+      "reason": "Misattributed duplicate: ES6 is NIO (third generation, 2027), not Onvo; NIO ES6 Q2 2027 (manual-nio-es6-q2) and Onvo unknown SUV Q2 2027 (manual-onvo-unknown-q2) already live",
+      "removedAt": "2027-01-01"
+    },
+    {
+      "id": "crawl-8dc2de9cf222",
+      "reason": "Existing Onvo L60: 85 kWh battery becomes standard plus New Year purchase incentives, no new L60 release; unnamed 2027 strategic model already live as manual-onvo-unknown-q2",
+      "removedAt": "2027-01-01"
+    },
+    {
+      "id": "crawl-6dddde449595",
+      "reason": "Existing Xiaomi SU7 (launched Mar 2026): new Lavender Purple colour, wheels and option package from 1 Jan 2027, not a new model release",
+      "removedAt": "2027-01-01"
     }
   ]
 }
