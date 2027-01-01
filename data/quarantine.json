@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T07:56:26Z",
+  "generatedAt": "2027-01-01T18:47:24Z",
   "note": "Uncertain new crawl entries awaiting verification (Timo 2026-12-31: check first, then live). Not shown in the app. Promote/reject with backend/promote_quarantine.py after checking each entry against its source.",
   "entries": []
 }

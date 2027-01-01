@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T07:56:26Z",
+  "generatedAt": "2027-01-01T18:47:24Z",
   "note": "Real entries only: every entry has isDemo=false and a source link. Demo entries were removed on 2026-12-26 and are kept only as a test fixture (backend/tests/fixtures/demo_releases.json).",
   "releases": [
     {
@@ -1478,67 +1478,6 @@
       }
     },
     {
-      "id": "crawl-5bb318b6d2f8",
-      "brand": "Mitsubishi",
-      "brandCountry": "Japan",
-      "model": "Pajero Mini",
-      "releaseDate": {
-        "start": "2027-06-01",
-        "end": "2027-11-30",
-        "precision": "part_of_year",
-        "label": "Summer–Autumn 2027",
-        "originalText": "三菱パジェロミニ／2027年夏～秋登場予想"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "Best Car Web",
-        "url": "https://bestcarweb.jp/news/scoop/1711846"
-      },
-      "sources": [
-        {
-          "name": "Best Car Web",
-          "url": "https://bestcarweb.jp/news/scoop/1711846"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "market_premiere",
-      "market": {
-        "code": "JP",
-        "label": "Japan"
-      },
-      "eventPhase": "launch",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "rumour",
-      "confidenceScore": 80,
-      "scoreReasons": [
-        "base:40",
-        "single-news-source:-5",
-        "model-in-title:+20",
-        "brand-in-title:+10",
-        "explicit-date:+10",
-        "specs-stated:+5"
-      ],
-      "officialSource": false,
-      "variantKind": "new_model",
-      "derivativeType": null,
-      "createdAt": "2027-01-01",
-      "details": {
-        "vehicleType": "SUV",
-        "drivetrain": "ICE"
-      },
-      "description": {
-        "en": "Best Car scoop: Mitsubishi is expected to revive the Pajero Mini in Japan in summer–autumn 2027, based on the eK Cross kei wagon with raised ground clearance and 4WD; a 660 cc turbo engine with CVT is expected. Not officially confirmed yet.",
-        "de": "Best-Car-Scoop: Mitsubishi soll den Pajero Mini in Japan im Sommer–Herbst 2027 wiederbeleben, auf Basis des Kei-Wagons eK Cross mit mehr Bodenfreiheit und Allrad; erwartet wird ein 660-cm³-Turbomotor mit CVT. Offiziell noch nicht bestätigt.",
-        "method": "manual",
-        "original": "三菱パジェロミニ／2027年夏～秋登場予想 15年ぶりの復活！"
-      }
-    },
-    {
       "id": "crawl-082536b3604b",
       "brand": "Mitsubishi",
       "brandCountry": "Japan",
@@ -2696,6 +2635,10 @@
         {
           "name": "Motor1",
           "url": "https://www.motor1.com/news/820575/ford-mustang-cobra-timeline-dates/"
+        },
+        {
+          "name": "Autoblog",
+          "url": "https://www.autoblog.com/news/ford-mustang-cobra-may-be-back-sooner-than-expected"
         }
       ],
       "isDemo": false,
@@ -3930,6 +3873,134 @@
       }
     },
     {
+      "id": "crawl-58c78a57e15a",
+      "brand": "Onvo",
+      "brandCountry": "China",
+      "model": "ES6",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "precision": "year",
+        "label": "2027",
+        "originalText": "李斌发布新年全员信：第三代ES6年内上市 乐道二季度再推中大型SUV. 快科技1月1日消息，今日，蔚来创始人、董事长、CEO李斌发布2027年新年全员信，披露了蔚来、乐道和firefly萤火虫三大品牌的新产品规划。 其中，  蔚来第三代ES6将于今年上市，乐道则将在二季度推出全新战略产品，定位智能双舱中大型SUV。 李斌表示， 此前在NIO Day上发布的全新ET5T，已刷新公司新车型上市发布同期订单纪录。 同样跃级而来的第三代ES6，也有望成为高端SUV市场又一款引力场车型。 按照蔚来此前公布的信息，全新ET5T和第三代ES6均将搭载NT3.0新一代智能电动技术，实现多维度的代际升级。 乐道新车则将采用全新的设计语言和智能双舱布局，重点提升安全、空间、续航、驾乘和智能五大维度的体验。 李斌指出，随着油转电进程加快， 越来越多过去选择主流合资燃油车的家庭，开始考虑更换中国品牌纯电车型，而乐道这款战略产品正是面向这一市场需求打造。 firefly萤火虫今年也将继续推出多个限量特别版，并向生活方式品牌持续拓展。 销量方面， 2026年蔚来公司累计交付新车404451辆，同比增长24.1%，创历史新高。 其中，蔚来ES9累计交付突破5万辆，全新ES8累计交付突破17万辆。 除新车外，李斌还透露，今年蔚来自研大圆柱电池将按计划量产上车，下一代芯片、电驱的研发将继续推进，蔚来世界模型NWM及NOMI Intelligence也将迎来重大版本更新。 补能网络方面，蔚来今年将至少建设1000座换电站，进一步加密城区和高速换电网络。 在李斌看来，2027年将是蔚来扩大并巩固高端市场领先优势，以及为未来三到五年持续增长打好基础的关键之年。"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "MyDrivers 快科技",
+        "url": "https://news.mydrivers.com/1/1177/1177507.htm"
+      },
+      "sources": [
+        {
+          "name": "MyDrivers 快科技",
+          "url": "https://news.mydrivers.com/1/1177/1177507.htm"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "deliveries",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "confidenceScore": 70,
+      "scoreReasons": [
+        "base:40",
+        "single-news-source:-5",
+        "model-in-title:+20",
+        "brand-in-title:+10",
+        "specs-stated:+5"
+      ],
+      "officialSource": false,
+      "variantKind": "derivative",
+      "derivativeType": "special_edition",
+      "createdAt": "2027-01-01",
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "BEV + ICE",
+        "highlights": [
+          "Battery swap"
+        ]
+      },
+      "description": {
+        "en": "William Li Issues New Year Letter to All Employees: Third-Generation ES6 to Be Launched This Year, and ONVO to Launch Another Mid-to-Large-Sized SUV in the Second Quarter. According to Fast Technology on January 1, William Li, founder, chairman, and CEO of NIO, released a New Year's letter to all employees today, revealing the new product plans for the three major brands: NIO, ONVO, and Firefly.",
+        "de": "William Li veröffentlicht Neujahrsbrief an alle Mitarbeiter: Die dritte Generation des ES6 wird im Laufe des Jahres auf den Markt kommen, und ONVO wird im zweiten Quartal ein weiteres mittelgroßes bis großes SUV auf den Markt bringen. Laut einer Meldung von Kuai Technology vom 1.",
+        "original": "李斌发布新年全员信：第三代ES6年内上市 乐道二季度再推中大型SUV. 快科技1月1日消息，今日，蔚来创始人、董事长、CEO李斌发布2027年新年全员信，披露了蔚来、乐道和firefly萤火虫三大品牌的新产品规划。 其中， 蔚来第三代ES6将于今年上市，乐道则将在二季度推出全新战略产品，定位智能双舱中大型SUV。 李斌表示， 此前在NIO Day上发布的全新ET5T，已刷新公司新车型上市发布同期订单纪录。 同样跃级而来的第三代ES6，也有望成为高端SUV市场又一款引力场车型。 按照蔚来此前公布的信息，全新ET5T和第三代ES6均将搭载NT3.0新一代智能电动技术，实现多维度的代际升级。 乐道新车则将采用全新的设计语言和智能双舱布局，重点提升安全、空间、续航、驾乘和智能五大维度的体验。 李斌指出，随着油转电进程加快， 越来越多过去选择主流合资燃油车的家庭，开始考虑更换中国品牌纯电车型，而乐道这款战略产品正是面向这一市场需求打造。 firefly萤火虫今年也将继续推出多个限量特别版，并向生活方式品牌持续拓展。 销量方面， 2026年蔚来公司累计交付新车404451辆，同比增长24.1%，创历史新高。 其中，蔚来ES9累计交付突破5万辆，全新ES8累计交付突破17万辆。 除新车外，李斌还透露，今年蔚来自研大圆柱电池将按计划量产上车，下一代芯片、电驱的研发将继续推进，蔚来世界模型NWM及NOMI Intelligence也将迎来重大版本更新。 补能网络方面，蔚来今年将至少建设1000座换电站，进一步加密城区和高速换电网络。 在李斌看来，2027年将是蔚来扩大并巩固高端市场领先优势，以及为未来三到五年持续增长打好基础的关键之年。",
+        "sourceLang": "zh",
+        "method": "mymemory"
+      }
+    },
+    {
+      "id": "crawl-8dc2de9cf222",
+      "brand": "Onvo",
+      "brandCountry": "China",
+      "model": "L60",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "precision": "year",
+        "label": "2027",
+        "originalText": "乐道 L60 全系改配 85kWh 大电池：CLTC 续航 740km 租电 13.58 万元起，2027 年将推全新战略车型. IT之家 1 月 1 日消息，乐道汽车今日发文，宣布自即日起，乐道 L60 全系标配 85kWh 长续航电池（此前提供 60kWh 和 85kW 可选），CLTC 纯电续航里程也提升至该系列最高的 740km。 同时，乐道汽车还宣布推出开年购车权益：整车购买 22.18 万元起，选择 BaaS 电池租用方案则为 13.58 万元起。乐道透露，2027 年还将推全新战略车型。 乐道官微宣传称，乐道 L60 采用全域 900V 高压架构，实现低至 11.9kWh/100km 的能耗表现。但IT之家注意到，11.9kWh/100km 对应的是后驱版车型的 CLTC 工况数据，并非全系一致。 乐道汽车表示，即日起至 1 月 31 日支付定金并锁单的用户，可享受 1 万元“油转电”现金补贴，在 2027 年国家以旧换新补贴基础上叠加。 同时，选择 BaaS 租电方案购车还可立减 86,000 元，购置税再省 3,805 元。此外，该活动还提供了 1 年免费换电权益、0 首付起 5 年免 2 年利息金融政策等福利。 据乐道官方技术资料，其 85kWh 电池包厚度为 116mm，重量 440kg，系统能量密度 193.2Wh/kg，采用三元锂电芯。电池舱以 2000MPa 高强钢环绕防护，官方称该电池包已通过中汽中心 Top Safety 安全挑战及 Top Electric 极限测试，在 5 吨货车 50km/h 追尾叠加侧向夹击、乱石刮底叠加 600mm 涉水等工况下实现零漏液、零起火。 相关阅读：     《 蔚来乐道 L60 迎来第 11 万台新车交付，现款 19.28 万元起 》    《 新乐道 L60 上市：整车购买方案 19.28 万-22.28 万元，租电方案 13.58 万-16.58 万元 》    《 蔚来李斌：今年是我进入汽车行业以来最难的一年，新乐道 L60 不至于卖一辆亏一辆 》"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "IT之家",
+        "url": "https://www.ithome.com/1/050/786.htm"
+      },
+      "sources": [
+        {
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/050/786.htm"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "deliveries",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "confidenceScore": 70,
+      "scoreReasons": [
+        "base:40",
+        "single-news-source:-5",
+        "model-in-title:+20",
+        "brand-in-title:+10",
+        "specs-stated:+5"
+      ],
+      "officialSource": false,
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2027-01-01",
+      "details": {
+        "powerPs": 116,
+        "powerKw": 85,
+        "rangeKm": 740,
+        "price": {
+          "amount": 192800,
+          "currency": "CNY",
+          "amountMax": 222800
+        },
+        "highlights": [
+          "Battery swap"
+        ]
+      },
+      "description": {
+        "en": "The entire L60 series from Leadway will be upgraded to an 85 kWh large battery: CLTC range of 740 km, battery rental starting at RMB 135,800. A new strategic model will be launched in 2027. According to a report from IT Home on January 1, Leapmotor announced today that, effective immediately, the entire Leapmotor L60 series will come standard with an 85kWh long-range battery (previously, 60kWh and 85kWh options were available).",
+        "de": "Die gesamte L60-Serie von Liteda wird mit einer 85-kWh-Batterie ausgestattet: CLTC-Reichweite von 740 km, Batteriemiete ab 135.800 CNY, 2027 wird ein neues strategisches Modell eingeführt. Laut einer Meldung von IT Home vom 1. Januar hat ONVO Automobile heute bekannt gegeben, dass ab sofort die gesamte ONVO L60-Serie standardmäßig mit einer 85-kWh-Batterie mit großer Reichweite ausgestattet ist (bisher waren 60 kWh und 85 kWh optional erhältlich).",
+        "original": "乐道 L60 全系改配 85kWh 大电池：CLTC 续航 740km 租电 13.58 万元起，2027 年将推全新战略车型. IT之家 1 月 1 日消息，乐道汽车今日发文，宣布自即日起，乐道 L60 全系标配 85kWh 长续航电池（此前提供 60kWh 和 85kW 可选），CLTC 纯电续航里程也提升至该系列最高的 740km。 同时，乐道汽车还宣布推出开年购车权益：整车购买 22.18 万元起，选择 BaaS 电池租用方案则为 13.58 万元起。乐道透露，2027 年还将推全新战略车型。 乐道官微宣传称，乐道 L60 采用全域 900V 高压架构，实现低至 11.9kWh/100km 的能耗表现。但IT之家注意到，11.9kWh/100km 对应的是后驱版车型的 CLTC 工况数据，并非全系一致。 乐道汽车表示，即日起至 1 月 31 日支付定金并锁单的用户，可享受 1 万元“油转电”现金补贴，在 2027 年国家以旧换新补贴基础上叠加。 同时，选择 BaaS 租电方案购车还可立减 86,000 元，购置税再省 3,805 元。此外，该活动还提供了 1 年免费换电权益、0 首付起 5 年免 2 年利息金融政策等福利。 据乐道官方技术资料，其 85kWh 电池包厚度为 116mm，重量 440kg，系统能量密度 193.2Wh/kg，采用三元锂电芯。电池舱以 2000MPa 高强钢环绕防护，官方称该电池包已通过中汽中心 Top Safety 安全挑战及 Top Electric 极限测试，在 5 吨货车 50km/h 追尾叠加侧向夹击、乱石刮底叠加 600mm 涉水等工况下实现零漏液、零起火。 相关阅读： 《 蔚来乐道 L60 迎来第 11 万台新车交付，现款 19.28 万元起 》 《 新乐道 L60 上市：整车购买方案 19.28 万-22.28 万元，租电方案 13.58 万-16.58 万元 》 《 蔚来李斌：今年是我进入汽车行业以来最难的一年，新乐道 L60 不至于卖一辆亏一辆 》",
+        "sourceLang": "zh",
+        "method": "mymemory"
+      }
+    },
+    {
       "id": "crawl-ed7f8527f0a5",
       "brand": "Polestar",
       "brandCountry": "Sweden",
@@ -4728,6 +4799,75 @@
       }
     },
     {
+      "id": "crawl-6dddde449595",
+      "brand": "Xiaomi",
+      "brandCountry": "China",
+      "model": "SU7",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-01-01",
+        "precision": "day",
+        "label": "1 January 2027",
+        "originalText": "小米 SU7“霞光紫”退场，新色“薰衣草紫”改用珠光漆并限时免费. IT之家 1 月 1 日消息，小米汽车今日在社交平台发布答网友问（第 294 集），解答了关于“薰衣草紫”车色以及经典白轮毂等信息。 IT之家注意到，小米 SU7 车系自 2027 年 1 月 1 日起首发“薰衣草紫”外观色， 并垂直替换原有的霞光紫 ，同时上线两款 20 英寸新轮毂与“科技舒享套装”。 据官方介绍， 薰衣草紫为珠光漆 ，配方中含天然云母珠光，阳光下更有层次、暗光下更柔和； 此前的霞光紫为金属漆 。该车色选装价格 7000 元，2027 年 1—2 月下定可享限时免费，展车已陆续抵达全国门店。 ▲ 霞光紫（左）、薰衣草紫（（右）  轮毂方面，新增的  20 英寸经典白轮毂 选装价 6000 元，1—2 月下定可使用 4000 元轮毂优惠券，SU7 三个版本均可选装，可与珍珠白、雅灰、薰衣草紫、流金粉四款车漆搭配。 官方称该轮毂 首次使用超白底粉工艺 ，并同步开发超白珠光油漆，白漆选用高白度钛白粉，色浆研磨至 10 微米级别。另一款 20 英寸米型轮毂提供薰衣草紫套色（紫色轮毂），仅搭配薰衣草紫车漆。 座舱配置方面，小米 SU7 推出“科技舒享套装”，共 6 项配置，官方标称总价值 22000 元，2027 年 1—2 月限时价 7000 元，包含带 10 点式按摩的副驾零重力座椅、电动吸合门、56 英寸 HUD、方向盘电动调节、主副驾外后视镜防眩目与迎宾灯。 IT之家查询获悉，新一代小米 SU7 于 2026 年 3 月 19 日上市，售价 21.99 万 —30.39 万元，长宽高 4997×1963×1445（1460）mm，轴距 3000mm，CLTC 续航分别为 720km、902km、835km，后驱版电机最大功率 235kW、四驱版综合功率 508kW。 上述车色、轮毂与套装权益均截至 2027 年 2 月 28 日下定。"
+      },
+      "imageUrl": "assets/photos/crawl-6dddde449595.jpg",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Xiaomi_SU7_Ultra_yellow_showroom_side_view_2026_dllu.jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Xiaomi_SU7_Ultra_yellow_showroom_side_view_2026_dllu.jpg/1280px-Xiaomi_SU7_Ultra_yellow_showroom_side_view_2026_dllu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "logoUrl": null,
+      "source": {
+        "name": "IT之家",
+        "url": "https://www.ithome.com/1/050/813.htm"
+      },
+      "sources": [
+        {
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/050/813.htm"
+        },
+        {
+          "name": "MyDrivers 快科技",
+          "url": "https://news.mydrivers.com/1/1177/1177512.htm"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "launch",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "confidenceScore": 70,
+      "scoreReasons": [
+        "base:40",
+        "single-news-source:-5",
+        "model-in-title:+20",
+        "brand-in-title:+10",
+        "explicit-date:+10",
+        "date-equals-article-date:-10",
+        "specs-stated:+5"
+      ],
+      "officialSource": false,
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2027-01-01",
+      "details": {
+        "powerPs": 320,
+        "powerKw": 235,
+        "price": {
+          "amount": 219900,
+          "currency": "CNY",
+          "amountMax": 303900
+        }
+      },
+      "description": {
+        "en": "Xiaomi SU7's \"Aurora Purple\" is being discontinued, and the new color \"Lavender Purple\" is switching to a pearlescent finish and will be offered for free for a limited time. According to a report from IT Home on January 1, Xiaomi Auto published its 294th episode of \"Answers to Netizens' Questions\" on social media today, providing information about the \"Lavender Purple\" car color and the classic white wheel rims, among other details.",
+        "de": "Xiaomi SU7 „Dämmerungsviolett“ wird eingestellt, die neue Farbe „Lavendelviolett“ wird auf Perlglanzlack umgestellt und ist zeitlich begrenzt kostenlos erhältlich. Laut einer Meldung von IT Home vom 1. Januar hat Xiaomi Auto heute auf der Social-Media-Plattform eine Antwort auf Fragen von Nutzern (Folge 294) veröffentlicht, in der Informationen zur Fahrzeugfarbe „Lavendelviolett“ und zu den klassischen weißen Felgen gegeben wurden. IT Home hat festgestellt, dass die Xiaomi SU7-Serie ab dem 1.",
+        "original": "小米 SU7“霞光紫”退场，新色“薰衣草紫”改用珠光漆并限时免费. IT之家 1 月 1 日消息，小米汽车今日在社交平台发布答网友问（第 294 集），解答了关于“薰衣草紫”车色以及经典白轮毂等信息。 IT之家注意到，小米 SU7 车系自 2027 年 1 月 1 日起首发“薰衣草紫”外观色， 并垂直替换原有的霞光紫 ，同时上线两款 20 英寸新轮毂与“科技舒享套装”。 据官方介绍， 薰衣草紫为珠光漆 ，配方中含天然云母珠光，阳光下更有层次、暗光下更柔和； 此前的霞光紫为金属漆 。该车色选装价格 7000 元，2027 年 1—2 月下定可享限时免费，展车已陆续抵达全国门店。 ▲ 霞光紫（左）、薰衣草紫（（右） 轮毂方面，新增的 20 英寸经典白轮毂 选装价 6000 元，1—2 月下定可使用 4000 元轮毂优惠券，SU7 三个版本均可选装，可与珍珠白、雅灰、薰衣草紫、流金粉四款车漆搭配。 官方称该轮毂 首次使用超白底粉工艺 ，并同步开发超白珠光油漆，白漆选用高白度钛白粉，色浆研磨至 10 微米级别。另一款 20 英寸米型轮毂提供薰衣草紫套色（紫色轮毂），仅搭配薰衣草紫车漆。 座舱配置方面，小米 SU7 推出“科技舒享套装”，共 6 项配置，官方标称总价值 22000 元，2027 年 1—2 月限时价 7000 元，包含带 10 点式按摩的副驾零重力座椅、电动吸合门、56 英寸 HUD、方向盘电动调节、主副驾外后视镜防眩目与迎宾灯。 IT之家查询获悉，新一代小米 SU7 于 2026 年 3 月 19 日上市，售价 21.99 万 —30.39 万元，长宽高 4997×1963×1445（1460）mm，轴距 3000mm，CLTC 续航分别为 720km、902km、835km，后驱版电机最大功率 235kW、四驱版综合功率 508kW。 上述车色、轮毂与套装权益均截至 2027 年 2 月 28 日下定。",
+        "sourceLang": "zh",
+        "method": "mymemory"
+      }
+    },
+    {
       "id": "crawl-e9d283e51cbf",
       "brand": "Zeekr",
       "brandCountry": "China",
@@ -5009,6 +5149,14 @@
         {
           "name": "Foro Coches Eléctricos",
           "url": "https://forococheselectricos.com/noticias/2027-novedades-electricas-salones-bruselas-tokio-ces-20270101-43241.html"
+        },
+        {
+          "name": "Somos Eléctricos",
+          "url": "https://www.somoselectricos.com/coches-electricos/filtra-bmw-m3-electrico-850-cv-antes-ces-2027/20270101123549066573.html"
+        },
+        {
+          "name": "16 Válvulas",
+          "url": "https://www.16valvulas.com.ar/filtracion-anticipa-al-bmw-m3-electrico-de-850-cv-antes-de-su-estreno-mundial/"
         }
       ],
       "isDemo": false,
@@ -6141,8 +6289,8 @@
       },
       "imageUrl": "assets/photos/manual-mercedes-amg-gt53-india-2027.jpg",
       "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GT_53_(C590)_Auto_Zuerich_2026_IMG_8788.jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Mercedes-AMG_GT_53_%28C590%29_Auto_Zuerich_2026_IMG_8788.jpg/1280px-Mercedes-AMG_GT_53_%28C590%29_Auto_Zuerich_2026_IMG_8788.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GT_53_(C590)_Auto_Zuerich_2026_IMG_8536.jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Mercedes-AMG_GT_53_%28C590%29_Auto_Zuerich_2026_IMG_8536.jpg/1280px-Mercedes-AMG_GT_53_%28C590%29_Auto_Zuerich_2026_IMG_8536.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "logoUrl": null,
       "source": {
         "name": "RushLane",
@@ -6339,6 +6487,10 @@
         {
           "name": "Notícias Automotivas",
           "url": "https://www.noticiasautomotivas.com.br/porsche-boxster-eletrico-esta-perto-de-sua-estreia-leva-a-tomada-para-o-centro-da-traseira-e-chega-em-23-de-fevereiro/"
+        },
+        {
+          "name": "Autoblog",
+          "url": "https://www.autoblog.com/news/porsche-718-boxster-ev-prototype-spotted-in-us-ahead-of-february-debut"
         }
       ],
       "isDemo": false,
@@ -7203,6 +7355,67 @@
       },
       "eventName": null,
       "eventCity": null
+    },
+    {
+      "id": "crawl-5bb318b6d2f8",
+      "brand": "Mitsubishi",
+      "brandCountry": "Japan",
+      "model": "Pajero Mini",
+      "releaseDate": {
+        "start": "2027-06-01",
+        "end": "2027-11-30",
+        "precision": "part_of_year",
+        "label": "Summer–Autumn 2027",
+        "originalText": "三菱パジェロミニ／2027年夏～秋登場予想"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Best Car Web",
+        "url": "https://bestcarweb.jp/news/scoop/1711846"
+      },
+      "sources": [
+        {
+          "name": "Best Car Web",
+          "url": "https://bestcarweb.jp/news/scoop/1711846"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "JP",
+        "label": "Japan"
+      },
+      "eventPhase": "launch",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "rumour",
+      "confidenceScore": 80,
+      "scoreReasons": [
+        "base:40",
+        "single-news-source:-5",
+        "model-in-title:+20",
+        "brand-in-title:+10",
+        "explicit-date:+10",
+        "specs-stated:+5"
+      ],
+      "officialSource": false,
+      "variantKind": "new_model",
+      "derivativeType": null,
+      "createdAt": "2027-01-01",
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "ICE"
+      },
+      "description": {
+        "en": "Best Car scoop: Mitsubishi is expected to revive the Pajero Mini in Japan in summer–autumn 2027, based on the eK Cross kei wagon with raised ground clearance and 4WD; a 660 cc turbo engine with CVT is expected. Not officially confirmed yet.",
+        "de": "Best-Car-Scoop: Mitsubishi soll den Pajero Mini in Japan im Sommer–Herbst 2027 wiederbeleben, auf Basis des Kei-Wagons eK Cross mit mehr Bodenfreiheit und Allrad; erwartet wird ein 660-cm³-Turbomotor mit CVT. Offiziell noch nicht bestätigt.",
+        "method": "manual",
+        "original": "三菱パジェロミニ／2027年夏～秋登場予想 15年ぶりの復活！"
+      }
     },
     {
       "id": "manual-e4d20b291e5a",
