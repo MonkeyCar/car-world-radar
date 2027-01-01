@@ -3640,6 +3640,23 @@ class TestQuarantine20261231(unittest.TestCase):
             self.assertLess(score, crawler.QUARANTINE_LOW_SCORE,
                             (brand, model, score, reasons))
 
+    def test_score_article_type_penalties_20270101(self):
+        # 2027-01-01 audit: sales stats / promo / AI game / listicles
+        # scored 70-90 and published; all must quarantine now.
+        for brand, model, title in (
+                ("NIO", "ES8", "全新ES8一年卖出超13万辆！蔚来年交付突破40万台"),
+                ("Mahindra", "612 Units",
+                 "Mahindra Sales Dec 2026 – SUVs Up 23% To 62,612 Units"),
+                ("Tesla", "Grok 5", "开特斯拉飞跃前车：Grok 5 造出赛道游戏"),
+                ("Xiaomi", "YU7", "小米YU7新年购车权益公布：3年0息"),
+                ("Mercedes-Benz", "Cars Worth",
+                 "5 New Mercedes-Benz Cars Worth Waiting For In 2027")):
+            junk = self.entry("crawl-junk2", brand=brand, model=model)
+            score, reasons = crawler.score_new_entry(
+                junk, title, "", source_type="news")
+            self.assertLess(score, crawler.QUARANTINE_PUBLISH_SCORE,
+                            (brand, model, score, reasons))
+
     def test_score_native_script_not_penalised(self):
         entry = self.entry("crawl-pajero", brand="Mitsubishi",
                            model="Pajero")

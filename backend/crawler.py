@@ -4020,6 +4020,35 @@ def score_new_entry(entry: dict, title: str = "", summary: str = "",
     if "/" in model:
         score -= 5
         reasons.append("multi-model-headline:-5")
+    # 2027-01-01 audit: all 8 new published entries scored 70-90 yet
+    # none was a launch -- sales/delivery statistics, purchase
+    # benefits, an AI game and listicles score high on model+brand+
+    # date+specs alone. Penalise the article TYPE, not just the model
+    # string; a genuine launch hiding in such an article is delayed
+    # to quarantine, never deleted.
+    if re.fullmatch(r"\d[\d,]*\s*(units?|ps|hp)?", model.lower()):
+        score -= 30
+        reasons.append("numeric-fragment-model:-30")
+    if _contains_any(title_low, (
+            "sales", "deliveries", "delivered", "sold", "units",
+            "交付", "销量", "售出", "卖出", "成绩单", "销冠")):
+        score -= 40
+        reasons.append("sales-or-delivery-stats:-40")
+    if _contains_any(title_low, (
+            "购车权益", "首付", "0息", "purchase benefits",
+            "buying benefits", "discount", "rabattaktion")):
+        score -= 40
+        reasons.append("purchase-promo:-40")
+    if _contains_any(title_low, (
+            "grok", "ai model", "language model", "大模型",
+            "游戏", "racing game", "video game")):
+        score -= 40
+        reasons.append("ai-or-game:-40")
+    if _contains_any(title_low, (
+            "worth waiting", "cars worth", "注目新型車", "5選",
+            "top 5", "top 10", "best cars", "upcoming cars in")):
+        score -= 30
+        reasons.append("list-article:-30")
     return max(0, min(100, score)), reasons
 
 
