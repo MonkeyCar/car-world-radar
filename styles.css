@@ -202,7 +202,7 @@ html[data-theme="light"] .logo-badge.has-logo.plate img{filter:none}
   backdrop-filter:blur(12px);border-top:1px solid var(--border)}
 .tab{flex:1;background:none;border:none;color:var(--muted);font:inherit;font-size:.82rem;font-weight:650;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.tab-icon{font-size:1.25rem;line-height:1;display:inline-flex}.tab-svg{width:22px;height:22px}
+.tab-icon{font-size:1.25rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;height:26px}.tab-svg{width:24px;height:24px;display:block}
 .tab.active{color:var(--accent)}
 .overlay{position:fixed;inset:0;z-index:40;background:rgba(3,6,12,.68);display:flex;align-items:flex-end;justify-content:center}
 .overlay[hidden]{display:none}
@@ -414,3 +414,20 @@ button.archive-intro{margin:0;color:var(--muted);font-size:.88rem;min-width:0}
 .theme-option{flex:1;appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.9rem;font-weight:650;padding:8px 6px;border-radius:7px;cursor:pointer;white-space:nowrap;line-height:1.25}
 .theme-option:hover,.theme-option:focus-visible{color:var(--text);outline:none}
 .theme-option.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent);box-shadow:inset 0 -2px 0 var(--accent)}
+
+/* Drivetrain info button + popup (2027-01-01) */
+.chart-card{position:relative}
+.chart-info-btn{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;
+  border:1.5px solid var(--border);background:var(--surface);color:var(--muted);
+  font:inherit;font-weight:800;font-style:italic;font-size:.95rem;line-height:1;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center}
+.chart-info-btn:hover,.chart-info-btn:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.drive-info-sheet{width:min(520px,100%)}
+.drive-info-sheet h3{margin:0 36px 6px 0;font-size:1.15rem}
+.drive-info-intro{color:var(--muted);line-height:1.5;margin:0 0 14px}
+.drive-info-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.drive-info-list li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.drive-info-code{flex:none;min-width:52px;text-align:center;background:var(--surface-2);
+  border-radius:8px;padding:3px 7px;font-weight:800;font-size:.82rem}
+.drive-info-list p{margin:0;color:var(--muted)}
+.drive-info-list strong{color:var(--text)}

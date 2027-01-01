@@ -396,7 +396,8 @@
    "note": {
     "en": "Official sub-brand of BYD.",
     "de": "Offizielle Untermarke von BYD."
-   }
+   },
+   "plate": true
   },
   "DS": {
    "logo": "assets/logos/ds.svg",
@@ -484,7 +485,8 @@
    "note": {
     "en": "Official sub-brand of BYD.",
     "de": "Offizielle Untermarke von BYD."
-   }
+   },
+   "plate": true
   },
   "Dodge": {
    "logo": "assets/logos/dodge.svg",
