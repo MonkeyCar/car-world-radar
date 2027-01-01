@@ -2382,6 +2382,10 @@
         {
           "name": "盖世汽车 Gasgoo 新车",
           "url": "https://auto.gasgoo.com/news/202611/27I70479302C109.shtml"
+        },
+        {
+          "name": "CnEVPost BYD",
+          "url": "https://cnevpost.com/2026/11/27/byd-unveils-ocean-lineup-mpv-whale/?ref=rss_byd"
         }
       ],
       "isDemo": false,
@@ -2512,58 +2516,6 @@
       "createdAt": "2026-12-26",
       "eventName": null,
       "eventCity": null
-    },
-    {
-      "id": "crawl-fbf46e2b4e98",
-      "brand": "BYD",
-      "brandCountry": "China",
-      "model": "Whale",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-03-31",
-        "precision": "quarter",
-        "label": "Q1 2027",
-        "originalText": "BYD unveils Ocean lineup's first flagship MPV Whale, set to launch in Q1 2027. The Whale is expected to target the 300,000 yuan ($44,730) price segment, and is the fourth MPV model from the BYD Group. \n Read the full article on  CnEVPost ."
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "CnEVPost BYD",
-        "url": "https://cnevpost.com/2026/11/27/byd-unveils-ocean-lineup-mpv-whale/?ref=rss_byd"
-      },
-      "sources": [
-        {
-          "name": "CnEVPost BYD",
-          "url": "https://cnevpost.com/2026/11/27/byd-unveils-ocean-lineup-mpv-whale/?ref=rss_byd"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "launch",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2026-12-28",
-      "details": {
-        "vehicleType": "MPV",
-        "price": {
-          "amount": 44730,
-          "currency": "USD"
-        }
-      },
-      "description": {
-        "en": "BYD unveils Ocean lineup's first flagship MPV Whale, set to launch in Q1 2027. The Whale is expected to target the 300,000 yuan ($44,730) price segment, and is the fourth MPV model from the BYD Group.",
-        "de": "BYD stellt den ersten Flaggschiff-MPV Whale der Ocean-Produktreihe vor, der im ersten Quartal 2027 auf den Markt kommen soll. Der Whale soll im Preissegment von 300.000 Yuan (44.730 US-Dollar) positioniert werden und ist das vierte MPV-Modell der BYD-Gruppe.",
-        "original": "BYD unveils Ocean lineup's first flagship MPV Whale, set to launch in Q1 2027. The Whale is expected to target the 300,000 yuan ($44,730) price segment, and is the fourth MPV model from the BYD Group.",
-        "sourceLang": "en",
-        "method": "source+mymemory"
-      }
     },
     {
       "id": "manual-fangchengbao-formula-sl",

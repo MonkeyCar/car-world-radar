@@ -2406,6 +2406,18 @@ class TestPressAdapters(unittest.TestCase):
              "releaseDate": {"start": "2027-01-15", "end": "2027-01-15"}}
         self.assertTrue(crawler.is_duplicate(a, b))
 
+    def test_byd_haijing_whale_alias_duplicate(self):
+        # 海鲸: "Haijing" (pinyin) == "Whale" (English), same BYD Ocean
+        # flagship MPV, China Q1 2027 (merged 2027-01-01).
+        period = {"start": "2027-01-01", "end": "2027-03-31"}
+        a = {"brand": "BYD", "model": "Haijing",
+             "market": {"code": "CN"}, "releaseDate": period}
+        b = {"brand": "BYD", "model": "Whale", "releaseDate": period}
+        self.assertTrue(crawler.is_duplicate(a, b))
+        # Alias is brand-scoped: another brand's "Whale" stays separate.
+        c = {"brand": "Geely", "model": "Whale", "releaseDate": period}
+        self.assertFalse(crawler.is_duplicate(a, c))
+
 
 class TestHimaAndPhotoBackfill(unittest.TestCase):
     """Timo 2026-12-28: HIMA brands, JV adapter cover photos."""

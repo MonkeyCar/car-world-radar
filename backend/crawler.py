@@ -5284,6 +5284,16 @@ def _extracted_model(brand: str, model: str) -> str:
     return model_from_title(model, brand) or model
 
 
+# Same car under a translated/alternate model name, per brand:
+# normalised alias -> normalised canonical model. BYD's Ocean flagship
+# MPV 海鲸 is "Haijing" (pinyin, Gasgoo) and "Whale" (English
+# translation, CnEVPost) -- one car, unveiled Guangzhou 27 Nov 2026,
+# China launch Q1 2027 (duplicate merged 2027-01-01).
+_MODEL_ALIASES = {
+    "byd": {"whale": "haijing"},
+}
+
+
 def _normalize_model(brand: str, model: str) -> str:
     norm = _normalize_name(_extracted_model(brand, model))
     # Wording glued onto older extractions is not part of the name:
@@ -5307,7 +5317,9 @@ def _normalize_model(brand: str, model: str) -> str:
         if prefix and norm.startswith(prefix) and len(norm) > len(prefix):
             norm = norm[len(prefix):]
             break
-    return norm
+    # Translated/alternate model names are the same car (see
+    # _MODEL_ALIASES): BYD "Whale" dedupes against "Haijing".
+    return _MODEL_ALIASES.get(_canonical_brand(brand), {}).get(norm, norm)
 
 
 def _canonical_pair(brand: str, model: str) -> tuple[str, str]:
