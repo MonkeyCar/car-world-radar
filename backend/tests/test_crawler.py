@@ -3842,10 +3842,15 @@ class TestNightCrawl20261231(unittest.TestCase):
         self.assertNotIn("updateKind", entry)
 
     def test_geely_possessive_lynk_unnamed_2027(self):
+        # Current year on purpose: "to launch in <this year>" must
+        # survive (regression 2027-01-01, night crawl died in tests
+        # when the hardcoded 2027 became the current year).
+        from datetime import datetime, timezone
+        year = datetime.now(timezone.utc).year
         sources = [{"brand": b, "country": "China", "type": "oem"}
                    for b in ("Geely", "Lynk & Co")]
         title = ("Geely's Lynk & Co to launch first battery-swap "
-                 "model in 2027")
+                 f"model in {year}")
         self.assertEqual(crawler.detect_brand(title, sources),
                          ("Lynk & Co", "China"))
         self.assertEqual(crawler.model_from_title(title, "Lynk & Co"),
@@ -3880,7 +3885,7 @@ class TestNightCrawl20261231(unittest.TestCase):
         self.assertEqual(
             (entries[0]["releaseDate"]["start"],
              entries[0]["releaseDate"]["precision"]),
-            ("2027-01-01", "year"))
+            (f"{year}-01-01", "year"))
 
 class TestPhotoPlaceholder20261231(unittest.TestCase):
     """Timo: a kept photo known to show the previous generation /

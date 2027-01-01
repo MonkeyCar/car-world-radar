@@ -5068,8 +5068,12 @@ def crawl(sources: list[dict], state: dict, delay: float = 2.0,
                 if release_date["end"] < prev_first.isoformat():
                     continue  # older than previous month: no backfill
             if release_date["precision"] == "year" \
-                    and int(release_date["start"][:4]) <= today.year:
-                continue  # "launched in 2026" is not an upcoming release
+                    and int(release_date["start"][:4]) < today.year:
+                # Only a past year is dead: "to launch in <this year>"
+                # is still upcoming (year end is in the future). The
+                # old <= dropped every current-year announcement and
+                # broke the night crawl on 2027-01-01 (Lynk & Co test).
+                continue
             release_kind, market = classify_release(
                 item["title"], item["summary"], source.get("country"))
             model = model_from_title(item["title"], brand, item["summary"])
