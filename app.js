@@ -942,7 +942,7 @@ function topCounts(items, keyFn, limit) {
 const CHART_COLORS = ["#b79cff", "#60a5fa", "#4ade80", "#fb923c", "#f472b6"];
 function chartCard(icon, titleKey, body, extraCls, info) {
   return `<section class="chart-card${extraCls ? " " + extraCls : ""}">` +
-    (info ? `<button type="button" class="chart-info-btn" data-drive-info aria-label="${esc(t("driveInfoBtn"))}" title="${esc(t("driveInfoBtn"))}">i</button>` : "") +
+    (info ? `<button type="button" class="chart-info-btn" data-drive-info aria-label="${esc(t("driveInfoBtn"))}" title="${esc(t("driveInfoBtn"))}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="12" cy="6.5" r="1.9" fill="currentColor"/><rect x="10.6" y="10" width="2.8" height="8" rx="1.4" fill="currentColor"/></svg></button>` : "") +
     `<h3 class="chart-card-title"><span class="chart-icon" aria-hidden="true">${icon}</span>${esc(t(titleKey))}</h3>${body}</section>`;
 }
 const DRIVE_INFO = [

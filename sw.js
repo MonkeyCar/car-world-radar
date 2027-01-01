@@ -1,6 +1,6 @@
 /* Car Radar service worker: cache the app shell, network-first for data. */
-const CACHE = "car-radar-v56";
-const SHELL = ["./", "index.html", "styles.css?v=56", "app.js?v=56", "manifest.webmanifest", "assets/logo.svg", "assets/brands.json"];
+const CACHE = "car-radar-v57";
+const SHELL = ["./", "index.html", "styles.css?v=57", "app.js?v=57", "manifest.webmanifest", "assets/logo.svg", "assets/brands.json"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
