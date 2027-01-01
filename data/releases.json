@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T19:17:48Z",
+  "generatedAt": "2027-01-01T07:56:26Z",
   "note": "Real entries only: every entry has isDemo=false and a source link. Demo entries were removed on 2026-12-26 and are kept only as a test fixture (backend/tests/fixtures/demo_releases.json).",
   "releases": [
     {
@@ -207,6 +207,69 @@
         "de": "Die neue Generation des GMC Sierra 1500 (Modelljahr 2027) wurde im Juni 2026 enthüllt, Spezifikationen im September 2026, Marktstart Ende 2026.",
         "method": "manual",
         "original": "Next-generation 2027 GMC Sierra 1500 revealed in June 2026 with full specifications in September 2026, launching late 2026."
+      }
+    },
+    {
+      "id": "crawl-4a5016faa61f",
+      "brand": "NIO",
+      "brandCountry": "China",
+      "model": "ES8",
+      "releaseDate": {
+        "start": "2026-10-01",
+        "end": "2026-12-31",
+        "precision": "quarter",
+        "label": "Q4 2026",
+        "originalText": "全新ES8一年卖出超13万辆！蔚来年交付突破40万台创历史新高. 快科技1月1日消息，  蔚来公司正式公布2026年12月及全年成绩单：年度交付量首次突破40万台，创下历史新高，  截至目前，蔚来公司历史累计交付量已达到1402043台。 数据显示，2026年12月，蔚来公司共交付新车35581台，其中蔚来品牌交付17280台、乐道品牌交付7401台、萤火虫品牌交付10900台。 萤火虫成为当月的一大亮点，单月交付量同比增长53.9%，连续四个月刷新历史纪录，贡献了蔚来公司当月超过三成的交付量。 2026年第四季度，蔚来公司累计交付104150台，超额完成季度交付指引，其中，萤火虫交付29068台，同比增长52.3%，环比增长53.4%；2026年全年，蔚来公司累计交付404451台，同比增长24.1%。 分品牌来看，蔚来品牌交付233541台，同比增长30.6%；乐道品牌交付93720台；萤火虫品牌交付77190台，同比增长高达95.8%，年度交付量接近翻倍。 从全年销量构成来看，蔚来、乐道和萤火虫三大品牌的交付占比分别约为57.7%、23.2%和19.1%，两大子品牌合计贡献了超过17万台的年度交付量。 具体到车型，高端大型纯电SUV成为蔚来品牌2026年的重要销量支柱。 12月27日，蔚来ES9完成第50000台新车交付，上市以来已连续六个月位居50万元级纯电车型销量第一。 全新蔚来ES8的表现同样突出，2026年累计交付134525台，占蔚来品牌全年交付量的近58%，上市15个月以来，该车累计交付已突破17万台，月均交付超过1万台。 乐道品牌历史累计交付则突破22.2万台，近一年成交均价超过24万元。 其中，乐道L60累计交付超过12万台，乐道L80与L90组成的大型SUV产品阵容，也在30万元以内的市场取得了不错的销量表现。 此外，据蔚来官方披露，乐道L90一年保值率达到76.4%，位居30万元级新能源大型SUV第一。"
+      },
+      "imageUrl": "assets/photos/crawl-4a5016faa61f.jpg",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:NIO_ES8_(1st_generation)_KIRA_IAA_2025_DSC_2294.jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/NIO_ES8_%281st_generation%29_KIRA_IAA_2025_DSC_2294.jpg/1280px-NIO_ES8_%281st_generation%29_KIRA_IAA_2025_DSC_2294.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "logoUrl": null,
+      "source": {
+        "name": "MyDrivers 快科技",
+        "url": "https://news.mydrivers.com/1/1177/1177466.htm"
+      },
+      "sources": [
+        {
+          "name": "MyDrivers 快科技",
+          "url": "https://news.mydrivers.com/1/1177/1177466.htm"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "deliveries",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "confidenceScore": 75,
+      "scoreReasons": [
+        "base:40",
+        "single-news-source:-5",
+        "model-in-title:+20",
+        "brand-in-title:+10",
+        "period-date:+5",
+        "specs-stated:+5"
+      ],
+      "officialSource": false,
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2027-01-01",
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "BEV",
+        "price": {
+          "amount": 500000,
+          "currency": "CNY"
+        }
+      },
+      "description": {
+        "en": "Over 130,000 units of the all-new ES8 sold in one year! NIO's annual deliveries exceeded 400,000 units, setting a new historical record. According to news from Fast Technology on January 1, Nio officially announced its performance for December 2026 and the full year: Annual deliveries exceeded 400,000 units for the first time, setting a new historical high. As of now, Nio's cumulative historical deliveries have reached 1,402,043 units.",
+        "de": "Der neue ES8 wurde in einem Jahr über 130.000 Mal verkauft! Die Jahresauslieferungen von Nio überschreiten 400.000 Einheiten und erreichen damit einen historischen Höchststand. Laut einer Meldung von Fast Technology vom 1. Januar hat NIO offiziell die Ergebnisse für Dezember 2026 und das Gesamtjahr bekannt gegeben: Die Jahresauslieferungen haben erstmals die Marke von 400.000 Fahrzeugen überschritten und damit einen historischen Höchststand erreicht.",
+        "original": "全新ES8一年卖出超13万辆！蔚来年交付突破40万台创历史新高. 快科技1月1日消息， 蔚来公司正式公布2026年12月及全年成绩单：年度交付量首次突破40万台，创下历史新高， 截至目前，蔚来公司历史累计交付量已达到1402043台。 数据显示，2026年12月，蔚来公司共交付新车35581台，其中蔚来品牌交付17280台、乐道品牌交付7401台、萤火虫品牌交付10900台。 萤火虫成为当月的一大亮点，单月交付量同比增长53.9%，连续四个月刷新历史纪录，贡献了蔚来公司当月超过三成的交付量。 2026年第四季度，蔚来公司累计交付104150台，超额完成季度交付指引，其中，萤火虫交付29068台，同比增长52.3%，环比增长53.4%；2026年全年，蔚来公司累计交付404451台，同比增长24.1%。 分品牌来看，蔚来品牌交付233541台，同比增长30.6%；乐道品牌交付93720台；萤火虫品牌交付77190台，同比增长高达95.8%，年度交付量接近翻倍。 从全年销量构成来看，蔚来、乐道和萤火虫三大品牌的交付占比分别约为57.7%、23.2%和19.1%，两大子品牌合计贡献了超过17万台的年度交付量。 具体到车型，高端大型纯电SUV成为蔚来品牌2026年的重要销量支柱。 12月27日，蔚来ES9完成第50000台新车交付，上市以来已连续六个月位居50万元级纯电车型销量第一。 全新蔚来ES8的表现同样突出，2026年累计交付134525台，占蔚来品牌全年交付量的近58%，上市15个月以来，该车累计交付已突破17万台，月均交付超过1万台。 乐道品牌历史累计交付则突破22.2万台，近一年成交均价超过24万元。 其中，乐道L60累计交付超过12万台，乐道L80与L90组成的大型SUV产品阵容，也在30万元以内的市场取得了不错的销量表现。 此外，据蔚来官方披露，乐道L90一年保值率达到76.4%，位居30万元级新能源大型SUV第一。",
+        "sourceLang": "zh",
+        "method": "mymemory"
       }
     },
     {
@@ -594,8 +657,8 @@
       },
       "imageUrl": "assets/photos/crawl-aa04c4aef83b.jpg",
       "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Cupra_Raval_Sindelfingen_2026_IMG_8233.jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Cupra_Raval_Sindelfingen_2026_IMG_8233.jpg/1280px-Cupra_Raval_Sindelfingen_2026_IMG_8233.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Cupra_Raval_VZ_Leonberg_2026_IMG_8626.jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Cupra_Raval_VZ_Leonberg_2026_IMG_8626.jpg/1280px-Cupra_Raval_VZ_Leonberg_2026_IMG_8626.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "logoUrl": null,
       "source": {
         "name": "Auto Express",
@@ -844,10 +907,10 @@
         "label": "28 November 2026",
         "originalText": "Petrol and diesel models go on sale from 28 November 2026; PHEV and electric iX5 follow 6 March 2027."
       },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
+      "imageUrl": "assets/photos/manual-89e2ac542968.jpg",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:2025_BMW_X5_M_rear.jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/2025_BMW_X5_M_rear.jpg/1280px-2025_BMW_X5_M_rear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "logoUrl": null,
       "source": {
         "name": "AutoNext",
@@ -895,6 +958,71 @@
         "original": "The fifth-generation BMW X5 (G65) went on sale in Germany on 28 November 2026 with petrol and diesel models from 94,800 euros; the plug-in hybrids and electric iX5 follow on 6 March 2027. It is the first BMW offered with five powertrain types.",
         "sourceLang": "en",
         "method": "manual"
+      }
+    },
+    {
+      "id": "crawl-d21b9bd70808",
+      "brand": "AITO",
+      "brandCountry": "China",
+      "model": "M9",
+      "releaseDate": {
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "precision": "month",
+        "label": "December 2026",
+        "originalText": "鸿蒙智行：2026 年问界 M9 累计交付超 80000 台. IT之家 1 月 1 日消息，鸿蒙智行问界汽车今天（1 日）下午宣布，2026 年问界 M9 累计交付超 80000 台，全新一代 M9 系列成交均价超 60 万元，问界 M9 Ultimate 领世加长版成交均价超 70 万元。 今天早些时候，鸿蒙智行公布了 2026 年 12 月的交付情况：当月 38,930 辆，全系成交均价近 42 万元，创年内新高；全年交付 47.6 万辆，累计交付达 167 万辆。 2026 年 12 月，鸿蒙智行各品牌迎来交付新进展：    问界新 M7 上市两周交付突破 5,000 辆；    智界品牌累计交付突破 20 万辆；    享界 G9 累计交付突破 12,000 辆；    尊界单月交付突破 3,000 辆，尊界 V800/V680 系列累计交付突破 6,000 辆；    尚界 Z7 系列累计交付突破 40,000 辆。 鸿蒙智行全新一代问界 M9 于去年 5 月 27 日正式发布， 新车提供标准尺寸及 Ultimate 领世加长版两款车型 ，定价 47.98 万元起：    Max+ 阔五座：增程版 47.98 万元、纯电版 49.98 万元；    Max+ 享六座：增程版 48.98 万元、纯电版 50.98 万元；    Ultra 享六座：54.98 万元；    Ultimate 领世加长版：阔五座 64.98 万元、享六座 65.98 万元。 据IT之家了解，该车搭载全新一代鸿蒙智行专属座舱，包括全新的一体式寰宇双联屏，并带来专属交互设计；全向立体融合感知系统，整车拥有 40 个智驾传感器，首搭华为六激光雷达矩阵，号称全域感知无死角；全系首发华为乾崑智驾 ADS 5，升级全维防碰撞 5.0，搭配双焦面 AR-HUD、智慧大灯及激光雷达清洗系统。 相关阅读：     《 鸿蒙智行 2026 年 12 月交付 38930 辆，全年交付 47.6 万辆 》    《 2026 年全年及 12 月汽车销量 / 交付汇总 》"
+      },
+      "imageUrl": "assets/photos/crawl-d21b9bd70808.jpg",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:AITO_M9_MY2025_20260117_001.jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/AITO_M9_MY2025_20260117_001.jpg/1280px-AITO_M9_MY2025_20260117_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "logoUrl": null,
+      "source": {
+        "name": "IT之家",
+        "url": "https://www.ithome.com/1/050/768.htm"
+      },
+      "sources": [
+        {
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/050/768.htm"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "deliveries",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "confidenceScore": 80,
+      "scoreReasons": [
+        "base:40",
+        "single-news-source:-5",
+        "model-in-title:+20",
+        "brand-in-title:+10",
+        "explicit-date:+10",
+        "specs-stated:+5"
+      ],
+      "officialSource": false,
+      "variantKind": "derivative",
+      "derivativeType": "long_wheelbase",
+      "createdAt": "2027-01-01",
+      "details": {
+        "drivetrain": "BEV + REEV",
+        "price": {
+          "amount": 600000,
+          "currency": "CNY"
+        },
+        "highlights": [
+          "LiDAR"
+        ]
+      },
+      "description": {
+        "en": "AITO: Cumulative deliveries of the AITO M9 exceeded 80,000 units in 2026. According to a report from ITHome on January 1, Aito, the smart mobility brand under HarmonyOS, announced this afternoon (January 1) that cumulative deliveries of the Aito M9 exceeded 80,000 units in 2026. The average transaction price for the all-new generation M9 series surpassed RMB 600,000, while the average transaction price for the Aito M9 Ultimate Extended Edition exceeded RMB 700,000.",
+        "de": "Aito: Im Jahr 2026 wurden insgesamt über 80.000 Aito M9 ausgeliefert. Laut einer Meldung von IT Home vom 1. Januar gab Aito, die Automarke von Harmony Intelligent Mobility, heute (1. Januar) Nachmittag bekannt, dass im Jahr 2026 insgesamt über 80.000 Aito M9 ausgeliefert wurden. Der Durchschnittspreis der neuen Generation der M9-Serie lag bei über 600.000 Yuan, und der Durchschnittspreis des Aito M9 Ultimate Lingshi in der verlängerten Version lag bei über 700.000 Yuan.",
+        "original": "鸿蒙智行：2026 年问界 M9 累计交付超 80000 台. IT之家 1 月 1 日消息，鸿蒙智行问界汽车今天（1 日）下午宣布，2026 年问界 M9 累计交付超 80000 台，全新一代 M9 系列成交均价超 60 万元，问界 M9 Ultimate 领世加长版成交均价超 70 万元。 今天早些时候，鸿蒙智行公布了 2026 年 12 月的交付情况：当月 38,930 辆，全系成交均价近 42 万元，创年内新高；全年交付 47.6 万辆，累计交付达 167 万辆。 2026 年 12 月，鸿蒙智行各品牌迎来交付新进展： 问界新 M7 上市两周交付突破 5,000 辆； 智界品牌累计交付突破 20 万辆； 享界 G9 累计交付突破 12,000 辆； 尊界单月交付突破 3,000 辆，尊界 V800/V680 系列累计交付突破 6,000 辆； 尚界 Z7 系列累计交付突破 40,000 辆。 鸿蒙智行全新一代问界 M9 于去年 5 月 27 日正式发布， 新车提供标准尺寸及 Ultimate 领世加长版两款车型 ，定价 47.98 万元起： Max+ 阔五座：增程版 47.98 万元、纯电版 49.98 万元； Max+ 享六座：增程版 48.98 万元、纯电版 50.98 万元； Ultra 享六座：54.98 万元； Ultimate 领世加长版：阔五座 64.98 万元、享六座 65.98 万元。 据IT之家了解，该车搭载全新一代鸿蒙智行专属座舱，包括全新的一体式寰宇双联屏，并带来专属交互设计；全向立体融合感知系统，整车拥有 40 个智驾传感器，首搭华为六激光雷达矩阵，号称全域感知无死角；全系首发华为乾崑智驾 ADS 5，升级全维防碰撞 5.0，搭配双焦面 AR-HUD、智慧大灯及激光雷达清洗系统。 相关阅读： 《 鸿蒙智行 2026 年 12 月交付 38930 辆，全年交付 47.6 万辆 》 《 2026 年全年及 12 月汽车销量 / 交付汇总 》",
+        "sourceLang": "zh",
+        "method": "mymemory"
       }
     },
     {
@@ -1104,6 +1232,65 @@
         "de": "Lucid Gravity GT-S (1.070 PS): Produktion seit November 2026, Auslieferungen ab Dezember 2026.",
         "method": "manual",
         "original": "Lucid Gravity GT-S (1,070 hp) production started November 2026, deliveries from December 2026."
+      }
+    },
+    {
+      "id": "crawl-fd6f66f10d3f",
+      "brand": "Mahindra",
+      "brandCountry": "India",
+      "model": "612 Units",
+      "releaseDate": {
+        "start": "2026-12-01",
+        "end": "2026-12-31",
+        "precision": "month",
+        "label": "December 2026",
+        "originalText": "Mahindra Sales Dec 2026 – SUVs Up 23% To 62,612 Units. Mahindra ended 2026 with its highest-ever calendar year sales for SUVs and light commercial vehicles below 3.5 tonnes. Its new flagship electric SUV, Beacon, will debut on 11th January 2027. The post  Mahindra Sales Dec 2026 – SUVs Up 23% To 62,612 Units  appeared first on  RushLane ."
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "RushLane",
+        "url": "https://www.rushlane.com/mahindra-sales-dec-2026-suvs-up-23-to-62612-units-12564241.html"
+      },
+      "sources": [
+        {
+          "name": "RushLane",
+          "url": "https://www.rushlane.com/mahindra-sales-dec-2026-suvs-up-23-to-62612-units-12564241.html"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "premiere",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "confidenceScore": 80,
+      "scoreReasons": [
+        "base:40",
+        "single-news-source:-5",
+        "model-in-title:+20",
+        "brand-in-title:+10",
+        "explicit-date:+10",
+        "specs-stated:+5"
+      ],
+      "officialSource": false,
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2027-01-01",
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "BEV"
+      },
+      "description": {
+        "en": "Mahindra Sales Dec 2026 – SUVs Up 23% To 62,612 Units. Mahindra ended 2026 with its highest-ever calendar year sales for SUVs and light commercial vehicles below 3.5 tonnes. Its new flagship electric SUV, Beacon, will debut on 11th January 2027.",
+        "de": "Mahindra-Verkäufe im Dezember 2026 – SUVs um 23 % auf 62.612 Einheiten gestiegen. Mahindra beendete das Jahr 2026 mit dem höchsten jemals in einem Kalenderjahr erzielten Absatz von SUVs und leichten Nutzfahrzeugen unter 3,5 Tonnen. Das neue elektrische Spitzenmodell des Unternehmens, der Beacon, wird am 11. Januar 2027 vorgestellt.",
+        "original": "Mahindra Sales Dec 2026 – SUVs Up 23% To 62,612 Units. Mahindra ended 2026 with its highest-ever calendar year sales for SUVs and light commercial vehicles below 3.5 tonnes. Its new flagship electric SUV, Beacon, will debut on 11th January 2027.",
+        "sourceLang": "en",
+        "method": "source+mymemory"
       }
     },
     {
@@ -1330,8 +1517,8 @@
       },
       "imageUrl": "assets/photos/crawl-52a6c95229bf.jpg",
       "imageSource": "Wikimedia Commons (CC0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:AITO_M7_II_001.jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/AITO_M7_II_001.jpg/1280px-AITO_M7_II_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:AITO_M7_II_002.jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/AITO_M7_II_002.jpg/1280px-AITO_M7_II_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "logoUrl": null,
       "source": {
         "name": "CnEVPost Huawei (HIMA: AITO/Luxeed/Stelato/Maextro/Shangjie)",
@@ -1473,6 +1660,68 @@
         "original": "Changan prepares to enter Malaysia, showcases NEVO Q05 and DEEPAL S05. Changan Automobile shared its preparations for entering the Malaysian market during its first engagement with local media in Kuala Lumpur on 17 December 2026. Besides introducing its Malaysian team, the manufacturer showcased the NEVO Q05 and DEEPAL S05, offering an early look at its technology and design capabilities. Pricing, Malaysian specifications and launch dates for both models have yet to be announced. Building a foundation for local operations According to Iwan Shafiee, Deputy Chief Representative of Changan Automobile in Malaysia, the company is studying the market, gathering consumer feedback and identifying suitable partners. Its plans also include developing aftersales services, establishing local partnerships and building a long-term presence in Malaysia’s automotive industry.",
         "sourceLang": "en",
         "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-5bb318b6d2f8",
+      "brand": "Mitsubishi",
+      "brandCountry": "Japan",
+      "model": "300",
+      "releaseDate": {
+        "start": "2026-12-17",
+        "end": "2026-12-17",
+        "precision": "day",
+        "label": "17 December 2026",
+        "originalText": "パジェロミニが15年ぶりに復活か!? 300馬力の6速MTにアウトバックも！　2027年に出る注目新型車5選【三菱・スバルSCOOP情報】. 2027年は三菱、スバルのファンにとってたまらない1年になりそうだ。三菱はパジェロミニの復活、スバルは300ps級の水平対向ターボに6速MTを組み合わせたSTIスポーツが控えている。さらに、北米で人気のウィルダネスシリーズも日本上陸に期待がかかる。ベストカーがつかんだ最新スクープ情報をお届けしよう。 文：ベストカーWeb編集部／写真：スバル、ベストカーWeb編集部、予想CGイラストはベストカー制作            三菱パジェロミニ／2027年夏～秋登場予想　15年ぶりの復活！　ジムニーのライバルが帰ってくる!? 軽ハイトワゴンのeKクロスをベースに、最低地上高を引き上げ、4WD性能を高めたクロスオーバーSUV（予想CGイラストはベストカーが制作）      　2026年12月17日、三菱のフラッグシップモデルであるパジェロが日本市場に復活したが、次なる注目モデルがパジェロミニだ。 1994年に初代が登場したパジェロミニは、その名のとおりパジェロをそのまま小さくしたようなスタイリングで人気を博した。1998年に2代目が登場したものの、2012年に生産を終了している。 これまでにも何度か復活の計画が浮上したが、専用の車体や縦置きエンジンを採用することによる開発コストの問題から実現には至らなかった。 しかし、デリカミニの大ヒット、そして三菱がパジェロシリーズの展開を明言したことで、パジェロミニ復活の機運が一気に高まっている。 新型は軽ハイトワゴンのeKクロスをベースに、最低地上高を引き上げ、4WD性能を高めたクロスオーバーSUVになる見込みだ。 従来のパジェロミニやスズキジムニーのような本格クロカンとは成り立ちが異なるが、パジェロの名に恥じない悪路走破性が追求されることになる。 デリカミニで採用されている「パワー」「エコ」「ノーマル」「グラベル」「スノー」の5つの走行モードを選択できるダイヤル式ドライブモードセレクターも採用される可能性が高い。 予想ボディサイズは全長3395×全幅1475×全高1680mm、ホイールベースは2495mm、車両重量は1020kg。 パワーユニットは64ps／10.2kgmを発生する660cc、直3ターボエンジンにCVTを組み合わせる。 予想価格は200万～300万円。日常での使い勝手と悪路走破性を兼ね備えた令和のパジェロミニ。デリカミニに続く三菱のヒットモデルとなる可能性は充分にある！    【画像ギャラリー】パジェロミニが15年ぶりに復活か!? 300馬力の6速MTにアウトバックも！　2027年に出る注目新型車5選【三菱・スバルSCOOP情報】（7枚）   画像ギャラリー                                                              jQuery(function () {                         jQuery(\"#swiper6b37598435cdd\").attr(\"style\", \"\");                         setTimeout(function () {                             var swiper = new Swiper(\"#swiper6b37598435cdd\", {"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Best Car Web",
+        "url": "https://bestcarweb.jp/news/scoop/1711846"
+      },
+      "sources": [
+        {
+          "name": "Best Car Web",
+          "url": "https://bestcarweb.jp/news/scoop/1711846"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "unknown",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "confidenceScore": 80,
+      "scoreReasons": [
+        "base:40",
+        "single-news-source:-5",
+        "model-in-title:+20",
+        "brand-in-title:+10",
+        "explicit-date:+10",
+        "specs-stated:+5"
+      ],
+      "officialSource": false,
+      "variantKind": "new_model",
+      "derivativeType": null,
+      "createdAt": "2027-01-01",
+      "details": {
+        "vehicleType": "SUV",
+        "price": {
+          "amount": 3000000,
+          "currency": "JPY"
+        }
+      },
+      "description": {
+        "en": "Is the Pajero Mini making a comeback after 15 years!? The Outback will also feature a 300-horsepower 6-speed manual transmission! 5 noteworthy new cars coming out in 2027 [Mitsubishi and Subaru SCOOP information]. 2027 looks set to be an exciting year for fans of Mitsubishi and Subaru. Mitsubishi is set to revive the Pajero Mini, while Subaru is preparing to launch the STI Sport, which combines a 300-hp-class horizontally opposed turbo engine with a 6-speed manual transmission.",
+        "de": "Kehrt der Pajero Mini nach 15 Jahren zurück!? Auch der Outback mit 300 PS und 6-Gang-Schaltgetriebe! Fünf bemerkenswerte neue Fahrzeugmodelle, die 2027 auf den Markt kommen werden [SCOOP-Informationen zu Mitsubishi und Subaru]. Das Jahr 2027 dürfte für Fans von Mitsubishi und Subaru ein aufregendes Jahr werden. Mitsubishi plant die Wiederbelebung des Pajero Mini, während Subaru den STI Sport mit einem 300-PS-Boxerturbo und einem 6-Gang-Schaltgetriebe in der Pipeline hat.",
+        "original": "パジェロミニが15年ぶりに復活か!? 300馬力の6速MTにアウトバックも！ 2027年に出る注目新型車5選【三菱・スバルSCOOP情報】. 2027年は三菱、スバルのファンにとってたまらない1年になりそうだ。三菱はパジェロミニの復活、スバルは300ps級の水平対向ターボに6速MTを組み合わせたSTIスポーツが控えている。さらに、北米で人気のウィルダネスシリーズも日本上陸に期待がかかる。ベストカーがつかんだ最新スクープ情報をお届けしよう。 文：ベストカーWeb編集部／写真：スバル、ベストカーWeb編集部、予想CGイラストはベストカー制作 三菱パジェロミニ／2027年夏～秋登場予想 15年ぶりの復活！ ジムニーのライバルが帰ってくる!? 軽ハイトワゴンのeKクロスをベースに、最低地上高を引き上げ、4WD性能を高めたクロスオーバーSUV（予想CGイラストはベストカーが制作） 2026年12月17日、三菱のフラッグシップモデルであるパジェロが日本市場に復活したが、次なる注目モデルがパジェロミニだ。 1994年に初代が登場したパジェロミニは、その名のとおりパジェロをそのまま小さくしたようなスタイリングで人気を博した。1998年に2代目が登場したものの、2012年に生産を終了している。 これまでにも何度か復活の計画が浮上したが、専用の車体や縦置きエンジンを採用することによる開発コストの問題から実現には至らなかった。 しかし、デリカミニの大ヒット、そして三菱がパジェロシリーズの展開を明言したことで、パジェロミニ復活の機運が一気に高まっている。 新型は軽ハイトワゴンのeKクロスをベースに、最低地上高を引き上げ、4WD性能を高めたクロスオーバーSUVになる見込みだ。 従来のパジェロミニやスズキジムニーのような本格クロカンとは成り立ちが異なるが、パジェロの名に恥じない悪路走破性が追求されることになる。 デリカミニで採用されている「パワー」「エコ」「ノーマル」「グラベル」「スノー」の5つの走行モードを選択できるダイヤル式ドライブモードセレクターも採用される可能性が高い。",
+        "sourceLang": "ja",
+        "method": "mymemory"
       }
     },
     {
@@ -1947,6 +2196,67 @@
       },
       "eventName": null,
       "eventCity": null
+    },
+    {
+      "id": "crawl-7bb1cb832abb",
+      "brand": "Tesla",
+      "brandCountry": "United States",
+      "model": "Grok 5",
+      "releaseDate": {
+        "start": "2026-12-31",
+        "end": "2026-12-31",
+        "precision": "day",
+        "label": "31 December 2026",
+        "originalText": "开特斯拉飞跃前车：Grok 5 造出旧金山赛道游戏、1609 公里任你飙，马斯克直呼“要成爆款”. IT之家 1 月 1 日消息，全球首富埃隆 · 马斯克旗下 SpaceXSI 公司昨日（2026 年 12 月 31 日）以测试版，发布 Grok 5 模型。 在官方演示中， 团队制作了一款浏览器竞速游戏 ，把整座旧金山做成了赛道，马斯克随后评论称： “这是一款很有潜力成为爆款游戏的作品”。 根据官方博文介绍，Grok 5 构建了整座旧金山，路线沿朗伯德街（九曲花街）的连续弯道展开，街上还有缆车。 模型调度了 350 多个 AI 智能体，参考城市蓝图、美国国家海洋和大气管理局（NOAA）的海底地形与潮汐数据，以及 1.1 万家商户的位置信息。 游戏设有街头竞速、警察追逐和藏身点等战役内容，也可以不参赛，直接在城里自由驾驶。 该游戏内含超过 17.5 万幢建筑，可行驶的公路长度超过 1,000 英里（约 1,609 公里），内置超过 150 个任务。 其中一场“滨水冲刺”Waterfront Run 赛全长 4.9 英里 （IT之家注：约 7.9 公里） ，从甲骨文球场（Oracle Park）跑到艺术宫（Palace of Fine Arts）。 在演示视频中，玩家还能驾驶特斯拉新一代 Roadster，直接飞跃跳过前方车辆前进。 参考      点此前往网站体验该游戏"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "IT之家",
+        "url": "https://www.ithome.com/1/050/764.htm"
+      },
+      "sources": [
+        {
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/050/764.htm"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "launch",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "confidenceScore": 80,
+      "scoreReasons": [
+        "base:40",
+        "single-news-source:-5",
+        "model-in-title:+20",
+        "brand-in-title:+10",
+        "explicit-date:+10",
+        "specs-stated:+5"
+      ],
+      "officialSource": false,
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2027-01-01",
+      "details": {
+        "vehicleType": "Convertible",
+        "highlights": [
+          "AI"
+        ]
+      },
+      "description": {
+        "en": "Driving a Tesla to jump over the car in front: Grok 5 has created a San Francisco racing game with a 1,609-kilometer track for you to speed along. Musk exclaimed that it \"is going to be a hit.\" According to IT Home on January 1, SpaceXSI, a company owned by the world's richest man, Elon Musk, released the Grok 5 model in beta version yesterday (December 31, 2026). In the official demo, the team created a browser-based racing game that turned the entire city of San Francisco into a racetrack.",
+        "de": "Mit dem Tesla über das vorausfahrende Auto springen: Grok 5 hat ein Rennspiel auf der Strecke von San Francisco entwickelt, auf der man 1609 Kilometer lang rasen kann. Musk bezeichnet es direkt als „einen Hit“. Laut einer Meldung von IT Home vom 1. Januar hat das Unternehmen SpaceXSI des reichsten Mannes der Welt, Elon Musk, gestern (31. Dezember 2025) das Modell Grok 5 als Betaversion veröffentlicht.",
+        "original": "开特斯拉飞跃前车：Grok 5 造出旧金山赛道游戏、1609 公里任你飙，马斯克直呼“要成爆款”. IT之家 1 月 1 日消息，全球首富埃隆 · 马斯克旗下 SpaceXSI 公司昨日（2026 年 12 月 31 日）以测试版，发布 Grok 5 模型。 在官方演示中， 团队制作了一款浏览器竞速游戏 ，把整座旧金山做成了赛道，马斯克随后评论称： “这是一款很有潜力成为爆款游戏的作品”。 根据官方博文介绍，Grok 5 构建了整座旧金山，路线沿朗伯德街（九曲花街）的连续弯道展开，街上还有缆车。 模型调度了 350 多个 AI 智能体，参考城市蓝图、美国国家海洋和大气管理局（NOAA）的海底地形与潮汐数据，以及 1.1 万家商户的位置信息。 游戏设有街头竞速、警察追逐和藏身点等战役内容，也可以不参赛，直接在城里自由驾驶。 该游戏内含超过 17.5 万幢建筑，可行驶的公路长度超过 1,000 英里（约 1,609 公里），内置超过 150 个任务。 其中一场“滨水冲刺”Waterfront Run 赛全长 4.9 英里 （IT之家注：约 7.9 公里） ，从甲骨文球场（Oracle Park）跑到艺术宫（Palace of Fine Arts）。 在演示视频中，玩家还能驾驶特斯拉新一代 Roadster，直接飞跃跳过前方车辆前进。 参考 点此前往网站体验该游戏",
+        "sourceLang": "zh",
+        "method": "mymemory"
+      }
     },
     {
       "id": "crawl-713c536060df",
@@ -2655,6 +2965,62 @@
         "method": "manual",
         "original": "2027 Ford Bronco RTR announced in December 2026, deliveries from January 2027."
       }
+    },
+    {
+      "id": "crawl-dc7664a7e509",
+      "brand": "Ford",
+      "brandCountry": "United States",
+      "model": "Mustang Cobra",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "precision": "year",
+        "label": "2027",
+        "originalText": "Ford's Mustang Cobra teaser mixes 'late 2027' and 'spring 2027' arrival clues (Motor1)"
+      },
+      "imageUrl": "assets/photos/crawl-dc7664a7e509.jpg",
+      "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Ford_Mustang_Cobra_TA.jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Ford_Mustang_Cobra_TA.jpg/1280px-Ford_Mustang_Cobra_TA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "logoUrl": null,
+      "source": {
+        "name": "Motor1",
+        "url": "https://www.motor1.com/news/820575/ford-mustang-cobra-timeline-dates/"
+      },
+      "sources": [
+        {
+          "name": "Motor1",
+          "url": "https://www.motor1.com/news/820575/ford-mustang-cobra-timeline-dates/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "launch",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "confidenceScore": 70,
+      "scoreReasons": [
+        "base:40",
+        "single-news-source:-5",
+        "model-in-title:+20",
+        "brand-in-title:+10",
+        "period-date:+5"
+      ],
+      "officialSource": false,
+      "variantKind": "derivative",
+      "derivativeType": "performance",
+      "createdAt": "2026-12-31",
+      "details": null,
+      "description": {
+        "en": "Ford has teased a new Mustang Cobra for 2027; its own clues conflict between spring 2027 and late 2027, so no firmer window is confirmed yet.",
+        "de": "Ford hat einen neuen Mustang Cobra für 2027 angeteasert; die eigenen Hinweise widersprechen sich zwischen Frühjahr 2027 und Ende 2027, ein genaueres Zeitfenster ist noch nicht bestätigt.",
+        "original": "New Mustang Cobra: Ford Drops Two Conflicting Clues About Its Arrival. Ford’s own Mustang Cobra teaser mixes “late 2027” and “spring 2027,” leaving shoppers guessing about the car’s true arrival window.",
+        "sourceLang": "en",
+        "method": "manual"
+      },
+      "updatedAt": "2026-12-31"
     },
     {
       "id": "crawl-1830dbab3f5c",
@@ -3406,6 +3772,74 @@
       },
       "updatedAt": "2026-12-30",
       "updateKind": "update"
+    },
+    {
+      "id": "crawl-beb2dce337be",
+      "brand": "Li Auto",
+      "brandCountry": "China",
+      "model": "L6",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-01-01",
+        "precision": "day",
+        "label": "1 January 2027",
+        "originalText": "理想汽车 2026 年 12 月交付 41,553 辆、全年 409,264 辆，L6 获 2026 年度增程车型销冠. IT之家 1 月 1 日消息，2027 年 1 月 1 日，理想汽车公布 2026 年 12 月交付数据。当月，理想汽车交付新车 41,553 辆。截至 2026 年 12 月 31 日，理想汽车历史累计交付量为 1,949,479 辆；2026 年，理想汽车 全年交付新车 409,264 辆 。 理想汽车董事长兼 CEO 李想表示，增程方面， 理想 L6  获得 2026 年度增程车型销量冠军， 理想 L8  位居 30 万元以上新能源五座 SUV 市场下半年度销量第一。纯电方面， 理想 i6  获得 2026 年度中大型纯电 SUV 销量冠军，在杰兰路新能源保值率调研中，连续两个月位列纯电车型保值率第一，12 月交付量继续超过 2 万辆。理想 MEGA 月交付超 3000 辆，连续 4 个月获得纯电 MPV 和 50 万元以上 MPV 市场双料销量冠军。 过去一年内，理想汽车通过 OTA 向用户 推送了累计 173 项新增功能 ，新版 OTA 也将在春节前推送。 同年 12 月，理想 MEGA 右舵版在中国香港和泰国正式上市，理想 L 系列也同步登陆黎巴嫩和科威特。2027 年，理想汽车将亮相新加坡车展和比利时布鲁塞尔车展，也将在沙特、挪威等国家陆续上市，持续拓展全球市场。感谢超过 190 万个家庭的选择和信任，新的一年我们会继续把产品和服务做好，让用户满意，让自己自豪。 IT之家从数据中获悉，截至 2026 年 12 月 31 日，理想汽车在全国已有 479 家零售中心，覆盖 161 个城市；售后维修中心及授权服务中心 526 家，覆盖 219 个城市。理想汽车在全国已投入使用 4274 座理想超充站，拥有 23,485 个充电桩。 相关阅读：     《 2026 年全年及 12 月汽车销量 / 交付汇总 》     2026 年 12 月汽车销量榜"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "IT之家",
+        "url": "https://www.ithome.com/1/050/708.htm"
+      },
+      "sources": [
+        {
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/050/708.htm"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "CN",
+        "label": "China"
+      },
+      "eventPhase": "premiere",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "confidenceScore": 75,
+      "scoreReasons": [
+        "base:40",
+        "single-news-source:-5",
+        "model-in-title:+20",
+        "brand-in-title:+10",
+        "explicit-date:+10",
+        "date-equals-article-date:-10",
+        "release-kind-known:+5",
+        "specs-stated:+5"
+      ],
+      "officialSource": false,
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2027-01-01",
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "BEV + REEV",
+        "price": {
+          "amount": 300000,
+          "currency": "CNY"
+        }
+      },
+      "description": {
+        "en": "Li Auto delivered 41,553 vehicles in December 2026 and 409,264 vehicles for the full year. The L6 was the best-selling extended-range model of 2026. According to IT Home on January 1, Li Auto announced its December 2026 delivery figures on January 1, 2027. In that month, Li Auto delivered 41,553 new vehicles. As of December 31, 2026, Li Auto's cumulative historical deliveries totaled 1,949,479 vehicles; in 2026, Li Auto delivered 409,264 new vehicles throughout the year.",
+        "de": "Li Auto lieferte im Dezember 2026 41.553 Fahrzeuge aus, im Gesamtjahr 409.264 Fahrzeuge. Das Modell L6 wurde zum meistverkauften Range-Extender-Modell des Jahres 2026. Laut einer Meldung von IT Home vom 1. Januar veröffentlichte Li Auto am 1. Januar 2027 die Auslieferungszahlen für Dezember 2026. Im selben Monat lieferte Li Auto 41.553 Neufahrzeuge aus. Zum 31.",
+        "original": "理想汽车 2026 年 12 月交付 41,553 辆、全年 409,264 辆，L6 获 2026 年度增程车型销冠. IT之家 1 月 1 日消息，2027 年 1 月 1 日，理想汽车公布 2026 年 12 月交付数据。当月，理想汽车交付新车 41,553 辆。截至 2026 年 12 月 31 日，理想汽车历史累计交付量为 1,949,479 辆；2026 年，理想汽车 全年交付新车 409,264 辆 。 理想汽车董事长兼 CEO 李想表示，增程方面， 理想 L6 获得 2026 年度增程车型销量冠军， 理想 L8 位居 30 万元以上新能源五座 SUV 市场下半年度销量第一。纯电方面， 理想 i6 获得 2026 年度中大型纯电 SUV 销量冠军，在杰兰路新能源保值率调研中，连续两个月位列纯电车型保值率第一，12 月交付量继续超过 2 万辆。理想 MEGA 月交付超 3000 辆，连续 4 个月获得纯电 MPV 和 50 万元以上 MPV 市场双料销量冠军。 过去一年内，理想汽车通过 OTA 向用户 推送了累计 173 项新增功能 ，新版 OTA 也将在春节前推送。 同年 12 月，理想 MEGA 右舵版在中国香港和泰国正式上市，理想 L 系列也同步登陆黎巴嫩和科威特。2027 年，理想汽车将亮相新加坡车展和比利时布鲁塞尔车展，也将在沙特、挪威等国家陆续上市，持续拓展全球市场。感谢超过 190 万个家庭的选择和信任，新的一年我们会继续把产品和服务做好，让用户满意，让自己自豪。 IT之家从数据中获悉，截至 2026 年 12 月 31 日，理想汽车在全国已有 479 家零售中心，覆盖 161 个城市；售后维修中心及授权服务中心 526 家，覆盖 219 个城市。理想汽车在全国已投入使用 4274 座理想超充站，拥有 23,485 个充电桩。 相关阅读： 《 2026 年全年及 12 月汽车销量 / 交付汇总 》 2026 年 12 月汽车销量榜",
+        "sourceLang": "zh",
+        "method": "mymemory"
+      }
     },
     {
       "id": "manual-li-mega-thailand",
@@ -4655,6 +5089,68 @@
       }
     },
     {
+      "id": "crawl-10d76b4b3d63",
+      "brand": "Xiaomi",
+      "brandCountry": "China",
+      "model": "YU7",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-01-01",
+        "precision": "day",
+        "label": "1 January 2027",
+        "originalText": "首付7.99万元起！小米YU7新年购车权益公布：3年0息. 快科技1月1日消息，2027年第一天，小米汽车正式公布小米YU7新年限时购车权益，涵盖金融免息、保险补贴、选装优惠等。 2027年1月1日至2月28日期间下定，即可享受相应购车权益。 其中，小米YU7指定版本提供少量现车，首付7.99万元起，最快2小时即可提车。 购买指定现车的用户，可在以下4项金融及保险权益中任选1项：   6000元保险补贴；    3年0息，月供4267元起；    5年分期3年0息；    5免2低月供方案。 需要注意的是，上述4项权益为4选1，并非同时享受，具体金融方案以金融机构最终审核结果为准。 除了针对现车推出的金融及保险权益，小米汽车还为定制新车及现车用户提供了限时选装优惠。 活动期间，购买小米YU7指定版本，可获赠3000元车漆券及4000元轮毂券。 与此同时，价值38000元的科技舒享套装迎来限时优惠，售价降至7000元，相当于直降31000元。 该套装包含8项配置，小米YU7标准版、长续航版及Pro版用户均可享受这一优惠。 对于有个性化选装需求的消费者来说，此次活动能够进一步降低车漆、轮毂及其他配置的选装成本。 此外，小米YU7 GT也推出了相应购车权益。 小米YU7 GT起售价为40.99万元，现在下定至高可享8.2万元购车权益，其中包含7000元轮毂券及3000元车漆券。 此次小米汽车将新年购车活动延续至2月底，覆盖元旦及春节假期，既为希望尽快提车的用户提供了现车选择，也兼顾了有定制需求的消费者。 对于计划春节前购买新车的用户来说，最快2小时提车无疑是此次活动的一大看点。 具体参与活动的车型版本、现车库存及购车权益，可通过小米汽车App或线下门店查询。"
+      },
+      "imageUrl": "assets/photos/crawl-10d76b4b3d63.jpg",
+      "imageSource": "Wikimedia Commons (CC0)",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Xiaomi_YU7_GT_MY2026_IMG03.jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Xiaomi_YU7_GT_MY2026_IMG03.jpg/1280px-Xiaomi_YU7_GT_MY2026_IMG03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "logoUrl": null,
+      "source": {
+        "name": "MyDrivers 快科技",
+        "url": "https://news.mydrivers.com/1/1177/1177478.htm"
+      },
+      "sources": [
+        {
+          "name": "MyDrivers 快科技",
+          "url": "https://news.mydrivers.com/1/1177/1177478.htm"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "launch",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "confidenceScore": 70,
+      "scoreReasons": [
+        "base:40",
+        "single-news-source:-5",
+        "model-in-title:+20",
+        "brand-in-title:+10",
+        "explicit-date:+10",
+        "date-equals-article-date:-10",
+        "specs-stated:+5"
+      ],
+      "officialSource": false,
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2027-01-01",
+      "details": {
+        "price": {
+          "amount": 79900,
+          "currency": "CNY"
+        }
+      },
+      "description": {
+        "en": "Down payment starting from 79,900 yuan! Xiaomi YU7 New Year Car Purchase Benefits Announced: 3 Years Interest-Free. According to news from Fast Technology on January 1, on the first day of 2027, Xiaomi Auto officially announced the Xiaomi YU7 New Year limited-time car purchase benefits, which include interest-free financing, insurance subsidies, and optional equipment discounts, among others.",
+        "de": "Anzahlung ab 79.900 RMB! Xiaomi YU7 kündigt Neujahrs-Kaufvorteile an: 3 Jahre zinsfrei. Laut einer Meldung von Kuai Technology vom 1. Januar gab Xiaomi Auto am ersten Tag des Jahres 2027 offiziell die zeitlich begrenzten Neujahrs-Kaufvorteile für den Xiaomi YU7 bekannt, die zinsfreie Finanzierung, Versicherungssubventionen, Rabatte auf Sonderausstattungen und mehr umfassen. Bei einer Bestellung zwischen dem 1. Januar und dem 28. Februar 2027 können Sie die entsprechenden Kaufvorteile nutzen.",
+        "original": "首付7.99万元起！小米YU7新年购车权益公布：3年0息. 快科技1月1日消息，2027年第一天，小米汽车正式公布小米YU7新年限时购车权益，涵盖金融免息、保险补贴、选装优惠等。 2027年1月1日至2月28日期间下定，即可享受相应购车权益。 其中，小米YU7指定版本提供少量现车，首付7.99万元起，最快2小时即可提车。 购买指定现车的用户，可在以下4项金融及保险权益中任选1项： 6000元保险补贴； 3年0息，月供4267元起； 5年分期3年0息； 5免2低月供方案。 需要注意的是，上述4项权益为4选1，并非同时享受，具体金融方案以金融机构最终审核结果为准。 除了针对现车推出的金融及保险权益，小米汽车还为定制新车及现车用户提供了限时选装优惠。 活动期间，购买小米YU7指定版本，可获赠3000元车漆券及4000元轮毂券。 与此同时，价值38000元的科技舒享套装迎来限时优惠，售价降至7000元，相当于直降31000元。 该套装包含8项配置，小米YU7标准版、长续航版及Pro版用户均可享受这一优惠。 对于有个性化选装需求的消费者来说，此次活动能够进一步降低车漆、轮毂及其他配置的选装成本。 此外，小米YU7 GT也推出了相应购车权益。 小米YU7 GT起售价为40.99万元，现在下定至高可享8.2万元购车权益，其中包含7000元轮毂券及3000元车漆券。 此次小米汽车将新年购车活动延续至2月底，覆盖元旦及春节假期，既为希望尽快提车的用户提供了现车选择，也兼顾了有定制需求的消费者。 对于计划春节前购买新车的用户来说，最快2小时提车无疑是此次活动的一大看点。 具体参与活动的车型版本、现车库存及购车权益，可通过小米汽车App或线下门店查询。",
+        "sourceLang": "zh",
+        "method": "mymemory"
+      }
+    },
+    {
       "id": "crawl-e9d283e51cbf",
       "brand": "Zeekr",
       "brandCountry": "China",
@@ -4932,6 +5428,10 @@
         {
           "name": "MyDrivers 快科技",
           "url": "https://news.mydrivers.com/1/1177/1177190.htm"
+        },
+        {
+          "name": "Foro Coches Eléctricos",
+          "url": "https://forococheselectricos.com/noticias/2027-novedades-electricas-salones-bruselas-tokio-ces-20270101-43241.html"
         }
       ],
       "isDemo": false,
@@ -4955,6 +5455,74 @@
         "original": "CES 2027: WORLD PREMIERE OF THE NEW BMW M3. The BMW Group will celebrate the world premiere of the all-electric BMW M3 at the Consumer Electronics Show (CES) 2027 in Las Vegas. The press conference will begin at 7:15 a.m. local time (4:15 p.m. CET) on Wednesday, January 6, 2027, at the BMW booth on the Silver Lot, directly in front of the South Hall of the Las Vegas Convention Center. The new BMW M3 is the fastest and most powerful production model in BMW M history. Its all-electric drivetrain uses Neue Klasse technology to deliver the signature BMW M driving experience on the road and on the racetrack. At CES, the BMW M Experience Simulator will give visitors a hands-on preview of the new cockpit.",
         "sourceLang": "en",
         "method": "manual"
+      }
+    },
+    {
+      "id": "crawl-94ce410e6433",
+      "brand": "Mercedes-Benz",
+      "brandCountry": "Germany",
+      "model": "Cars Worth",
+      "releaseDate": {
+        "start": "2027-01-07",
+        "end": "2027-01-07",
+        "precision": "day",
+        "label": "7 January 2027",
+        "originalText": "5 New Mercedes-Benz Cars Worth Waiting For In 2027 In India. GaadiWaadi -    The GLB will return to India this year while the facelifted GLE and GLS are due for launch in the first week of January   The first two launches of the new year from Mercedes-Benz in India will take place on January 7 as the GLE and GLS will receive their second facelifts. The smaller GLB will return after an absence of nearly two years while the Mercedes-AMG division will introduce its electric sports cars to the public at the 2027 Auto Expo. 1. New-Gen Mercedes-Benz GLB       The second generation GLB is due in India in electric guise in the first quarter while a combustion-engined version with five- and seven-seat layouts has been confirmed for the motor show. The new SUV is 98 mm longer than its predecessor and the wheelbase has grown by 60 mm to 2,889 mm. Internationally, the GLB 250+ has an 85 kWh battery and a claimed WLTP range of up to 631 km while the petrol range comprises 1.5-litre turbocharged mild-hybrid variants. 2. Mercedes-Benz GLE Facelift       The BMW X5 rival will receive its second facelift on January 7 and some of the more substantial changes take place beneath the bonnet. The revised 3.0-litre six-cylinder petrol engine in the GLE 450 generates 381 PS and 560 Nm while the 350 d could replace the existing four-cylinder 300 d variant in India. The dashboard has been redesigned around the three-panel MBUX Superscreen and the exterior gains an illuminated grille and revised lighting. 3. Mercedes-Benz GLS Facelift       The updated GLS"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "GaadiWaadi",
+        "url": "https://gaadiwaadi.com/5-new-mercedes-benz-cars-worth-waiting-for-in-2027-in-india/"
+      },
+      "sources": [
+        {
+          "name": "GaadiWaadi",
+          "url": "https://gaadiwaadi.com/5-new-mercedes-benz-cars-worth-waiting-for-in-2027-in-india/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "IN",
+        "label": "India"
+      },
+      "eventPhase": "premiere",
+      "eventName": "Bharat Mobility Global Expo",
+      "eventCity": "New Delhi",
+      "confidence": "likely",
+      "confidenceScore": 90,
+      "scoreReasons": [
+        "base:40",
+        "single-news-source:-5",
+        "model-in-title:+20",
+        "brand-in-title:+10",
+        "explicit-date:+10",
+        "release-kind-known:+5",
+        "auto-show-anchored:+5",
+        "specs-stated:+5"
+      ],
+      "officialSource": false,
+      "variantKind": "derivative",
+      "derivativeType": "facelift",
+      "createdAt": "2027-01-01",
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "HEV + ICE",
+        "seats": 7,
+        "powerPs": 381,
+        "powerKw": 280,
+        "rangeKm": 631
+      },
+      "description": {
+        "en": "5 New Mercedes-Benz Cars Worth Waiting For In 2027 In India. GaadiWaadi - The GLB will return to India this year while the facelifted GLE and GLS are due for launch in the first week of January The first two launches of the new year from Mercedes-Benz in India will take place on January 7 as the GLE and GLS will receive their second facelifts.",
+        "de": "5 neue Mercedes-Benz-Fahrzeuge, auf die es sich 2027 in Indien zu warten lohnt. GaadiWaadi – Der GLB kehrt in diesem Jahr nach Indien zurück, während die überarbeiteten Modelle GLE und GLS in der ersten Januarwoche auf den Markt kommen sollen. Die ersten beiden Markteinführungen des neuen Jahres von Mercedes-Benz in Indien finden am 7. Januar statt, wenn der GLE und der GLS ihre zweite Modellpflege erhalten.",
+        "original": "5 New Mercedes-Benz Cars Worth Waiting For In 2027 In India. GaadiWaadi - The GLB will return to India this year while the facelifted GLE and GLS are due for launch in the first week of January The first two launches of the new year from Mercedes-Benz in India will take place on January 7 as the GLE and GLS will receive their second facelifts. The smaller GLB will return after an absence of nearly two years while the Mercedes-AMG division will introduce its electric sports cars to the public at the 2027 Auto Expo. 1. New-Gen Mercedes-Benz GLB The second generation GLB is due in India in electric guise in the first quarter while a combustion-engined version with five- and seven-seat layouts has been confirmed for the motor show. The new SUV is 98 mm longer than its predecessor and the wheelbase has grown by 60 mm to 2,889 mm.",
+        "sourceLang": "en",
+        "method": "source+mymemory"
       }
     },
     {
@@ -5516,6 +6084,63 @@
       }
     },
     {
+      "id": "crawl-6c9f29c54fd5",
+      "brand": "Nissan",
+      "brandCountry": "Japan",
+      "model": "Fairlady Z Special Custom",
+      "releaseDate": {
+        "start": "2027-01-15",
+        "end": "2027-01-15",
+        "precision": "day",
+        "label": "15 January 2027",
+        "originalText": "Tokyo Auto Salon, 15-17 January 2027; one-off Fairlady Z Special Custom, not for sale (MotorBox)"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "MotorBox",
+        "url": "https://www.motorbox.com/auto/magazine/nissan-fairlady-z-special-custom-salone-auto-tokyo"
+      },
+      "sources": [
+        {
+          "name": "MotorBox",
+          "url": "https://www.motorbox.com/auto/magazine/nissan-fairlady-z-special-custom-salone-auto-tokyo"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "showcar",
+      "market": null,
+      "eventPhase": "premiere",
+      "eventName": "Tokyo Auto Salon",
+      "eventCity": "Chiba",
+      "confidence": "likely",
+      "confidenceScore": 80,
+      "scoreReasons": [
+        "base:40",
+        "single-news-source:-5",
+        "model-in-title:+20",
+        "brand-in-title:+10",
+        "explicit-date:+10",
+        "auto-show-anchored:+5"
+      ],
+      "officialSource": false,
+      "variantKind": "derivative",
+      "derivativeType": "special_edition",
+      "createdAt": "2026-12-31",
+      "details": null,
+      "description": {
+        "en": "Nissan Fairlady Z Special Custom, green and gold with retro interior and Nismo parts. Too bad it's not for sale. Green and black bodywork, gold-colored wheels, and a hood covered with a matte black film. The Nissan Fairlady Z Special Custom looks like a car tuned by an enthusiast with good taste and plenty of free time, but it was actually built directly by the Japanese brand.",
+        "de": "Nissan Fairlady Z Special Custom, grün und gold mit Retro-Interieur und Nismo-Teilen. Schade, dass es nicht zu verkaufen ist. Grün-schwarze Karosserie, goldfarbene Felgen und eine mit einer mattschwarzen Folie überzogene Motorhaube. Der Nissan Fairlady Z Special Custom sieht aus wie ein Auto, das von einem Liebhaber mit gutem Geschmack und viel Freizeit getunt wurde, doch tatsächlich wurde er direkt von der japanischen Marke ausgestattet.",
+        "original": "Nissan Fairlady Z Special Custom, verde e oro con interni rétro e parti Nismo. Peccato non sia in vendita. Carrozzeria verde e nera, cerchi color oro e cofano rivestito con una pellicola nera opaca. La Nissan Fairlady Z Special Custom ha l’aria di un’auto preparata da un appassionato con buon gusto e molto tempo libero, invece l’ha allestita direttamente il marchio giapponese. Si vedrà al Tokyo Auto Salon, dal 15 al 17 gennaio 2027, e chi se ne innamora dovrà accontentarsi delle foto. È un esemplare unico, realizzato apposta per la fiera giapponese dedicata alle auto elaborate. Pelle rétro dentro, Nismo sotto Nissan la presenta come un esempio di quanto ci si possa divertire a personalizzare la propria Z. ...",
+        "sourceLang": "it",
+        "method": "mymemory"
+      },
+      "updatedAt": "2026-12-31"
+    },
+    {
       "id": "crawl-d45bdb4a5e2a",
       "brand": "Nissan",
       "brandCountry": "Japan",
@@ -5672,63 +6297,6 @@
       },
       "eventName": null,
       "eventCity": null
-    },
-    {
-      "id": "crawl-6c9f29c54fd5",
-      "brand": "Nissan",
-      "brandCountry": "Japan",
-      "model": "Fairlady Z Special Custom",
-      "releaseDate": {
-        "start": "2027-01-15",
-        "end": "2027-01-15",
-        "precision": "day",
-        "label": "15 January 2027",
-        "originalText": "Tokyo Auto Salon, 15-17 January 2027; one-off Fairlady Z Special Custom, not for sale (MotorBox)"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "MotorBox",
-        "url": "https://www.motorbox.com/auto/magazine/nissan-fairlady-z-special-custom-salone-auto-tokyo"
-      },
-      "sources": [
-        {
-          "name": "MotorBox",
-          "url": "https://www.motorbox.com/auto/magazine/nissan-fairlady-z-special-custom-salone-auto-tokyo"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "showcar",
-      "market": null,
-      "eventPhase": "premiere",
-      "eventName": "Tokyo Auto Salon",
-      "eventCity": "Chiba",
-      "confidence": "likely",
-      "confidenceScore": 80,
-      "scoreReasons": [
-        "base:40",
-        "single-news-source:-5",
-        "model-in-title:+20",
-        "brand-in-title:+10",
-        "explicit-date:+10",
-        "auto-show-anchored:+5"
-      ],
-      "officialSource": false,
-      "variantKind": "derivative",
-      "derivativeType": "special_edition",
-      "createdAt": "2026-12-31",
-      "details": null,
-      "description": {
-        "en": "Nissan Fairlady Z Special Custom, green and gold with retro interior and Nismo parts. Too bad it's not for sale. Green and black bodywork, gold-colored wheels, and a hood covered with a matte black film. The Nissan Fairlady Z Special Custom looks like a car tuned by an enthusiast with good taste and plenty of free time, but it was actually built directly by the Japanese brand.",
-        "de": "Nissan Fairlady Z Special Custom, grün und gold mit Retro-Interieur und Nismo-Teilen. Schade, dass es nicht zu verkaufen ist. Grün-schwarze Karosserie, goldfarbene Felgen und eine mit einer mattschwarzen Folie überzogene Motorhaube. Der Nissan Fairlady Z Special Custom sieht aus wie ein Auto, das von einem Liebhaber mit gutem Geschmack und viel Freizeit getunt wurde, doch tatsächlich wurde er direkt von der japanischen Marke ausgestattet.",
-        "original": "Nissan Fairlady Z Special Custom, verde e oro con interni rétro e parti Nismo. Peccato non sia in vendita. Carrozzeria verde e nera, cerchi color oro e cofano rivestito con una pellicola nera opaca. La Nissan Fairlady Z Special Custom ha l’aria di un’auto preparata da un appassionato con buon gusto e molto tempo libero, invece l’ha allestita direttamente il marchio giapponese. Si vedrà al Tokyo Auto Salon, dal 15 al 17 gennaio 2027, e chi se ne innamora dovrà accontentarsi delle foto. È un esemplare unico, realizzato apposta per la fiera giapponese dedicata alle auto elaborate. Pelle rétro dentro, Nismo sotto Nissan la presenta come un esempio di quanto ci si possa divertire a personalizzare la propria Z. ...",
-        "sourceLang": "it",
-        "method": "mymemory"
-      },
-      "updatedAt": "2026-12-31"
     },
     {
       "id": "crawl-51a3e58b16ae",
@@ -6406,62 +6974,6 @@
         "sourceLang": "en",
         "method": "manual"
       }
-    },
-    {
-      "id": "crawl-dc7664a7e509",
-      "brand": "Ford",
-      "brandCountry": "United States",
-      "model": "Mustang Cobra",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-12-31",
-        "precision": "year",
-        "label": "2027",
-        "originalText": "Ford's Mustang Cobra teaser mixes 'late 2027' and 'spring 2027' arrival clues (Motor1)"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "Motor1",
-        "url": "https://www.motor1.com/news/820575/ford-mustang-cobra-timeline-dates/"
-      },
-      "sources": [
-        {
-          "name": "Motor1",
-          "url": "https://www.motor1.com/news/820575/ford-mustang-cobra-timeline-dates/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "launch",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "confidenceScore": 70,
-      "scoreReasons": [
-        "base:40",
-        "single-news-source:-5",
-        "model-in-title:+20",
-        "brand-in-title:+10",
-        "period-date:+5"
-      ],
-      "officialSource": false,
-      "variantKind": "derivative",
-      "derivativeType": "performance",
-      "createdAt": "2026-12-31",
-      "details": null,
-      "description": {
-        "en": "Ford has teased a new Mustang Cobra for 2027; its own clues conflict between spring 2027 and late 2027, so no firmer window is confirmed yet.",
-        "de": "Ford hat einen neuen Mustang Cobra für 2027 angeteasert; die eigenen Hinweise widersprechen sich zwischen Frühjahr 2027 und Ende 2027, ein genaueres Zeitfenster ist noch nicht bestätigt.",
-        "original": "New Mustang Cobra: Ford Drops Two Conflicting Clues About Its Arrival. Ford’s own Mustang Cobra teaser mixes “late 2027” and “spring 2027,” leaving shoppers guessing about the car’s true arrival window.",
-        "sourceLang": "en",
-        "method": "manual"
-      },
-      "updatedAt": "2026-12-31"
     },
     {
       "id": "crawl-9bb69ea065a5",
@@ -8009,6 +8521,10 @@
         {
           "name": "Paultan.org",
           "url": "https://paultan.org/2026/12/30/2027-volkswagen-id-up-new-name-for-id-every1-city-ev-95-ps-at-least-250-km-range-fr-rm89k-in-europe/"
+        },
+        {
+          "name": "Auto Express",
+          "url": "https://www.autoexpress.co.uk/volkswagen/up/105622/new-ps17k-volkswagen-id-hoping-wipe-floor-renault-twingo"
         }
       ],
       "isDemo": false,
