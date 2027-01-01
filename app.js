@@ -7,7 +7,7 @@
 const I18N = {
   en: {tagline:"Upcoming car releases worldwide",demoData:"Demo data",country:"Country",manufacturer:"Manufacturer",
     clear:"Clear",allCountries:"All countries",allManufacturers:"All manufacturers",timeline:"Timeline",
-    calendar:"Calendar",charts:"Charts",chartsTitle:"🏁 Charts",chartsSub:"The next 12 months at a glance · {n} releases",chartOems:"Top 5 manufacturers",chartGroups:"Top 5 groups",chartCountries:"Top 5 maker countries",chartDrive:"Drivetrain mix",driveInfoBtn:"What do the drivetrain types mean?",driveInfoTitle:"Drivetrain types explained",driveInfoIntro:"The short codes in the chart stand for how a car is powered:",chartTypes:"Vehicle types",chartCountdown:"Next world premiere",chartUnknown:"{n} of {total} not known yet",chartDriveNote:"Models with several drivetrains count for each. {n} of {total} not known yet.",chartDays:"Days",chartHours:"Hrs",chartMins:"Min",chartSecs:"Sec",chartToday:"Today!",chartNone:"No world premiere with a known date yet.",archive:"Archive",news:"News",newsTitle:"News of the last 7 days",newsAnnouncements:"New announcements",newsUpdates:"Updates",newsDelays:"Delays",newsDeliveries:"Deliveries",newsApp:"App news",newsEmpty:"Nothing in the last 7 days.",settings:"Settings",back:"Back",today:"Today",currency:"Currency",currencyHint:"Prices show the source currency first, with your currency converted in parentheses.",ratesAsOf:"Exchange rates as of",archiveIntro:"Last 12 months",archiveEmpty:"No past releases in the archive yet. Releases move here once their release month is over.",justAdded:"Just added",updated:"Update",delayed:"Delay",releasesTab:"Releases",favouritesTab:"Favourites",favAdd:"Add to favourites",favDone:"Favourited",favEmpty:"No favourites yet. Open a release and tap \u201c☆ Add to favourites\u201d or follow its brand in the detail view.",followAdd:"Follow {brand}",followDone:"Following {brand}",followingTag:"Following",followedBrands:"Followed brands",followedBrandsHint:"Releases from followed brands appear in the Favourites tab. Follow a brand in any release\u2019s detail view.",followedNone:"No brands followed yet.",unfollow:"Unfollow {brand}",language:"Language",languageHint:"UI language. Descriptions are translated server-side into English and German.",
+    calendar:"Calendar",charts:"Charts",chartsTitle:"🏁 Charts",chartsSub:"The next 12 months at a glance · {n} releases",chartOems:"Top 5 manufacturers",chartGroups:"Top 5 groups",chartCountries:"Top 5 maker countries",chartDrive:"Drivetrain mix",driveInfoBtn:"What do the drivetrain types mean?",driveInfoTitle:"Drivetrain types explained",driveInfoIntro:"The short codes in the chart stand for how a car is powered:",chartTypes:"Vehicle types",chartCountdown:"Next world premiere",chartShow:"Next motor show",chartShowNone:"No upcoming motor show known yet.",chartShowRunning:"Happening now!",chartShowExpected:"date expected",chartUnknown:"{n} of {total} not known yet",chartDriveNote:"Models with several drivetrains count for each. {n} of {total} not known yet.",chartDays:"Days",chartHours:"Hrs",chartMins:"Min",chartSecs:"Sec",chartToday:"Today!",chartNone:"No world premiere with a known date yet.",archive:"Archive",news:"News",newsTitle:"News of the last 7 days",newsAnnouncements:"New announcements",newsUpdates:"Updates",newsDelays:"Delays",newsDeliveries:"Deliveries",newsApp:"App news",newsEmpty:"Nothing in the last 7 days.",settings:"Settings",back:"Back",today:"Today",currency:"Currency",currencyHint:"Prices show the source currency first, with your currency converted in parentheses.",ratesAsOf:"Exchange rates as of",archiveIntro:"Last 12 months",archiveEmpty:"No past releases in the archive yet. Releases move here once their release month is over.",justAdded:"Just added",updated:"Update",delayed:"Delay",releasesTab:"Releases",favouritesTab:"Favourites",favAdd:"Add to favourites",favDone:"Favourited",favEmpty:"No favourites yet. Open a release and tap \u201c☆ Add to favourites\u201d or follow its brand in the detail view.",followAdd:"Follow {brand}",followDone:"Following {brand}",followingTag:"Following",followedBrands:"Followed brands",followedBrandsHint:"Releases from followed brands appear in the Favourites tab. Follow a brand in any release\u2019s detail view.",followedNone:"No brands followed yet.",unfollow:"Unfollow {brand}",language:"Language",languageHint:"UI language. Descriptions are translated server-side into English and German.",
     appearance:"Appearance",dark:"Dark",light:"Light",themeAuto:"Auto",themeDay:"Day",themeNight:"Night",themeAutoHint:"Auto follows your device\u2019s day/night setting.",region:"Home market / region",worldwide:"Worldwide",europe:"Europe",china:"China",northAmerica:"North America",asiaOther:"Asia (other)",
     regionHint:"Placeholder for now — later this can prioritise launches in your market and local pricing.",
     notifications:"Release notifications",notificationsHint:"Coming later: reminders for favourite brands/models (needs the native app or web push).",
@@ -30,7 +30,7 @@ const I18N = {
     dataUpdated:"Data generated",entries:"entries"},
   de: {tagline:"Kommende Auto-Releases weltweit",demoData:"Demo-Daten",country:"Land",manufacturer:"Hersteller",
     clear:"Zurücksetzen",allCountries:"Alle Länder",allManufacturers:"Alle Hersteller",timeline:"Timeline",
-    calendar:"Kalender",charts:"Charts",chartsTitle:"🏁 Charts",chartsSub:"Die nächsten 12 Monate auf einen Blick · {n} Releases",chartOems:"Top 5 Hersteller",chartGroups:"Top 5 Konzerne",chartCountries:"Top 5 Herstellerländer",chartDrive:"Antriebsmix",driveInfoBtn:"Was bedeuten die Antriebsarten?",driveInfoTitle:"Antriebsarten erklärt",driveInfoIntro:"Die Kürzel in der Grafik stehen dafür, wie ein Auto angetrieben wird:",chartTypes:"Fahrzeugtypen",chartCountdown:"Nächste Weltpremiere",chartUnknown:"{n} von {total} noch unbekannt",chartDriveNote:"Modelle mit mehreren Antrieben zählen für jeden. {n} von {total} noch unbekannt.",chartDays:"Tage",chartHours:"Std.",chartMins:"Min.",chartSecs:"Sek.",chartToday:"Heute!",chartNone:"Noch keine Weltpremiere mit bekanntem Termin.",archive:"Archiv",news:"News",newsTitle:"News der letzten 7 Tage",newsAnnouncements:"Neue Ankündigungen",newsUpdates:"Updates",newsDelays:"Verschiebungen",newsDeliveries:"Auslieferungen",newsApp:"Neu in der App",newsEmpty:"Nichts in den letzten 7 Tagen.",settings:"Einstellungen",back:"Zurück",today:"Heute",currency:"Währung",currencyHint:"Preise zeigen zuerst die Quellwährung, in Klammern deine Währung umgerechnet.",ratesAsOf:"Wechselkurse vom",archiveIntro:"Letzte 12 Monate",archiveEmpty:"Noch keine vergangenen Releases im Archiv. Releases wechseln hierher, sobald ihr Release-Monat vorbei ist.",justAdded:"Neu hinzugefügt",updated:"Update",delayed:"Verschoben",releasesTab:"Releases",favouritesTab:"Favoriten",favAdd:"Zu Favoriten hinzufügen",favDone:"Favorit",favEmpty:"Noch keine Favoriten. Öffne ein Release und tippe in der Detailansicht auf \u201e☆ Zu Favoriten hinzufügen\u201c oder folge seiner Marke.",followAdd:"{brand} folgen",followDone:"{brand} wird gefolgt",followingTag:"Gefolgt",followedBrands:"Gefolgte Marken",followedBrandsHint:"Releases gefolgter Marken erscheinen im Favoriten-Tab. Einer Marke folgst du in der Detailansicht eines Releases.",followedNone:"Noch keiner Marke gefolgt.",unfollow:"{brand} nicht mehr folgen",language:"Sprache",languageHint:"Sprache der Oberfläche. Beschreibungen werden serverseitig auf Englisch und Deutsch übersetzt.",
+    calendar:"Kalender",charts:"Charts",chartsTitle:"🏁 Charts",chartsSub:"Die nächsten 12 Monate auf einen Blick · {n} Releases",chartOems:"Top 5 Hersteller",chartGroups:"Top 5 Konzerne",chartCountries:"Top 5 Herstellerländer",chartDrive:"Antriebsmix",driveInfoBtn:"Was bedeuten die Antriebsarten?",driveInfoTitle:"Antriebsarten erklärt",driveInfoIntro:"Die Kürzel in der Grafik stehen dafür, wie ein Auto angetrieben wird:",chartTypes:"Fahrzeugtypen",chartCountdown:"Nächste Weltpremiere",chartShow:"Nächste Auto-Messe",chartShowNone:"Noch keine kommende Auto-Messe bekannt.",chartShowRunning:"Läuft gerade!",chartShowExpected:"Termin erwartet",chartUnknown:"{n} von {total} noch unbekannt",chartDriveNote:"Modelle mit mehreren Antrieben zählen für jeden. {n} von {total} noch unbekannt.",chartDays:"Tage",chartHours:"Std.",chartMins:"Min.",chartSecs:"Sek.",chartToday:"Heute!",chartNone:"Noch keine Weltpremiere mit bekanntem Termin.",archive:"Archiv",news:"News",newsTitle:"News der letzten 7 Tage",newsAnnouncements:"Neue Ankündigungen",newsUpdates:"Updates",newsDelays:"Verschiebungen",newsDeliveries:"Auslieferungen",newsApp:"Neu in der App",newsEmpty:"Nichts in den letzten 7 Tagen.",settings:"Einstellungen",back:"Zurück",today:"Heute",currency:"Währung",currencyHint:"Preise zeigen zuerst die Quellwährung, in Klammern deine Währung umgerechnet.",ratesAsOf:"Wechselkurse vom",archiveIntro:"Letzte 12 Monate",archiveEmpty:"Noch keine vergangenen Releases im Archiv. Releases wechseln hierher, sobald ihr Release-Monat vorbei ist.",justAdded:"Neu hinzugefügt",updated:"Update",delayed:"Verschoben",releasesTab:"Releases",favouritesTab:"Favoriten",favAdd:"Zu Favoriten hinzufügen",favDone:"Favorit",favEmpty:"Noch keine Favoriten. Öffne ein Release und tippe in der Detailansicht auf \u201e☆ Zu Favoriten hinzufügen\u201c oder folge seiner Marke.",followAdd:"{brand} folgen",followDone:"{brand} wird gefolgt",followingTag:"Gefolgt",followedBrands:"Gefolgte Marken",followedBrandsHint:"Releases gefolgter Marken erscheinen im Favoriten-Tab. Einer Marke folgst du in der Detailansicht eines Releases.",followedNone:"Noch keiner Marke gefolgt.",unfollow:"{brand} nicht mehr folgen",language:"Sprache",languageHint:"Sprache der Oberfläche. Beschreibungen werden serverseitig auf Englisch und Deutsch übersetzt.",
     appearance:"Erscheinungsbild",dark:"Dunkel",light:"Hell",themeAuto:"Auto",themeDay:"Tag",themeNight:"Nacht",themeAutoHint:"Auto folgt der Tag-/Nacht-Einstellung deines Geräts.",region:"Heimatmarkt / Region",worldwide:"Weltweit",europe:"Europa",china:"China",northAmerica:"Nordamerika",asiaOther:"Asien (sonstige)",
     regionHint:"Noch ein Platzhalter — später können damit Launches in deinem Markt und lokale Preise priorisiert werden.",
     notifications:"Release-Benachrichtigungen",notificationsHint:"Kommt später: Erinnerungen für Lieblingsmarken/-modelle (braucht die native App oder Web-Push).",
@@ -54,7 +54,7 @@ const I18N = {
 };
 
 const state = {
-  releases: [], meta: null, brands: {},
+  releases: [], meta: null, brands: {}, shows: [],
   country: "", brand: "", kindPhase: "", // "" | world | market | show | deliveries
   lang: localStorage.getItem("cwr-lang") || "en",
   theme: ["auto","dark","light"].includes(localStorage.getItem("cwr-theme")) ? localStorage.getItem("cwr-theme") : "auto", // Auto default; explicit Day/Night choice preserved
@@ -834,6 +834,9 @@ function newsSections(now = new Date()) {
    badge shows that day's date, not a count. */
 const APP_NEWS = [
   {date: "2027-01-01",
+   en: {title: "Countdown to the next motor show", text: "The Charts page now also counts down to the next big motor show, with its place and date. And the settings button up top is now a sliders icon."},
+   de: {title: "Countdown zur nächsten Auto-Messe", text: "Auf der Charts-Seite zählt jetzt auch ein Countdown zur nächsten großen Auto-Messe herunter, mit Ort und Datum. Und der Einstellungs-Knopf oben ist jetzt ein Regler-Symbol."}},
+  {date: "2027-01-01",
    en: {title: "Clearer icons, drivetrains explained", text: "The Denza logo and several other brand logos now show properly and bigger, the icons at the bottom and the settings gear look tidier, and on the Charts page a small i button on the drivetrain card explains what BEV, PHEV and friends actually mean."},
    de: {title: "Klarere Icons, Antriebe erklärt", text: "Das Denza-Logo und mehrere andere Markenlogos erscheinen jetzt richtig und größer, die Icons unten und das Einstellungs-Zahnrad wirken aufgeräumter, und auf der Charts-Seite erklärt ein kleiner i-Knopf an der Antriebs-Kachel, was BEV, PHEV und Co. eigentlich bedeuten."}},
   {date: "2026-12-31",
@@ -1128,8 +1131,24 @@ function renderCharts() {
       `<span class="chart-countdown-clock" id="chartCountdownClock" data-target="${esc(next.releaseDate.start)}"></span></button>`
     : `<p class="chart-note">${esc(t("chartNone"))}</p>`;
 
+
+  // Next motor show countdown (backend/shows.json, single source).
+  const show = (state.shows || [])
+    .filter((s) => s.start && (s.end || s.start) >= todayIso)
+    .sort((x, y) => x.start.localeCompare(y.start))[0];
+  const fmtShowDate = (iso) => parseDate(iso).toLocaleDateString(
+    state.lang === "de" ? "de-DE" : "en-GB", {day: "numeric", month: "long", year: "numeric"});
+  const showBody = show
+    ? `<div class="chart-countdown">` +
+      `<span class="chart-countdown-model"><span>🎪 ${esc(show.name)}</span></span>` +
+      `<span class="chart-countdown-date">📍 ${esc(show.city)}, ${esc(countryLabel(show.country))} · ${esc(fmtShowDate(show.start))}` +
+      (show.end && show.end !== show.start ? ` – ${esc(fmtShowDate(show.end))}` : "") +
+      (show.dateStatus && show.dateStatus !== "confirmed" ? ` (${esc(t("chartShowExpected"))})` : "") + `</span>` +
+      `<span class="chart-countdown-clock" id="chartShowClock" data-target="${esc(show.start)}" data-end="${esc(show.end || show.start)}"></span></div>`
+    : `<p class="chart-note">${esc(t("chartShowNone"))}</p>`;
   host.innerHTML =
     chartCard("⏳", "chartCountdown", countdownBody, "chart-card-countdown") +
+    chartCard("🎪", "chartShow", showBody, "chart-card-countdown") +
     chartCard("🏆", "chartOems", chartBars(oems, (row) => logoBadge(row.sample))) +
     chartCard("🏢", "chartGroups", chartBars(groups, (row) => logoBadge({brand: row.logoBrand}))) +
     chartCard("🌍", "chartCountries", chartBars(countries,
@@ -1145,14 +1164,14 @@ function renderCharts() {
 }
 function startCountdown() {
   if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
-  const clock = $("chartCountdownClock");
-  if (!clock) return;
-  const tick = () => {
-    const el = $("chartCountdownClock");
-    if (!el) { clearInterval(countdownTimer); countdownTimer = null; return; }
+  if (!$("chartCountdownClock") && !$("chartShowClock")) return;
+  const tickOne = (el) => {
+    if (!el) return;
     const target = parseDate(el.dataset.target);
     const diff = target - new Date();
-    if (diff <= 0) { el.innerHTML = `<span class="chart-countdown-today">🎉 ${esc(t("chartToday"))}</span>`; return; }
+    if (diff <= 0) {
+      const running = el.dataset.end && new Date() < new Date(parseDate(el.dataset.end).getTime() + 86400000);
+      el.innerHTML = `<span class="chart-countdown-today">🎉 ${esc(t(running ? "chartShowRunning" : "chartToday"))}</span>`; return; }
     const s = Math.floor(diff / 1000);
     const units = [[Math.floor(s / 86400), t("chartDays")],
       [Math.floor(s % 86400 / 3600), t("chartHours")],
@@ -1161,6 +1180,7 @@ function startCountdown() {
     el.innerHTML = units.map(([v, label]) =>
       `<span class="chart-countdown-unit"><strong>${v}</strong><small>${esc(label)}</small></span>`).join("");
   };
+  const tick = () => { tickOne($("chartCountdownClock")); tickOne($("chartShowClock")); };
   tick();
   countdownTimer = setInterval(tick, 1000);
 }
@@ -1520,14 +1540,19 @@ async function init() {
     applyTheme();
   });
   try {
-    const [res, brandsRes, ratesRes] = await Promise.all([
+    const [res, brandsRes, ratesRes, showsRes] = await Promise.all([
       fetch("data/releases.json", {cache: "no-cache"}),
       fetch("assets/brands.json", {cache: "no-cache"}).catch(() => null),
       fetch("data/rates.json", {cache: "no-cache"}).catch(() => null),
+      fetch("backend/shows.json", {cache: "no-cache"}).catch(() => null),
     ]);
     if (ratesRes && ratesRes.ok) {
       const ratesData = await ratesRes.json().catch(() => null);
       if (ratesData && ratesData.rates) { state.rates = ratesData; updateRatesMeta(); }
+    }
+    if (showsRes && showsRes.ok) {
+      const showsData = await showsRes.json().catch(() => null);
+      if (showsData && Array.isArray(showsData.shows)) state.shows = showsData.shows;
     }
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     if (brandsRes && brandsRes.ok) {
