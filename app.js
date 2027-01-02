@@ -833,6 +833,9 @@ function newsSections(now = new Date()) {
    shown (Timo, 2026-12-31), not the whole history. The section
    badge shows that day's date, not a count. */
 const APP_NEWS = [
+  {date: "2027-01-02",
+   en: {title: "Gillet and Micro logos fixed", text: "The Gillet and Micro logos no longer show as plain ovals — both now appear properly, along with a few other brand logos that had the same problem."},
+   de: {title: "Gillet- und Micro-Logo repariert", text: "Die Logos von Gillet und Micro erscheinen nicht mehr als bloße Ovale – beide werden jetzt richtig angezeigt, zusammen mit ein paar weiteren Markenlogos, die dasselbe Problem hatten."}},
   {date: "2027-01-01",
    en: {title: "Countdown to the next motor show", text: "The Charts page now also counts down to the next big motor show, with its place and date. And the settings button up top is now a sliders icon."},
    de: {title: "Countdown zur nächsten Auto-Messe", text: "Auf der Charts-Seite zählt jetzt auch ein Countdown zur nächsten großen Auto-Messe herunter, mit Ort und Datum. Und der Einstellungs-Knopf oben ist jetzt ein Regler-Symbol."}},
