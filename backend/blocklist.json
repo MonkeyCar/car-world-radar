@@ -620,6 +620,36 @@
       "id": "crawl-0c2700ef0edd",
       "reason": "BYD Dolphin Mini is only the competitor in an article about the new Chery QQ coming to Brazil as Omoda QQ; corrected to manual-omoda-qq-brazil (market premiere Brazil, 2028 per source 'next year', unconfirmed)",
       "removedAt": "2027-01-02"
+    },
+    {
+      "id": "crawl-83eaac973641",
+      "reason": "Kia India 2026 annual sales statistics (3.30 lakh units, Seltos +83%), not a vehicle announcement; model field is headline fragment 'Over 3'",
+      "removedAt": "2027-01-02"
+    },
+    {
+      "id": "crawl-ab619d9190b3",
+      "reason": "Renault India 2026 sales statistics (+26.9%, Duster volumes), not a vehicle announcement; model field is headline fragment 'Grow 26'",
+      "removedAt": "2027-01-02"
+    },
+    {
+      "id": "crawl-38fb55796c8b",
+      "reason": "Tesla Q4/full-year 2026 production and delivery statistics (511,037 in Q4, 1.836M in 2026), not a vehicle announcement; model field is numeric fragment '183'",
+      "removedAt": "2027-01-02"
+    },
+    {
+      "id": "crawl-870c0e162712",
+      "reason": "Xiaomi Mijia Rice Cooker 3C pre-sale (household appliance, from 199 yuan), not a car",
+      "removedAt": "2027-01-02"
+    },
+    {
+      "id": "crawl-5d2ebe98180a",
+      "reason": "Tesla Q4 2026 delivery statistics (record ~511,000 deliveries, ~1.84M in 2026), not a vehicle announcement; model field is headline fragment 'Q4'. Published at score 70, German 'Auslieferungen' headline not caught by sales-stats deduction",
+      "removedAt": "2027-01-02"
+    },
+    {
+      "id": "crawl-411f9d50d7a6",
+      "reason": "Chery Group 2026 sales statistics (3,023,728 vehicles sold, exports/NEV figures), not a vehicle announcement; model field is '300万辆' (3 million units). Published at score 80, Chinese sales headline not caught by sales-stats deduction",
+      "removedAt": "2027-01-02"
     }
   ]
 }

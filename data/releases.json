@@ -210,61 +210,6 @@
       }
     },
     {
-      "id": "crawl-5d2ebe98180a",
-      "brand": "Tesla",
-      "brandCountry": "United States",
-      "model": "Q4",
-      "releaseDate": {
-        "start": "2026-10-01",
-        "end": "2026-12-31",
-        "precision": "quarter",
-        "label": "Q4 2026",
-        "originalText": "Tesla Q4 2026: Rekord mit rund 511.000 Auslieferungen. Tesla hat im vierten Quartal 2026 rund 511.000 Fahrzeuge ausgeliefert, nach eigenen Angaben so viele wie nie zuvor in einem Quartal. Im Gesamtjahr kommt das Unternehmen auf knapp 1,84 Millionen Auslieferungen, 12,2 Prozent mehr als 2025. Im Oktober hatte Tesla für das dritte Quartal 2026 rund 487.000 ausgelieferte Fahrzeuge gemeldet und damit den bisherigen Quartalsrekord…  Read More  Tesla Q4 2026: Rekord mit rund 511.000 Auslieferungen"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "GoingElectric",
-        "url": "https://www.goingelectric.de/2027/01/02/news/tesla-q4-2026-rekord-mit-rund-511-000-auslieferungen/"
-      },
-      "sources": [
-        {
-          "name": "GoingElectric",
-          "url": "https://www.goingelectric.de/2027/01/02/news/tesla-q4-2026-rekord-mit-rund-511-000-auslieferungen/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "unknown",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "confidenceScore": 70,
-      "scoreReasons": [
-        "base:40",
-        "single-news-source:-5",
-        "model-in-title:+20",
-        "brand-in-title:+10",
-        "period-date:+5"
-      ],
-      "officialSource": false,
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2027-01-02",
-      "details": null,
-      "description": {
-        "en": "Tesla Q4 2026: Record with around 511,000 deliveries. Tesla delivered around 511,000 vehicles in the fourth quarter of 2026, which, according to the company, is more than it has ever delivered in a single quarter. For the full year, the company delivered just under 1.84 million vehicles, 12.2 percent more than in 2025.",
-        "de": "Tesla Q4 2026: Rekord mit rund 511.000 Auslieferungen. Tesla hat im vierten Quartal 2026 rund 511.000 Fahrzeuge ausgeliefert, nach eigenen Angaben so viele wie nie zuvor in einem Quartal. Im Gesamtjahr kommt das Unternehmen auf knapp 1,84 Millionen Auslieferungen, 12,2 Prozent mehr als 2025. Im Oktober hatte Tesla für das dritte Quartal 2026 rund 487.000 ausgelieferte Fahrzeuge gemeldet und damit den bisherigen Quartalsrekord… Read More Tesla Q4 2026: Rekord mit rund 511.000 Auslieferungen",
-        "original": "Tesla Q4 2026: Rekord mit rund 511.000 Auslieferungen. Tesla hat im vierten Quartal 2026 rund 511.000 Fahrzeuge ausgeliefert, nach eigenen Angaben so viele wie nie zuvor in einem Quartal. Im Gesamtjahr kommt das Unternehmen auf knapp 1,84 Millionen Auslieferungen, 12,2 Prozent mehr als 2025. Im Oktober hatte Tesla für das dritte Quartal 2026 rund 487.000 ausgelieferte Fahrzeuge gemeldet und damit den bisherigen Quartalsrekord… Read More Tesla Q4 2026: Rekord mit rund 511.000 Auslieferungen",
-        "sourceLang": "de",
-        "method": "source+mymemory"
-      }
-    },
-    {
       "id": "crawl-09ef18131127",
       "brand": "BMW",
       "brandCountry": "Germany",
@@ -2008,65 +1953,6 @@
       },
       "eventName": null,
       "eventCity": null
-    },
-    {
-      "id": "crawl-411f9d50d7a6",
-      "brand": "Chery",
-      "brandCountry": "China",
-      "model": "300万辆",
-      "releaseDate": {
-        "start": "2026-12-31",
-        "end": "2026-12-31",
-        "precision": "day",
-        "label": "31 December 2026",
-        "originalText": "300万辆、125万辆、210万辆！奇瑞集团2026年实现三个突破. 盖世汽车讯 1月1日，奇瑞集团公布2026年度销量：集团全年销售汽车3,023,728辆，同比增长7.7%。其中，出口汽车2,109,728辆，同比增长56.9%；新能源汽车销量1,254,724辆，同比增长38.8%。 截至2026年底，奇瑞集团全球累计汽车用户突破2155万，其中海外用户超795万。 在全球化3.0战略的牵引下，奇瑞集团在智电突破、全球化发展、科技创新、品牌向上等领域持续突破，在2027年创业30周年之际，交出了“三十而立”的全球化新答卷，实现了三个首次突破：  新能源首次突破100万辆，全年达125万辆，市场份额全球前五、中国前三；出口首次突破200万辆，全年达210万辆，连续24年位居中国品牌乘用车出口第一；年销量首次突破300万辆，年内市场份额跻身全球前九。 图片来源：奇瑞集团  进入三十而立之年，奇瑞要回答的不只是“能卖多少车”，更是“能为社会创造什么样的价值”。 尹同跃在2026年12月31日发布的2027新年献词《三十而立 与世界共创未来》中提出，奇瑞的下一个三十年，是“以全球化3.0战略为牵引，打造受人尊重的世界级品牌和更多的经典产品”。 据悉，奇瑞在2026年成为了国际汽车工作组（IATF）董事会成员，是亚洲第三家拥有董事表决权的汽车集团，与全球同行共同参与制定汽车质量管理标准，实现从质量领域的“跟随者”到“标准共建者”的跨越。同年，奇瑞汽车首次以上市公司主体入榜《财富》世界500强，位列第383位，成为中国大陆年度唯一新入榜企业。"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "盖世汽车 Gasgoo 车企",
-        "url": "https://auto.gasgoo.com/news/202701/1I70482680C109.shtml"
-      },
-      "sources": [
-        {
-          "name": "盖世汽车 Gasgoo 车企",
-          "url": "https://auto.gasgoo.com/news/202701/1I70482680C109.shtml"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": "market_premiere",
-      "market": {
-        "code": "CN",
-        "label": "China"
-      },
-      "eventPhase": "premiere",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "confidenceScore": 80,
-      "scoreReasons": [
-        "base:40",
-        "single-news-source:-5",
-        "model-in-title:+20",
-        "brand-in-title:+10",
-        "explicit-date:+10",
-        "release-kind-known:+5"
-      ],
-      "officialSource": false,
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2027-01-02",
-      "details": null,
-      "description": {
-        "en": "3 million units, 1.25 million units, 2.1 million units! Chery Group achieved three breakthroughs in 2023. Gasgoo News – On January 1, Chery Group announced its sales figures for 2026: The Group sold 3,023,728 vehicles throughout the year, representing a year-on-year increase of 7.7%. Of these, 2,109,728 vehicles were exported, representing a year-on-year increase of 56.9%; sales of new energy vehicles totaled 1,254,724 units, marking a year-on-year increase of 38.8%.",
-        "de": "3 Millionen Fahrzeuge, 1,25 Millionen Fahrzeuge, 2,1 Millionen Fahrzeuge! Die Chery-Gruppe erzielte im Jahr 2026 drei Durchbrüche. Gasgoo News: Am 1. Januar gab die Chery Group ihre Verkaufszahlen für das Jahr 2026 bekannt: Die Gruppe verkaufte im gesamten Jahr 3.023.728 Fahrzeuge, was einem Anstieg von 7,7 % gegenüber dem Vorjahr entspricht.",
-        "original": "300万辆、125万辆、210万辆！奇瑞集团2026年实现三个突破. 盖世汽车讯 1月1日，奇瑞集团公布2026年度销量：集团全年销售汽车3,023,728辆，同比增长7.7%。其中，出口汽车2,109,728辆，同比增长56.9%；新能源汽车销量1,254,724辆，同比增长38.8%。 截至2026年底，奇瑞集团全球累计汽车用户突破2155万，其中海外用户超795万。 在全球化3.0战略的牵引下，奇瑞集团在智电突破、全球化发展、科技创新、品牌向上等领域持续突破，在2027年创业30周年之际，交出了“三十而立”的全球化新答卷，实现了三个首次突破： 新能源首次突破100万辆，全年达125万辆，市场份额全球前五、中国前三；出口首次突破200万辆，全年达210万辆，连续24年位居中国品牌乘用车出口第一；年销量首次突破300万辆，年内市场份额跻身全球前九。 图片来源：奇瑞集团 进入三十而立之年，奇瑞要回答的不只是“能卖多少车”，更是“能为社会创造什么样的价值”。 尹同跃在2026年12月31日发布的2027新年献词《三十而立 与世界共创未来》中提出，奇瑞的下一个三十年，是“以全球化3.0战略为牵引，打造受人尊重的世界级品牌和更多的经典产品”。 据悉，奇瑞在2026年成为了国际汽车工作组（IATF）董事会成员，是亚洲第三家拥有董事表决权的汽车集团，与全球同行共同参与制定汽车质量管理标准，实现从质量领域的“跟随者”到“标准共建者”的跨越。同年，奇瑞汽车首次以上市公司主体入榜《财富》世界500强，位列第383位，成为中国大陆年度唯一新入榜企业。",
-        "sourceLang": "zh",
-        "method": "mymemory"
-      }
     },
     {
       "id": "crawl-713c536060df",

@@ -3669,6 +3669,25 @@ class TestQuarantine20261231(unittest.TestCase):
             self.assertLess(score, crawler.QUARANTINE_PUBLISH_SCORE,
                             (brand, model, score, reasons))
 
+    def test_score_stats_de_zh_appliance_20270102(self):
+        # 2027-01-02 evening crawl: DE delivery stats and a ZH
+        # units-count headline published at 70/80; a Xiaomi rice
+        # cooker reached quarantine. All must quarantine now.
+        for brand, model, title in (
+                ("Tesla", "Q4",
+                 "Tesla Q4 2026: Rekord mit rund 511.000 "
+                 "Auslieferungen"),
+                ("Chery", "300万辆",
+                 "300万辆、125万辆、210万辆！奇瑞集团2026年实现"
+                 "三个突破"),
+                ("Xiaomi", "3C",
+                 "小米米家电饭煲 3C 预售：0 氟涂层钛陶瓷胆")):
+            junk = self.entry("crawl-junk3", brand=brand, model=model)
+            score, reasons = crawler.score_new_entry(
+                junk, title, "", source_type="news")
+            self.assertLess(score, crawler.QUARANTINE_PUBLISH_SCORE,
+                            (brand, model, score, reasons))
+
     def test_score_existing_model_news_20270101(self):
         # 2027-01-01 evening audit: equipment/colour/promo news
         # about models already on sale scored exactly 70 and

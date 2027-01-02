@@ -4115,14 +4115,30 @@ def score_new_entry(entry: dict, title: str = "", summary: str = "",
     # date+specs alone. Penalise the article TYPE, not just the model
     # string; a genuine launch hiding in such an article is delayed
     # to quarantine, never deleted.
-    if re.fullmatch(r"\d[\d,]*\s*(units?|ps|hp)?", model.lower()):
+    if re.fullmatch(r"\d[\d,]*\s*(units?|ps|hp|万辆|辆|万台|台)?",
+                    model.lower()):
         score -= 30
         reasons.append("numeric-fragment-model:-30")
+    # 2027-01-02 evening audit: DE/ZH stats titles slipped through
+    # ("Tesla Q4 2026: Rekord mit rund 511.000 Auslieferungen" 70,
+    # Chery "300万辆、125万辆、210万辆！…三个突破" 80) because the
+    # stats terms were EN/ZH-销量 only. 万辆 in a title is a units
+    # count, never a launch.
     if _contains_any(title_low, (
             "sales", "deliveries", "delivered", "sold", "units",
-            "交付", "销量", "售出", "卖出", "成绩单", "销冠")):
+            "auslieferungen", "auslieferung", "verkaufszahlen",
+            "absatzzahlen", "absatzrekord", "zulassungszahlen",
+            "verkaufsstatistik", "交付", "销量", "售出", "卖出",
+            "成绩单", "销冠", "万辆")):
         score -= 40
         reasons.append("sales-or-delivery-stats:-40")
+    # Non-car appliances from multi-category makers (Xiaomi rice
+    # cooker quarantined 2027-01-02, air-conditioner before it).
+    if _contains_any(title_low, (
+            "rice cooker", "电饭煲", "空调", "洗衣机", "冰箱",
+            "air conditioner", "washing machine")):
+        score -= 40
+        reasons.append("non-car-appliance:-40")
     if _contains_any(title_low, (
             "购车权益", "首付", "0息", "purchase benefits",
             "buying benefits", "discount", "rabattaktion")):
