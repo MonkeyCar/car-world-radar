@@ -2245,6 +2245,28 @@
     "de": "Unabhängiges Designstudio (Ken Okuyama, früher Pininfarina/Ferrari Enzo) — gehört nicht zu Ferrari."
    },
    "plate": true
+  },
+  "Gillet": {
+   "logo": "assets/logos/gillet.svg",
+   "accent": "#d40000",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent Belgian manufacturer.",
+    "de": "Eigenständiger belgischer Hersteller."
+   }
+  },
+  "Micro": {
+   "logo": "assets/logos/micro.svg",
+   "accent": "#2bace2",
+   "mono": false,
+   "brandType": "manufacturer",
+   "parentBrand": null,
+   "note": {
+    "en": "Independent Swiss manufacturer (Microlino).",
+    "de": "Eigenständiger Schweizer Hersteller (Microlino)."
+   }
   }
  }
 }

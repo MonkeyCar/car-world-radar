@@ -605,6 +605,21 @@
       "id": "crawl-6dddde449595",
       "reason": "Existing Xiaomi SU7 (launched Mar 2026): new Lavender Purple colour, wheels and option package from 1 Jan 2027, not a new model release",
       "removedAt": "2027-01-01"
+    },
+    {
+      "id": "crawl-d20aeabfb494",
+      "reason": "NIO CEO William Li New Year letter to employees (company plans, BEV penetration forecast for Q4 2027), not a vehicle announcement; model field is the headline fragment. Genuine items inside already live: NIO ES6 Q2 2027 (manual-nio-es6-q2), Onvo unknown SUV Q2 2027 (manual-onvo-unknown-q2), ET5T already launched",
+      "removedAt": "2027-01-02"
+    },
+    {
+      "id": "crawl-f1759932ebd7",
+      "reason": "Midea household air-conditioner 10-year warranty news; Xiaomi only mentioned as earlier adopter, model field is headline fragment. Published via second-source promotion despite score 25",
+      "removedAt": "2027-01-02"
+    },
+    {
+      "id": "crawl-0c2700ef0edd",
+      "reason": "BYD Dolphin Mini is only the competitor in an article about the new Chery QQ coming to Brazil as Omoda QQ; corrected to manual-omoda-qq-brazil (market premiere Brazil, 2028 per source 'next year', unconfirmed)",
+      "removedAt": "2027-01-02"
     }
   ]
 }

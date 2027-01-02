@@ -4675,65 +4675,6 @@
       }
     },
     {
-      "id": "crawl-f1759932ebd7",
-      "brand": "Xiaomi",
-      "brandCountry": "China",
-      "model": "继格力",
-      "releaseDate": {
-        "start": "2027-01-01",
-        "end": "2027-01-01",
-        "precision": "day",
-        "label": "1 January 2027",
-        "originalText": "继格力、小米之后，美的宣布家用空调提供 10 年免费包修、整机配件人工全免. IT之家 1 月 2 日消息，美的官方昨日（1 日）宣布，2027 年 1 月 1 日起，美的空调服务全面升级， 挂机、柜机、一拖二壁挂式家用空调 10 年免费包修 。 整机免费：内外机及管路等所有部件    配件免费：原厂配件    人工免费：上门费、远程费、维修人工费等        2027 年 1 月 1 日起安装 的“美的”品牌挂机、柜机、一拖二壁挂式家用空调即可享受 10 年免费包修，包修期内， 因产品原因出现的故障，  上门费、备件费、人工费、远程费、高空作业费等，全部免收 。 包修期从安装完结之日起算 ，用户可直接查询电子包修卡查看详情。美的特别提醒，空调纸质说明书上仍然可能印着“6 年”，因购买日期在调整后，按新政策执行， 以电子包修卡结果为准 。 IT之家注意到，2021 年 3 月， 格力宣布为家用空调提供 10 年免费包修服务 ；2025 年 9 月， 小米空调也推出 10 年免费包修服务 ，覆盖挂机、柜机及中央空调。"
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "IT之家",
-        "url": "https://www.ithome.com/1/050/868.htm"
-      },
-      "sources": [
-        {
-          "name": "IT之家",
-          "url": "https://www.ithome.com/1/050/868.htm"
-        },
-        {
-          "name": "MyDrivers 快科技",
-          "url": "https://news.mydrivers.com/1/1177/1177528.htm"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "launch",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "confidenceScore": 25,
-      "scoreReasons": [
-        "base:40",
-        "single-news-source:-5",
-        "generic-or-verb-model:-30",
-        "brand-in-title:+10",
-        "explicit-date:+10"
-      ],
-      "officialSource": false,
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2027-01-02",
-      "details": null,
-      "description": {
-        "en": "Following Gree and Xiaomi, Midea has announced that its household air conditioners will come with a 10-year free warranty, covering all parts and labor for the entire unit. According to IT Home on January 2nd, Midea officially announced yesterday (January 1st) that starting from January 1, 2027, Midea's air conditioning service will be comprehensively upgraded, offering 10 years of free warranty for wall-mounted, cabinet, and dual-split wall-mounted household air conditioners.",
-        "de": "Nach Gree und Xiaomi kündigt Midea eine 10-jährige kostenlose Garantie für Haushaltsklimageräte sowie kostenlose Ersatzteile und Arbeitskosten für das gesamte Gerät an. Laut einer Meldung von IT Home vom 2. Januar gab Midea gestern (1. Januar) bekannt, dass ab dem 1. Januar 2027 der Midea-Klimaservice umfassend verbessert wird und für Wand-, Stand- und Split-Wandklimageräte für den Haushalt eine 10-jährige kostenlose Garantie gilt.",
-        "original": "继格力、小米之后，美的宣布家用空调提供 10 年免费包修、整机配件人工全免. IT之家 1 月 2 日消息，美的官方昨日（1 日）宣布，2027 年 1 月 1 日起，美的空调服务全面升级， 挂机、柜机、一拖二壁挂式家用空调 10 年免费包修 。 整机免费：内外机及管路等所有部件 配件免费：原厂配件 人工免费：上门费、远程费、维修人工费等 2027 年 1 月 1 日起安装 的“美的”品牌挂机、柜机、一拖二壁挂式家用空调即可享受 10 年免费包修，包修期内， 因产品原因出现的故障， 上门费、备件费、人工费、远程费、高空作业费等，全部免收 。 包修期从安装完结之日起算 ，用户可直接查询电子包修卡查看详情。美的特别提醒，空调纸质说明书上仍然可能印着“6 年”，因购买日期在调整后，按新政策执行， 以电子包修卡结果为准 。 IT之家注意到，2021 年 3 月， 格力宣布为家用空调提供 10 年免费包修服务 ；2025 年 9 月， 小米空调也推出 10 年免费包修服务 ，覆盖挂机、柜机及中央空调。",
-        "sourceLang": "zh",
-        "method": "mymemory"
-      }
-    },
-    {
       "id": "crawl-e9d283e51cbf",
       "brand": "Zeekr",
       "brandCountry": "China",
@@ -8301,63 +8242,6 @@
       }
     },
     {
-      "id": "crawl-0c2700ef0edd",
-      "brand": "BYD",
-      "brandCountry": "China",
-      "model": "Dolphin Mini",
-      "releaseDate": {
-        "start": "2028-01-01",
-        "end": "2028-12-31",
-        "precision": "year",
-        "label": "2028",
-        "originalText": "O novo QQ elétrico já tem duas versões registradas para o Brasil e deve enfrentar o BYD Dolphin Mini com uma mudança de marca: chegará como Omoda. O Novo Chery QQ chegará ao Brasil no próximo ano, mas ele virá pela marca Omoda, uma vez que a Chery não pode utilizar sua própria marca devido ao acordo com a CAOA."
-      },
-      "imageUrl": null,
-      "imageSource": null,
-      "imageCreditUrl": null,
-      "imageOriginalUrl": null,
-      "logoUrl": null,
-      "source": {
-        "name": "Notícias Automotivas",
-        "url": "https://www.noticiasautomotivas.com.br/o-novo-qq-eletrico-ja-tem-duas-versoes-registradas-para-o-brasil-e-deve-enfrentar-o-byd-dolphin-mini-com-uma-mudanca-de-marca-chegara-como-omoda/"
-      },
-      "sources": [
-        {
-          "name": "Notícias Automotivas",
-          "url": "https://www.noticiasautomotivas.com.br/o-novo-qq-eletrico-ja-tem-duas-versoes-registradas-para-o-brasil-e-deve-enfrentar-o-byd-dolphin-mini-com-uma-mudanca-de-marca-chegara-como-omoda/"
-        }
-      ],
-      "isDemo": false,
-      "releaseKind": null,
-      "market": null,
-      "eventPhase": "unknown",
-      "eventName": null,
-      "eventCity": null,
-      "confidence": "likely",
-      "confidenceScore": 70,
-      "scoreReasons": [
-        "base:40",
-        "single-news-source:-5",
-        "model-in-title:+20",
-        "brand-in-title:+10",
-        "specs-stated:+5"
-      ],
-      "officialSource": false,
-      "variantKind": null,
-      "derivativeType": null,
-      "createdAt": "2027-01-02",
-      "details": {
-        "drivetrain": "BEV"
-      },
-      "description": {
-        "en": "The new electric QQ already has two versions registered for Brazil and is set to compete with the BYD Dolphin Mini under a new brand name: it will be launched as Omoda. The new Chery QQ will arrive in Brazil next year, but it will come under the Omoda brand, as Chery cannot use its own brand due to its agreement with CAOA.",
-        "de": "Für den neuen Elektro-QQ sind bereits zwei Versionen für Brasilien registriert, und er wird mit einem Markenwechsel auf den BYD Dolphin Mini treffen: Er wird als Omoda auf den Markt kommen. Der neue Chery QQ wird im nächsten Jahr in Brasilien auf den Markt kommen, jedoch unter der Marke Omoda, da Chery aufgrund der Vereinbarung mit CAOA seine eigene Marke nicht verwenden darf.",
-        "original": "O novo QQ elétrico já tem duas versões registradas para o Brasil e deve enfrentar o BYD Dolphin Mini com uma mudança de marca: chegará como Omoda. O Novo Chery QQ chegará ao Brasil no próximo ano, mas ele virá pela marca Omoda, uma vez que a Chery não pode utilizar sua própria marca devido ao acordo com a CAOA.",
-        "sourceLang": "pt",
-        "method": "mymemory"
-      }
-    },
-    {
       "id": "crawl-61d437f9cf10",
       "brand": "Ford",
       "brandCountry": "United States",
@@ -8826,6 +8710,314 @@
       },
       "eventName": null,
       "eventCity": null
+    },
+    {
+      "id": "manual-omoda-qq-brazil",
+      "brand": "Omoda",
+      "brandCountry": "China",
+      "model": "QQ",
+      "releaseDate": {
+        "start": "2028-01-01",
+        "end": "2028-12-31",
+        "precision": "year",
+        "label": "2028",
+        "originalText": "O Novo Chery QQ chegará ao Brasil no próximo ano, mas ele virá pela marca Omoda"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Notícias Automotivas",
+        "url": "https://www.noticiasautomotivas.com.br/o-novo-qq-eletrico-ja-tem-duas-versoes-registradas-para-o-brasil-e-deve-enfrentar-o-byd-dolphin-mini-com-uma-mudanca-de-marca-chegara-como-omoda/"
+      },
+      "sources": [
+        {
+          "name": "Notícias Automotivas",
+          "url": "https://www.noticiasautomotivas.com.br/o-novo-qq-eletrico-ja-tem-duas-versoes-registradas-para-o-brasil-e-deve-enfrentar-o-byd-dolphin-mini-com-uma-mudanca-de-marca-chegara-como-omoda/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "BR",
+        "label": "Brazil"
+      },
+      "eventPhase": "launch",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "rumour",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2027-01-02",
+      "details": {
+        "vehicleType": "Hatchback",
+        "drivetrain": "BEV"
+      },
+      "description": {
+        "en": "The new electric Chery QQ (QQ3 in China) is reported to come to Brazil next year as the Omoda QQ, in Urban and Premium versions registered with Senatran; an exact launch date has not been officially confirmed.",
+        "de": "Der neue elektrische Chery QQ (in China QQ3) soll im nächsten Jahr als Omoda QQ nach Brasilien kommen, in den bei der Senatran registrierten Versionen Urban und Premium; ein genaues Startdatum ist offiziell noch nicht bestätigt.",
+        "original": "O novo QQ chegará como Omoda QQ e já tem registro no país. Segundo dados da Senatran, Secretaria Nacional de Trânsito, o Omoda QQ será vendido no Brasil em duas versões: Urban e Premium. O Novo Chery QQ chegará ao Brasil no próximo ano, mas ele virá pela marca Omoda.",
+        "sourceLang": "pt",
+        "method": "manual"
+      }
+    },
+    {
+      "id": "manual-renault-kangoo-brussels-2027",
+      "brand": "Renault",
+      "brandCountry": "France",
+      "model": "Kangoo",
+      "releaseDate": {
+        "start": "2027-01-08",
+        "end": "2027-01-08",
+        "precision": "day",
+        "label": "8 January 2027",
+        "originalText": "World premiere of the New Kangoo, press conference 8 January 2027, Brussels Motor Show"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Renault Media",
+        "url": "https://media.renault.com/renault-at-the-2027-brussels-motor-show/"
+      },
+      "sources": [
+        {
+          "name": "Renault Media",
+          "url": "https://media.renault.com/renault-at-the-2027-brussels-motor-show/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "world_premiere",
+      "market": null,
+      "eventPhase": "premiere",
+      "eventName": "Brussels Motor Show",
+      "eventCity": "Brussels",
+      "confidence": "confirmed",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2027-01-02",
+      "details": null,
+      "description": {
+        "en": "Renault will celebrate the world premiere of the new Kangoo at the Brussels Motor Show on 8 January 2027; technical details have not been published yet.",
+        "de": "Renault feiert am 8. Januar 2027 auf dem Brussels Motor Show die Weltpremiere des neuen Kangoo; technische Daten sind noch nicht veröffentlicht.",
+        "original": "Renault at the 2027 Brussels Motor Show: world premiere of the New Kangoo.",
+        "sourceLang": "en",
+        "method": "manual"
+      }
+    },
+    {
+      "id": "manual-gillet-bellariva-brussels-2027",
+      "brand": "Gillet",
+      "brandCountry": "Belgium",
+      "model": "BellaRiva",
+      "releaseDate": {
+        "start": "2027-01-08",
+        "end": "2027-01-08",
+        "precision": "day",
+        "label": "8 January 2027",
+        "originalText": "BellaRiva world premiere, Brussels Motor Show, 8-17 January 2027"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Automobiles Gillet",
+        "url": "https://gillet-automobiles.com"
+      },
+      "sources": [
+        {
+          "name": "Automobiles Gillet",
+          "url": "https://gillet-automobiles.com"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "world_premiere",
+      "market": null,
+      "eventPhase": "premiere",
+      "eventName": "Brussels Motor Show",
+      "eventCity": "Brussels",
+      "confidence": "confirmed",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2027-01-02",
+      "details": {
+        "vehicleType": "Sports car"
+      },
+      "description": {
+        "en": "Belgian maker Gillet will show the BellaRiva, successor to the Vertigo sports car, in a world premiere at the Brussels Motor Show on 8 January 2027; official specifications have not been published yet.",
+        "de": "Der belgische Hersteller Gillet zeigt den BellaRiva, Nachfolger des Sportwagens Vertigo, am 8. Januar 2027 in Weltpremiere auf dem Brussels Motor Show; offizielle Daten sind noch nicht veröffentlicht.",
+        "original": "Gillet BellaRiva world premiere at the Brussels Motor Show, 8-17 January 2027.",
+        "sourceLang": "en",
+        "method": "manual"
+      }
+    },
+    {
+      "id": "manual-maserati-tridente-brussels-2027",
+      "brand": "Maserati",
+      "brandCountry": "Italy",
+      "model": "Tridente",
+      "releaseDate": {
+        "start": "2027-01-08",
+        "end": "2027-01-08",
+        "precision": "day",
+        "label": "8 January 2027",
+        "originalText": "Maserati Tridente global show premiere, Brussels Motor Show 2027"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Stellantis Media",
+        "url": "https://www.media.stellantis.com/em-en/maserati/press/maserati-takes-center-stage-at-the-brussels-motor-show-2027-with-global-show-premieres-and-an-exclusive-line-up"
+      },
+      "sources": [
+        {
+          "name": "Stellantis Media",
+          "url": "https://www.media.stellantis.com/em-en/maserati/press/maserati-takes-center-stage-at-the-brussels-motor-show-2027-with-global-show-premieres-and-an-exclusive-line-up"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "showcar",
+      "market": null,
+      "eventPhase": "premiere",
+      "eventName": "Brussels Motor Show",
+      "eventCity": "Brussels",
+      "confidence": "confirmed",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2027-01-02",
+      "details": {
+        "vehicleType": "Concept car",
+        "drivetrain": "ICE",
+        "highlights": [
+          "Concept car, not for sale",
+          "Nettuno V6"
+        ]
+      },
+      "description": {
+        "en": "The Maserati Tridente concept car, first revealed at Maserati Day in Modena in December 2026, makes its global show premiere at the Brussels Motor Show on 8 January 2027. It previews the brand's 'Emotional Modernity' design language and uses the Nettuno V6.",
+        "de": "Das Konzeptauto Maserati Tridente, im Dezember 2026 beim Maserati Day in Modena enthüllt, feiert am 8. Januar 2027 auf dem Brussels Motor Show seine globale Show-Premiere. Es zeigt die Designsprache „Emotional Modernity“ und nutzt den Nettuno-V6.",
+        "original": "Maserati Tridente concept: global show premiere at the Brussels Motor Show 2027.",
+        "sourceLang": "en",
+        "method": "manual"
+      }
+    },
+    {
+      "id": "manual-polestar-formula-2030-brussels-2027",
+      "brand": "Polestar",
+      "brandCountry": "Sweden",
+      "model": "Formula 2030",
+      "releaseDate": {
+        "start": "2027-01-08",
+        "end": "2027-01-08",
+        "precision": "day",
+        "label": "8 January 2027",
+        "originalText": "Polestar Formula 2030 public premiere, Brussels Motor Show, January 2027"
+      },
+      "imageUrl": "https://assets.newsvault.eu/asset/434e-01a1cf4bd00a73d092f42a0f425e497c",
+      "imageSource": "Polestar",
+      "imageCreditUrl": "https://polestar.smartpr.site/en/stories/7699~polestar-looks-ahead-with-formula-2030-coming-to-the-brussels-motor-show-in-january",
+      "imageOriginalUrl": "https://assets.newsvault.eu/asset/434e-01a1cf4bd00a73d092f42a0f425e497c",
+      "logoUrl": null,
+      "source": {
+        "name": "Polestar",
+        "url": "https://polestar.smartpr.site/en/stories/7699~polestar-looks-ahead-with-formula-2030-coming-to-the-brussels-motor-show-in-january"
+      },
+      "sources": [
+        {
+          "name": "Polestar",
+          "url": "https://polestar.smartpr.site/en/stories/7699~polestar-looks-ahead-with-formula-2030-coming-to-the-brussels-motor-show-in-january"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "showcar",
+      "market": null,
+      "eventPhase": "premiere",
+      "eventName": "Brussels Motor Show",
+      "eventCity": "Brussels",
+      "confidence": "confirmed",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2027-01-02",
+      "details": {
+        "vehicleType": "Concept car",
+        "highlights": [
+          "Concept car, not for sale"
+        ]
+      },
+      "description": {
+        "en": "The Polestar Formula 2030 concept, revealed in November 2026, makes its public premiere at the Brussels Motor Show on 8 January 2027.",
+        "de": "Das im November 2026 enthüllte Konzept Polestar Formula 2030 feiert am 8. Januar 2027 auf dem Brussels Motor Show seine öffentliche Premiere.",
+        "original": "Polestar Formula 2030 coming to the Brussels Motor Show in January.",
+        "sourceLang": "en",
+        "method": "manual"
+      }
+    },
+    {
+      "id": "manual-micro-microverdi-2027",
+      "brand": "Micro",
+      "brandCountry": "Switzerland",
+      "model": "Microverdi",
+      "releaseDate": {
+        "start": "2027-10-01",
+        "end": "2027-12-31",
+        "precision": "part_of_year",
+        "label": "Late 2027",
+        "originalText": "Production is expected to begin in late 2027 in Turin; first deliveries early 2028"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Micro",
+        "url": "https://microlino-car.com/en-us/microverdi"
+      },
+      "sources": [
+        {
+          "name": "Micro",
+          "url": "https://microlino-car.com/en-us/microverdi"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": "market_premiere",
+      "market": {
+        "code": "EU",
+        "label": "Europe"
+      },
+      "eventPhase": "launch",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2027-01-02",
+      "details": {
+        "vehicleType": "Quadricycle",
+        "drivetrain": "BEV",
+        "seats": 2,
+        "highlights": [
+          "L6e (45 km/h) or L7e (90 km/h)",
+          "Modular: hard top, soft top, pickup, buggy",
+          "Target price below EUR 15,000"
+        ]
+      },
+      "description": {
+        "en": "Micro, the Swiss maker of the Microlino, will build the electric Microverdi micro-SUV in Turin from late 2027, with first deliveries in early 2028. The modular quadricycle (L6e/L7e) converts between hard top, soft top, pickup and buggy; the target price is below 15,000 euros. It is also shown at the Brussels Motor Show in January 2027.",
+        "de": "Micro, der Schweizer Hersteller des Microlino, baut den elektrischen Micro-SUV Microverdi ab Ende 2027 in Turin, erste Auslieferungen Anfang 2028. Das modulare Leichtfahrzeug (L6e/L7e) lässt sich zwischen Hardtop, Softtop, Pickup und Buggy umbauen; Zielpreis unter 15.000 Euro. Gezeigt wird er auch auf dem Brussels Motor Show im Januar 2027.",
+        "original": "Micro Microverdi: production late 2027 in Turin, deliveries early 2028, target price below EUR 15,000.",
+        "sourceLang": "en",
+        "method": "manual"
+      }
     }
   ]
 }

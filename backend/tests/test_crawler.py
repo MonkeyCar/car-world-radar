@@ -3771,6 +3771,43 @@ class TestQuarantine20261231(unittest.TestCase):
         self.assertEqual(funnel["promotedSecondSource"], 1)
         self.assertEqual(pending, [])
 
+    def test_low_score_entries_do_not_confirm_each_other(self):
+        # 2027-01-02: a score-25 non-car reached the app via
+        # second-source promotion. Low-score (<40) twins must stay
+        # quarantined for the semantic check, in both shapes.
+        held = crawler._quarantine_wrap(
+            self.entry("crawl-low-first", score=25,
+                       source_url="https://a.example/seal"),
+            "below-publish-score", "2027-01-01")
+        publish, pending, funnel = crawler.partition_new_entries(
+            [self.entry("crawl-low-second", score=55,
+                        source_url="https://b.example/seal")],
+            [], [held], set(), today="2027-01-02")
+        self.assertEqual(publish, [])
+        self.assertEqual([e["id"] for e in pending],
+                         ["crawl-low-first"])
+        self.assertEqual(funnel["promotedSecondSource"], 0)
+        # Same crawl, both low: neither publishes.
+        publish, pending, funnel = crawler.partition_new_entries(
+            [self.entry("crawl-low-a", score=25,
+                        source_url="https://a.example/seal"),
+             self.entry("crawl-low-b", score=30,
+                        source_url="https://b.example/seal")],
+            [], [], set(), today="2027-01-02")
+        self.assertEqual(publish, [])
+        self.assertEqual([e["id"] for e in pending], ["crawl-low-a"])
+        self.assertEqual(funnel["promotedSecondSource"], 0)
+        # Uncertain-tier twins (>=40) still confirm each other.
+        publish, pending, funnel = crawler.partition_new_entries(
+            [self.entry("crawl-mid-a", score=45,
+                        source_url="https://a.example/seal"),
+             self.entry("crawl-mid-b", score=50,
+                        source_url="https://b.example/seal")],
+            [], [], set(), today="2027-01-02")
+        self.assertEqual({e["id"] for e in publish},
+                         {"crawl-mid-a", "crawl-mid-b"})
+        self.assertEqual(funnel["promotedSecondSource"], 2)
+
     def test_promote_and_reject_are_data_only(self):
         held = crawler._quarantine_wrap(
             self.entry("crawl-held", score=55),

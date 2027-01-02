@@ -5861,15 +5861,24 @@ def partition_new_entries(new_entries: list[dict],
     # different source than a pending quarantine entry (or another
     # held entry from this crawl) is verified enough to publish;
     # merge() dedupes the pair and collects both sources.
+    # Low-score entries (< QUARANTINE_LOW_SCORE) never confirm each
+    # other: on 2027-01-02 a score-25 non-car (air-conditioner
+    # warranty) reached the app this way. Two weak signals are not
+    # verification; they wait for the semantic daily check.
+    def _confirmable(e: dict) -> bool:
+        return (e.get("confidenceScore") or 0) >= QUARANTINE_LOW_SCORE
+
     still_held: list[dict] = []
     for entry in held:
         urls = _entry_source_urls(entry)
         twin_pending = next(
             (q for q in pending if is_duplicate(q, entry)
+             and _confirmable(entry) and _confirmable(q)
              and not (_entry_source_urls(q) & urls)), None)
         twin_held = next(
             (h for h in held if h is not entry
              and is_duplicate(h, entry)
+             and _confirmable(entry) and _confirmable(h)
              and not (_entry_source_urls(h) & urls)), None)
         if twin_pending is not None:
             pending.remove(twin_pending)

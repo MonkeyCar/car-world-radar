@@ -3984,6 +3984,24 @@
    "enabled": false,
    "language": "zh",
    "note": "No official RSS; scraping would violate ToS/robots intent, not done. Covered via Gasgoo + CnEVPost brand feeds."
+  },
+  {
+   "brand": "Gillet",
+   "country": "Belgium",
+   "type": "oem",
+   "homepageUrl": "https://gillet-automobiles.com",
+   "feedUrl": null,
+   "enabled": false,
+   "note": "Registry entry added 2027-01-02 for Brussels premiere; no verified RSS feed."
+  },
+  {
+   "brand": "Micro",
+   "country": "Switzerland",
+   "type": "oem",
+   "homepageUrl": "https://microlino-car.com",
+   "feedUrl": null,
+   "enabled": false,
+   "note": "Registry entry added 2027-01-02 for Brussels premiere; no verified RSS feed."
   }
  ]
 }
