@@ -3916,6 +3916,95 @@ def _model_squashed_in(text_low: str, model: str) -> bool:
         return False
     return squashed_model in re.sub(r"[^a-z0-9]", "", text_low)
 
+# Existing-model news (2027-01-01 evening audit): equipment/colour/
+# promo items about cars already on sale (Onvo ES6 misattributed,
+# Onvo L60, Xiaomi SU7) all scored exactly 70 and published, because
+# model+brand+date+specs alone reach the threshold and the article-
+# type penalties above do not cover this class. A title that only
+# announces a new colour, an equipment/configuration upgrade, a new
+# trim line or a price cut for an existing model is not a release.
+# -30 (not -40 like stats/promo): the 70-point false hits land at
+# 40, i.e. quarantined but still at QUARANTINE_LOW_SCORE, so a
+# genuine release caught by this guard stays second-source
+# promotable instead of dropping into the low tier that may not
+# confirm itself (2027-01-02 guard). Quarantine delays, never
+# deletes, so recall is preserved either way.
+_EXISTING_MODEL_NEWS_TERMS = [
+    # New colour / paint (EN/DE/ZH)
+    "new color", "new colour", "new exterior color",
+    "new exterior colour", "new paint", "additional color",
+    "additional colour", "neue farbe", "neue lackierung",
+    "neue außenfarbe", "neue farboption", "zusätzliche farbe",
+    "新增配色", "新配色", "新增车色", "新车色", "全新车色",
+    "新增颜色", "新颜色", "新增外观颜色",
+    # Equipment / configuration upgrade without a model change
+    "equipment upgrade", "equipment update", "configuration upgrade",
+    "configuration update", "upgraded equipment",
+    "more standard equipment", "adds standard equipment",
+    "new equipment", "ausstattungs-upgrade", "ausstattungsupgrade",
+    "ausstattungs-update", "ausstattungsupdate", "mehr ausstattung",
+    "neue ausstattung", "配置升级", "配置更新", "新增配置",
+    "配置调整", "增配",
+    # New trim / equipment line without a launch. ZH 新增车型/
+    # 新增版本 is the standard "a variant joins the lineup" wording,
+    # distinct from 全新车型 (a genuinely new model, see below).
+    "new trim", "new trim level", "new entry-level trim",
+    "new base trim", "neue ausstattungslinie",
+    "neue ausstattungsvariante", "新增车型", "新增版本", "新增款型",
+    # Price cut on an existing model ("discount"/购车权益 purchase
+    # promos are already penalised separately in score_new_entry)
+    "price cut", "prices cut", "price reduction", "price drop",
+    "price slashed", "preissenkung", "preisreduzierung",
+    "preis gesenkt", "wird günstiger", "降价", "直降", "官降",
+    "价格下调", "售价下调",
+]
+# Strong launch signals that exempt a title from the penalty above:
+# a genuine premiere that happens to mention a colour/trim/price
+# must not be held back. Reuses _WORLD_PREMIERE_TERMS,
+# _SHOWCAR_TERMS, _NEW_MODEL_TERMS and the facelift terms from
+# _DERIVATIVE_TERMS (facelifts/new generations are legitimate
+# entries). Deliberately NOT the full _PREMIERE_TERMS/_LAUNCH_TERMS:
+# vorgestellt/präsentiert/presentation and bare launch/on sale/上市
+# routinely attach to the trim or colour itself ("新增车型上市",
+# "new trim goes on sale"), so they must not exempt. Only the core
+# premiere words plus new-model/new-generation phrasing do; ZH 上市
+# exempts only as 新车上市/全新上市 (a new car going on sale), and
+# bare 全新 never exempts ("全新车色" is a colour, not a car).
+_STRONG_LAUNCH_TERMS = [
+    "premiere", "debut", "unveil", "unveiling", "weltpremiere",
+    "debüt", "enthüllt", "enthüllung",
+    "new generation", "next generation", "next-generation",
+    "neue generation", "nächste generation",
+    "首发", "首秀", "新车上市", "新车发布", "全新上市",
+    "全新一代", "新一代", "新型",
+]
+
+
+def _has_strong_launch_signal(title: str, title_low: str,
+                              brand: str, model: str) -> bool:
+    """True when the title itself announces a premiere / new model /
+    facelift / new generation (see _STRONG_LAUNCH_TERMS comment).
+    _NEW_MODEL_TERMS and _DERIVATIVE_TERMS are defined below
+    score_new_entry; they are resolved at call time."""
+    facelift_terms = dict(_DERIVATIVE_TERMS)["facelift"]
+    if _contains_any(title_low, _WORLD_PREMIERE_TERMS + _SHOWCAR_TERMS
+                     + _NEW_MODEL_TERMS + facelift_terms
+                     + _STRONG_LAUNCH_TERMS):
+        return True
+    # "all-new <brand/model>" is a new-model claim, but the existing
+    # _NEW_MODEL_TITLE_RE also matches "all-new colour", so require
+    # the brand or model right after "all-new" here. Same for ZH
+    # 全新<brand/model> ("全新小米SU7"), never bare 全新.
+    for name in (brand, model):
+        if name and re.search(r"\ball[- ]new\s+" + re.escape(name),
+                              title, re.IGNORECASE):
+            return True
+        if name and re.search(r"全新\s*" + re.escape(name), title,
+                              re.IGNORECASE):
+            return True
+    return False
+
+
 def score_new_entry(entry: dict, title: str = "", summary: str = "",
                     source_type: str | None = None,
                     official: bool = False, published=None
@@ -4049,6 +4138,14 @@ def score_new_entry(entry: dict, title: str = "", summary: str = "",
             "top 5", "top 10", "best cars", "upcoming cars in")):
         score -= 30
         reasons.append("list-article:-30")
+    # Existing-model news (see _EXISTING_MODEL_NEWS_TERMS): colour/
+    # equipment/trim/price items about a car already on sale, unless
+    # the title also carries a strong launch signal.
+    if _contains_any(title_low, _EXISTING_MODEL_NEWS_TERMS) \
+            and not _has_strong_launch_signal(
+                title, title_low, entry.get("brand") or "", model):
+        score -= 30
+        reasons.append("existing-model-news:-30")
     return max(0, min(100, score)), reasons
 
 

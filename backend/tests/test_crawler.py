@@ -3669,6 +3669,60 @@ class TestQuarantine20261231(unittest.TestCase):
             self.assertLess(score, crawler.QUARANTINE_PUBLISH_SCORE,
                             (brand, model, score, reasons))
 
+    def test_score_existing_model_news_20270101(self):
+        # 2027-01-01 evening audit: equipment/colour/promo news
+        # about models already on sale scored exactly 70 and
+        # published. Titles below are representative reconstructions
+        # of those three patterns, not the original headlines.
+        for brand, model, title in (
+                ("Onvo", "ES6",
+                 "Onvo ES6 adds new trim level with equipment upgrade"),
+                ("Onvo", "L60",
+                 "Onvo L60 gets new colour option"),
+                ("Xiaomi", "SU7",
+                 "小米SU7新增配色，配置升级并降价"),
+                ("Xiaomi", "SU7",
+                 "Xiaomi SU7: Preissenkung und neue Farbe"),
+                # Bare 上市/launch attaches to the trim itself and
+                # must not exempt; "all-new colour" is not a car.
+                ("Xiaomi", "SU7",
+                 "小米SU7新增车型上市，配置升级"),
+                ("Xiaomi", "SU7",
+                 "Xiaomi SU7 gets all-new colour and price cut")):
+            junk = self.entry("crawl-existing", brand=brand, model=model)
+            score, reasons = crawler.score_new_entry(
+                junk, title, "", source_type="news")
+            self.assertIn("existing-model-news:-30", reasons,
+                          (brand, model, title, score, reasons))
+            self.assertLess(score, crawler.QUARANTINE_PUBLISH_SCORE,
+                            (brand, model, title, score, reasons))
+
+    def test_score_existing_model_news_launch_exemption(self):
+        # A genuine launch/facelift/new generation that mentions a
+        # colour, trim or price keeps its score: no penalty at all.
+        for brand, model, title in (
+                ("BYD", "Seal 08",
+                 "BYD Seal 08 world premiere: all-new electric sedan "
+                 "in a new color"),
+                ("Xiaomi", "YU8",
+                 "全新车型小米YU8首发，新增配色同步公布"),
+                ("Volkswagen", "Golf",
+                 "VW Golf facelift gets new color and "
+                 "equipment upgrade"),
+                ("Volkswagen", "Golf",
+                 "VW Golf Modellpflege mit neuer Lackierung"),
+                ("Toyota", "Corolla",
+                 "Toyota Corolla new generation debuts with "
+                 "new trim levels")):
+            entry = self.entry("crawl-launch", brand=brand, model=model)
+            score, reasons = crawler.score_new_entry(
+                entry, title, "", source_type="news")
+            self.assertNotIn("existing-model-news:-30", reasons,
+                             (brand, model, title, score, reasons))
+            self.assertGreaterEqual(
+                score, crawler.QUARANTINE_PUBLISH_SCORE,
+                (brand, model, title, score, reasons))
+
     def test_score_native_script_not_penalised(self):
         entry = self.entry("crawl-pajero", brand="Mitsubishi",
                            model="Pajero")
