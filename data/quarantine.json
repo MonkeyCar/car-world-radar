@@ -1,6 +1,83 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T18:47:24Z",
+  "generatedAt": "2027-01-02T03:08:16Z",
   "note": "Uncertain new crawl entries awaiting verification (Timo 2026-12-31: check first, then live). Not shown in the app. Promote/reject with backend/promote_quarantine.py after checking each entry against its source.",
-  "entries": []
+  "entries": [
+    {
+      "id": "crawl-d20aeabfb494",
+      "brand": "NIO",
+      "brandCountry": "China",
+      "model": "李斌发全员信",
+      "releaseDate": {
+        "start": "2027-10-01",
+        "end": "2027-12-31",
+        "precision": "quarter",
+        "label": "Q4 2027",
+        "originalText": "蔚来李斌发全员信：2027年是蔚来的三个关键之年. 快科技1月2日消息， 蔚来创始人、董事长兼CEO李斌1月1日发布2027年元旦全员信，回顾了蔚来过去一年的经营成果，并公布了新一年在产品、技术、渠道、补能等方面的规划。 李斌透露，2027年蔚来、乐道和firefly萤火虫三大品牌将推出多款新产品。 其中，蔚来品牌全新ET5T此前已在NIO Day正式发布，刷新了公司新车型上市发布同期订单纪录，第三代ES6也将于今年择机上市。 乐道则将在今年第二季度推出一款全新战略车型，定位智能双舱中大型SUV。 该车面向家庭用户，采用全新的设计语言和智能双舱布局，重点提升安全、空间、续航、驾乘和智能五个方面的体验。 firefly萤火虫将继续推出多个限量特别版。目前，该品牌已进入全球12个国家和地区，今年还将明确下一阶段海外市场拓展的产品规划。 值得关注的是，李斌预计，到2027年第四季度，纯电车型在国内新车市场的渗透率有望突破三分之二。 在他看来，2026年纯电车型渗透率快速攀升，自去年4月起，纯电连续8个月成为销量最高的单一动力形式，11月在新车市场的渗透率首次过半，达到52.4%。 李斌表示，蔚来、乐道和firefly萤火虫在各自细分市场均定位高端，去年下半年的终端交付量和成交均价均超过主流豪华品牌。 不过，目前高端市场的品牌共识仍在形成，纯电车型的渗透率仍有较大提升空间。 在技术研发方面，蔚来今年将继续加大对智能电动汽车全栈技术的投入，推进蔚来世界模型NWM和NOMI Intelligence的大版本研发与更新。 与此同时，下一代自研芯片、下一代电驱的研发将按计划推进，大圆柱电池也将按计划量产上车。 在销售渠道方面，蔚来将推动SKY门店从试点走向规模化，计划今年将门店数量增至220家以上，进一步覆盖此前尚未充分触达的市场。 补能方面，蔚来计划2027年至少新建1000座换电站，继续加密城区及高速公路换电网络，推进“换电县县通”。 此外，蔚来还将继续扩大换电联盟，与同行深化产业协同，并提升充换电网络的商业运营能力，为充换电业务实现盈利打下基础。 在经营层面，李斌透露，蔚来营收增速超过交付量增速，毛利总额增速超过营收增速，自2025年第四季度以来，公司已连续四个季度实现非美国通用会计准则（Non-GAAP）下的经营盈利。 李斌强调，2027年是蔚来扩大并巩固高端市场领先优势的关键之年，也是深化体系能力建设与全员经营组织变革、为未来三到五年持续增长打好基础的关键之年。"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "MyDrivers 快科技",
+        "url": "https://news.mydrivers.com/1/1177/1177530.htm"
+      },
+      "sources": [
+        {
+          "name": "MyDrivers 快科技",
+          "url": "https://news.mydrivers.com/1/1177/1177530.htm"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "deliveries",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "confidenceScore": 25,
+      "scoreReasons": [
+        "base:40",
+        "single-news-source:-5",
+        "generic-or-verb-model:-30",
+        "brand-in-title:+10",
+        "period-date:+5",
+        "specs-stated:+5"
+      ],
+      "officialSource": false,
+      "variantKind": "derivative",
+      "derivativeType": "special_edition",
+      "createdAt": "2027-01-02",
+      "details": {
+        "vehicleType": "SUV",
+        "drivetrain": "BEV",
+        "highlights": [
+          "Battery swap"
+        ]
+      },
+      "description": {
+        "en": "NIO's William Li Sends Letter to All Employees: 2027 Is One of NIO's Three Key Years. According to a report by Fast Technology on January 2, Nio's founder, Chairman, and CEO, William Li, issued a New Year's letter to all employees on January 1, 2027. In the letter, he reviewed Nio's business achievements over the past year and announced the company's plans for the new year in areas such as products, technology, sales channels, and energy replenishment.",
+        "de": "NIOs William Li sendet einen Brief an alle Mitarbeiter: 2027 ist eines von NIOs drei Schlüsseljahren. Laut einer Meldung von Fast Technology vom 2. Januar veröffentlichte William Li, Gründer, Vorstandsvorsitzender und CEO von NIO, am 1. Januar einen Brief an alle Mitarbeiter zum Neujahr 2027, in dem er die Geschäftsergebnisse von NIO im vergangenen Jahr Revue passieren ließ und die Pläne für das neue Jahr in den Bereichen Produkte, Technologie, Vertriebskanäle, Aufladung usw. bekannt gab.",
+        "original": "蔚来李斌发全员信：2027年是蔚来的三个关键之年. 快科技1月2日消息， 蔚来创始人、董事长兼CEO李斌1月1日发布2027年元旦全员信，回顾了蔚来过去一年的经营成果，并公布了新一年在产品、技术、渠道、补能等方面的规划。 李斌透露，2027年蔚来、乐道和firefly萤火虫三大品牌将推出多款新产品。 其中，蔚来品牌全新ET5T此前已在NIO Day正式发布，刷新了公司新车型上市发布同期订单纪录，第三代ES6也将于今年择机上市。 乐道则将在今年第二季度推出一款全新战略车型，定位智能双舱中大型SUV。 该车面向家庭用户，采用全新的设计语言和智能双舱布局，重点提升安全、空间、续航、驾乘和智能五个方面的体验。 firefly萤火虫将继续推出多个限量特别版。目前，该品牌已进入全球12个国家和地区，今年还将明确下一阶段海外市场拓展的产品规划。 值得关注的是，李斌预计，到2027年第四季度，纯电车型在国内新车市场的渗透率有望突破三分之二。 在他看来，2026年纯电车型渗透率快速攀升，自去年4月起，纯电连续8个月成为销量最高的单一动力形式，11月在新车市场的渗透率首次过半，达到52.4%。 李斌表示，蔚来、乐道和firefly萤火虫在各自细分市场均定位高端，去年下半年的终端交付量和成交均价均超过主流豪华品牌。 不过，目前高端市场的品牌共识仍在形成，纯电车型的渗透率仍有较大提升空间。 在技术研发方面，蔚来今年将继续加大对智能电动汽车全栈技术的投入，推进蔚来世界模型NWM和NOMI Intelligence的大版本研发与更新。 与此同时，下一代自研芯片、下一代电驱的研发将按计划推进，大圆柱电池也将按计划量产上车。 在销售渠道方面，蔚来将推动SKY门店从试点走向规模化，计划今年将门店数量增至220家以上，进一步覆盖此前尚未充分触达的市场。 补能方面，蔚来计划2027年至少新建1000座换电站，继续加密城区及高速公路换电网络，推进“换电县县通”。 此外，蔚来还将继续扩大换电联盟，与同行深化产业协同，并提升充换电网络的商业运营能力，为充换电业务实现盈利打下基础。",
+        "sourceLang": "zh",
+        "method": "mymemory"
+      },
+      "quarantine": {
+        "score": 25,
+        "reasons": [
+          "base:40",
+          "single-news-source:-5",
+          "generic-or-verb-model:-30",
+          "brand-in-title:+10",
+          "period-date:+5",
+          "specs-stated:+5"
+        ],
+        "tier": "low",
+        "reason": "below-publish-score",
+        "quarantinedAt": "2027-01-02"
+      }
+    }
+  ]
 }

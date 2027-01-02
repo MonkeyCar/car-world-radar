@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T18:47:24Z",
+  "generatedAt": "2027-01-02T03:08:16Z",
   "note": "Real entries only: every entry has isDemo=false and a source link. Demo entries were removed on 2026-12-26 and are kept only as a test fixture (backend/tests/fixtures/demo_releases.json).",
   "releases": [
     {
@@ -594,8 +594,8 @@
       },
       "imageUrl": "assets/photos/crawl-aa04c4aef83b.jpg",
       "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Cupra_Raval_VZ_Leonberg_2026_IMG_8626.jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Cupra_Raval_VZ_Leonberg_2026_IMG_8626.jpg/1280px-Cupra_Raval_VZ_Leonberg_2026_IMG_8626.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Cupra_Raval_Almedalen_2026.jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Cupra_Raval_Almedalen_2026.jpg/1280px-Cupra_Raval_Almedalen_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "logoUrl": null,
       "source": {
         "name": "Auto Express",
@@ -693,8 +693,8 @@
       },
       "imageUrl": "assets/photos/crawl-8632594fc853.jpg",
       "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Leapmotor_Lafa_5_IAA_2025_DSC_1529.jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Leapmotor_Lafa_5_IAA_2025_DSC_1529.jpg/1280px-Leapmotor_Lafa_5_IAA_2025_DSC_1529.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Leapmotor_Lafa_5_IAA_2025_DSC_1530.jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Leapmotor_Lafa_5_IAA_2025_DSC_1530.jpg/1280px-Leapmotor_Lafa_5_IAA_2025_DSC_1530.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "logoUrl": null,
       "source": {
         "name": "CnEVPost Leapmotor 零跑",
@@ -1332,8 +1332,8 @@
       },
       "imageUrl": "assets/photos/crawl-52a6c95229bf.jpg",
       "imageSource": "Wikimedia Commons (CC0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:AITO_M7_II_002.jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/AITO_M7_II_002.jpg/1280px-AITO_M7_II_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:AITO_M7_II_001.jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/AITO_M7_II_001.jpg/1280px-AITO_M7_II_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "logoUrl": null,
       "source": {
         "name": "CnEVPost Huawei (HIMA: AITO/Luxeed/Stelato/Maextro/Shangjie)",
@@ -3392,6 +3392,10 @@
         {
           "name": "Autogaleria.pl",
           "url": "https://autogaleria.pl/lexus-tz-2027-debiutuje-w-polsce-389-900-zlotych-rozpoczyna-rozmowe"
+        },
+        {
+          "name": "Best Car Web",
+          "url": "https://bestcarweb.jp/feature/column/1712082"
         }
       ],
       "isDemo": false,
@@ -4668,6 +4672,65 @@
         "original": "Xpeng GX confirmed for NZ: flagship SUV coming in 2027. Xpeng flagship expected to offer Range Rover pizzaz for a mainstream price when it arrives in the country.",
         "sourceLang": "en",
         "method": "source+template"
+      }
+    },
+    {
+      "id": "crawl-f1759932ebd7",
+      "brand": "Xiaomi",
+      "brandCountry": "China",
+      "model": "继格力",
+      "releaseDate": {
+        "start": "2027-01-01",
+        "end": "2027-01-01",
+        "precision": "day",
+        "label": "1 January 2027",
+        "originalText": "继格力、小米之后，美的宣布家用空调提供 10 年免费包修、整机配件人工全免. IT之家 1 月 2 日消息，美的官方昨日（1 日）宣布，2027 年 1 月 1 日起，美的空调服务全面升级， 挂机、柜机、一拖二壁挂式家用空调 10 年免费包修 。 整机免费：内外机及管路等所有部件    配件免费：原厂配件    人工免费：上门费、远程费、维修人工费等        2027 年 1 月 1 日起安装 的“美的”品牌挂机、柜机、一拖二壁挂式家用空调即可享受 10 年免费包修，包修期内， 因产品原因出现的故障，  上门费、备件费、人工费、远程费、高空作业费等，全部免收 。 包修期从安装完结之日起算 ，用户可直接查询电子包修卡查看详情。美的特别提醒，空调纸质说明书上仍然可能印着“6 年”，因购买日期在调整后，按新政策执行， 以电子包修卡结果为准 。 IT之家注意到，2021 年 3 月， 格力宣布为家用空调提供 10 年免费包修服务 ；2025 年 9 月， 小米空调也推出 10 年免费包修服务 ，覆盖挂机、柜机及中央空调。"
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "IT之家",
+        "url": "https://www.ithome.com/1/050/868.htm"
+      },
+      "sources": [
+        {
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/050/868.htm"
+        },
+        {
+          "name": "MyDrivers 快科技",
+          "url": "https://news.mydrivers.com/1/1177/1177528.htm"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "launch",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "confidenceScore": 25,
+      "scoreReasons": [
+        "base:40",
+        "single-news-source:-5",
+        "generic-or-verb-model:-30",
+        "brand-in-title:+10",
+        "explicit-date:+10"
+      ],
+      "officialSource": false,
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2027-01-02",
+      "details": null,
+      "description": {
+        "en": "Following Gree and Xiaomi, Midea has announced that its household air conditioners will come with a 10-year free warranty, covering all parts and labor for the entire unit. According to IT Home on January 2nd, Midea officially announced yesterday (January 1st) that starting from January 1, 2027, Midea's air conditioning service will be comprehensively upgraded, offering 10 years of free warranty for wall-mounted, cabinet, and dual-split wall-mounted household air conditioners.",
+        "de": "Nach Gree und Xiaomi kündigt Midea eine 10-jährige kostenlose Garantie für Haushaltsklimageräte sowie kostenlose Ersatzteile und Arbeitskosten für das gesamte Gerät an. Laut einer Meldung von IT Home vom 2. Januar gab Midea gestern (1. Januar) bekannt, dass ab dem 1. Januar 2027 der Midea-Klimaservice umfassend verbessert wird und für Wand-, Stand- und Split-Wandklimageräte für den Haushalt eine 10-jährige kostenlose Garantie gilt.",
+        "original": "继格力、小米之后，美的宣布家用空调提供 10 年免费包修、整机配件人工全免. IT之家 1 月 2 日消息，美的官方昨日（1 日）宣布，2027 年 1 月 1 日起，美的空调服务全面升级， 挂机、柜机、一拖二壁挂式家用空调 10 年免费包修 。 整机免费：内外机及管路等所有部件 配件免费：原厂配件 人工免费：上门费、远程费、维修人工费等 2027 年 1 月 1 日起安装 的“美的”品牌挂机、柜机、一拖二壁挂式家用空调即可享受 10 年免费包修，包修期内， 因产品原因出现的故障， 上门费、备件费、人工费、远程费、高空作业费等，全部免收 。 包修期从安装完结之日起算 ，用户可直接查询电子包修卡查看详情。美的特别提醒，空调纸质说明书上仍然可能印着“6 年”，因购买日期在调整后，按新政策执行， 以电子包修卡结果为准 。 IT之家注意到，2021 年 3 月， 格力宣布为家用空调提供 10 年免费包修服务 ；2025 年 9 月， 小米空调也推出 10 年免费包修服务 ，覆盖挂机、柜机及中央空调。",
+        "sourceLang": "zh",
+        "method": "mymemory"
       }
     },
     {
@@ -6092,8 +6155,8 @@
       },
       "imageUrl": "assets/photos/manual-mercedes-amg-gt53-india-2027.jpg",
       "imageSource": "Wikimedia Commons (CC BY-SA 4.0)",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GT_53_(C590)_Auto_Zuerich_2026_IMG_8536.jpg",
-      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Mercedes-AMG_GT_53_%28C590%29_Auto_Zuerich_2026_IMG_8536.jpg/1280px-Mercedes-AMG_GT_53_%28C590%29_Auto_Zuerich_2026_IMG_8536.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GT_53_(C590)_Auto_Zuerich_2026_IMG_8788.jpg",
+      "imageOriginalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Mercedes-AMG_GT_53_%28C590%29_Auto_Zuerich_2026_IMG_8788.jpg/1280px-Mercedes-AMG_GT_53_%28C590%29_Auto_Zuerich_2026_IMG_8788.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "logoUrl": null,
       "source": {
         "name": "RushLane",
@@ -8235,6 +8298,63 @@
         "original": "Ford Frontline set to launch in 2027 as an affordable workhorse bakkie below Ranger. Ford South Africa has confirmed the new Frontline bakkie will be introduced to the local market in late 2027.",
         "sourceLang": "en",
         "method": "manual"
+      }
+    },
+    {
+      "id": "crawl-0c2700ef0edd",
+      "brand": "BYD",
+      "brandCountry": "China",
+      "model": "Dolphin Mini",
+      "releaseDate": {
+        "start": "2028-01-01",
+        "end": "2028-12-31",
+        "precision": "year",
+        "label": "2028",
+        "originalText": "O novo QQ elétrico já tem duas versões registradas para o Brasil e deve enfrentar o BYD Dolphin Mini com uma mudança de marca: chegará como Omoda. O Novo Chery QQ chegará ao Brasil no próximo ano, mas ele virá pela marca Omoda, uma vez que a Chery não pode utilizar sua própria marca devido ao acordo com a CAOA."
+      },
+      "imageUrl": null,
+      "imageSource": null,
+      "imageCreditUrl": null,
+      "imageOriginalUrl": null,
+      "logoUrl": null,
+      "source": {
+        "name": "Notícias Automotivas",
+        "url": "https://www.noticiasautomotivas.com.br/o-novo-qq-eletrico-ja-tem-duas-versoes-registradas-para-o-brasil-e-deve-enfrentar-o-byd-dolphin-mini-com-uma-mudanca-de-marca-chegara-como-omoda/"
+      },
+      "sources": [
+        {
+          "name": "Notícias Automotivas",
+          "url": "https://www.noticiasautomotivas.com.br/o-novo-qq-eletrico-ja-tem-duas-versoes-registradas-para-o-brasil-e-deve-enfrentar-o-byd-dolphin-mini-com-uma-mudanca-de-marca-chegara-como-omoda/"
+        }
+      ],
+      "isDemo": false,
+      "releaseKind": null,
+      "market": null,
+      "eventPhase": "unknown",
+      "eventName": null,
+      "eventCity": null,
+      "confidence": "likely",
+      "confidenceScore": 70,
+      "scoreReasons": [
+        "base:40",
+        "single-news-source:-5",
+        "model-in-title:+20",
+        "brand-in-title:+10",
+        "specs-stated:+5"
+      ],
+      "officialSource": false,
+      "variantKind": null,
+      "derivativeType": null,
+      "createdAt": "2027-01-02",
+      "details": {
+        "drivetrain": "BEV"
+      },
+      "description": {
+        "en": "The new electric QQ already has two versions registered for Brazil and is set to compete with the BYD Dolphin Mini under a new brand name: it will be launched as Omoda. The new Chery QQ will arrive in Brazil next year, but it will come under the Omoda brand, as Chery cannot use its own brand due to its agreement with CAOA.",
+        "de": "Für den neuen Elektro-QQ sind bereits zwei Versionen für Brasilien registriert, und er wird mit einem Markenwechsel auf den BYD Dolphin Mini treffen: Er wird als Omoda auf den Markt kommen. Der neue Chery QQ wird im nächsten Jahr in Brasilien auf den Markt kommen, jedoch unter der Marke Omoda, da Chery aufgrund der Vereinbarung mit CAOA seine eigene Marke nicht verwenden darf.",
+        "original": "O novo QQ elétrico já tem duas versões registradas para o Brasil e deve enfrentar o BYD Dolphin Mini com uma mudança de marca: chegará como Omoda. O Novo Chery QQ chegará ao Brasil no próximo ano, mas ele virá pela marca Omoda, uma vez que a Chery não pode utilizar sua própria marca devido ao acordo com a CAOA.",
+        "sourceLang": "pt",
+        "method": "mymemory"
       }
     },
     {
